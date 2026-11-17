@@ -176,11 +176,12 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$، او ځکه
   $\Xi = \Delta$، $!C \in \Xi$ هم دے۔ نو په هر حالت کښې
   \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} د
-  $!A \land !B, \Gamma \Sequent \Delta$ سېکوېنټ پوره کوي۔
+  $!A \land !B, \Gamma \Sequent \Delta$، يعنې
+  $\Theta \Sequent \Xi$، سېکوېنټ پوره کوي۔
   ځکه \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} اختياري و،
   $!A \land !B, \Gamma \Sequent \Delta$ معتبر دے۔ هغه حالت چې
   $!A \land !B$ له $!B$ څخه استنتاج کېږي په همدې ډول، د $!A$ پر
-  ځاے د $!B$ په راوړلو، حل کېږي۔
+  ځاے د~$!B$ په راوړلو، حل کېږي۔
 \item وروستنے استنتاج \RightR{\lor} دے: دوه بڼې شته؛
   $!A \lor !B$ په ښي لوري کښې د مقدمې له $!A$ يا $!B$ څخه
   استنتاج کېدے شي۔ په لومړي حالت کښې $\pi$ داسې پاے ته رسېږي:
@@ -210,7 +211,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\Theta \Sequent \Xi$، پوره کوي۔ ځکه
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} اختياري و،
   $\Theta \Sequent \Xi$ معتبر دے۔ هغه حالت چې $!A \lor !B$ له
-  $!B$ څخه استنتاج کېږي په همدې ډول، د $!A$ پر ځاے د $!B$ په
+  $!B$ څخه استنتاج کېږي په همدې ډول، د $!A$ پر ځاے د~$!B$ په
   راوړلو، حل کېږي۔
 \item وروستنے استنتاج \RightR{\lif} دے: بيا $\pi$ داسې پاے ته رسېږي:
   \begin{prooftree}
@@ -223,25 +224,25 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   پايله هم معتبره ده۔ يو اختياري
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ونيسئ۔ ځکه
   $!A, \Gamma \Sequent \Delta, !B$ معتبر دے، لږ تر لږه يو له دغو
-  حالتونو څخه سم دے: (الف)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$، (ب)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$، (ج) د کوم
+  حالتونو څخه سم دے: (الف)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$،
+  (ب)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$، (ج)~د کوم
   $~!C \in \Gamma$ دپاره
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، يا (د) د کوم
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، يا (د)~د کوم
   $!C \in \Delta$ دپاره
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$۔
-  په (الف) او (ب) حالتونو کښې
+  په (الف) او~(ب) حالتونو کښې
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$، نو داسې
   $!C \in \Delta, !A \lif !B$ شته چې
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ وي۔ په (ج) حالت کښې د کوم
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ وي۔ په (ج)~حالت کښې د کوم
   $!C \in \Gamma$ دپاره
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ دے۔ په (د) حالت کښې د
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ دے۔ په (د)~حالت کښې د
   کوم $!C \in \Delta$ دپاره
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ دے۔ په هر حالت کښې
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} د
-  $\Gamma \Sequent \Delta, !A \lif !B$ سېکوېنټ پوره کوي۔ ځکه
+  $\Gamma \Sequent \Delta, !A \lif !B$، يعنې
+  $\Theta \Sequent \Xi$، سېکوېنټ پوره کوي۔ ځکه
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} اختياري و،
-  $\Gamma \Sequent \Delta, !A \lif !B$ معتبر دے۔
+  $\Theta \Sequent \Xi$ معتبر دے۔
   \iftag{FOL}{%
 \item وروستنے استنتاج \LeftR{\lforall} دے: بيا داسې
   !!a{formula}~$!A(x)$ او تړلې اصطلاح~$t$ شته چې $\pi$ داسې
@@ -256,16 +257,17 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ معتبره ده۔ يو
   !!a{structure}~$\Struct M$ په پام کښې ونيسئ۔ ځکه چې مقدمه
   $!A(t), \Gamma \Sequent \Delta$ معتبره ده، يا
-  (الف) $\Sat/{M}{!A(t)}$، (ب) د کوم $!C \in \Gamma$ دپاره
+  (الف)~$\Sat/{M}{!A(t)}$، (ب)~د کوم $!C \in \Gamma$ دپاره
   $\Sat/{M}{!C}$، يا (ج) د کوم $!C \in \Delta$ دپاره
-  $\Sat{M}{!C}$ دے۔ په (الف) حالت کښې، د
+  $\Sat{M}{!C}$ دے۔ په (الف)~حالت کښې، د
   \olref[syn][sem]{prop:quant-terms} له مخې، که
   $\Sat{M}{\lforall[x][!A(x)]}$ وي، نو $\Sat{M}{!A(t)}$ دے۔ ځکه
   $\Sat/{M}{!A(t)}$، نو
-  $\Sat/{M}{\lforall[x][!A(x)]}$۔ په (ب) او (ج) حالتونو کښې
+  $\Sat/{M}{\lforall[x][!A(x)]}$۔ په (ب) او~(ج) حالتونو کښې
   $\Struct{M}$ هم $\lforall[x][!A(x)], \Gamma \Sequent \Delta$
   پوره کوي۔ ځکه $\Struct M$ اختياري و،
-  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ معتبر دے۔
+  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$، يعنې
+  $\Theta \Sequent \Xi$، معتبر دے۔
 \item وروستنے استنتاج \RightR{\lexists} دے: تمرين۔
 \item وروستنے استنتاج \RightR{\lforall} دے: بيا داسې
   !!a{formula}~$!A(x)$ او !!a{constant}~$a$ شته چې $\pi$ داسې
@@ -280,14 +282,14 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\Gamma$ يا $\Delta$ کښې نۀ راځي۔ د استقرا د فرضيې له مخې د
   وروستي استنتاج مقدمه معتبره ده۔ بايد وښيو چې پايله هم معتبره ده؛
   يعنې د هر !!{structure}~$\Struct M$ دپاره يا
-  (الف) $\Sat{M}{\lforall[x][!A(x)]}$، يا
-  (ب) د کوم $!C \in \Gamma$ دپاره $\Sat/{M}{!C}$، يا
+  (الف)~$\Sat{M}{\lforall[x][!A(x)]}$، يا
+  (ب)~د کوم $!C \in \Gamma$ دپاره $\Sat/{M}{!C}$، يا
   (ج) د کوم $!C \in \Delta$ دپاره $\Sat{M}{!C}$ وي۔
 
-  فرض کړئ $\Struct{M}$ يو اختياري !!{structure} دے۔ که (ب) يا (ج)
+  فرض کړئ $\Struct{M}$ يو اختياري !!{structure} دے۔ که (ب) يا~(ج)
   سم وي، کار بشپړ دے؛ نو فرض کړئ يو هم سم نۀ دے: د هر
   $!C \in \Gamma$ دپاره $\Sat{M}{!C}$، او د هر
-  $!C \in \Delta$ دپاره $\Sat/{M}{!C}$۔ بايد وښيو چې (الف) سم دے،
+  $!C \in \Delta$ دپاره $\Sat/{M}{!C}$۔ بايد وښيو چې (الف)~سم دے،
   يعنې $\Sat{M}{\lforall[x][!A(x)]}$۔ د
   \olref[syn][ass]{prop:sat-quant} له مخې کافي ده وښيو چې د ټولو
   متغير-ټاکنو~$s$ دپاره $\Sat{M}{!A(x)}[s]$۔ نو يو اختياري
@@ -325,12 +327,11 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   {$\pAssign{v}$ !!a{valuation} ده}۔ د استقرا د فرضيې له مخې دواړه
   مقدمې معتبرې دي، نو
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} دواړه پوره کوي۔
-  دوه حالتونه بېلوو: (الف)
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ او (ب)
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ په (الف) حالت کښې، د دې
+  دوه حالتونه بېلوو: (الف)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$
+  او (ب)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ په (الف)~حالت کښې، د دې
   دپاره چې \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} کيڼه مقدمه
   پوره کړي، بايد $\Gamma \Sequent \Delta$ پوره کړي۔ بيا پايله هم
-  پوره کوي۔ په (ب) حالت کښې، د دې دپاره چې
+  پوره کوي۔ په (ب)~حالت کښې، د دې دپاره چې
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ښۍ مقدمه پوره کړي،
   بايد $\Pi \Sequent \Lambda$ پوره کړي۔ بيا هم
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} پايله پوره کوي۔
@@ -348,7 +349,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} د
   $\Gamma \Sequent \Delta$ سېکوېنټ پوره کوي، کار بشپړ دے۔ نو فرض
   کړئ نۀ ئې پوره کوي۔ ځکه د استقرا د فرضيې له مخې
-  $\Gamma \fCenter \Delta, !A$ معتبر دے،
+  $\Gamma \Sequent \Delta, !A$ معتبر دے،
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ همدارنګه، ځکه
   $\Gamma \Sequent \Delta, !B$ معتبر دے،
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$۔ نو

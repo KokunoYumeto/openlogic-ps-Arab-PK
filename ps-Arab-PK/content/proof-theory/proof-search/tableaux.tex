@@ -26,7 +26,7 @@
 $!A, !B \Sequent !C, !D$ د !!{prove} کولو دپاره به په
 $\sFmla{\True}{!A}, \sFmla{\True}{!B},
 \sFmla{\False}{!C}, \sFmla{\False}{!D}$ پيل کېږي۔ داسې
-!!^a{structure} چې $!A$ او $!B$ رښتيا او $!C$ او $!D$ دروغ
+!!^a{structure} چې $!A$ او~$!B$ رښتيا او $!C$ او~$!D$ دروغ
 کړي، هغه !!a{structure} دے چې ښيي
 $!A, !B \Sequent !C, !D$ معتبر نۀ دے۔
 
@@ -52,7 +52,8 @@ $\sFmla{\True}{\lfalse}$ ولري۔ که هره څانګه تړلې وي، ټو�
 $\sFmla{\True}{!A \lor (!B \land
 !C)}$ او $\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$
 پيلېږي:
-\begin{oltableau}
+\begin{maxwidth}
+  \begin{tableau}{}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
     [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
@@ -110,7 +111,8 @@ $\sFmla{\True}{!A \lor (!B \land
       ]
     ]
   ]
-\end{oltableau}
+\end{tableau}
+\end{maxwidth}
 
 د کتنې نښې ښيي چې اړونده قاعده په !!a{formula} باندې
 په ټولو لاندې څانګو کښې کارول شوې ده۔ د $\otimes$ نښه د
@@ -184,7 +186,9 @@ $!A, \Pi \Sequent \Lambda,
 سيکوېنټ واخلي؛ هغه پرله‌پسې ګامونه يو ځاے کړئ چې يوازې يوه قاعده تمثيلوي۔
 د ګډ اټومي فارمول تړل د هويت بديهي اصل ورکوي۔ د رښتيا په نښه دروغ د کيڼ دروغ بديهي اصل ورکوي۔ که ګډ فارمول مرکب وي، د \olref[seq][ex]{prop:G3c-axioms} د هويت ثبوت د پاڼې پر ځاے ږدو۔ که يوه کارول شوې پېښه په تابلو کښې پاتې وي، د هغې اضافي نقل په سېکوېنټ کښې د کمزوري کولو او انقباض په منلو وړ قاعدو سمبالوو۔
 مثلاً، پورته تابلو په دغه !!{proof} بدلېږي:
-\[\small
+
+\begin{maxwidth}
+$
 \Axiom$!A \fCenter !A, !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!A \fCenter !A \lor !B$
@@ -209,7 +213,7 @@ $!A, \Pi \Sequent \Lambda,
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
 (!A \lor !C)$
-\DisplayProof
-\]
+\DisplayProof$
+\end{maxwidth}
 
 \end{document}
