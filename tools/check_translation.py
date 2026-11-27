@@ -74,6 +74,11 @@ def optional_tags(s):
 def structural_macros(s):
  s=re.sub(r'(?m)(?<!\\)%.*$','',s)
  return Counter(x for x in re.findall(r'\\([A-Za-z]+)',s) if x in STRUCTURAL_MACRO_NAMES)
+def translation_content(block):
+ # Keep raw hashes and text in alignment. Only ignore transport whitespace
+ # when deciding whether the block warrants translation consultation.
+ return '\n'.join(line.rstrip(' \t') for line in block.replace('\r\n','\n').split('\n')).strip()
+
 def lineblocks(s):
  out=[]
  for m in re.finditer(r'(?s)(?:\A|(?<=\n)\n)(.*?)(?=\n\s*\n|\Z)',s):
@@ -95,16 +100,22 @@ for uid,consult in plan['units'].items():
  expected_identifier_source=Counter();expected_identifier_target=Counter()
  expected_tag_source=Counter();expected_tag_target=Counter()
  expected_token_source=Counter();expected_token_target=Counter()
+ expected_environments=re.findall(r'\\(?:begin|end)\{[^}]+\}',sa)
  for c in corrections_by_unit.get(uid,[]):
   e=c.get('qa_math_exception',{});expected_source.update(e.get('source_only',[]));expected_target.update(e.get('target_only',[]))
   me=c.get('qa_macro_exception',{});expected_macro_source.update(me.get('source_only',[]));expected_macro_target.update(me.get('target_only',[]))
   ie=c.get('qa_identifier_exception',{});expected_identifier_source.update(ie.get('source_only',[]));expected_identifier_target.update(ie.get('target_only',[]))
   tage=c.get('qa_tag_exception',{});expected_tag_source.update(tage.get('source_only',[]));expected_tag_target.update(tage.get('target_only',[]))
   te=c.get('qa_token_exception',{});expected_token_source.update(te.get('source_only',[]));expected_token_target.update(te.get('target_only',[]))
+  for change in c.get('qa_environment_changes',[]):
+   index=change['index']
+   assert expected_environments[index]==change['source'],(uid,c['id'],change)
+   expected_environments[index]=change['target']
+ # Successive corrections to an optional tag can share an intermediate spelling.
  macro_source_only=structural_macros(sa)-structural_macros(sb);macro_target_only=structural_macros(sb)-structural_macros(sa)
  token_text=lambda z:re.sub(r'!!\s+(?=[\^a{])','!!',z.replace('\r\n','\n'))
  source_tokens=Counter(re.findall(r'!!\^?a?\{[^{}]+\}s?',token_text(sa)));target_tokens=Counter(re.findall(r'!!\^?a?\{[^{}]+\}s?',token_text(sb)))
- checks=dict(block_count=len(aa)==len(bb),environments=re.findall(r'\\(?:begin|end)\{[^}]+\}',sa)==re.findall(r'\\(?:begin|end)\{[^}]+\}',sb),identifiers=identifier_source_only==expected_identifier_source and identifier_target_only==expected_identifier_target,optional_tags=tag_source_only==expected_tag_source and tag_target_only==expected_tag_target,structural_macros=macro_source_only==expected_macro_source and macro_target_only==expected_macro_target,math=source_only==expected_source and target_only==expected_target,tokens=source_tokens-target_tokens==expected_token_source and target_tokens-source_tokens==expected_token_target,nfc=unicodedata.normalize('NFC',sb)==sb,no_replacement_character='\ufffd' not in sb)
+ checks=dict(block_count=len(aa)==len(bb),environments=expected_environments==re.findall(r'\\(?:begin|end)\{[^}]+\}',sb),identifiers=identifier_source_only==expected_identifier_source and identifier_target_only==expected_identifier_target,optional_tags=tag_source_only==(expected_tag_source-expected_tag_target) and tag_target_only==(expected_tag_target-expected_tag_source),structural_macros=macro_source_only==expected_macro_source and macro_target_only==expected_macro_target,math=source_only==(expected_source-expected_target) and target_only==(expected_target-expected_source),tokens=source_tokens-target_tokens==expected_token_source and target_tokens-source_tokens==expected_token_target,nfc=unicodedata.normalize('NFC',sb)==sb,no_replacement_character='\ufffd' not in sb)
  checks['named_token_macros']=Counter(re.findall(r'\\usetoken\{[^{}]*\}\{[^{}]*\}',sa))==Counter(re.findall(r'\\usetoken\{[^{}]*\}\{[^{}]*\}',sb))
  # Case labels are reader-facing prose even inside a protected math display.
  checks['localized_case_labels']=re.search(r'\\text\{(?:if\s*|otherwise)\}',sb) is None
@@ -170,7 +181,7 @@ for uid,consult in plan['units'].items():
  results.append(result)
  if len(aa)==len(bb):
   for k,(src,dst) in enumerate(zip(aa,bb),1):
-   sid=f'{uid}-B{k:03d}'; changed=src!=dst
+   sid=f'{uid}-B{k:03d}'; changed=translation_content(src)!=translation_content(dst)
    rec=dict(segment_id=sid,unit_id=uid,source_path=p,block_1based=k,source_sha256=H(src),target_sha256=H(dst),source=src,target=dst,classification='translated-content' if changed else 'unchanged-structural',source_file_sha256=H(a),target_file_sha256=H(b))
    alignment.append(rec)
    if changed:

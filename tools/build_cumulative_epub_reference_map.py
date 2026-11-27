@@ -6,13 +6,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import build_cumulative_epub as epub
 import build_cumulative_reader as reader
 
 
-EXPECTED_REFERENCES = 587
+EXPECTED_REFERENCES: int | None = 587
 
 
 def sha256(path: Path) -> str:
@@ -54,6 +55,9 @@ def parse_aux(path: Path) -> dict[str, dict]:
         payload, cursor = read_group(text, index)
         if key.endswith("@cref"):
             continue
+        # rotating stores the float's physical page as a scalar AUX entry.
+        if re.fullmatch(r"RF\d+", key) and payload.isdecimal():
+            continue
         values: list[str] = []
         value_cursor = 0
         while value_cursor < len(payload):
@@ -79,8 +83,10 @@ def parse_aux(path: Path) -> dict[str, dict]:
     return labels
 
 
-def expected_keys() -> set[str]:
-    units, _ = epub.load_units()
+def expected_keys(
+    source_kit: Path | None = None, *, pashto_source_kit: bool = False
+) -> set[str]:
+    units, _ = epub.load_units(source_kit, pashto_source_kit=pashto_source_kit)
     keys: set[str] = set()
     for unit in units:
         # TeX comments may contain draft labels. They do not enter the PDF
@@ -90,7 +96,7 @@ def expected_keys() -> set[str]:
         if overlap:
             raise ValueError(f"duplicate content labels: {sorted(overlap)[:8]}")
         keys.update(unit_keys)
-    if len(keys) != EXPECTED_REFERENCES:
+    if EXPECTED_REFERENCES is not None and len(keys) != EXPECTED_REFERENCES:
         raise ValueError(
             f"expected {EXPECTED_REFERENCES} content labels, found {len(keys)}"
         )
@@ -99,7 +105,10 @@ def expected_keys() -> set[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--through-unit", type=int, choices=(255, 321, 372), default=255)
+    parser.add_argument("--through-unit", type=int, choices=(255, 321, 372, 722), default=255)
+    parser.add_argument("--source-kit", type=Path)
+    parser.add_argument("--pashto-source-kit", action="store_true",
+                        help="Read the Pashto sources and frozen inventory of the full source kit")
     parser.add_argument("--primary-aux", type=Path, required=True)
     parser.add_argument("--replay-aux", type=Path, required=True)
     parser.add_argument("--primary-pdf", type=Path, required=True)
@@ -107,6 +116,10 @@ def main() -> None:
     parser.add_argument("--pdf-record-path", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.source_kit is not None:
+        args.source_kit = args.source_kit.resolve()
+        if not args.source_kit.is_relative_to(epub.ROOT):
+            parser.error("--source-kit must be inside the checkout")
     global EXPECTED_REFERENCES
     if args.through_unit == 321:
         EXPECTED_REFERENCES = 785
@@ -118,6 +131,13 @@ def main() -> None:
         reader.EXPECTED_IDS = [f"OLP-{number:04d}" for number in range(1, 373)]
         epub.THROUGH_UNIT = 372
         epub.CHAPTER_COUNT = 37
+    elif args.through_unit == 722:
+        # The full edition can recover content labels during source review.
+        # The exact prepared source keys are checked against both AUX files.
+        EXPECTED_REFERENCES = None
+        reader.EXPECTED_IDS = [f"OLP-{number:04d}" for number in range(1, 723)]
+        epub.THROUGH_UNIT = 722
+        epub.CHAPTER_COUNT = 78
 
     primary_aux = args.primary_aux.resolve()
     replay_aux = args.replay_aux.resolve()
@@ -128,7 +148,7 @@ def main() -> None:
     if primary_pdf.read_bytes() != replay_pdf.read_bytes():
         raise ValueError("primary and replay PDF files differ")
 
-    expected = expected_keys()
+    expected = expected_keys(args.source_kit, pashto_source_kit=args.pashto_source_kit)
     primary_labels = parse_aux(primary_aux)
     replay_labels = parse_aux(replay_aux)
     if primary_labels != replay_labels:

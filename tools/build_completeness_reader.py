@@ -563,7 +563,7 @@ def wrap_rtl_math_text(text: str) -> str:
     # delimited command.  The surrounding prooftree environment is already LTR.
     proof_math: list[str] = []
     proof_pattern = re.compile(
-        r"\\(?:Axiom|Deduce|UnaryInf|BinaryInf|TrinaryInf|QuaternaryInf)\$.*?\$",
+        r"\\(?:Axiom|Deduce|UnaryInf|BinaryInf|TrinaryInf|QuaternaryInf)[ \t\r\n]*\$.*?\$",
         re.DOTALL,
     )
 

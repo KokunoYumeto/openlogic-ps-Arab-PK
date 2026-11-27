@@ -119,14 +119,40 @@ def main() -> None:
     chapter_count = build_record["scope"]["chapter_count"]
     figure_count = build_record["validation"]["figures"]
     unit_count = build_record["scope"]["unit_count"]
-    require((unit_count, chapter_count, figure_count) in {(255, 25, 20), (321, 31, 31), (372, 37, 31)}, "Unsupported cumulative EPUB scope")
+    require(
+        (unit_count, chapter_count, figure_count) in {
+            (255, 25, 20), (321, 31, 31), (372, 37, 31), (722, 78, 68), (722, 78, 69)
+        },
+        "Unsupported cumulative EPUB scope",
+    )
+    full = unit_count == 722
+    portraits = build_record.get("portraits", [])
+    require(len(portraits) == (11 if full else 0), "Unexpected portrait inventory")
+    portrait_ids = [x["id"] for x in portraits]
+    require(
+        portrait_ids == sorted(set(portrait_ids))
+        and all(re.fullmatch(r"[a-z]+(?:-[a-z]+)+", x) for x in portrait_ids),
+        "Portrait identifiers are invalid or duplicated",
+    )
+    include_portrait_images = build_record.get("portrait_images_included", True)
+    require(isinstance(include_portrait_images, bool), "Invalid portrait image setting")
+    portrait_images = portraits if include_portrait_images else []
+    for portrait in portraits:
+        if include_portrait_images:
+            require(portrait.get("path") == f"images/portrait-{portrait['id']}.png",
+                    "Unexpected portrait filename")
+        else:
+            require(not {"path", "sha256", "bytes"}.intersection(portrait),
+                    "Omitted portrait has image metadata")
+    backmatter = ["bibliography", "credits"] if full else []
     CHAPTERS = [f"chapter-{number:02d}.xhtml" for number in range(1, chapter_count + 1)]
-    XHTML_DOCUMENTS = ["title.xhtml", "nav.xhtml", *CHAPTERS]
+    XHTML_DOCUMENTS = ["title.xhtml", "nav.xhtml", *CHAPTERS, *(f"{x}.xhtml" for x in backmatter)]
     FIGURES = [f"figure-{number:03d}.svg" for number in range(1, figure_count + 1)]
     REQUIRED_MEMBERS = {
         "mimetype", "META-INF/container.xml", "EPUB/package.opf", "EPUB/styles.css",
         *(f"EPUB/{name}" for name in XHTML_DOCUMENTS),
         *(f"EPUB/images/{name}" for name in FIGURES),
+        *(f"EPUB/{x['path']}" for x in portrait_images),
     }
     reference_map = json.loads(args.reference_map.read_text(encoding="utf-8"))
     epub_sha256 = sha256_file(args.epub)
@@ -183,7 +209,7 @@ def main() -> None:
         require(spine.attrib.get("page-progression-direction") == "rtl", "Spine is not RTL")
         spine_ids = [item.attrib["idref"] for item in spine.findall(f"{O}itemref")]
         require(
-            spine_ids == ["title", *(f"chapter-{number:02d}" for number in range(1, chapter_count + 1))],
+            spine_ids == ["title", *(f"chapter-{number:02d}" for number in range(1, chapter_count + 1)), *backmatter],
             "Unexpected spine order",
         )
         require(
@@ -200,6 +226,21 @@ def main() -> None:
                 and item.get("media-type") == "image/svg+xml",
                 f"Figure {number} is absent from the manifest",
             )
+
+        for photo in portrait_images:
+            item = manifest.get(f"portrait-{photo['id']}", {})
+            require(item.get("href") == photo["path"] and item.get("media-type") == "image/png",
+                    f"Portrait {photo['id']} is absent from the manifest")
+            payload = archive.read(f"EPUB/{photo['path']}")
+            require(
+                payload.startswith(b"\x89PNG\r\n\x1a\n") and len(payload) == photo["bytes"]
+                and sha256_bytes(payload) == photo["sha256"],
+                f"Portrait {photo['id']} differs from the credited source",
+            )
+        for page in backmatter:
+            item = manifest.get(page, {})
+            require(item.get("href") == f"{page}.xhtml" and item.get("media-type") == "application/xhtml+xml",
+                    f"Invalid backmatter manifest entry {page}")
 
         roots: dict[str, ET.Element] = {}
         document_ids: dict[str, set[str]] = {}
@@ -291,9 +332,19 @@ def main() -> None:
         )
         require(not table_direction_failures, "Tables lack explicit direction")
 
-        expected_image_sources = {f"images/{name}" for name in FIGURES}
+        expected_image_sources = {f"images/{name}" for name in FIGURES} | {x["path"] for x in portrait_images}
+        if full:
+            require(
+                document_ids["bibliography.xhtml"] - {"refs"}
+                == {"ref-" + k for k in build_record["bibliography"]["selected_keys_including_dependencies"]},
+                "Bibliography entries differ from the frozen citation closure",
+            )
+            require(
+                {f"portrait-{x}" for x in portrait_ids} <= document_ids["credits.xhtml"],
+                "Portrait credit target is missing",
+            )
         require(
-            len(image_sources) == len(FIGURES)
+            len(image_sources) == len(FIGURES) + len(portrait_images)
             and {source for _, source in image_sources} == expected_image_sources,
             "XHTML image references are incomplete or duplicated",
         )
@@ -353,6 +404,10 @@ def main() -> None:
             len(nav_nodes) == 1 and nav_nodes[0].attrib.get(f"{{{EPUB_NS}}}type") == "toc",
             "Navigation document lacks one EPUB TOC",
         )
+        require(
+            all(node.find(f"{X}li") is not None for node in nav_nodes[0].iter(f"{X}ol")),
+            "Table of contents contains an empty ordered list",
+        )
         nav_entries = descendant_count(nav_nodes[0], "a")
 
         styles = archive.read("EPUB/styles.css").decode("utf-8")
@@ -376,7 +431,9 @@ def main() -> None:
     require(internal_links == build_record["validation"]["internal_links"], "Internal-link count mismatch")
     require(external_links == build_record["validation"]["external_links"], "External-link count mismatch")
     require(
-        len(image_sources) == build_record["validation"]["figures"] == figure_count,
+        len(image_sources) == figure_count + len(portrait_images)
+        and build_record["validation"]["figures"] == figure_count
+        and build_record["validation"].get("portraits", 0) == len(portrait_images),
         "Figure count mismatch",
     )
     require(len(segment_boundaries) == build_record["scope"]["semantic_segment_count"], "Segment count mismatch")

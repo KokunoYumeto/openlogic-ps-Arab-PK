@@ -36,6 +36,8 @@ CHAPTER_COUNT = 25
 EXPECTED_SEGMENTS = 2683
 EXPECTED_FIGURES = 20
 THROUGH_UNIT = 255
+PORTRAIT_CREDIT_TITLE = "د انځورونو سرچينې او د کارولو شرطونه"
+BIBLIOGRAPHY_TITLE = "سرچينې"
 XHTML_NS = "http://www.w3.org/1999/xhtml"
 EPUB_NS = "http://www.idpf.org/2007/ops"
 MATHML_NS = "http://www.w3.org/1998/Math/MathML"
@@ -50,6 +52,7 @@ THEOREM_NAMES = {
     "ex": "بېلګه",
     "prob": "تمرين",
     "rem": "يادونه",
+    "conv": "د ليکنې دود",
 }
 THEOREM_ENVS = frozenset(THEOREM_NAMES)
 FORMULA_GREEK = {
@@ -94,7 +97,7 @@ PANDOC_MACROS = r"""
 \newcommand{\MP}{\ensuremath{\mathrm{MP}}}
 \newcommand{\QR}{\ensuremath{\mathrm{QR}}}
 \newcommand{\Hyp}{\ensuremath{\mathrm{Hyp}}}
-\newcommand{\TAss}{\ensuremath{\mathrm{Assumption}}}
+\newcommand{\TAss}{\ensuremath{\text{فرض}}}
 \newcommand{\Subst}[3]{\ensuremath{#1[#2/#3]}}
 \newcommand{\subst}[2]{\ensuremath{#1/#2}}
 \newcommand{\SSubst}[2]{\ensuremath{#1[#2]}}
@@ -224,6 +227,7 @@ class ProofNode:
     left_label: str = ""
     line_style: str = "single"
     relation: str = "inference"
+    subproof_labels: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -245,6 +249,8 @@ class TransformState:
     internal_links: list[dict] = field(default_factory=list)
     theorem_counter_by_chapter: Counter = field(default_factory=Counter)
     figures: list[dict] = field(default_factory=list)
+    portraits: dict[str, str] = field(default_factory=dict)
+    include_portrait_images: bool = True
 
 
 class TokenRegistry:
@@ -445,15 +451,24 @@ def extract_context(text: str) -> tuple[str, str, str, str]:
     return reader.context(text)
 
 
-def load_units() -> tuple[list[Unit], dict]:
+def load_units(
+    source_kit: Path | None = None, *, pashto_source_kit: bool = False
+) -> tuple[list[Unit], dict]:
+    content_root = ROOT if source_kit is None else source_kit
+    use_local_inputs = source_kit is not None or pashto_source_kit
+    input_dir = content_root / "reader-inputs" if use_local_inputs else reader.MANIFEST.parent
+    manifest_path = input_dir / reader.MANIFEST.name
+    alignment_path = input_dir / reader.ALIGNMENT.name
+    if pashto_source_kit:
+        reader.check_pashto_source_kit(manifest_path, THROUGH_UNIT)
     manifest_rows = [
         json.loads(line)
-        for line in reader.MANIFEST.read_text(encoding="utf-8-sig").splitlines()
+        for line in manifest_path.read_text(encoding="utf-8-sig").splitlines()
         if line.strip()
     ]
     alignment_rows = [
         json.loads(line)
-        for line in reader.ALIGNMENT.read_text(encoding="utf-8-sig").splitlines()
+        for line in alignment_path.read_text(encoding="utf-8-sig").splitlines()
         if line.strip()
     ]
     alignment_by_unit: dict[str, list[dict]] = {}
@@ -469,12 +484,9 @@ def load_units() -> tuple[list[Unit], dict]:
     profile_stats: Counter = Counter()
     input_files: list[dict] = []
     for row in selected:
-        upstream = ROOT / "upstream" / row["source_path"]
-        target = ROOT / "ps-Arab-PK" / row["source_path"]
-        if not upstream.is_file() or not target.is_file():
-            raise FileNotFoundError(row["unit_id"])
-        if sha256(upstream) != row["source_sha256"]:
-            raise ValueError(f"source hash mismatch for {row['unit_id']}")
+        target = content_root / "ps-Arab-PK" / row["source_path"]
+        if not pashto_source_kit:
+            reader.check_upstream_source(content_root, row)
         target_text = target.read_text(encoding="utf-8")
         if unicodedata.normalize("NFC", target_text) != target_text:
             raise ValueError(f"target is not NFC: {row['unit_id']}")
@@ -488,12 +500,17 @@ def load_units() -> tuple[list[Unit], dict]:
             {
                 "unit_id": row["unit_id"],
                 "source_path": f"upstream/{row['source_path']}",
-                "source_sha256": sha256(upstream),
+                "source_sha256": row["source_sha256"],
                 "target_path": f"ps-Arab-PK/{row['source_path']}",
                 "target_sha256": sha256(target),
                 "role": role,
             }
         )
+
+    if THROUGH_UNIT > 642:
+        assets_by_unit = {r['unit_id']: assets for r, _, _, assets in prepared}
+        ordered, _ = reader.integrate_accepted_alternates([(r, b) for r, b, _, _ in prepared])
+        prepared = [(r, b, extract_context(b)[3], assets_by_unit[r['unit_id']]) for r, b in ordered]
 
     selected_labels: set[str] = set()
     for _row, body, _role, _assets in prepared:
@@ -501,13 +518,19 @@ def load_units() -> tuple[list[Unit], dict]:
         if overlap:
             raise ValueError(f"duplicate selected labels: {sorted(overlap)[:8]}")
         selected_labels.update(reader.label_keys(body))
-    upstream_labels = reader.upstream_label_index(manifest_rows)
+    upstream_labels = {}
+    if not pashto_source_kit:
+        # Partial kits may rely on the checkout's frozen out-of-range targets.
+        upstream_root = content_root if THROUGH_UNIT == 722 else ROOT
+        upstream_labels = reader.upstream_label_index(manifest_rows, upstream_root)
 
     rendered: list[tuple[dict, str, str, list[Path]]] = []
     external_counts: Counter = Counter()
     for row, body, role, assets in prepared:
         body, label_stats = reader.resolve_label_conditionals(body, selected_labels)
         profile_stats.update(label_stats)
+        if THROUGH_UNIT == 722:
+            body, _ = reader.resolve_tag_references(body, row["unit_id"], selected_labels)
         body, counts = reader.render_external_references(
             body, selected_labels=selected_labels, upstream_labels=upstream_labels
         )
@@ -529,6 +552,8 @@ def load_units() -> tuple[list[Unit], dict]:
     if THROUGH_UNIT >= 321:
         del expected_external["inc:req:min:lem:less-nsucc"]
         del expected_external["inc:req:min:lem:less-zero"]
+    if THROUGH_UNIT == 722:
+        expected_external.clear()
     if external_counts != expected_external:
         raise ValueError(f"external reference count mismatch: {external_counts}")
 
@@ -537,7 +562,7 @@ def load_units() -> tuple[list[Unit], dict]:
     for _row, _body, role, _assets in rendered:
         if role == "chapter":
             chapter_number += 1
-        chapter_ordinals.append(chapter_number if role in {"chapter", "section"} else None)
+        chapter_ordinals.append((chapter_number or None) if role in {"chapter", "section"} else None)
     if chapter_number != CHAPTER_COUNT:
         raise ValueError(f"expected {CHAPTER_COUNT} chapters, found {chapter_number}")
     next_chapter = chapter_number
@@ -568,12 +593,27 @@ def load_units() -> tuple[list[Unit], dict]:
         )
         asset_paths.update(assets)
 
+    if source_kit is not None:
+        shared_inputs = sorted(asset_paths)
+        if THROUGH_UNIT == 722:
+            shared_inputs.append(ROOT / "upstream/bib/open-logic.bib")
+        for path in shared_inputs:
+            relative = path.relative_to(ROOT)
+            if sha256(source_kit / relative) != sha256(path):
+                raise ValueError(f"source kit and checkout differ on shared input {relative}")
+
     translated_bundle_units = sum(
         1
         for row in manifest_rows
-        if (ROOT / "ps-Arab-PK" / row["source_path"]).is_file()
+        if (content_root / "ps-Arab-PK" / row["source_path"]).is_file()
     )
     provenance = {
+        "witnesses": {
+            "root": content_root.relative_to(ROOT).as_posix(),
+            "manifest_sha256": sha256(manifest_path),
+            "alignment_sha256": sha256(alignment_path),
+            "upstream_content_verified": not pashto_source_kit,
+        },
         "profile_resolution": {
             "active_tags": sorted(reader.ACTIVE_TAGS),
             "inactive_tags": sorted(reader.INACTIVE_TAGS),
@@ -608,6 +648,10 @@ def load_reference_map() -> tuple[dict, dict[str, dict]]:
     if record["reference_count"] != len(references) or not references:
         raise ValueError("reference map count is inconsistent")
     return record, references
+
+
+def full_reader_figure_count(references: dict[str, dict]) -> int:
+    return 69 if "nml:tab:cou:fig:counter-Diamond" in references else 68
 
 
 def build_reference_targets(
@@ -678,35 +722,33 @@ def verify_theorem_numbering(
 ) -> Counter:
     counters: Counter = Counter()
     counts: Counter = Counter()
-    pattern = re.compile(r"\\begin\{(" + "|".join(sorted(THEOREM_ENVS)) + r")\}")
+    environments = "|".join(sorted(THEOREM_ENVS))
+    tokens = re.compile(
+        rf"\\(begin|end)\{{({environments})\}}|\\(ol)?label\{{([^}}]+)\}}"
+    )
     for unit in units:
-        unit_text = strip_comments(unit.text)
-        for match in pattern.finditer(unit_text):
-            env = match.group(1)
-            counters[unit.chapter_number] += 1
-            counts[env] += 1
-            expected = f"{unit.chapter_number}.{counters[unit.chapter_number]}"
-            end_start, _ = find_environment_end(unit_text, env, match.start())
-            content = unit_text[match.end() : end_start]
-            keys = [
-                f"{unit.part}:{unit.chapter}:{unit.section}:{label}"
-                for label in re.findall(r"\\ollabel\{([^}]+)\}", content)
-            ]
-            keys.extend(
-                label
-                for label in re.findall(r"\\label\{([^}]+)\}", content)
-                if not label.startswith("olpseg:")
-            )
-            for key in keys:
+        stack: list[tuple[str, str]] = []
+        for match in tokens.finditer(strip_comments(unit.text)):
+            boundary, environment, scoped, label = match.groups()
+            if boundary == "begin":
+                counters[unit.chapter_number] += 1
+                counts[environment] += 1
+                number = f"{unit.chapter_number}.{counters[unit.chapter_number]}"
+                stack.append((environment, number))
+            elif boundary == "end":
+                if not stack or stack.pop()[0] != environment:
+                    raise ValueError(f"unbalanced theorem environment in {unit.unit_id}")
+            elif stack and not label.startswith("olpseg:"):
+                key = f"{unit.part}:{unit.chapter}:{unit.section}:{label}" if scoped else label
                 accepted = reference_map[key]
-                if (
-                    accepted["target"].startswith("thm.")
-                    and accepted["number"] != expected
-                ):
+                expected = stack[-1][1]
+                if accepted["target"].startswith("thm.") and accepted["number"] != expected:
                     raise ValueError(
                         f"theorem numbering mismatch for {key}: "
                         f"{expected} vs {accepted['number']}"
                     )
+        if stack:
+            raise ValueError(f"unclosed theorem environment in {unit.unit_id}")
     return counts
 
 
@@ -773,6 +815,24 @@ def expand_tagrefs(text: str, unit: Unit, state: TransformState) -> str:
 
 def expand_olrefs(text: str, unit: Unit, state: TransformState) -> str:
     text = text.replace(r"\Olref", r"\olref")
+    if THROUGH_UNIT == 722:
+        math_text_spans = [
+            (match.end(), read_group(text, match.end() - 1)[1])
+            for match in re.finditer(r"\\text\{", text)
+        ]
+
+        def group_reference(match: re.Match[str]) -> str:
+            grouped = f"{match[1]}({match[2]})"
+            if any(start <= match.start() < end for start, end in math_text_spans):
+                # Pandoc copies math text into both MathML and its TeX annotation.
+                # Keep the number in math and let the existing pass defer its links.
+                return grouped
+            start = state.tokens.html('<bdi dir="ltr">')
+            end = state.tokens.html("</bdi>")
+            return f"{start}{grouped}{end}"
+
+        text, grouped_references = reader.ADJACENT_OL_REFERENCES.subn(group_reference, text)
+        state.stats["grouped_item_references"] += grouped_references
 
     def handler(source: str, index: int) -> tuple[str, int]:
         options: list[str] = []
@@ -952,7 +1012,16 @@ def replace_source_structure(text: str, unit: Unit, state: TransformState) -> st
         title, cursor = read_mandatory(source, index)
         subsection_number += 1
         section_key = f"{unit.part}:{unit.chapter}:{unit.section}:sec"
-        number = f"{state.reference_map[section_key]['number']}.{subsection_number}"
+        if section_key in state.reference_map:
+            parent_number = state.reference_map[section_key]["number"]
+        else:
+            # Raw TeX sections have no OpenLogic reference key.
+            parent = next(
+                h for h in reversed(state.headings)
+                if h.document_name == unit.document_name and h.level in {1, 2}
+            )
+            parent_number = parent.number
+        number = f"{parent_number}.{subsection_number}"
         anchor = f"sub-{unit.unit_id.lower()}-{subsection_number:02d}"
         state.headings.append(
             Heading(
@@ -969,6 +1038,11 @@ def replace_source_structure(text: str, unit: Unit, state: TransformState) -> st
 
     text = replace_command(text, "subsection", subsection_handler)
     text = expand_tagrefs(text, unit, state)
+    if THROUGH_UNIT == 722:
+        def equation_reference(source: str, index: int) -> tuple[str, int]:
+            key, end = read_mandatory(source, index)
+            return "(" + reference_link(state, key, unit.document_name) + ")", end
+        text = replace_command(text, "eqref", equation_reference)
     text = expand_crefs(text, unit, state)
     text = expand_olrefs(text, unit, state)
     if re.search(
@@ -986,8 +1060,8 @@ def expand_indcase(text: str) -> str:
         starred = cursor < len(source) and source[cursor] == "*"
         if starred:
             cursor += 1
-        unique = cursor < len(source) and source[cursor] == "!"
-        if unique:
+        exercise = cursor < len(source) and source[cursor] == "!"
+        if exercise:
             cursor += 1
         formula, cursor = read_mandatory(source, cursor)
         complex_formula, cursor = read_mandatory(source, cursor)
@@ -998,7 +1072,7 @@ def expand_indcase(text: str) -> str:
             .replace(r"\indcomplex", complex_formula)
         )
         if starred:
-            lead = r"\LR{$" + formula + "$}: "
+            lead = r"\LR{$" + formula + "$} اټومي دے۔ "
         else:
             lead = (
                 r"\LR{$"
@@ -1007,15 +1081,7 @@ def expand_indcase(text: str) -> str:
                 + complex_formula
                 + "$}: "
             )
-        if unique:
-            lead = (
-                r"\LR{$"
-                + formula
-                + r" \ident "
-                + complex_formula
-                + "$}: "
-            )
-        return lead + case_text, cursor
+        return lead + ("تمرين۔" if exercise else case_text), cursor
 
     return replace_command(text, "indcase", handler)
 
@@ -1108,15 +1174,24 @@ def parse_proof_body(body: str) -> tuple[list[ProofNode], Counter, list[str]]:
 
         if command in {"begin", "end"}:
             environment, cursor = read_mandatory(body, cursor)
-            if environment != "tabular":
+            if environment not in {"tabular", "array", "center"}:
                 raise ValueError(
                     f"unexpected proof layout environment {environment}"
                 )
-            if command == "begin":
+            if command == "begin" and environment != "center":
                 _, cursor = read_mandatory(body, cursor)
+            continue
+        if command == "hskip":
+            skip = re.match(r"\s*[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:em|ex|pt|cm|mm)\b", body[cursor:])
+            if not skip:
+                raise ValueError("proof hskip lacks a fixed TeX dimension")
+            cursor += skip.end()
             continue
         if command in {
             "bottomAlignProof",
+            "centering",
+            "hline",
+            "shortDeduce",
             "hfill",
             "noindent",
             "qquad",
@@ -1132,6 +1207,13 @@ def parse_proof_body(body: str) -> tuple[list[ProofNode], Counter, list[str]]:
             continue
         if command == "doubleLine":
             pending_line = "double"
+            continue
+        if command in {"LeftSubproofLabel", "RightSubproofLabel"}:
+            label, cursor = read_mandatory(body, cursor)
+            if not stack:
+                raise ValueError("subproof label has no preceding proof")
+            stack[-1].subproof_labels.append(label)
+            stats["subproof_labels"] += 1
             continue
         if command == "RightLabel":
             pending_right, cursor = read_mandatory(body, cursor)
@@ -1200,6 +1282,12 @@ def parse_proof_body(body: str) -> tuple[list[ProofNode], Counter, list[str]]:
     return roots, stats, anchor_tokens
 
 
+def proof_math_label(label: str) -> str:
+    for direction in ("LR", "RL"):
+        label = replace_command(label, direction, read_mandatory)
+    return strip_math_wrapper(label)
+
+
 def render_proof_node(node: ProofNode) -> str:
     if node.conclusion:
         line = r"\item \LR{$" + node.conclusion + "$}"
@@ -1207,8 +1295,11 @@ def render_proof_node(node: ProofNode) -> str:
         line = r"\item \emph{تش ځاے}"
     labels = [label for label in (node.right_label, node.left_label) if label]
     if labels:
-        joined = r"\; ".join(labels)
+        joined = r"\; ".join(proof_math_label(label) for label in labels)
         line += r" \quad \emph{قاعده:} \LR{$" + joined + "$}"
+    if node.subproof_labels:
+        labels = r"\; ".join(proof_math_label(label) for label in node.subproof_labels)
+        line += r" \quad \emph{فرعي ثبوت:} \LR{$" + labels + "$}"
     if node.line_style == "double":
         line += r" \emph{(دوه کرښې)}"
     elif node.line_style == "none":
@@ -1248,7 +1339,7 @@ def is_tableau_child(text: str, index: int) -> bool:
     if index >= len(text) or text[index] != "[":
         return False
     probe = skip_space(text, index + 1)
-    return text.startswith(r"\sFmla", probe)
+    return text.startswith((r"\sFmla", r"\pFmla"), probe)
 
 
 def parse_tableau_node(text: str, index: int) -> tuple[TableauNode, int]:
@@ -1281,12 +1372,15 @@ def parse_tableau_node(text: str, index: int) -> tuple[TableauNode, int]:
     else:
         raise ValueError("unterminated tableau node")
     header_text = "".join(header).strip()
-    formula_match = re.search(r"\\sFmla(?![A-Za-z@])", header_text)
+    formula_match = re.search(r"\\([sp]Fmla)(?![A-Za-z@])", header_text)
     if not formula_match:
-        raise ValueError(f"tableau node lacks sFmla: {header_text!r}")
+        raise ValueError(f"tableau node lacks a signed formula: {header_text!r}")
     sign, formula_end = read_mandatory(header_text, formula_match.end())
     formula, formula_end = read_mandatory(header_text, formula_end)
-    optional, formula_end = read_optional(header_text, formula_end)
+    if formula_match.group(1) == "pFmla":
+        optional, formula_end = read_mandatory(header_text, formula_end)
+    else:
+        optional, formula_end = read_optional(header_text, formula_end)
     formula_tex = rf"\sFmla{{{sign}}}{{{formula}}}"
     if optional is not None:
         formula_tex += f"[{optional}]"
@@ -1317,6 +1411,9 @@ def parse_tableau_node(text: str, index: int) -> tuple[TableauNode, int]:
             closed = True
         elif part == "checked":
             checked = True
+        elif re.fullmatch(r"name\s*=\s*[A-Za-z][A-Za-z0-9_-]*", part):
+            # Forest-local node name; the ordered tree keeps its own node identity.
+            pass
         elif re.fullmatch(r"move\s+by\s*=\s*[-+]?\d+", part):
             # Forest-only horizontal positioning; the EPUB branch list reflows.
             pass
@@ -1455,6 +1552,159 @@ def render_derivation(body: str, state: TransformState) -> str:
     )
 
 
+
+PROOF_FORMULA_COMMAND = re.compile(
+    r"\\(Axiom|Deduce|UnaryInf|BinaryInf|TrinaryInf|QuaternaryInf)(C?)(?![A-Za-z@])"
+)
+PROOF_CONTROL_ARGUMENTS = {
+    "RightLabel": 1, "LeftLabel": 1, "DischargeRule": 2,
+    "LeftSubproofLabel": 1, "RightSubproofLabel": 1,
+    "insertBetweenHyps": 1, "noLine": 0, "doubleLine": 0,
+    "shortDeduce": 0, "bottomAlignProof": 0, "DisplayProof": 0,
+}
+PROOF_CONTROL_COMMAND = re.compile(
+    r"\\(" + "|".join(PROOF_CONTROL_ARGUMENTS) + r")(?![A-Za-z@])"
+)
+PROOF_RUN_START = re.compile(
+    r"\\(?:AxiomC?|DeduceC?|UnaryInfC?|BinaryInfC?|TrinaryInfC?|QuaternaryInfC?|"
+    r"RightLabel|LeftLabel|DischargeRule|LeftSubproofLabel|RightSubproofLabel|"
+    r"noLine|doubleLine)(?![A-Za-z@])"
+)
+PROOF_ANCHOR = re.compile(r"EPUBANCHOR\d{8}TOKEN")
+
+
+def transform_embedded_proofs(text: str, state: TransformState) -> str:
+    """Reflow proof-bearing display layouts, retaining each stack and its labels."""
+    rendered: list[str] = []
+    placeholder = re.compile(r"@@EPUB_PROOF_LAYOUT_(\d+)@@")
+
+    def store_layout(content: str) -> str:
+        marker = f"@@EPUB_PROOF_LAYOUT_{len(rendered)}@@"
+        rendered.append(content)
+        return marker
+
+    def layout_text(raw: str, display_math: bool) -> str:
+        # Proof tables use TeX alignment for placement. Keep their cell order,
+        # headings, formulas and prose as flowing blocks.
+        raw = re.sub(r"\\(?:hline|centering|small|normalsize|scriptsize|quad|qquad|"
+                     r"hfill|bottomAlignProof)(?![A-Za-z@])", "", raw)
+        raw = re.sub(r"\\def\\(?:arraystretch|fCenter)\{[^{}]*\}", "", raw)
+        raw = re.sub(r"\\\\(?:\[[\d.emxptc +\-]+\])?", "\n\n", raw)
+        raw = re.sub(r"(?<!\\)&", "\n\n", raw)
+
+        if not display_math:
+            return raw
+
+        def display_prose(source: str, index: int) -> tuple[str, int]:
+            prose, end = read_mandatory(source, index)
+            return "\n\n" + prose + "\n\n", end
+
+        for command in ("text", "intertext"):
+            raw = replace_command(raw, command, display_prose)
+        parts = re.split(r"(\n\s*\n|@@EPUB_PROOF_LAYOUT_\d+@@|EPUBANCHOR\d{8}TOKEN)", raw)
+        result = []
+        for part in parts:
+            value = part.strip()
+            if (
+                value.startswith("\\") and "$" not in value
+                and not re.search(r"[\u0600-\u06ff]", value)
+                and not re.match(r"\\(?:textbf|emph|href|begin|end)\b", value)
+            ):
+                part = "\n\n$" + value + "$\n\n"
+            result.append(part)
+        return "".join(result)
+
+    def column_title(source: str, index: int) -> tuple[str, int]:
+        _, cursor = read_mandatory(source, index)
+        _, cursor = read_mandatory(source, cursor)
+        title, cursor = read_mandatory(source, cursor)
+        content = title if PROOF_RUN_START.search(title) else rf"\textbf{{{title}}}"
+        return "\n\n" + content + "\n\n", cursor
+
+    def layout_body(body: str, *, display_math: bool, kind: str, clean_layout: bool = True) -> str:
+        heading = "ثبوتي ونه" if kind == "proof-tree" else "ثبوتي قاعدې"
+        if clean_layout:
+            body = replace_command(body, "multicolumn", column_title)
+            for position in ("shoveleft", "shoveright"):
+                body = replace_command(body, position, read_mandatory)
+
+        def raw_text(raw: str) -> str:
+            return layout_text(raw, display_math) if clean_layout else raw
+        pieces: list[str] = []
+        cursor = 0
+        while start := PROOF_RUN_START.search(body, cursor):
+            pieces.append(raw_text(body[cursor:start.start()]))
+            end = start.start()
+            has_formula = False
+            while True:
+                probe = skip_space(body, end)
+                anchor = PROOF_ANCHOR.match(body, probe)
+                if anchor:
+                    end = anchor.end()
+                    continue
+                formula = PROOF_FORMULA_COMMAND.match(body, probe)
+                if formula:
+                    _, end = proof_argument(body, formula.end(), bool(formula.group(2)))
+                    has_formula = True
+                    continue
+                control = PROOF_CONTROL_COMMAND.match(body, probe)
+                if not control:
+                    break
+                command = control.group(1)
+                end = control.end()
+                for _ in range(PROOF_CONTROL_ARGUMENTS[command]):
+                    _, end = read_mandatory(body, end)
+                if command == "DisplayProof":
+                    break
+            if not has_formula:
+                raise ValueError("proof layout has a label or line without a formula")
+            pieces.append(render_proof_block(body[start.start():end], state, kind, heading))
+            cursor = end
+        pieces.append(raw_text(body[cursor:]))
+        return "".join(pieces)
+
+    def contains_proof(body: str) -> bool:
+        return bool(PROOF_RUN_START.search(body) or placeholder.search(body))
+
+    def table_body(body: str, name: str) -> str:
+        if not contains_proof(body):
+            return rf"\begin{{{name}}}" + body + rf"\end{{{name}}}"
+        _, start = read_optional(body, 0)
+        _, start = read_mandatory(body, start)
+        content = layout_body(body[start:], display_math=name == "array", kind="proof-rules")
+        return store_layout(content)
+
+    def prooftree_body(body: str, _: int) -> str:
+        if re.search(r"\\text\{", body):
+            return store_layout(layout_body(body, display_math=True, kind="proof-tree"))
+        return store_layout(render_proof_block(body, state, "proof-tree", "ثبوتي ونه"))
+
+    text = replace_environment(text, "prooftree", prooftree_body)
+
+    for name in ("tabular", "longtable", "array"):
+        text = replace_environment(text, name, lambda body, _, name=name: table_body(body, name))
+
+    def display_body(body: str, opening: str, closing: str) -> str:
+        if not contains_proof(body):
+            return opening + body + closing
+        return store_layout(layout_body(body, display_math=True, kind="proof-tree"))
+
+    for name in ("align", "align*", "gather", "gather*", "equation", "equation*", "multline*"):
+        text = replace_environment(
+            text, name,
+            lambda body, _, name=name: display_body(body, rf"\begin{{{name}}}", rf"\end{{{name}}}"),
+        )
+    text = re.sub(
+        r"(?<!\\)\\\[(.*?)(?<!\\)\\\]",
+        lambda m: display_body(m.group(1), r"\[", r"\]"),
+        text, flags=re.S,
+    )
+
+    text = layout_body(text, display_math=False, kind="proof-tree", clean_layout=False)
+    while placeholder.search(text):
+        text = placeholder.sub(lambda m: rendered[int(m.group(1))], text)
+    return text
+
 def transform_formal_environments(
     text: str, state: TransformState
 ) -> str:
@@ -1463,17 +1713,17 @@ def transform_formal_environments(
     text = replace_environment(
         text,
         "defish",
-        lambda body, _: render_proof_block(
-            body, state, "proof-rules", "ثبوتي قاعدې"
-        ),
+        lambda body, _: render_proof_block(body, state, "proof-rules", "ثبوتي قاعدې")
+        if re.search(r"\\(?:Axiom|Deduce|UnaryInf|BinaryInf|TrinaryInf|QuaternaryInf)(?:C\b|\s*\$)", body)
+        else r"\begin{quote}" + body + r"\end{quote}",
     )
-    text = replace_environment(
-        text,
-        "prooftree",
-        lambda body, _: render_proof_block(
-            body, state, "proof-tree", "ثبوتي ونه"
-        ),
-    )
+    if THROUGH_UNIT == 722:
+        text = transform_embedded_proofs(text, state)
+    else:
+        text = replace_environment(
+            text, "prooftree",
+            lambda body, _: render_proof_block(body, state, "proof-tree", "ثبوتي ونه"),
+        )
     text = replace_environment(
         text,
         "oltableau",
@@ -1510,7 +1760,7 @@ def register_figure(
         source_path = asset_matches[0]
         render_tex = rf"\input{{{source_path}}}"
     elif tikz_count >= 1:
-        if tikz_count > 1 and (unit.unit_id != "OLP-0266" or tikz_count != 2):
+        if tikz_count > 1 and (unit.unit_id, tikz_count) not in {("OLP-0266", 2), ("OLP-0454", 2)}:
             raise ValueError(f"unexpected grouped TikZ figure in {unit.unit_id}")
         source_kind = "inline_tikz"
         source_path = None
@@ -1546,6 +1796,30 @@ def register_figure(
     )
 
 
+def transform_portraits(text: str, state: TransformState) -> str:
+    def portrait(source: str, index: int) -> tuple[str, int]:
+        _, cursor = read_optional(source, index)
+        photo_id, cursor = read_mandatory(source, cursor)
+        caption, end = read_mandatory(source, cursor)
+        if not re.fullmatch(r"[a-z]+(?:-[a-z]+)+", photo_id) or photo_id in state.portraits:
+            raise ValueError(f"invalid or duplicate portrait ID {photo_id}")
+        if not plain_title(caption).strip():
+            raise ValueError(f"portrait {photo_id} has no caption")
+        state.portraits[photo_id] = plain_title(caption)
+        safe_caption = html.escape(state.portraits[photo_id], quote=True)
+        graphic = (
+            f'<img src="images/portrait-{photo_id}.png" alt="{safe_caption}"/>'
+            if state.include_portrait_images else ""
+        )
+        markup = (
+            f'<a class="portrait" href="credits.xhtml#portrait-{photo_id}">'
+            f'{graphic}<span class="portrait-caption">{safe_caption}</span></a>'
+        )
+        return "\n\n" + state.tokens.html(markup) + "\n\n", end
+
+    return replace_command(text, "olphoto", portrait)
+
+
 def transform_figures(text: str, unit: Unit, state: TransformState) -> str:
     """Convert captioned figures to image-bearing semantic blocks."""
 
@@ -1562,7 +1836,14 @@ def transform_figures(text: str, unit: Unit, state: TransformState) -> str:
         if len(captions) != 1:
             raise ValueError(f"figure has {len(captions)} captions")
         anchors = re.findall(r"EPUBANCHOR\d{8}TOKEN", body)
-        image = register_figure(unit, state, body, captions[0])
+        # A labelled figure may contain actual truth tables instead of drawings.
+        if (
+            not re.search(r"\\(?:olasset|begin\{tikzpicture\})", body)
+            and (r"\begin{tabular}" in body or PROOF_RUN_START.search(body))
+        ):
+            image = re.sub(r"EPUBANCHOR\d{8}TOKEN", "", body)
+        else:
+            image = register_figure(unit, state, body, captions[0])
         marker = state.tokens.environment("semantic figure", "شکل")
         state.stats["environment_figure"] += 1
         return (
@@ -1576,7 +1857,8 @@ def transform_figures(text: str, unit: Unit, state: TransformState) -> str:
             + "\n\\end{quote}"
         )
 
-    return replace_environment(text, "figure", handler)
+    text = replace_environment(text, "figure", handler)
+    return replace_environment(text, "sidewaysfigure", handler)
 
 
 def transform_standalone_tikz(text: str, unit: Unit, state: TransformState) -> str:
@@ -1626,7 +1908,7 @@ def unwrap_diagram_math_wrappers(text: str) -> str:
         return body.strip()
 
     return re.sub(
-        r"\\\[(.*?)\\\]", display_handler, text, flags=re.DOTALL
+        r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", display_handler, text, flags=re.DOTALL
     )
 
 
@@ -1694,6 +1976,7 @@ def transform_semantic_environments(
         marker = state.tokens.environment(
             f"semantic {env}", f"{name} {number}"
         )
+        content = transform_semantic_environments(content, chapter_number, state)
         replacement = (
             "\\begin{quote}\n"
             + rf"\textbf{{{marker} {heading}}}\par"
@@ -1798,6 +2081,169 @@ def split_intertext_displays(
     text = for_environment(text, "align")
     text = for_environment(text, "align*")
     return text
+
+
+FULL_EDITION_MATH_DEFINITIONS = r"""
+\newcommand{\Ax}[1]{\mathrm{#1}}
+\newcommand{\CKnows}{\mathord{\mathsf{C}}}
+\newcommand{\CutCS}{\mathrm{Cut}_{\mathrm{CS}}}
+\newcommand{\Dual}{\text{dual}}
+\newcommand{\EKnows}{\mathord{\mathsf{E}}}
+\newcommand{\FV}[1]{\mathrm{FV}({#1})}
+\newcommand{\Ftemp}{\mathord{\mathsf{F}}}
+\newcommand{\Gtemp}{\mathord{\mathsf{G}}}
+\newcommand{\Htemp}{\mathord{\mathsf{H}}}
+\newcommand{\Interior}[1]{\mathrm{Int}(#1)}
+\newcommand{\Knows}{\mathord{\mathsf{K}}}
+\newcommand{\LT}{\mathbf{LT}}
+\newcommand{\Nec}{\text{nec}}
+\newcommand{\Ptemp}{\mathord{\mathsf{P}}}
+\newcommand{\Prop}[2]{{[\!\![}#2{]\!\!]_{\mathfrak{#1}}}}
+\newcommand{\RK}{\text{rk}}
+\newcommand{\ST}{\mathord{\mathrm{ST}}}
+\newcommand{\Since}{\mathord{\mathsf{S}}}
+\newcommand{\Undef}{\mathbb{U}}
+\newcommand{\Until}{\mathord{\mathsf{U}}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\ZF}{\mathbf{ZF}}
+\newcommand{\ZFC}{\mathbf{ZFC}}
+\newcommand{\ZFminus}{\mathbf{ZF}^{-}}
+\newcommand{\Zminus}{\mathbf{Z}^{-}}
+\newcommand{\Zr}{\mathbf{Zr}}
+\newcommand{\aconv}{\overset{\alpha}{\twoheadrightarrow}}
+\newcommand{\aconvone}{\xrightarrow{\alpha}}
+\newcommand{\aeq}{\stackrel{\alpha}{=}}
+\newcommand{\bcd}[1]{{#1}^{*{\beta}}}
+\newcommand{\becd}[1]{{#1}^{*{\beta\eta}}}
+\newcommand{\bered}{\overset{\beta\eta}{\twoheadrightarrow}}
+\newcommand{\beredone}{\xrightarrow{\beta\eta}}
+\newcommand{\beredpar}{\overset{\beta\eta}{\Longrightarrow}}
+\newcommand{\bred}{\overset{\beta}{\twoheadrightarrow}}
+\newcommand{\bredone}{\xrightarrow{\beta}}
+\newcommand{\bredpar}{\overset{\beta}{\Longrightarrow}}
+\newcommand{\canonord}{\lhd}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\cardexpo}[2]{#1^{#2}}
+\newcommand{\cardfont}[1]{\mathfrak{#1}}
+\newcommand{\cardnless}[2]{#1\npreceq#2}
+\newcommand{\cardplus}{\oplus}
+\newcommand{\cardsucc}[1]{#1^{\oplus}}
+\newcommand{\cardtimes}{\otimes}
+\newcommand{\cheight}[1]{\mathrm{ch}(#1)}
+\newcommand{\cutr}[1]{\mathrm{cr}(#1)}
+\newcommand{\cutrank}[1]{\mathrm{cr}(#1)}
+\newcommand{\depth}[1]{\mathrm{dp}(#1)}
+\newcommand{\disjointsum}{\sqcup}
+\newcommand{\eqs}{\equiv}
+\newcommand{\ered}{\overset{\eta}{\twoheadrightarrow}}
+\newcommand{\eredone}{\xrightarrow{\eta}}
+\newcommand{\ext}{\mathit{ext}}
+\newcommand{\fregeext}[2]{\epsilon#1\,#2}
+\newcommand{\fregenum}[2]{\##1\,#2}
+\newcommand{\funfromto}[2]{{}^{#1}{#2}}
+\newcommand{\isomorphic}{\cong}
+\newcommand{\lnand}{\mathbin{\uparrow}}
+\newcommand{\mClass}[1]{\mathcal{#1}}
+\newcommand{\mTrue}[1]{#1}
+\newcommand{\maeh}[2]{{#1\mathrel{;}#2}}
+\newcommand{\nSequent}{\mid}
+\newcommand{\onesphere}{\mathbf{S}}
+\newcommand{\ordeq}[2]{#1\cong#2}
+\newcommand{\ordexpo}[2]{#1^{(#2)}}
+\newcommand{\ordneq}[2]{#1\ncong#2}
+\newcommand{\ordplus}{+}
+\newcommand{\ordsucc}[1]{#1^+}
+\newcommand{\ordtimes}{\cdot}
+\newcommand{\ordtype}[1]{\mathrm{ord}(#1)}
+\newcommand{\pheight}[1]{\mathrm{ht}(#1)}
+\newcommand{\rlexless}{\mathrel{\sphericalangle}}
+\newcommand{\rotationsgroup}{R}
+\newcommand{\setrank}[1]{\mathrm{rank}(#1)}
+\newcommand{\supstrict}{\mathop{\mathrm{lsub}}\limits}
+\newcommand{\trcl}[1]{\mathrm{trcl}(#1)}
+\newcommand{\unitline}{\text{L}}
+\newcommand{\unitsquare}{\text{S}}
+\newcommand{\xred}{\overset{X}{\twoheadrightarrow}}
+\newcommand{\xredone}{\xrightarrow{X}}
+\newcommand{\LogKs}{\mathbf{Ks}}
+\newcommand{\LogLP}{\mathbf{LP}}
+\newcommand{\LogKw}{\mathbf{Kw}}
+\newcommand{\LogHal}{\mathbf{Hal}}
+\newcommand{\typeof}[2]{#1^{#2}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\proj}[2]{\pi_{#1}(#2)}
+\newcommand{\dcase}[5]{\delta\,#1\,#2.#3\,#4.#5}
+\newcommand{\abort}[2]{\varepsilon^{#1}(#2)}
+\newcommand{\andi}[2]{\langle #1,#2\rangle}
+\newcommand{\ande}[2]{\mathrm{p}_{#1}(#2)}
+\newcommand{\ori}[3]{\mathrm{in}_{#1}^{#2}(#3)}
+\newcommand{\ore}[5]{\mathrm{case}(#1,#2.#3,#4.#5)}
+\newcommand{\maxrank}[1]{\mathrm{mr}(#1)}
+\newcommand{\leftrightarroweq}{\mathrel{\underline{\leftrightarrow}}}
+\newcommand{\boxright}{\mathbin{\square\!\rightarrow}}
+\newcommand{\cif}{\boxright}
+"""
+
+
+def expand_full_edition_math(text: str) -> str:
+    # The frozen xparse declarations allow absent or trailing optional
+    # arguments. Convert the used variants before Pandoc's TeX parser.
+    def one_optional(base: str, tail: Callable[[str], str]) -> Callable:
+        def render(source: str, index: int) -> tuple[str, int]:
+            argument, end = read_optional(source, index)
+            return base + (tail(argument) if argument is not None else ""), end
+        return render
+
+    for name, base in (("Sent", r"\mathrm{Sent}"), ("TrmSOL", r"\mathrm{Trm}^2"),
+                       ("FrmSOL", r"\mathrm{Frm}^2")):
+        text = replace_command(text, name, one_optional(base, lambda a: rf"(\mathrm{{{a}}})"))
+
+    for name, sign in (("LogCL", "C"), ("LogGod", "G"), ("LogLuk", "Ł"), ("LogRM", "RM")):
+        text = replace_command(text, name, one_optional(rf"\mathbf{{{sign}}}", lambda a: rf"_{{{a}}}"))
+
+    def redone(source: str, index: int) -> tuple[str, int]:
+        argument, end = read_optional(source, index)
+        return (r"\longrightarrow" if argument is None else rf"\xrightarrow{{{argument}}}"), end
+
+    def optional_marked(command: str, base: str) -> None:
+        nonlocal text
+
+        def render(source: str, index: int) -> tuple[str, int]:
+            main, cursor = read_mandatory(source, index)
+            mark, end = read_optional(source, cursor)
+            result = rf"{base}{{{main}}}"
+            return result + (rf"_{{{mark}}}" if mark is not None else ""), end
+
+        text = replace_command(text, command, render)
+
+    text = replace_command(text, "redone", redone)
+    optional_marked("rep", r"\underline")
+    optional_marked("tf", r"\widetilde")
+
+    def rule_sign(source: str, index: int) -> tuple[str, int]:
+        sign, cursor = read_mandatory(source, index)
+        operator, cursor = read_mandatory(source, cursor)
+        mark, end = read_optional(source, cursor)
+        if mark is not None:
+            sign += rf"_{{{mark}}}"
+        return "{" + sign + "}{" + operator + "}", end
+
+    text = replace_command(text, "iR", rule_sign)
+
+    def injection(source: str, index: int) -> tuple[str, int]:
+        result_type, cursor = read_optional(source, index)
+        side, cursor = read_mandatory(source, cursor)
+        term, end = read_mandatory(source, cursor)
+        mark = rf"^{{{result_type}}}" if result_type is not None else ""
+        return rf"\iota_{{{side}}}{mark}({term})", end
+
+    text = replace_command(text, "inj", injection)
+
+    def measured_glyph(source: str, index: int) -> tuple[str, int]:
+        _, cursor = read_optional(source, index)
+        return read_mandatory(source, cursor)
+
+    return replace_command(text, "smash", measured_glyph)
 
 
 def expand_optional_notation(text: str) -> str:
@@ -2055,6 +2501,10 @@ def expand_optional_notation(text: str) -> str:
         if cursor < len(source) and source[cursor] == "(":
             formula, cursor = read_group(source, cursor, "(", ")")
         logic, cursor = read_optional(source, cursor)
+        if formula is None and logic is not None:
+            probe = skip_space(source, cursor)
+            if probe < len(source) and source[probe] == "(":
+                formula, cursor = read_group(source, probe, "(", ")")
         result = rf"\overline{{\mathfrak{{{valuation}}}}}"
         if logic is not None:
             result += rf"_{{{logic}}}"
@@ -2160,7 +2610,7 @@ def cleanup_latex(text: str) -> str:
     return text
 
 
-def normalize_nested_math_text(text: str) -> str:
+def normalize_nested_math_text(text: str, deferred_links: list[str] | None = None) -> str:
     """Rewrite dollar-delimited formulas nested inside ``\text{...}``.
 
     XeLaTeX accepts the historical idiom, but Pandoc's texmath parser expects
@@ -2180,8 +2630,10 @@ def normalize_nested_math_text(text: str) -> str:
             return value, finish
 
         def strip_href(source: str, index: int) -> tuple[str, int]:
-            _, cursor = read_mandatory(source, index)
+            destination, cursor = read_mandatory(source, index)
             label, cursor = read_mandatory(source, cursor)
+            if deferred_links is not None:
+                deferred_links.append(rf"\href{{{destination}}}{{{label}}}")
             return label, cursor
 
         while re.search(r"\\(?:LR|RL|emph|textbf|textrm)\{", argument):
@@ -2194,6 +2646,10 @@ def normalize_nested_math_text(text: str) -> str:
             if argument == previous:
                 break
         argument = replace_command(argument, "href", strip_href)
+        if THROUGH_UNIT == 722:
+            argument = re.sub(r"\\(?:quad|qquad|enspace)\b\s*", " ", argument)
+            for rule, symbol in (("Taut", "taut"), ("PL", "pl")):
+                argument = re.sub(rf"\\{rule}\b", symbol, argument)
         if not re.search(r"(?<!\\)\$", argument):
             if argument == original_argument:
                 continue
@@ -2246,8 +2702,24 @@ def normalize_math_emphasis(text: str) -> str:
         "multline*",
     ):
         text = for_environment(text, environment)
+    if THROUGH_UNIT == 722:
+        def inline_math(source: str, index: int) -> tuple[str, int]:
+            argument, end = read_mandatory(source, index)
+            if argument.strip().startswith("$"):
+                argument = replace_emphasis(argument)
+            return rf"\LR{{{argument}}}", end
+
+        # Avoid feeding \LR back through replace_command's recursive expansion.
+        spans = []
+        cursor = 0
+        for match in re.finditer(r"\\LR\{(?=\$)", text):
+            if match.start() >= cursor:
+                rendered, end = inline_math(text, match.start() + 3)
+                spans.extend((text[cursor:match.start()], rendered))
+                cursor = end
+        text = "".join(spans) + text[cursor:]
     text = re.sub(
-        r"\\\[(.*?)\\\]",
+        r"(?<!\\)\\\[(.*?)(?<!\\)\\\]",
         lambda match: r"\[" + replace_emphasis(match.group(1)) + r"\]",
         text,
         flags=re.DOTALL,
@@ -2255,8 +2727,60 @@ def normalize_math_emphasis(text: str) -> str:
     return text
 
 
+def normalize_full_display_math(text: str) -> str:
+    def explicit_tag(source: str, index: int) -> tuple[str, int]:
+        cursor = skip_space(source, index)
+        starred = cursor < len(source) and source[cursor] == "*"
+        label, end = read_mandatory(source, cursor + int(starred))
+        for direction in ("LR", "RL"):
+            label = replace_command(label, direction, read_mandatory)
+        label = re.sub(r"\\normalfont\b\s*", "", label)
+        if "$" in label or re.search(r"[\u0600-\u06ff]", label):
+            if label.startswith("$") and label.endswith("$") and label.count("$") == 2:
+                label = label[1:-1]
+            else:
+                label = normalize_nested_math_text(rf"\text{{{label}}}")
+        elif re.fullmatch(r"[\w .-]+", label):
+            label = rf"\text{{{label}}}"
+        if not starred:
+            label = "(" + label + ")"
+        return r"\quad " + label + r"\quad ", end
+
+    def display_content(body: str) -> str:
+        # An ensuremath group is transparent in math mode. It must not hide
+        # a row break from MathML's parser when a scoped formula spans rows.
+        body = replace_command(body, "ensuremath", read_mandatory)
+        return replace_command(body, "tag", explicit_tag)
+
+    for environment in ("align", "align*", "equation", "equation*", "gather*", "multline", "multline*"):
+        def render(body: str, _: int, name: str = environment) -> str:
+            content = display_content(body)
+            if name in {"multline", "multline*"}:
+                return r"\[\begin{gathered}" + content + r"\end{gathered}\]"
+            return rf"\begin{{{name}}}" + content + rf"\end{{{name}}}"
+        text = replace_environment(text, environment, render)
+    return re.sub(
+        r"(?<!\\)\\\[(.*?)(?<!\\)\\\]",
+        lambda match: r"\[" + display_content(match.group(1)) + r"\]",
+        text, flags=re.S,
+    )
+
+
 def transform_unit(unit: Unit, state: TransformState) -> str:
     text = replace_source_structure(strip_comments(unit.text), unit, state)
+    if THROUGH_UNIT == 722:
+        text = transform_portraits(text, state)
+    for phrase in reader.EPISTEMIC_LATIN_PHRASES.get(unit.unit_id, ()):
+        parenthetical = f"({phrase})"
+        pdf_group = r"\mbox{\LR{\latinfont " + parenthetical + "}}"
+        earlier_group = r"(\LR{\latinfont " + phrase + "})"
+        if text.count(pdf_group) + text.count(earlier_group) != 1:
+            raise ValueError(f"{unit.unit_id} scholarly attribution changed: {phrase}")
+        isolated = state.tokens.html(
+            f'<bdi dir="ltr" class="scholarly-attribution">{parenthetical}</bdi>'
+        )
+        text = text.replace(pdf_group, isolated).replace(earlier_group, isolated)
+        state.stats["editorial_latin_credit_direction_recoveries"] += 1
     text = transform_figures(text, unit, state)
     text = transform_standalone_tikz(text, unit, state)
     text = unwrap_diagram_math_wrappers(text)
@@ -2265,6 +2789,8 @@ def transform_unit(unit: Unit, state: TransformState) -> str:
     text = transform_semantic_environments(
         text, unit.chapter_number, state
     )
+    text = transform_named_quote_environment(text, "axiom", state, "semantic axiom", "بديهي اصل")
+    text = transform_named_quote_environment(text, "reading", state, "reading", "د نور لوست سرچينې")
     text = transform_named_quote_environment(
         text, "proof", state, "semantic proof", "ثبوت"
     )
@@ -2278,9 +2804,16 @@ def transform_unit(unit: Unit, state: TransformState) -> str:
         text = unwrap_environment(text, env, state)
     text = split_intertext_displays(text, state)
     text = expand_optional_notation(text)
+    if THROUGH_UNIT == 722:
+        text = expand_full_edition_math(text)
     text = cleanup_latex(text)
-    text = normalize_nested_math_text(text)
+    deferred_links: list[str] | None = [] if THROUGH_UNIT == 722 else None
+    text = normalize_nested_math_text(text, deferred_links)
     text = normalize_math_emphasis(text)
+    if THROUGH_UNIT == 722:
+        text = normalize_full_display_math(text)
+    if deferred_links:
+        text += "\n\n" + "، ".join(deferred_links) + "\n"
     remaining_environments = Counter(
         re.findall(r"\\begin\{([^}]+)\}", text)
     )
@@ -2291,13 +2824,16 @@ def transform_unit(unit: Unit, state: TransformState) -> str:
         "align",
         "align*",
         "equation",
+        "equation*",
         "aligned",
         "eqnarray*",
         "gather*",
+        "gathered",
         "multline*",
         "cases",
         "array",
         "tabular",
+        "longtable",
         "verbatim",
     }
     unexpected = sorted(set(remaining_environments) - allowed)
@@ -2327,15 +2863,18 @@ def transform_unit(unit: Unit, state: TransformState) -> str:
     return text
 
 
-def run_pandoc(source: str, build_dir: Path, stem: str) -> str:
+def run_pandoc(
+    source: str, build_dir: Path, stem: str, bibliography: Path | None = None,
+) -> str:
     pandoc = shutil.which("pandoc")
     if not pandoc:
         raise FileNotFoundError("pandoc is required")
     source_path = build_dir / f"{stem}.pandoc.tex"
     output_path = build_dir / f"{stem}.fragment.html"
-    source_path.write_text(
-        PANDOC_MACROS + "\n" + source, encoding="utf-8"
-    )
+    macros = PANDOC_MACROS
+    if THROUGH_UNIT == 722:
+        macros += FULL_EDITION_MATH_DEFINITIONS
+    source_path.write_text(macros + "\n" + source, encoding="utf-8")
     command = [
         pandoc,
         str(source_path),
@@ -2347,6 +2886,8 @@ def run_pandoc(source: str, build_dir: Path, stem: str) -> str:
         "--fail-if-warnings",
         f"--output={output_path}",
     ]
+    if bibliography is not None:
+        command.extend(("--citeproc", f"--bibliography={bibliography}", "--metadata", "link-citations=true"))
     result = subprocess.run(
         command,
         cwd=ROOT,
@@ -2378,16 +2919,17 @@ def apply_tokens(
     registry: TokenRegistry,
     used: set[str],
 ) -> str:
-    for token, replacement in registry.replacements.items():
-        occurrences = fragment.count(token)
-        if occurrences > 1:
-            raise ValueError(
-                f"anchor token {token} occurs {occurrences} times"
-            )
-        if occurrences == 1:
-            fragment = fragment.replace(token, replacement)
-            used.add(token)
-    return fragment
+    def replace(match: re.Match[str]) -> str:
+        token = match.group(0)
+        if token not in registry.replacements:
+            raise ValueError(f"unknown EPUB replacement token {token}")
+        if token in used:
+            raise ValueError(f"duplicate EPUB replacement token {token}")
+        used.add(token)
+        return registry.replacements[token]
+
+    return re.sub(r"EPUB(?:ANCHOR|HTML)\d{8}TOKEN", replace, fragment)
+
 
 
 def postprocess_fragment(
@@ -2401,33 +2943,28 @@ def postprocess_fragment(
         resolve_entities=False, no_network=True, recover=False
     )
     root = etree.fromstring(wrapped.encode("utf-8"), parser)
-    for marker, metadata in registry.environment_markers.items():
-        matches: list[etree._Element] = []
-        seen: set[int] = set()
-        for element in root.iter():
-            if not (
-                (element.text and marker in element.text)
-                or (element.tail and marker in element.tail)
-            ):
-                continue
-            owner = element
-            while (
-                owner is not None
-                and owner.tag != etree.QName(XHTML_NS, "blockquote")
-            ):
-                owner = owner.getparent()
-            if owner is not None and id(owner) not in seen:
-                seen.add(id(owner))
-                matches.append(owner)
-        if len(matches) > 1:
-            raise ValueError(
-                f"environment marker {marker} matched "
-                f"{len(matches)} blockquotes"
-            )
+    marker_pattern = re.compile(r"EPUBENV\d{8}TOKEN")
+    owners: dict[str, set[etree._Element]] = {}
+    blockquote = etree.QName(XHTML_NS, "blockquote")
+    for element in root.iter():
+        matches = marker_pattern.findall((element.text or "") + " " + (element.tail or ""))
         if not matches:
             continue
+        owner = element
+        while owner is not None and owner.tag != blockquote:
+            owner = owner.getparent()
+        if owner is None:
+            raise ValueError(f"environment marker has no blockquote: {matches[0]}")
+        for marker in matches:
+            owners.setdefault(marker, set()).add(owner)
+    for marker, matches in owners.items():
+        if marker not in registry.environment_markers:
+            raise ValueError(f"unknown EPUB environment marker {marker}")
+        if len(matches) != 1 or marker in used_environment_markers:
+            raise ValueError(f"duplicate EPUB environment marker {marker}")
+        metadata = registry.environment_markers[marker]
         used_environment_markers.add(marker)
-        quote = matches[0]
+        quote = next(iter(matches))
         existing = quote.get("class", "")
         quote.set(
             "class", (existing + " " + metadata["kind"]).strip()
@@ -2541,7 +3078,7 @@ def xhtml_document(
     )
 
 
-def title_page(translated_bundle_units: int) -> bytes:
+def title_page(translated_bundle_units: int, *, include_portrait_images: bool = True) -> bytes:
     fragment = etree.Element(
         etree.QName(XHTML_NS, "div"), nsmap={None: XHTML_NS}
     )
@@ -2566,6 +3103,27 @@ def title_page(translated_bundle_units: int) -> bytes:
         section, etree.QName(XHTML_NS, "p")
     )
     edition.set("class", "edition")
+    if THROUGH_UNIT == 722:
+        edition.text = "د اوپن لاجک پروژې د ونډه‌والو اثر، په مصنوعي ځيرکتيا پښتو ته ژباړل شوے"
+        for value in (
+            "دا درسي متن سټونه، منطقي ژبې، رسمي ثبوتونه، مدلونه، محاسبه، ناتمامي، مودالي او شهودي منطق، ثبوت تيوري او د منطق تاريخ رانغاړي۔",
+            "له لوستونکي سره د اصلي اثر ۷۲۲ سمون وړ سرچينيز واحدونه شته۔ پاکستانۍ پښتو د ژبې بنسټ ده۔",
+            "پښتو ژباړه د OpenAI Codex د GPT-5.6 Sol، GPT-6 Sol او GPT-6.1 Sol په Ultra هڅه جوړه شوې ده۔",
+        ):
+            etree.SubElement(section, etree.QName(XHTML_NS, "p")).text = value
+        if not include_portrait_images:
+            etree.SubElement(section, etree.QName(XHTML_NS, "p")).text = reader.PORTRAITS_OMITTED_NOTICE
+        for label, href in (
+            ("د اصلي اثر ليکوالان", "https://openlogicproject.org/people/"),
+            ("د اصلي سرچينې عين نسخه", "https://github.com/OpenLogicProject/OpenLogic/tree/" + reader.UPSTREAM_REVISION),
+            ("د متن جواز CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+            (PORTRAIT_CREDIT_TITLE, "credits.xhtml"),
+            ("د ژباړو فهرست", "https://github.com/KokunoYumeto/OpenLogic-translations"),
+            ("د پخوانيو نسخو ثبت", "https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases"),
+        ):
+            paragraph = etree.SubElement(section, etree.QName(XHTML_NS, "p"))
+            etree.SubElement(paragraph, etree.QName(XHTML_NS, "a"), href=href).text = label
+        return xhtml_document(TITLE, fragment, "frontmatter")
     edition.text = (
         "د ماشيني ژباړې د روان کار برېښنايي لوستيزه نسخه"
     )
@@ -2637,7 +3195,7 @@ def title_page(translated_bundle_units: int) -> bytes:
         ),
         (
             "Edition lineage",
-            "https://doi.org/10.5281/zenodo.22307197",
+            "https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases",
         ),
     ]
     for index, (label, href) in enumerate(links):
@@ -2651,7 +3209,9 @@ def title_page(translated_bundle_units: int) -> bytes:
     return xhtml_document(TITLE, fragment, "frontmatter")
 
 
-def build_nav(headings: list[Heading]) -> bytes:
+def build_nav(
+    headings: list[Heading], include_credits: bool = False, include_bibliography: bool = False,
+) -> bytes:
     nsmap = {None: XHTML_NS, "epub": EPUB_NS}
     root = etree.Element(
         etree.QName(XHTML_NS, "html"), nsmap=nsmap
@@ -2700,6 +3260,7 @@ def build_nav(headings: list[Heading]) -> bytes:
         href="title.xhtml",
     )
     title_link.text = "د نسخې پېژندنه"
+    chapter_item = None
     section_list = None
     section_item = None
     subsection_list = None
@@ -2716,15 +3277,17 @@ def build_nav(headings: list[Heading]) -> bytes:
                 href=href,
             )
             link.text = label
-            section_list = etree.SubElement(
-                chapter_item, etree.QName(XHTML_NS, "ol")
-            )
+            section_list = None
             section_item = None
             subsection_list = None
         elif heading.level == 2:
-            if section_list is None:
+            if chapter_item is None:
                 raise ValueError(
                     "section precedes chapter in navigation"
+                )
+            if section_list is None:
+                section_list = etree.SubElement(
+                    chapter_item, etree.QName(XHTML_NS, "ol")
                 )
             section_item = etree.SubElement(
                 section_list, etree.QName(XHTML_NS, "li")
@@ -2758,6 +3321,12 @@ def build_nav(headings: list[Heading]) -> bytes:
             raise ValueError(
                 f"unsupported heading level {heading.level}"
             )
+    if include_bibliography:
+        item = etree.SubElement(top, etree.QName(XHTML_NS, "li"))
+        etree.SubElement(item, etree.QName(XHTML_NS, "a"), href="bibliography.xhtml").text = BIBLIOGRAPHY_TITLE
+    if include_credits:
+        item = etree.SubElement(top, etree.QName(XHTML_NS, "li"))
+        etree.SubElement(item, etree.QName(XHTML_NS, "a"), href="credits.xhtml").text = PORTRAIT_CREDIT_TITLE
     return etree.tostring(
         root,
         encoding="utf-8",
@@ -2768,7 +3337,9 @@ def build_nav(headings: list[Heading]) -> bytes:
 
 
 def package_opf(
-    chapter_count: int, identifier: str, figure_count: int
+    chapter_count: int, identifier: str, figure_count: int,
+    portrait_ids: tuple[str, ...] = (), include_bibliography: bool = False,
+    *, include_portrait_images: bool = True,
 ) -> bytes:
     manifest_items = [
         (
@@ -2801,6 +3372,20 @@ def package_opf(
             f'href="images/figure-{number:03d}.svg" '
             'media-type="image/svg+xml"/>'
         )
+    if include_bibliography:
+        manifest_items.append('<item id="bibliography" href="bibliography.xhtml" media-type="application/xhtml+xml"/>')
+        spine_items.append('<itemref idref="bibliography"/>')
+    if portrait_ids:
+        manifest_items.append('<item id="credits" href="credits.xhtml" media-type="application/xhtml+xml"/>')
+        spine_items.append('<itemref idref="credits"/>')
+        for photo_id in portrait_ids if include_portrait_images else ():
+            manifest_items.append(
+                f'<item id="portrait-{photo_id}" href="images/portrait-{photo_id}.png" media-type="image/png"/>'
+            )
+    contributor = (
+        "په مصنوعي ځيرکتيا پښتو ژباړه (پاکستان)"
+        if THROUGH_UNIT == 722 else "Independent Pashto (Pakistan) translation"
+    )
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0"
   unique-identifier="pub-id"
@@ -2810,7 +3395,7 @@ def package_opf(
     <dc:title>{TITLE}: {SUBTITLE}</dc:title>
     <dc:language>{LANGUAGE}</dc:language>
     <dc:creator id="creator">Open Logic Project</dc:creator>
-    <dc:contributor>Independent Pashto (Pakistan) translation</dc:contributor>
+    <dc:contributor>{contributor}</dc:contributor>
     <dc:rights>Creative Commons Attribution 4.0 International, subject to component notices.</dc:rights>
     <meta property="dcterms:modified">{EDITION_MODIFIED}</meta>
     <meta property="schema:accessMode">textual</meta>
@@ -2835,6 +3420,42 @@ def package_opf(
     return xml.encode("utf-8")
 
 
+def portable_figure_inventory(figures: list[dict], root: Path = ROOT) -> list[dict]:
+    portable = []
+    for figure in figures:
+        source = figure["source_path"]
+        if source is None:
+            portable.append(figure)
+            continue
+        path = Path(source)
+        if path.is_absolute():
+            path = path.relative_to(root)
+        if path.anchor or ".." in path.parts or not path.parts:
+            raise ValueError(f"figure source escapes the repository: {source}")
+        if figure["tex_body"] != rf"\input{{{source}}}":
+            raise ValueError(f"unexpected external figure body: {figure['id']}")
+        relative = path.as_posix()
+        portable.append({
+            **figure,
+            "source_path": relative,
+            "tex_body": rf"\input{{{relative}}}",
+        })
+    return portable
+
+
+def figure_inventory_sha256(
+    figures: list[dict], path_scope: str = "checkout", root: Path = ROOT
+) -> str:
+    if path_scope == "repository-relative":
+        figures = portable_figure_inventory(figures, root)
+    elif path_scope != "checkout":
+        raise ValueError(f"unknown figure inventory path scope: {path_scope}")
+    inventory = json.dumps(
+        figures, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(inventory).hexdigest()
+
+
 def install_figures(
     figures_dir: Path,
     tree: Path,
@@ -2849,19 +3470,9 @@ def install_figures(
         or record.get("figure_count") != EXPECTED_FIGURES
     ):
         raise ValueError("figure render record is not accepted")
-    inventory_semantic_bytes = json.dumps(
-        figures,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
-    inventory_semantic_sha256 = hashlib.sha256(
-        inventory_semantic_bytes
-    ).hexdigest()
-    if (
-        record.get("inventory", {}).get("semantic_sha256")
-        != inventory_semantic_sha256
-    ):
+    inventory = record["inventory"]
+    path_scope = inventory.get("semantic_path_scope", "checkout")
+    if inventory["semantic_sha256"] != figure_inventory_sha256(figures, path_scope):
         raise ValueError(
             "rendered figures were prepared from a different transformed inventory"
         )
@@ -2940,6 +3551,7 @@ main { max-width: 54rem; margin: 0 auto; }
 h1, h2, h3 { line-height: 1.35; page-break-after: avoid; }
 h1 { border-bottom: 0.08em solid #555; padding-bottom: 0.25em; }
 a { color: #1859a9; text-decoration: underline; }
+.scholarly-attribution { white-space: nowrap; }
 .source-anchor, .source-unit, .source-segment,
 .reference-anchor, .subsection-anchor { display: inline; }
 blockquote {
@@ -2967,6 +3579,8 @@ blockquote.tableau li { margin: 0.45em 0; }
 math {
   max-width: none;
 }
+/* Keep alternate MathML encodings hidden in readers without native MathML. */
+annotation, annotation-xml { display: none; }
 .equation-number {
   display: block;
   text-align: left;
@@ -3041,7 +3655,115 @@ def write_epub(tree: Path, output: Path) -> None:
             )
 
 
-def validate_tree(tree: Path, stats: Counter) -> dict:
+def prepare_bibliography(
+    units: list[Unit], build_dir: Path, content_root: Path,
+) -> tuple[Path, dict]:
+    source = "\n".join(unit.text for unit in units)
+    _, record = reader.bibliography_inputs(source, build_dir, content_root)
+    return build_dir / record["build_dependency"], record
+
+
+def externalize_citation_links(root: etree._Element) -> int:
+    local = root.xpath(".//x:div[@id='refs']", namespaces={"x": XHTML_NS})
+    if len(local) > 1:
+        raise ValueError("chapter generated more than one bibliography")
+    if not local:
+        return 0
+    local_ids = set(local[0].xpath(".//*[@id]/@id"))
+    local[0].getparent().remove(local[0])
+    links = root.xpath(
+        ".//x:span[contains(concat(' ', normalize-space(@class), ' '), ' citation ')]"
+        "//x:a[starts-with(@href, '#ref-')]",
+        namespaces={"x": XHTML_NS},
+    )
+    for link in links:
+        href = link.get("href")
+        if href[1:] not in local_ids:
+            raise ValueError(f"citation target missing from the chapter bibliography: {href}")
+        link.set("href", "bibliography.xhtml" + href)
+    return len(links)
+
+
+def install_bibliography(path: Path, record: dict, tree: Path, build_dir: Path) -> None:
+    keys = record["selected_keys_including_dependencies"]
+    if not keys or any(not re.fullmatch(r"[\w:./-]+", key) for key in keys):
+        raise ValueError("invalid cited bibliography key")
+    document = "---\nnocite: |\n  [" + "; ".join("@" + key for key in keys) + "]\n---\n"
+    pandoc = shutil.which("pandoc")
+    if not pandoc:
+        raise FileNotFoundError("pandoc is required")
+    output = subprocess.run(
+        [pandoc, "--from=markdown", "--to=html5", "--citeproc",
+         f"--bibliography={path}", "--fail-if-warnings"],
+        input=document, encoding="utf-8", capture_output=True, check=True, cwd=build_dir,
+    )
+    root = postprocess_fragment(output.stdout, TokenRegistry(), Counter(), set())
+    actual = root.xpath(".//*[@id]/@id")
+    if set(actual) - {"refs"} != {"ref-" + key for key in keys}:
+        raise ValueError("bibliography XHTML does not contain the frozen citation closure")
+    bibliography = root.xpath(".//x:div[@id='refs']", namespaces={"x": XHTML_NS})[0]
+    bibliography.set("dir", "ltr")
+    title = etree.Element(etree.QName(XHTML_NS, "h1"))
+    title.text = BIBLIOGRAPHY_TITLE
+    root.insert(0, title)
+    (tree / "EPUB" / "bibliography.xhtml").write_bytes(
+        xhtml_document(BIBLIOGRAPHY_TITLE, root, "backmatter")
+    )
+
+
+def install_portraits(
+    portraits: dict[str, str], tree: Path, build_dir: Path, content_root: Path = ROOT,
+    *, include_images: bool = True,
+) -> list[dict]:
+    if not portraits:
+        return []
+    credit_dir = content_root / "ps-Arab-PK/photocredits"
+    source_parts = [cleanup_latex(reader.portrait_credit_intro(credit_dir / "INTRO.tex", include_images))]
+    assets: list[dict] = []
+    for photo_id, caption in sorted(portraits.items()):
+        source_dir = content_root / "assets" / "photos" / photo_id
+        image = source_dir / f"{photo_id}-small.png"
+        original = source_dir / f"{photo_id}-credit.tex"
+        localized = credit_dir / original.name
+        asset = {"id": photo_id, "original_credit_sha256": sha256(original),
+                 "localized_credit_sha256": sha256(localized)}
+        if include_images:
+            archive_path = f"images/portrait-{photo_id}.png"
+            raw = image.read_bytes()
+            if not raw.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError(f"portrait is not an intact PNG: {photo_id}")
+            (tree / "EPUB" / archive_path).write_bytes(raw)
+            asset.update(path=archive_path, sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+        source_parts.append(
+            rf"\section{{{caption}}}" + "\n\n"
+            + cleanup_latex(localized.read_text("utf-8")) + "\n\n"
+            + r"\begin{quote}" + "\n"
+            + original.read_text("utf-8") + "\n"
+            + r"\end{quote}"
+        )
+        assets.append(asset)
+    markup = run_pandoc("\n\n".join(source_parts), build_dir, "credits")
+    root = postprocess_fragment(markup, TokenRegistry(), Counter(), set())
+    headings = root.xpath(".//x:h1", namespaces={"x": XHTML_NS})
+    originals = root.xpath(".//x:blockquote", namespaces={"x": XHTML_NS})
+    if len(headings) != len(assets) or len(originals) != len(assets):
+        raise ValueError("EPUB portrait credit headings or originals were lost")
+    title = etree.Element(etree.QName(XHTML_NS, "h1"))
+    title.text = PORTRAIT_CREDIT_TITLE
+    root.insert(0, title)
+    for heading, block, asset in zip(headings, originals, assets, strict=True):
+        heading.tag = etree.QName(XHTML_NS, "h2")
+        heading.set("id", "portrait-" + asset["id"])
+        block.set("dir", "ltr")
+        block.set("lang", "en")
+        block.set(etree.QName(XML_NS, "lang"), "en")
+    (tree / "EPUB" / "credits.xhtml").write_bytes(
+        xhtml_document(PORTRAIT_CREDIT_TITLE, root, "backmatter")
+    )
+    return assets
+
+
+def validate_tree(tree: Path, stats: Counter, portrait_ids: tuple[str, ...] = ()) -> dict:
     parser = etree.XMLParser(
         resolve_entities=False, no_network=True, recover=False
     )
@@ -3122,9 +3844,10 @@ def validate_tree(tree: Path, stats: Counter) -> dict:
         for number in range(1, EXPECTED_FIGURES + 1)
     }
     actual_images = [source for _, source in image_sources]
+    portrait_images = {f"images/portrait-{photo_id}.png" for photo_id in portrait_ids}
     if (
-        len(actual_images) != EXPECTED_FIGURES
-        or set(actual_images) != expected_images
+        len(actual_images) != EXPECTED_FIGURES + len(portrait_ids)
+        or set(actual_images) != expected_images | portrait_images
     ):
         raise ValueError("XHTML image references are incomplete")
     for relative in sorted(expected_images):
@@ -3139,6 +3862,10 @@ def validate_tree(tree: Path, stats: Counter) -> dict:
             or not image_root.get("viewBox")
         ):
             raise ValueError(f"invalid EPUB SVG: {relative}")
+
+    for relative in portrait_images:
+        if not (tree / "EPUB" / relative).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError(f"invalid EPUB portrait: {relative}")
 
     internal_count = external_count = 0
     broken: list[dict] = []
@@ -3170,7 +3897,8 @@ def validate_tree(tree: Path, stats: Counter) -> dict:
         "tex_annotations": annotation_count,
         "internal_links": internal_count,
         "external_links": external_count,
-        "figures": len(actual_images),
+        "figures": len(expected_images),
+        "portraits": len(portrait_images),
         "broken_links": 0,
         "visible_raw_tex_hits": 0,
     }
@@ -3181,12 +3909,20 @@ def build(args: argparse.Namespace) -> None:
     build_dir.mkdir(parents=True, exist_ok=True)
     tree = build_dir / "epub-tree"
     if tree.exists():
+        if tree.resolve().parent != build_dir or tree.is_symlink():
+            raise ValueError("EPUB build tree must be inside its build directory")
         shutil.rmtree(tree)
     (tree / "META-INF").mkdir(parents=True)
     (tree / "EPUB").mkdir(parents=True)
 
-    units, provenance = load_units()
+    source_kit = getattr(args, "source_kit", None)
+    units, provenance = load_units(
+        source_kit, pashto_source_kit=getattr(args, "pashto_source_kit", False)
+    )
     reference_record, reference_map = load_reference_map()
+    bibliography, bibliography_record = (
+        prepare_bibliography(units, build_dir, source_kit or ROOT) if THROUGH_UNIT == 722 else (None, None)
+    )
     reference_targets = build_reference_targets(
         units, reference_map
     )
@@ -3194,10 +3930,12 @@ def build(args: argparse.Namespace) -> None:
         units, reference_map
     )
     tokens = TokenRegistry()
+    include_portrait_images = not getattr(args, "omit_portraits", False)
     state = TransformState(
         tokens=tokens,
         reference_map=reference_map,
         reference_targets=reference_targets,
+        include_portrait_images=include_portrait_images,
     )
 
     transformed_by_chapter: dict[int, list[str]] = {}
@@ -3242,9 +3980,7 @@ def build(args: argparse.Namespace) -> None:
         source = "\n\n".join(
             transformed_by_chapter[chapter_number]
         )
-        fragment = run_pandoc(
-            source, build_dir, stem
-        )
+        fragment = run_pandoc(source, build_dir, stem, bibliography)
         fragment = apply_tokens(
             fragment, tokens, used_tokens
         )
@@ -3254,6 +3990,8 @@ def build(args: argparse.Namespace) -> None:
             state.stats,
             used_environment_markers,
         )
+        if bibliography is not None:
+            state.stats["bibliography_links"] += externalize_citation_links(fragment_root)
         chapter_heading = next(
             heading
             for heading in state.headings
@@ -3294,14 +4032,26 @@ def build(args: argparse.Namespace) -> None:
 
     title_path = tree / "EPUB" / "title.xhtml"
     title_path.write_bytes(
-        title_page(provenance["translated_bundle_units"])
+        title_page(provenance["translated_bundle_units"], include_portrait_images=include_portrait_images)
     )
+    portrait_ids = tuple(sorted(state.portraits))
+    if THROUGH_UNIT == 722 and len(portrait_ids) != 11:
+        raise ValueError("the full edition must retain all eleven portrait captions and credits")
+    portrait_package = install_portraits(
+        state.portraits, tree, build_dir, source_kit or ROOT, include_images=include_portrait_images,
+    )
+    if bibliography is not None:
+        install_bibliography(bibliography, bibliography_record, tree, build_dir)
     nav_path = tree / "EPUB" / "nav.xhtml"
-    nav_path.write_bytes(build_nav(state.headings))
+    nav_path.write_bytes(build_nav(
+        state.headings, include_credits=bool(portrait_package),
+        include_bibliography=bibliography is not None,
+    ))
     (tree / "EPUB" / "styles.css").write_text(
         STYLESHEET, encoding="utf-8", newline="\n"
     )
     edition_scope = (
+        "full-edition" if THROUGH_UNIT == 722 else
         "cumulative-through-church-rosser" if THROUGH_UNIT == 372 else
         "cumulative-through-incompleteness" if THROUGH_UNIT == 321 else
         "cumulative-through-computability"
@@ -3311,11 +4061,12 @@ def build(args: argparse.Namespace) -> None:
             uuid.NAMESPACE_URL,
             "https://github.com/KokunoYumeto/"
             "openlogic-ps-Arab-PK/"
-            f"{edition_scope}/{EDITION_VERSION}",
+            f"{edition_scope}/{EDITION_VERSION}" + ("" if include_portrait_images else "/without-portraits"),
         )
     )
     (tree / "EPUB" / "package.opf").write_bytes(
-        package_opf(CHAPTER_COUNT, identifier, EXPECTED_FIGURES)
+        package_opf(CHAPTER_COUNT, identifier, EXPECTED_FIGURES, portrait_ids, bibliography is not None,
+                    include_portrait_images=include_portrait_images)
     )
     (tree / "META-INF" / "container.xml").write_bytes(
         container_xml()
@@ -3324,7 +4075,7 @@ def build(args: argparse.Namespace) -> None:
         b"application/epub+zip"
     )
 
-    validation = validate_tree(tree, state.stats)
+    validation = validate_tree(tree, state.stats, portrait_ids if include_portrait_images else ())
     output = (
         args.output or (build_dir / EPUB_NAME)
     ).resolve()
@@ -3376,7 +4127,7 @@ def build(args: argparse.Namespace) -> None:
             "semantic_segment_count": (
                 state.stats["segment_start_anchors"]
             ),
-            "partial_edition": True,
+            "partial_edition": THROUGH_UNIT != 722,
             "full_project_unit_count": 722,
             "translated_bundle_units": (
                 provenance["translated_bundle_units"]
@@ -3393,6 +4144,7 @@ def build(args: argparse.Namespace) -> None:
             provenance["profile_resolution"]
         ),
         "input_files": provenance["input_files"],
+        "witnesses": provenance["witnesses"],
         "reference_map": {
             "path": (
                 REFERENCE_MAP_PATH.relative_to(ROOT).as_posix()
@@ -3435,6 +4187,9 @@ def build(args: argparse.Namespace) -> None:
             },
         },
         "figures": figure_package,
+        "portraits": portrait_package,
+        "portrait_images_included": include_portrait_images,
+        "bibliography": bibliography_record,
         "structure_counts": dict(sorted(state.stats.items())),
         "validation": validation,
         "deterministic_replay": {
@@ -3486,21 +4241,37 @@ def build(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--through-unit", type=int, choices=(255, 321, 372), default=255)
+    parser.add_argument("--through-unit", type=int, choices=(255, 321, 372, 722), default=255)
     parser.add_argument("--edition-version", choices=("0.7.0", "0.7.1"))
     parser.add_argument("--reference-map", type=Path)
+    parser.add_argument(
+        "--source-kit", type=Path,
+        help="Use an extracted cumulative source kit inside the checkout for editable witnesses.",
+    )
     parser.add_argument(
         "--build-dir", type=Path, required=True
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--omit-portraits", action="store_true",
+                        help="Keep captions and credits while omitting portrait image files")
+    parser.add_argument("--pashto-source-kit", action="store_true",
+                        help="Build all 722 units from Pashto sources and the frozen source inventory")
     parser.add_argument(
         "--figures-dir", type=Path, required=True
     )
     args = parser.parse_args()
+    if args.source_kit is not None:
+        args.source_kit = args.source_kit.resolve()
+        if not args.source_kit.is_relative_to(ROOT):
+            parser.error("--source-kit must be inside the checkout")
     global REFERENCE_MAP_PATH, EDITION_VERSION, EDITION_MODIFIED
     global EPUB_NAME, SUBTITLE, CHAPTER_COUNT, EXPECTED_SEGMENTS
     global EXPECTED_FIGURES, THROUGH_UNIT
     THROUGH_UNIT = args.through_unit
+    if args.omit_portraits and THROUGH_UNIT != 722:
+        parser.error("--omit-portraits applies to the full reader")
+    if args.pashto_source_kit and THROUGH_UNIT != 722:
+        parser.error("--pashto-source-kit applies to the full reader")
     reader.EXPECTED_IDS = [f"OLP-{number:04d}" for number in range(1, THROUGH_UNIT + 1)]
     if THROUGH_UNIT == 321:
         EDITION_VERSION = args.edition_version or "0.7.0"
@@ -3524,6 +4295,23 @@ def main() -> None:
         EXPECTED_FIGURES = 31
         if args.reference_map is None:
             parser.error("--reference-map is required for OLP-0372")
+    elif THROUGH_UNIT == 722:
+        if args.edition_version is not None:
+            parser.error("--edition-version applies only to OLP-0321")
+        EDITION_VERSION = "1.0.0"
+        EDITION_MODIFIED = "2026-11-06T00:00:00Z"
+        EPUB_NAME = (
+            "openlogic-ps-Arab-PK-full-without-portraits.epub"
+            if args.omit_portraits else "openlogic-ps-Arab-PK-full.epub"
+        )
+        SUBTITLE = "د منطق درسي متن"
+        CHAPTER_COUNT = 78
+        EXPECTED_SEGMENTS = 7156
+        if args.reference_map is None:
+            parser.error("--reference-map is required for OLP-0722")
+        reference_record = json.loads(args.reference_map.read_text(encoding="utf-8"))
+        references = reference_record["references"]
+        EXPECTED_FIGURES = full_reader_figure_count(references)
     elif args.edition_version is not None:
         parser.error("--edition-version applies only to OLP-0321")
     if args.reference_map is not None:

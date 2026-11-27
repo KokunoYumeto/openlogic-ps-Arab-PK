@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -22,6 +23,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "evidence" / "SOURCE_MANIFEST.jsonl"
 ALIGNMENT = ROOT / "evidence" / "ALIGNMENT.jsonl"
 UPSTREAM_REVISION = "9620cc73f9c8e0ad003c514a5d3748f29611c4c0"
+PUBLIC_SOURCE_MANIFEST_SHA256 = "eae4adf8500332714e4d88fc46be0f0247478ec2644cb840a0df21604cb4718d"
+EPISTEMIC_LATIN_PHRASES = {
+    "OLP-0482": ("Aldo Antonelli", "Audrey Yap"),
+    "OLP-0483": ("Jaakko Hintikka", "Knowledge and Belief"),
+}
 EXPECTED_IDS = [f"OLP-{number:04d}" for number in range(1, 256)]
 
 # Match the default profile declared by the frozen upstream configuration.
@@ -46,7 +52,10 @@ TOKENS.update(
         "elimination": ("ايستلو",) * 4,
         "proving": ("ثابتولو",) * 4,
         "prove": ("ثابت",) * 4,
+        "sentences": (base.TOKENS["sentence"][1],) * 4,
         "height": ("لوړوالے", "لوړوالي", "لوړوالي", "لوړوالو"),
+        "depth": ("ژوروالے", "ژوروالي", "ژوروالي", "ژوروالي"),
+        "hp": ("د لوړوالي ساتونکې",) * 4,
         # Frozen open-logic-config.sty:1672--1678: exact diagram colours and names.
         "colorC": ("سور",) * 4,
         "colorD": ("آبي",) * 4,
@@ -106,10 +115,45 @@ TOKENS.update(
 )
 base.TOKENS = TOKENS
 
-def bibliography_inputs(body: str, build_dir: Path) -> tuple[str, dict]:
-    """Use the exact frozen database; do not hand-select a small bibliography."""
-    source = ROOT / "upstream" / "bib" / "open-logic.bib"
-    database = source.read_text(encoding="utf-8")
+BIB_ENTRY_START = re.compile(r"(?m)^@\w+\s*\{\s*([^,\s]+)\s*,")
+
+
+def bibliography_overlay(source: Path, overlay: Path) -> bytes:
+    record = json.loads(overlay.read_text(encoding="utf-8"))
+    if sha256(source) != record["frozen_bibliography_sha256"]:
+        raise ValueError("bibliography overlay was prepared against a different source")
+    database = source.read_bytes()
+    newline = b"\r\n" if b"\r\n" in database else b"\n"
+    text = source.read_text(encoding="utf-8")
+    starts = list(BIB_ENTRY_START.finditer(text))
+    changes = {entry["key"]: entry for entry in record["entries"]}
+    if len(changes) != len(record["entries"]) or not changes.keys() <= {m[1] for m in starts}:
+        raise ValueError("bibliography overlay has duplicate or missing entry keys")
+    output = [text[: starts[0].start()]]
+    for index, match in enumerate(starts):
+        end = starts[index + 1].start() if index + 1 < len(starts) else len(text)
+        entry = text[match.start():end]
+        if match[1] in changes:
+            change = changes[match[1]]
+            source_entry = entry.rstrip()
+            if hashlib.sha256(source_entry.encode()).hexdigest() != change["frozen_entry_sha256"]:
+                raise ValueError(f"bibliography overlay source entry differs for {match[1]}")
+            replacement = change["entry"]
+            if [m[1] for m in BIB_ENTRY_START.finditer(replacement)] != [match[1]]:
+                raise ValueError(f"bibliography overlay changes the citation key {match[1]}")
+            entry = replacement + entry[len(source_entry):]
+        output.append(entry)
+    return newline.join("".join(output).encode().split(b"\n"))
+
+
+def bibliography_inputs(
+    body: str, build_dir: Path, bibliography_root: Path = ROOT,
+) -> tuple[str, dict]:
+    """Keep the frozen citation closure and apply sourced metadata corrections."""
+    source = bibliography_root / "upstream" / "bib" / "open-logic.bib"
+    overlay = bibliography_root / "ps-Arab-PK" / "bibliography-corrections.json"
+    database_bytes = bibliography_overlay(source, overlay) if overlay.is_file() else source.read_bytes()
+    database = database_bytes.decode("utf-8")
     keys = set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", database))
     cited: set[str] = set()
     for match in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^{}]*)\}", body):
@@ -141,15 +185,19 @@ def bibliography_inputs(body: str, build_dir: Path) -> tuple[str, dict]:
         raise ValueError("finite bibliography citation closure did not converge")
     additional = sorted(selected - cited)
     dependency = build_dir / "open-logic.bib"
-    dependency.write_bytes(source.read_bytes())
+    dependency.write_bytes(database_bytes)
     tex = r"""\clearpage
 \begin{LTR}\latinfont
 """ + (r"\nocite{" + ",".join(additional) + "}\n" if additional else "") + r"""\bibliographystyle{plainnat}
 \bibliography{open-logic}
 \end{LTR}"""
     return tex, {
-        "source_path": source.relative_to(ROOT).as_posix(),
+        "source_path": source.relative_to(bibliography_root).as_posix(),
         "source_sha256": sha256(source),
+        "metadata_corrections": (
+            {"path": overlay.relative_to(bibliography_root).as_posix(), "sha256": sha256(overlay)}
+            if overlay.is_file() else None
+        ),
         "build_dependency": dependency.name,
         "build_dependency_sha256": sha256(dependency),
         "cited_keys": sorted(cited),
@@ -162,8 +210,45 @@ def bibliography_inputs(body: str, build_dir: Path) -> tuple[str, dict]:
     }
 
 
-def photo_inputs(body: str) -> tuple[str, dict, set[Path]]:
-    """Require every selected portrait, complete original credit and localization."""
+PORTRAITS_OMITTED_NOTICE = "په دې بڼه کښې د څېرو انځوري فايلونه نشته۔ د څېرو سرليکونه، نسبتونه او د اصلي انځورونو د کارولو شرطونه پکې شته۔"
+
+
+def portrait_credit_intro(path: Path, include_images: bool) -> str:
+    text = path.read_text(encoding="utf-8")
+    if include_images:
+        return text
+    paragraphs = text.strip().split("\n\n")
+    if len(paragraphs) != 2:
+        raise ValueError("the portrait-credit introduction needs an omission notice")
+    # The first two sentences of the second paragraph describe embedded images.
+    image_details = paragraphs[1].split("۔ ", 2)
+    if len(image_details) != 3:
+        raise ValueError("unexpected portrait-credit introduction format")
+    return f"{PORTRAITS_OMITTED_NOTICE}\n\n{paragraphs[0]}\n\n{image_details[2]}\n"
+
+
+# Latin bibliography entries and their locators retain their reading order in RTL prose.
+LATIN_CITATION = re.compile(
+    r"\\cite(?:author|yearpar|year|alt|p|t)?\*?(?:[ \t]*\[[^\]]*\])*[ \t]*\{[^{}]+\}"
+)
+
+
+def isolate_latin_citations(text: str) -> str:
+    def isolate(match: re.Match[str]) -> str:
+        citation = match.group()
+        if re.search(r"[\u0600-\u06ff]", citation):
+            return citation
+        # A hyperref citation cannot wrap across an RTL line without coloring
+        # or linking the intervening Pashto. Keep the rendered citation together.
+        return rf"\mbox{{\LR{{\latinfont {citation}}}}}"
+
+    return LATIN_CITATION.sub(isolate, text)
+
+
+def photo_inputs(
+    body: str, *, include_images: bool = True,
+) -> tuple[str, dict, set[Path]]:
+    """Collect the selected portraits and their complete attribution."""
     photo_ids = sorted(set(re.findall(r"\\olphoto(?:\[[^\]]*\])?\{([a-z-]+)\}", body)))
     assets: set[Path] = set()
     sections: list[str] = []
@@ -172,7 +257,10 @@ def photo_inputs(body: str) -> tuple[str, dict, set[Path]]:
         image = directory / f"{photo_id}-small.png"
         original = directory / f"{photo_id}-credit.tex"
         localized = ROOT / "ps-Arab-PK" / "photocredits" / f"{photo_id}-credit.tex"
-        for path in (image, original, localized, directory / "README.md"):
+        components = [original, localized, directory / "README.md"]
+        if include_images:
+            components.append(image)
+        for path in components:
             if not path.is_file():
                 raise FileNotFoundError(f"required portrait dependency: {path.relative_to(ROOT)}")
             assets.add(path)
@@ -189,16 +277,29 @@ def photo_inputs(body: str) -> tuple[str, dict, set[Path]]:
         assets.add(ROOT / "ps-Arab-PK" / "photocredits" / "INTRO.tex")
         tex = (r"\clearpage\chapter*{د انځورونو سرچينې او د کارولو شرطونه}"
                + "\n" + r"\addcontentsline{toc}{chapter}{د انځورونو سرچينې او د کارولو شرطونه}"
-               + "\n" + (ROOT / "ps-Arab-PK" / "photocredits" / "INTRO.tex").read_text(encoding="utf-8")
+               + "\n" + portrait_credit_intro(ROOT / "ps-Arab-PK/photocredits/INTRO.tex", include_images)
                + "\n" + "\n".join(sections))
     else:
         tex = ""
-    return tex, {"photo_ids": photo_ids, "originals_and_localized_credits_complete": True,
+    return tex, {"photo_ids": photo_ids, "image_ids": photo_ids if include_images else [],
+                 "originals_and_localized_credits_complete": True,
                  "component_terms": "Preserved per image; noncommercial permissions are not blanket CC BY 4.0."}, assets
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_pashto_source_kit(manifest: Path, through_unit: int) -> None:
+    if through_unit != 722:
+        raise ValueError("the Pashto source kit requires all 722 units")
+    if sha256(manifest) != PUBLIC_SOURCE_MANIFEST_SHA256:
+        raise ValueError("Pashto source kit does not have the frozen source inventory")
+
+
+def check_upstream_source(root: Path, row: dict) -> None:
+    if sha256(root / "upstream" / row["source_path"]) != row["source_sha256"]:
+        raise ValueError(f"source hash mismatch for {row['unit_id']}")
 
 
 def replace_tag_macros_flexible(
@@ -357,6 +458,13 @@ def expand_tokens(text: str) -> str:
     # One inherited Pashto sentence uses the verb token without a following
     # light verb; the other occurrences deliberately add کوي/کړي/کول.
     text = text.replace("!!{represents}~$D$", "تمثيلوي~$D$")
+    # The derivability tokens already supply their own genitive particle.
+    text = re.sub(
+        r"(?<![\u0600-\u06ff])د(?:[ \t]+|~)(?="
+        r"!!\^?a?\{(?:non)?derivability\}|\\(?:use|print)token\{[sSpP]\}\{(?:non)?derivability\})",
+        "",
+        text,
+    )
     text = base.expand_tokens(text)
 
     def replace_printtoken(match: re.Match[str]) -> str:
@@ -414,6 +522,129 @@ def context(text: str) -> tuple[str, str, str, str]:
     return "", "", "", "front"
 
 
+def integrate_proof_theory_and_late_units(
+    primary: list[tuple[dict, str]], late: list[tuple[dict, str]],
+) -> tuple[list[tuple[dict, str]], list[dict]]:
+    """Use the translated proof-theory drivers and place later alternatives locally."""
+    rows = {r['unit_id']: (r, b) for r, b in late}
+    proof_ids = {f'OLP-{i:04d}' for i in range(655, 714)}
+    missing = proof_ids - rows.keys()
+    if missing:
+        raise ValueError(f'proof theory needs the complete translated part and drivers: {sorted(missing)}')
+    paths = {r['source_path']: r['unit_id'] for r, _ in late}
+    part_id = 'OLP-0685'
+    part, part_body = rows[part_id]
+    if context(part_body) != ('pt', '', '', 'part'):
+        raise ValueError('unexpected proof-theory part context')
+    chapters = [paths[p] for p in part['imports']]
+    # Proof search is a separately supplied chapter, not an omitted or duplicate
+    # import. It follows cut elimination and precedes the ND treatment.
+    chapters.insert(chapters.index('OLP-0657') + 1, 'OLP-0681')
+    proof = [(part, part_body)]
+    seen = {part_id}
+    records: list[dict] = []
+    subfile = re.compile(r'\\subfile\{([^{}]+)\}')
+
+    def emit(uid: str, *, owner: str | None = None,
+             scope: tuple[str, str, str] | None = None,
+             heading: str = '', policy: str = 'frozen chapter import') -> None:
+        if uid not in proof_ids or uid in seen:
+            raise ValueError(f'invalid or repeated proof-theory placement: {uid}')
+        row, body = rows[uid]
+        imports = subfile.findall(body)
+        body = subfile.sub('', body)
+        if scope is not None:
+            if context(body)[3] != 'front':
+                raise ValueError(f'fragment has its own unexpected context: {uid}')
+            p, c, s = scope
+            body = rf'\olfileid{{{p}}}{{{c}}}{{{s}}}' + '\n' + heading + body
+        proof.append((row, body))
+        seen.add(uid)
+        records.append({'unit_id': uid, 'source_path': row['source_path'],
+                        'source_owner_unit': owner, 'reader_context': list(context(body)[:3]),
+                        'policy': policy})
+        # Attach complete fragments just after the owner section. This keeps
+        # source references in their original namespace and semantic page
+        # anchors disjoint; inserting into a parent anchor would nest them.
+        for name in imports:
+            path = Path(row['source_path']).with_name(name if name.endswith('.tex') else name + '.tex').as_posix()
+            if path not in paths:
+                raise ValueError(f'unresolved proof-theory table import in {uid}: {name}')
+            if context(body)[3] != 'section':
+                raise ValueError(f'no section context for fragment import in {uid}')
+            emit(paths[path], owner=uid, scope=context(body)[:3], policy='source subfile with its owner namespace')
+        if uid == 'OLP-0700':
+            for variant, alias in [('OLP-0705', 'variant-g1i'), ('OLP-0708', 'variant-g3i'),
+                                   ('OLP-0709', 'variant-lk'), ('OLP-0710', 'variant-mg3i')]:
+                emit(variant, owner=uid, scope=('pt', 'seq', alias),
+                     policy='complete alternate rule table, distinct from the default source label')
+        if uid == 'OLP-0655':
+            emit('OLP-0660', owner=uid, scope=('pt', 'cut', 'implication-alternate'),
+                 heading=r'\paragraph{د شرط د پرېکون بله بڼه}' + '\n',
+                 policy='complete source fragment in its cut-elimination chapter')
+        if uid == 'OLP-0686':
+            emit('OLP-0694', owner=uid, policy='optional sequent natural deduction in the propositions-as-types chapter')
+
+    for uid in chapters:
+        chapter, body = rows[uid]
+        if context(body)[3] != 'chapter':
+            raise ValueError(f'expected a translated proof-theory chapter driver: {uid}')
+        emit(uid, owner=part_id, policy='proof-theory chapter driver')
+        for path in chapter['imports']:
+            if path not in paths:
+                raise ValueError(f'missing translated chapter import: {path}')
+            emit(paths[path], owner=uid)
+    if seen != proof_ids:
+        raise ValueError(f'unplaced proof-theory units: {sorted(proof_ids - seen)}')
+
+    # The remaining source alternatives belong with their own topics, even
+    # where an older editorial outline uses a different directory or prefix.
+    placements = {
+        'OLP-0714': ('OLP-0062', 1), 'OLP-0715': ('OLP-0062', 0),
+        'OLP-0716': ('OLP-0324', 0), 'OLP-0717': ('OLP-0025', 0),
+        'OLP-0718': ('OLP-0614', 0), 'OLP-0719': ('OLP-0011', 0),
+        'OLP-0720': ('OLP-0003', 0), 'OLP-0721': ('OLP-0009', 0),
+        'OLP-0722': ('OLP-0027', 0),
+    }
+    additions: dict[str, list[tuple[int, dict, str]]] = {}
+    for uid in sorted(rows.keys() - proof_ids):
+        if uid not in placements:
+            raise ValueError(f'no reader placement for {uid}')
+        row, body = rows[uid]
+        anchor, order = placements[uid]
+        p, c, s, role = context(body)
+        if role in {'chapter', 'part'}:
+            # Keep the translated alternate heading and its full editable
+            # driver, but do not instantiate a second physical chapter/part.
+            pattern = r'\\olchapter(?:\[[^\]]*\])?\{[^{}]+\}\{[^{}]+\}\{' if role == 'chapter' else r'\\olpart(?:\[[^\]]*\])?\{[^{}]+\}\{'
+            body, count = re.subn(pattern, lambda _: r'\paragraph{', body)
+            if count != 1:
+                raise ValueError(f'ambiguous alternate outline heading: {uid}')
+            body = rf'\olfileid{{{p}}}{{{c or "outline"}}}{{alternate-outline}}' + '\n' + body
+            policy = 'alternate heading in its existing chapter or part; complete original driver in editable sources'
+        elif role == 'section':
+            policy = 'complete source section in the corresponding topical chapter'
+        else:
+            raise ValueError(f'incomplete late-unit context: {uid}')
+        additions.setdefault(anchor, []).append((order, row, body))
+        records.append({'unit_id': uid, 'source_path': row['source_path'], 'placement_after_unit': anchor,
+                        'source_imports': row.get('imports', []), 'policy': policy})
+    ordered: list[tuple[dict, str]] = []
+    for row, body in primary:
+        uid = row['unit_id']
+        if uid == 'OLP-0620':
+            ordered.extend(proof)
+        # These locators are semantic anchors, not printed unit IDs.
+        body = re.sub(r': \\LR\{OLP-06(?:4[3-9]|5[0-4])\}(?=\})', '', body)
+        ordered.append((row, body))
+        ordered.extend((r, b) for _, r, b in sorted(additions.get(uid, []), key=lambda t: t[0]))
+    if Counter(r['unit_id'] for r, _ in ordered) != Counter(r['unit_id'] for r, _ in primary + late):
+        raise ValueError('full reader placement changed unit coverage')
+    if any(subfile.search(body) for _, body in ordered):
+        raise ValueError('full reader contains an unresolved source subfile')
+    return ordered, records
+
+
 def integrate_accepted_alternates(prepared: list[tuple[dict, str]]) -> tuple[list[tuple[dict, str]], list[dict]]:
     """Place completed legacy alternatives inside their corresponding chapters.
 
@@ -426,6 +657,8 @@ def integrate_accepted_alternates(prepared: list[tuple[dict, str]]) -> tuple[lis
     records = []
     for row, body in prepared:
         if int(row['unit_id'][-4:]) <= 642:
+            continue
+        if int(row['unit_id'][-4:]) > 654:
             continue
         if row['unit_id'] not in {'OLP-0643', 'OLP-0644', 'OLP-0645', 'OLP-0646', 'OLP-0647', 'OLP-0648', 'OLP-0649', 'OLP-0650', 'OLP-0651', 'OLP-0652', 'OLP-0653', 'OLP-0654'}:
             raise ValueError(f"{row['unit_id']} requires a source-grounded reader integration mapping")
@@ -533,6 +766,10 @@ def integrate_accepted_alternates(prepared: list[tuple[dict, str]]) -> tuple[lis
     for row, body in primary:
         ordered.append((row, body))
         ordered.extend(additions.get(row['unit_id'], []))
+    late = [(row, body) for row, body in prepared if int(row['unit_id'][-4:]) > 654]
+    if late:
+        ordered, late_records = integrate_proof_theory_and_late_units(ordered, late)
+        records.extend(late_records)
     if sorted(row['unit_id'] for row, body in ordered) != sorted(row['unit_id'] for row, body in prepared):
         raise ValueError('reader integration changed unit coverage')
     return ordered, records
@@ -558,10 +795,10 @@ def label_keys(text: str) -> set[str]:
     return labels
 
 
-def upstream_label_index(rows: list[dict]) -> dict[str, dict]:
+def upstream_label_index(rows: list[dict], root: Path = ROOT) -> dict[str, dict]:
     index: dict[str, dict] = {}
     for row in rows:
-        path = ROOT / "upstream" / row["source_path"]
+        path = root / "upstream" / row["source_path"]
         text = path.read_text(encoding="utf-8")
         ids = re.findall(
             r"\\olfileid(?:\[[^\]]*\])?\{([^}]+)\}\{([^}]+)\}\{([^}]+)\}",
@@ -740,17 +977,21 @@ def wrap_rtl_math_text(text: str) -> str:
         textual: list[str] = []
         pieces: list[str] = []
         fragment_cursor = 0
-        for match in re.finditer(r"\\(?:text|intertext)\{", fragment):
+        for match in re.finditer(r"\\(text|intertext|tag)\{", fragment):
             if match.start() < fragment_cursor:
                 continue
             argument, end = base.balanced_argument(
                 fragment, match.end() - 1
             )
+            command = match.group(1)
+            if command == "tag" and not re.search(r"[\u0600-\u06ff]", argument):
+                continue
             marker = f"@@OLP_MATH_TEXT_{len(textual):05d}@@"
-            command = match.group(0)[:-1]
             prepared_argument = base.wrap_rtl_math_text(argument)
+            if command == "tag":
+                prepared_argument = r"\normalfont " + prepared_argument
             textual.append(
-                command + r"{\RL{" + prepared_argument + "}}"
+                "\\" + command + r"{\RL{" + prepared_argument + "}}"
             )
             pieces.append(fragment[fragment_cursor : match.start()])
             pieces.append(marker)
@@ -805,6 +1046,83 @@ def wrap_rtl_math_text(text: str) -> str:
     return text
 
 
+PDF_HEADING_MATH = {
+    r"\Nat": "ℕ", r"\Int": "ℤ", r"\Rat": "ℚ", r"\Real": "ℝ",
+    r"\lnot": "¬", r"\land": "∧", r"\lor": "∨", r"\lif": "→",
+    r"\lforall": "∀", r"\lexists": "∃", r"\lfalse": "⊥",
+    r"\alpha": "α", r"\beta": "β", r"\eta": "η", r"\beta\eta": "βη",
+    r"\omega": "ω", r"\Sigma": "Σ", r"\Sigma_1": "Σ₁", r"\aleph": "ℵ",
+    r"\Th{Q}": "Q", r"\Th{PA}": "PA", r"\Log{LK}": "LK", r"\LogCL": "C",
+    r"\True": "T", r"\Z": "Z", r"\Z^-": "Z⁻", r"\ZFminus": "ZF⁻",
+    r"\ZF": "ZF", r"\ZFC": "ZFC", r"V_\alpha": r"V\_α",
+}
+
+
+def add_pdf_heading_math(text: str) -> str:
+    """Give inline heading math a Unicode PDF-string representation."""
+    heading = re.compile(
+        r"(?m)^[ \t]*\\(olpart|olchapter|olsection|part|chapter|section|"
+        r"subsection|subsubsection|paragraph|subparagraph)(?![A-Za-z])\*?"
+    )
+    short_title = re.compile(r"\[([^\[\]]*)\]")
+    notation = re.compile(
+        r"\\LR\{\$(?P<formula>[^$]+)\$\}|"
+        r"\\(?:Log|Th|Ax)\{(?P<name>[A-Za-z0-9]+)\}(?!\[)"
+    )
+    context_arguments = {"olpart": 1, "olchapter": 2}
+
+    def replace_notation(match: re.Match[str]) -> str:
+        label = match["name"]
+        if label is None:
+            formula = match["formula"].strip()
+            if re.fullmatch(r"[A-Za-z0-9]+", formula):
+                label = formula
+            else:
+                label = PDF_HEADING_MATH.get(formula)
+                if label is None:
+                    raise ValueError(f"missing PDF heading text for {formula!r}")
+        return rf"\texorpdfstring{{{match[0]}}}{{{label}}}"
+
+    pieces: list[str] = []
+    cursor = 0
+    for match in heading.finditer(text):
+        opening = base.skip_tex_space(text, match.end())
+        short = short_title.match(text, opening)
+        if short:
+            start, end = short.span(1)
+            pieces.extend((text[cursor:start], notation.sub(replace_notation, short[1])))
+            cursor = end
+            opening = base.skip_tex_space(text, short.end())
+        for _ in range(context_arguments.get(match[1], 0)):
+            _, end = base.balanced_argument(text, opening)
+            opening = base.skip_tex_space(text, end)
+        title, end = base.balanced_argument(text, opening)
+        pieces.extend((text[cursor : opening + 1], notation.sub(replace_notation, title)))
+        cursor = end - 1
+    pieces.append(text[cursor:])
+    return "".join(pieces)
+
+
+OL_REFERENCE = r"\\(?:olref|Olref)(?:\[[^\]]*\]){0,3}\{[^{}]+\}"
+ADJACENT_OL_REFERENCES = re.compile(rf"({OL_REFERENCE})[ \t\n]*({OL_REFERENCE})")
+
+
+def group_item_references(text: str) -> tuple[str, int]:
+    """Keep a statement number and its item number in the same LTR group."""
+    return ADJACENT_OL_REFERENCES.subn(
+        lambda match: r"\LR{" + match[1] + "(" + match[2] + ")}", text
+    )
+
+
+def isolate_announcement_label(text: str) -> str:
+    plain = r"\footnotesize د~$p$ اعلان"
+    isolated_math = r"\footnotesize د~\LR{$p$} اعلان"
+    label = r"\footnotesize \RL{د~\LR{$p$} اعلان}"
+    if text.count(plain) + text.count(isolated_math) != 1:
+        raise ValueError("OLP-0490 public announcement label changed")
+    return text.replace(plain, label).replace(isolated_math, label)
+
+
 def prepare_unit(text: str, rows: list[dict], row: dict) -> tuple[str, Counter, list[Path]]:
     body = anchor_aligned_body(text, rows, row["unit_id"])
     if row["unit_id"] == "OLP-0039":
@@ -856,18 +1174,25 @@ def prepare_unit(text: str, rows: list[dict], row: dict) -> tuple[str, Counter, 
             raise ValueError("OLP-0061 math-text punctuation recovery site changed")
         body = body.replace(old, new)
     if row["unit_id"] == "OLP-0426":
-        # The frozen source closes the indcase argument before its math
-        # delimiter in the iff case. Repair only that grouping in the reader;
-        # all formula tokens and both editable witnesses remain unchanged.
+        # Older Pashto snapshots retain the frozen iff grouping error.
         old = r"\liff \ST_x(!C))}$.}{}"
         new = r"\liff \ST_x(!C))$.}}{}"
-        if body.count(old) != 1:
+        if body.count(old) == 1 and new not in body:
+            body = body.replace(old, new)
+        elif old in body or body.count(new) != 1:
             raise ValueError("OLP-0426 source-syntax recovery site changed")
-        body = body.replace(old, new)
     body = remove_imports(body)
     body, assets = rewrite_assets(body, row["source_path"])
     body = wrap_rtl_math_text(expand_tokens(body))
+    if row["unit_id"] == "OLP-0585":
+        source_locator = r"\citep[Pt.III Bk.1 \S1]{Hume1740}"
+        if body.count(source_locator) == 1:
+            body = body.replace(
+                source_locator, r"\citep[Bk.~I, Pt.~III, \S1, \P5]{Hume1740}"
+            )
     body, profile_stats = resolve_profile_conditionals(body)
+    if row["unit_id"] == "OLP-0490":
+        body = isolate_announcement_label(body)
     if row["unit_id"] in {"OLP-0471", "OLP-0472"}:
         # Removing inactive proof-rule branches leaves paragraph breaks inside
         # display math. TeX interprets those as \par and aborts. Whitespace
@@ -892,7 +1217,11 @@ def prepare_unit(text: str, rows: list[dict], row: dict) -> tuple[str, Counter, 
                    if row["unit_id"] == "OLP-0634" else
                    r"\\emph\{(je le vois, mais je ne le crois\s+pas\.?)\}")
         expected = {"OLP-0634": 1, "OLP-0636": 1, "OLP-0637": 2}[row["unit_id"]]
-        body, count = re.subn(pattern, lambda m: r"\emph{\LR{\latinfont " + m[1] + "}}", body)
+        body, count = re.subn(
+            pattern,
+            lambda match: r"\emph{\mbox{\LR{\latinfont " + " ".join(match[1].split()) + "}}}",
+            body,
+        )
         if count != expected:
             raise ValueError(f"{row['unit_id']} retained Latin quotation sites changed: {count}")
         profile_stats["retained_latin_quote_direction_recoveries"] += count
@@ -905,11 +1234,34 @@ def prepare_unit(text: str, rows: list[dict], row: dict) -> tuple[str, Counter, 
         if count != expected:
             raise ValueError(f"{row['unit_id']} original Latin credit sites changed: {count}")
         profile_stats["editorial_latin_credit_direction_recoveries"] += count
+    for phrase in EPISTEMIC_LATIN_PHRASES.get(row["unit_id"], ()):
+        parenthetical = f"({phrase})"
+        if body.count(parenthetical) != 1:
+            raise ValueError(f"{row['unit_id']} scholarly attribution changed: {phrase}")
+        body = body.replace(parenthetical, r"\mbox{\LR{\latinfont " + parenthetical + "}}")
+        profile_stats["editorial_latin_credit_direction_recoveries"] += 1
+    if row["unit_id"] == "OLP-0421":
+        # The column widths must leave room for the padding and both rules.
+        old = r"\begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}"
+        new = (
+            r"\begin{tabular}{| p{\dimexpr "
+            r"\linewidth-.43\textwidth-4\tabcolsep-4\arrayrulewidth-\doublerulesep"
+            r"\relax} || p{.43\textwidth} |}"
+        )
+        if body.count(old) != 1:
+            raise ValueError("OLP-0421 correspondence table columns changed")
+        body = body.replace(old, new)
+        # A space after this fixed-width box makes the enclosing multirow wider.
+        split_closing = r"\end{array}$} \hfill (\Ax{L})}" + "\n      }"
+        if body.count(split_closing) != 1:
+            raise ValueError("OLP-0421 weak-connectedness cell closing changed")
+        body = body.replace(split_closing, r"\end{array}$} \hfill (\Ax{L})}}")
+        profile_stats["correspondence_table_column_recoveries"] += 1
     if row["unit_id"] in {"OLP-0479", "OLP-0487"}:
         # Include tabular padding and rule widths in the two observed wide
         # correspondence tables; content and mathematical tokens stay exact.
         old = r"p{.48\textwidth}"
-        new = r"p{\dimexpr .5\linewidth-2\tabcolsep-2\arrayrulewidth\relax}"
+        new = r"p{\dimexpr .5\linewidth-2\tabcolsep-2\arrayrulewidth-\doublerulesep/2\relax}"
         if body.count(old) != 2:
             raise ValueError(f"{row['unit_id']} correspondence table columns changed")
         body = body.replace(old, new)
@@ -926,16 +1278,33 @@ def main() -> None:
     parser.add_argument("--build-dir", type=Path, required=True)
     parser.add_argument("--through-unit", type=int, default=255)
     parser.add_argument("--preamble", type=Path, default=ROOT / "tools" / "cumulative-reader-preamble.tex")
+    parser.add_argument("--input-dir", type=Path, default=MANIFEST.parent)
+    parser.add_argument("--portable", action="store_true", help="Use paths relative to the build directory")
+    parser.add_argument("--isolate-citations", action="store_true",
+                        help="Set Latin author–year citations left-to-right in Pashto prose")
+    parser.add_argument("--omit-portraits", action="store_true",
+                        help="Keep captions and credits while omitting portrait image files")
+    parser.add_argument("--pashto-source-kit", action="store_true",
+                        help="Build all 722 units from Pashto sources and the frozen source inventory")
     args = parser.parse_args()
     build_dir = args.build_dir.resolve()
+    input_dir = args.input_dir.resolve()
+    if not input_dir.is_relative_to(ROOT):
+        raise ValueError("reader inputs must be inside this repository")
+    manifest_path = input_dir / MANIFEST.name
+    alignment_path = input_dir / ALIGNMENT.name
+    if args.portable and not build_dir.is_relative_to(ROOT):
+        raise ValueError("portable output must be inside this repository")
     build_dir.mkdir(parents=True, exist_ok=True)
     if not 1 <= args.through_unit <= 722:
         raise ValueError("cumulative reader boundary must be between OLP-0001 and OLP-0722")
+    if args.pashto_source_kit:
+        check_pashto_source_kit(manifest_path, args.through_unit)
     expected_ids = [f"OLP-{number:04d}" for number in range(1, args.through_unit + 1)]
 
     rows = [
         json.loads(line)
-        for line in MANIFEST.read_text(encoding="utf-8-sig").splitlines()
+        for line in manifest_path.read_text(encoding="utf-8-sig").splitlines()
         if line.strip()
     ]
     selected = rows[:args.through_unit]
@@ -946,7 +1315,7 @@ def main() -> None:
 
     alignment_rows = [
         json.loads(line)
-        for line in ALIGNMENT.read_text(encoding="utf-8-sig").splitlines()
+        for line in alignment_path.read_text(encoding="utf-8-sig").splitlines()
         if line.strip()
     ]
     alignment_by_unit: dict[str, list[dict]] = {}
@@ -958,12 +1327,9 @@ def main() -> None:
     input_files: list[dict] = []
     asset_paths: set[Path] = set()
     for row in selected:
-        upstream = ROOT / "upstream" / row["source_path"]
         target = ROOT / "ps-Arab-PK" / row["source_path"]
-        if not upstream.is_file() or not target.is_file():
-            raise FileNotFoundError(row["unit_id"])
-        if sha256(upstream) != row["source_sha256"]:
-            raise ValueError(f"manifest hash mismatch for {row['unit_id']}")
+        if not args.pashto_source_kit:
+            check_upstream_source(ROOT, row)
         target_text = target.read_text(encoding="utf-8")
         if unicodedata.normalize("NFC", target_text) != target_text:
             raise ValueError(f"target is not NFC: {row['unit_id']}")
@@ -978,7 +1344,7 @@ def main() -> None:
             {
                 "unit_id": row["unit_id"],
                 "source_path": f"upstream/{row['source_path']}",
-                "source_sha256": sha256(upstream),
+                "source_sha256": row["source_sha256"],
                 "target_path": f"ps-Arab-PK/{row['source_path']}",
                 "target_sha256": sha256(target),
                 "role": role,
@@ -992,7 +1358,7 @@ def main() -> None:
         if overlap:
             raise ValueError(f"duplicate selected labels: {sorted(overlap)[:8]}")
         selected_labels.update(label_keys(body))
-    upstream_labels = upstream_label_index(rows)
+    upstream_labels = {} if args.pashto_source_kit else upstream_label_index(rows)
 
     rendered: list[str] = []
     external_counts: Counter = Counter()
@@ -1005,19 +1371,29 @@ def main() -> None:
         body, counts = render_external_references(
             body, selected_labels=selected_labels, upstream_labels=upstream_labels
         )
+        if args.through_unit == 722:
+            body, grouped_references = group_item_references(body)
+            profile_stats["grouped_item_references"] += grouped_references
         rendered.append(body)
         external_counts.update(counts)
 
     preamble = args.preamble.resolve()
     if not preamble.is_file() or not preamble.is_relative_to(ROOT):
         raise ValueError("reader preamble must be a file inside this repository")
-    rendered_body = "\n\n".join(rendered)
+    rendered_body = add_pdf_heading_math("\n\n".join(rendered))
+    if args.isolate_citations:
+        rendered_body = isolate_latin_citations(rendered_body)
     bibliography_tex, bibliography_record = bibliography_inputs(rendered_body, build_dir)
-    photo_tex, photo_record, photo_assets = photo_inputs(rendered_body)
+    photo_tex, photo_record, photo_assets = photo_inputs(rendered_body, include_images=not args.omit_portraits)
     asset_paths.update(photo_assets)
+    preamble_text = preamble.read_text(encoding="utf-8")
+    if args.omit_portraits and photo_record["photo_ids"]:
+        portrait_graphic = r"\includegraphics[width=#1]{OLP_ASSETS_PATH/photos/#2/#2-small.png}"
+        if preamble_text.count(portrait_graphic) != 1:
+            raise ValueError("preamble does not expose the expected portrait image command")
+        preamble_text = preamble_text.replace(portrait_graphic, r"\relax")
     generated = (
-        preamble.read_text(encoding="utf-8")
-        .replace("OLP_UPSTREAM_PATH", (ROOT / "upstream").as_posix())
+        preamble_text.replace("OLP_UPSTREAM_PATH", (ROOT / "upstream").as_posix())
         .replace("OLP_READER_UNITS_PS", str(len(selected)).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")))
         .replace("OLP_READER_UNITS", str(len(selected)))
         .replace("OLP_ASSETS_PATH", (ROOT / "assets").as_posix())
@@ -1047,6 +1423,9 @@ def main() -> None:
         raise ValueError("generated TeX is not NFC")
     if re.search(r"!!|\\(?:use|print)token|\\olimport|\\psOblique", generated):
         raise ValueError("generated TeX contains an unresolved source-only macro")
+    if args.portable:
+        relative_root = Path(os.path.relpath(ROOT, build_dir)).as_posix()
+        generated = generated.replace(f"{ROOT.as_posix()}/", f"{relative_root}/")
     reader_tex = build_dir / "reader.tex"
     reader_tex.write_bytes(generated.encode("utf-8"))
 
@@ -1062,6 +1441,7 @@ def main() -> None:
         "schema": "openlogic-ps-Arab-PK-cumulative-reader-inputs/1",
         "status": "prepared",
         "source_revision": UPSTREAM_REVISION,
+        "upstream_content_verified": not args.pashto_source_kit,
         "unit_range": {"first": "OLP-0001", "last": f"OLP-{args.through_unit:04d}", "count": args.through_unit},
         "profile": "frozen upstream default: FOL, all primitive connectives and quantifiers, all proof systems, TMs, lambda, novice, math, computer-science and philosophy examples",
         "profile_resolution": {
@@ -1099,9 +1479,16 @@ def main() -> None:
                 "target_bytes_changed": False,
             },
             {
+                "unit_ids": ["OLP-0421"],
+                "finding": "The table needs room for padding and rules. A space after the fixed-width weak-connectedness box also widens its multirow cell.",
+                "reader_recovery": "Fit both columns and the table rules to the line, and close the multirow argument directly after the fixed-width box. Preserve all cells and formula indentation.",
+                "source_bytes_changed": False,
+                "target_bytes_changed": False,
+            },
+            {
                 "unit_ids": ["OLP-0479", "OLP-0487"],
                 "finding": "Two correspondence tables omit padding/rules in their column width allocation.",
-                "reader_recovery": "Account for tabular padding and rules in all four column widths; preserve every cell and formula.",
+                "reader_recovery": "Account for tabular padding, rules, and the double-rule gap in all four column widths; preserve every cell and formula.",
                 "source_bytes_changed": False,
                 "target_bytes_changed": False,
             },
@@ -1125,8 +1512,8 @@ def main() -> None:
             {
                 "unit_id": "OLP-0426",
                 "source_path": "content/normal-modal-logic/frame-definability/second-order-definability.tex",
-                "finding": "The frozen source and translated witness close the indcase argument before the math delimiter in the standard-translation iff case.",
-                "reader_recovery": "Close math before both macro arguments. All symbolic formula tokens remain in their original order.",
+                "finding": "The frozen source closes the indcase argument before the math delimiter in the standard-translation iff case.",
+                "reader_recovery": "Use the corrected target grouping, applying the same correction during assembly for older translations. Preserve all symbolic formula tokens.",
                 "source_bytes_changed": False,
                 "target_bytes_changed": False,
             },
@@ -1182,8 +1569,8 @@ def main() -> None:
             "path": Path(__file__).relative_to(ROOT).as_posix(),
             "sha256": sha256(Path(__file__)),
         },
-        "manifest": {"path": MANIFEST.relative_to(ROOT).as_posix(), "sha256": sha256(MANIFEST)},
-        "alignment": {"path": ALIGNMENT.relative_to(ROOT).as_posix(), "sha256": sha256(ALIGNMENT)},
+        "manifest": {"path": manifest_path.relative_to(ROOT).as_posix(), "sha256": sha256(manifest_path)},
+        "alignment": {"path": alignment_path.relative_to(ROOT).as_posix(), "sha256": sha256(alignment_path)},
         "generated_tex": {
             "path": "reader.tex",
             "bytes": reader_tex.stat().st_size,

@@ -8,6 +8,7 @@ Historical single-file registers remain readable.
 from __future__ import annotations
 from pathlib import Path
 from hashlib import sha256
+from collections.abc import Iterator
 import json,re
 
 STORAGE_VERSION='openlogic-translation-decision-storage/1.0.0'
@@ -17,8 +18,26 @@ HARD_FILE_BYTES=100*1024*1024
 def encoded(value:dict)->bytes:
     return (json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf8')
 
-def document_digest(value:dict)->str:
-    return sha256(encoded(value)).hexdigest()
+def encoded_chunks(value: dict) -> Iterator[bytes]:
+    """Yield the existing compact UTF-8 serialization with bounded buffering."""
+    encoder = json.JSONEncoder(ensure_ascii=False, separators=(',', ':'))
+    parts: list[str] = []
+    characters = 0
+    for part in encoder.iterencode(value):
+        parts.append(part)
+        characters += len(part)
+        if characters >= 65536:
+            yield ''.join(parts).encode('utf-8')
+            parts.clear()
+            characters = 0
+    yield (''.join(parts) + '\n').encode('utf-8')
+
+
+def document_digest(value: dict) -> str:
+    digest = sha256()
+    for chunk in encoded_chunks(value):
+        digest.update(chunk)
+    return digest.hexdigest()
 
 def write_register(document:dict,directory:Path)->list[Path]:
     directory.mkdir(parents=True,exist_ok=True)
@@ -89,7 +108,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description='Verify and optionally reconstruct a complete normative decision document.')
     p.add_argument('index',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
     d=load_register(a.index)
-    if a.output:a.output.write_bytes(encoded(d))
+    if a.output:
+        with a.output.open("wb") as output:
+            output.writelines(encoded_chunks(d))
     print(json.dumps({'status':'PASS','decisions':len(d['decisions']),
                       'occurrences':sum(len(x['occurrences']) for x in d['decisions']),
                       'logical_document_sha256':document_digest(d)}))

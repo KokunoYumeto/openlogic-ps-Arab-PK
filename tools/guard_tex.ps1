@@ -1,4 +1,4 @@
-param([ValidateRange(1,8)][int]$Passes = 2, [string]$BuildDirectory = (Join-Path (Split-Path $PSScriptRoot) 'build\sets'), [string[]]$DocumentBases = @('sets'), [ValidateRange(1,60000)][int]$MutexTimeoutMs = 1000, [switch]$BibTeX)
+param([ValidateRange(1,8)][int]$Passes = 2, [string]$BuildDirectory = (Join-Path (Split-Path $PSScriptRoot) 'build\sets'), [string[]]$DocumentBases = @('sets'), [ValidateRange(1,60000)][int]$MutexTimeoutMs = 1000, [switch]$BibTeX, [string]$ReplayBuildDirectory, [string]$FigureBuildDirectory, [string[]]$FigureDocumentBases = @())
 $ErrorActionPreference = 'Stop'
 function Get-PsTaskSha256([string]$TaskPath) {
     $taskHasher = [System.Security.Cryptography.SHA256]::Create()
@@ -6,14 +6,31 @@ function Get-PsTaskSha256([string]$TaskPath) {
     try { return [System.BitConverter]::ToString($taskHasher.ComputeHash($taskStream)).Replace('-', '').ToLowerInvariant() }
     finally { $taskStream.Dispose(); $taskHasher.Dispose() }
 }
-$taskBuild = [System.IO.Path]::GetFullPath($BuildDirectory)
-foreach($taskBase in $DocumentBases) { if($taskBase -notmatch '^[a-zA-Z0-9-]+$') { throw 'Invalid document base' } }
+$taskPrimary = [System.IO.Path]::GetFullPath($BuildDirectory)
+$taskBuilds = [ordered]@{primary=$taskPrimary}
+if ($ReplayBuildDirectory) {
+    $taskReplay = [System.IO.Path]::GetFullPath($ReplayBuildDirectory)
+    if ($taskReplay -eq $taskPrimary) { throw 'Replay must use a separate build directory' }
+    $taskBuilds.replay = $taskReplay
+}
+if ([bool]$FigureBuildDirectory -ne ($FigureDocumentBases.Count -gt 0)) {
+    throw 'A figure directory and document bases must be supplied together'
+}
+if ($FigureBuildDirectory) {
+    $taskFigureDirectory = [System.IO.Path]::GetFullPath($FigureBuildDirectory)
+    if ($taskFigureDirectory -in $taskBuilds.Values) { throw 'Figures must use a separate build directory' }
+    if (@($FigureDocumentBases | Select-Object -Unique).Count -ne $FigureDocumentBases.Count) {
+        throw 'Figure document bases must be unique'
+    }
+    $taskBuilds.figures = $taskFigureDirectory
+}
+foreach($taskBase in @($DocumentBases) + @($FigureDocumentBases)) { if($taskBase -notmatch '^[a-zA-Z0-9-]+$') { throw 'Invalid document base' } }
 if($BibTeX -and $Passes -lt 3) { throw 'BibTeX requires at least three XeLaTeX passes' }
-if(Test-Path -LiteralPath (Join-Path $taskBuild 'TEX_RECEIPT.json')) {
-    $taskHistory=Join-Path $taskBuild 'tex-history'
+if(Test-Path -LiteralPath (Join-Path $taskPrimary 'TEX_RECEIPT.json')) {
+    $taskHistory=Join-Path $taskPrimary 'tex-history'
     New-Item -ItemType Directory -Path $taskHistory -Force | Out-Null
-    $taskPriorHash=Get-PsTaskSha256 (Join-Path $taskBuild 'TEX_RECEIPT.json')
-    Copy-Item -LiteralPath (Join-Path $taskBuild 'TEX_RECEIPT.json') -Destination (Join-Path $taskHistory "$taskPriorHash.json")
+    $taskPriorHash=Get-PsTaskSha256 (Join-Path $taskPrimary 'TEX_RECEIPT.json')
+    Copy-Item -LiteralPath (Join-Path $taskPrimary 'TEX_RECEIPT.json') -Destination (Join-Path $taskHistory "$taskPriorHash.json")
 }
 $taskOldEpoch = $env:SOURCE_DATE_EPOCH
 $taskOldForce = $env:FORCE_SOURCE_DATE
@@ -82,29 +99,36 @@ public static class PsGuardedTex {
 '@
     $taskEngine = (Get-Command xelatex.exe).Source
     if($BibTeX) { $taskBibEngine = (Get-Command bibtex.exe).Source }
-    foreach($taskBase in $DocumentBases) {
-      for($taskPass=1;$taskPass -le $Passes;$taskPass++) {
-        $taskCode = [PsGuardedTex]::Run($taskEngine, "-no-shell-escape -interaction=nonstopmode -halt-on-error $taskBase.tex", $taskBuild, 180)
-        $taskReceipt.passes += @{document=$taskBase;pass=$taskPass;exit_code=$taskCode;captured_job_active_processes_after=0}
-        $taskLog = Get-Content -LiteralPath (Join-Path $taskBuild "$taskBase.log") -Raw
-        $taskFindings = @($taskLog -split "`n" | Where-Object { $_ -match 'Missing character|^!|Overfull|undefined|Rerun to get' })
-        $taskReceipt.log_checks += @{document=$taskBase;pass=$taskPass;findings=$taskFindings}
-        if(Test-Path -LiteralPath (Join-Path $taskBuild "$taskBase.pdf")) {
-            $taskReceipt.passes[-1].pdf_sha256=Get-PsTaskSha256 (Join-Path $taskBuild "$taskBase.pdf")
-        }
-        if($taskCode -ne 0) { throw "TeX pass $taskPass failed with exit code $taskCode" }
-        if($BibTeX -and $taskPass -eq 1) {
-          $taskBibCode = [PsGuardedTex]::Run($taskBibEngine, $taskBase, $taskBuild, 180)
-          $taskBibLog = Join-Path $taskBuild "$taskBase.blg"
-          $taskBibText = [System.IO.File]::ReadAllText($taskBibLog)
-          $taskBibFindings = @($taskBibText -split '\r?\n' | Where-Object { $_ -match 'Warning|error|couldn.t|not found' })
-          $taskReceipt.bibliography_runs += @{document=$taskBase;after_pass=1;exit_code=$taskBibCode;captured_job_active_processes_after=0;log_sha256=(Get-PsTaskSha256 $taskBibLog);findings=$taskBibFindings}
-          if(Test-Path -LiteralPath (Join-Path $taskBuild "$taskBase.bbl")) {
-            $taskReceipt.bibliography_runs[-1].bbl_sha256=Get-PsTaskSha256 (Join-Path $taskBuild "$taskBase.bbl")
+    foreach ($taskVariant in $taskBuilds.Keys) {
+        $taskBuild = $taskBuilds[$taskVariant]
+        $taskIsFigureBuild = $taskVariant -eq 'figures'
+        $taskCurrentBases = if ($taskIsFigureBuild) { $FigureDocumentBases } else { $DocumentBases }
+        $taskCurrentPasses = if ($taskIsFigureBuild) { 1 } else { $Passes }
+        foreach($taskBase in $taskCurrentBases) {
+          for($taskPass=1;$taskPass -le $taskCurrentPasses;$taskPass++) {
+            $taskInputHash = Get-PsTaskSha256 (Join-Path $taskBuild "$taskBase.tex")
+            $taskCode = [PsGuardedTex]::Run($taskEngine, "-no-shell-escape -interaction=nonstopmode -halt-on-error $taskBase.tex", $taskBuild, 180)
+            $taskReceipt.passes += @{build=$taskVariant;document=$taskBase;pass=$taskPass;exit_code=$taskCode;tex_sha256=$taskInputHash;captured_job_active_processes_after=0}
+            $taskLog = Get-Content -LiteralPath (Join-Path $taskBuild "$taskBase.log") -Raw
+            $taskFindings = @($taskLog -split "`n" | Where-Object { $_ -match 'Missing character|^!|Overfull|undefined|Rerun to get|Token not allowed in a PDF string' })
+            $taskReceipt.log_checks += @{build=$taskVariant;document=$taskBase;pass=$taskPass;findings=$taskFindings}
+            if(Test-Path -LiteralPath (Join-Path $taskBuild "$taskBase.pdf")) {
+                $taskReceipt.passes[-1].pdf_sha256=Get-PsTaskSha256 (Join-Path $taskBuild "$taskBase.pdf")
+            }
+            if($taskCode -ne 0) { throw "TeX pass $taskPass failed with exit code $taskCode" }
+            if($BibTeX -and -not $taskIsFigureBuild -and $taskPass -eq 1) {
+              $taskBibCode = [PsGuardedTex]::Run($taskBibEngine, $taskBase, $taskBuild, 180)
+              $taskBibLog = Join-Path $taskBuild "$taskBase.blg"
+              $taskBibText = [System.IO.File]::ReadAllText($taskBibLog)
+              $taskBibFindings = @($taskBibText -split '\r?\n' | Where-Object { $_ -match 'Warning|error|couldn.t|not found' })
+              $taskReceipt.bibliography_runs += @{build=$taskVariant;document=$taskBase;after_pass=1;exit_code=$taskBibCode;captured_job_active_processes_after=0;log_sha256=(Get-PsTaskSha256 $taskBibLog);findings=$taskBibFindings}
+              if(Test-Path -LiteralPath (Join-Path $taskBuild "$taskBase.bbl")) {
+                $taskReceipt.bibliography_runs[-1].bbl_sha256=Get-PsTaskSha256 (Join-Path $taskBuild "$taskBase.bbl")
+              }
+              if($taskBibCode -ne 0) { throw "BibTeX failed with exit code $taskBibCode" }
+            }
           }
-          if($taskBibCode -ne 0) { throw "BibTeX failed with exit code $taskBibCode" }
         }
-      }
     }
     $taskReceipt.status='processes-completed'
 } catch {
@@ -112,10 +136,13 @@ public static class PsGuardedTex {
     $taskReceipt.error=$_.Exception.Message
 } finally {
     $taskReceipt.completed_utc=[DateTime]::UtcNow.ToString('o')
-    $taskReceipt | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $taskBuild 'TEX_RECEIPT.json') -Encoding utf8
-    if($taskAcquired) { $taskMutex.ReleaseMutex() }
-    $taskMutex.Dispose()
-    $env:SOURCE_DATE_EPOCH=$taskOldEpoch
-    $env:FORCE_SOURCE_DATE=$taskOldForce
+    try {
+        $taskReceipt | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $taskPrimary 'TEX_RECEIPT.json') -Encoding utf8
+    } finally {
+        if($taskAcquired) { $taskMutex.ReleaseMutex() }
+        $taskMutex.Dispose()
+        $env:SOURCE_DATE_EPOCH=$taskOldEpoch
+        $env:FORCE_SOURCE_DATE=$taskOldForce
+    }
 }
-[ordered]@{status=$taskReceipt.status;acquired=$taskReceipt.acquired;passes=$taskReceipt.passes.Count;bibliography_runs=$taskReceipt.bibliography_runs.Count;receipt=(Join-Path $taskBuild 'TEX_RECEIPT.json')} | ConvertTo-Json -Compress
+[ordered]@{status=$taskReceipt.status;acquired=$taskReceipt.acquired;passes=$taskReceipt.passes.Count;bibliography_runs=$taskReceipt.bibliography_runs.Count;receipt=(Join-Path $taskPrimary 'TEX_RECEIPT.json')} | ConvertTo-Json -Compress
