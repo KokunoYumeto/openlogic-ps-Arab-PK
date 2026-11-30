@@ -84,7 +84,7 @@ $(d)_{\len{d}-1}$ د هغه د پاې-!!{formula} ګوډل شمېره راکوي
   دواړه د~$!A$ فرعي-!!{formula}s دي۔ نو داسې تعريفولے شو:
   \begin{multline*}
   \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
-    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+    \bexists{c < n}{(\fn{Frm}(b) \land \fn{Frm}(c) \land {}}}\\ n =
   \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
   \Gn{\lif} \concat b \concat \Gn{))}).
   \end{multline*}
@@ -101,49 +101,47 @@ $(d)_{\len{d}-1}$ د هغه د پاې-!!{formula} ګوډل شمېره راکوي
   \end{multline*}
   ځکه محدود کمیت ايښودنه، نښلول او~$=$ بنسټيز بازګشتي دي، نو دا
   يوه بنسټيزه بازګشتي اړيکه تعريفوي۔
-\item په~$\delta$ کښې يوه کرښه هله په \QR{} توجيه شوې ده چې د
-  $!B\lif\lforall[x][!A(x)]$ په بڼه وي، يوه مخکښې کرښه د کوم
-  !!{constant}~$c$ دپاره $!B\lif !A(c)$ وي، او $c$ په~$!B$ کښې نۀ
-  راځي۔ دا هله کېږي چې:
+\item په~$\delta$ کښې يوه کرښه هله په~\QR{} توجيه شوې ده چې د
+  $!B\lif\lforall[x][!A(x)]$ په بڼه وي او يوه مخکښې کرښه
+  $!B\lif !A(c)$ وي، د داسې ثابت~$c$ دپاره چې په~$!B$ او~$!A(x)$
+  کښې نۀ راځي۔ دا هله او يوازې هله کېږي چې:
   \begin{enumerate}
-  \item داسې !!a{sentence}~$!B$ وي؛ او
-  \item داسې !!a{formula}~$!A(x)$ وي چې يوازې يو ازاد متغير~$x$
-    ولري؛ داسې چې
+  \item داسې !!a{formula}~$!B$ وي؛ او
+  \item داسې !!a{formula}~$!A(x)$ او متغير~$x$ وي چې
   \item کرښه~$i$، $!B\lif\lforall[x][!A(x)]$ ولري؛
-  \item کومه کرښه $j<i$ د کوم ثابت~$c$ دپاره
-    $!B\lif\Subst{!A}{c}{x}$ ولري؛ او
-  \item $c$ په~$!B$ کښې نۀ راځي۔
+  \item کومه کرښه~$j<i$ د کوم ثابت~$c$ دپاره~$!B\lif\Subst{!A}{c}{x}$ ولري؛ او
+  \item $c$ په~$!B$ او~$!A(x)$ کښې نۀ راځي۔
   \end{enumerate}
-  دا ټول په بنسټيز بازګشتي ډول ازمويلے شو، ځکه د~$!B$، $!A(x)$ او
-  $x$ ګوډل شمېرې د~$i$ پر کرښه د فارمول له ګوډل شمېرې څخه وړې دي،
-  او د~$c$ ګوډل شمېره د~$j$ پر کرښه د فارمول له ګوډل شمېرې څخه
-  وړه ده:
+  دا ټول په بنسټيز بازګشتي ډول ازمويلے شو: د~$!B$، $!A(x)$ او~$x$
+  ګوډل شمېرې د~$i$ د کرښې د فارمول تر کوډ وړې دي۔ که~$x$ په~$!A(x)$
+  کښې ازاد راځي، د ثابت کوډ~$c$ د~$j$ د کرښې د مقدمې تر کوډ وړوکے دے۔
+  که نۀ راځي، نو تازه ثابت~$\Obj c_d$ غوره کولے شو، ځکه په ثبوت کښې
+  د ټولو سمبولونو شاخصونه تر~$d$ واړه دي۔ نو په دواړو حالاتو کښې
+  $c<1+\Gn{\Obj c_d}$ حد بس دے:
   \begin{multline*}
-    \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{\bexists{x <
-        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}
-    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{QR}_1(d, i) \defiff \bexists{j<i}{}\bexists{b < (d)_i}{}\bexists{x <
+        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < 1+\Gn{\Obj c_d}}{(}
+    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
     (d)_j = \Gn{(} \concat b \concat
-    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
-    \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {} \bforall{k <
-      \len{b}}{(b)_k \neq (c)_0})
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Frm}(b) \land \fn{Frm}(a) \land {} \bforall{k <
+      \len{b \concat a}}{(b \concat a)_k \neq (c)_0})
   \end{multline*}
-  دلته فرض کوو چې $c$ او $x$ په ترتيب د ثابت او متغير ګوډل شمېرې
-  دي چې د ترمونو په توګه ورته کتل شوي (يعنې د هغو سمبول-کوډونه نۀ
-  دي)۔ دا چې $x$ د~$!A(x)$ يوازينے ازاد متغير دے، په دې ازميوو چې
-  $\Subst{!A(x)}{c}{x}$ يوه !!a{sentence} ده؛ او دا چې $c$ په~$!B$
-  کښې نۀ راځي، په دې شرط باوروو چې د~$!B$ هر سمبول له~$c$ څخه بېل
-  وي۔
+  دلته~$c$ او~$x$ د ثابت او متغير د ترمونو ګوډل شمېرې دي، نه د
+  جلا سمبولونو کوډونه۔ ازمېيو چې~$!B$ او~$!A(x)$ فارمولونه دي،
+  او په دواړو کښې د~$c$ د نۀ راتلو لپاره شرط ږدو چې د دواړو
+  فارمولونو هر سمبول له هغه سمبول څخه بېل وي چې کوډ ئې~$(c)_0$ دے۔
 
   د \QR{} بله بڼه د تمرین دپاره پرېږدو۔
 \item $d$ هله د يوه سم !!{derivation} ګوډل شمېره ده چې هره کرښه ئې
   بديهي اصل وي، يا په مودوس پوننس يا~\QR{} توجيه شوې وي۔ اشتقاق لږ تر لږه يوه کرښه لري۔ نو:
-  \[
-  \fn{Deriv}(d) \defiff \len{d}>0 \land \bforall{i < \len{d}}{(\fn{IsAx}((d)_i) \lor
-    \fn{MP}(d,i) \lor \fn{QR}(d, i))}
-  \]
+  \begin{multline*}
+  \fn{Deriv}(d) \defiff \fn{Seq}(d) \land \len{d}>0 \land {}\\
+  \bforall{i < \len{d}}{(\fn{Frm}((d)_i) \land
+    (\fn{IsAx}((d)_i) \lor \fn{MP}(d,i) \lor \fn{QR}(d, i)))}
+  \end{multline*}
 \end{enumerate}
 \end{proof}
 
@@ -159,8 +157,9 @@ $(d)_{\len{d}-1}$ د هغه د پاې-!!{formula} ګوډل شمېره راکوي
 
 \begin{prop}
 فرض کړئ $\Gamma$ د !!{sentence}s يو بنسټيز بازګشتي سټ دے۔ بيا
-اړيکه $\Prf[\Gamma](x,y)$، چې وايي «$x$ له~$\Gamma$ څخه د~$!A$ د
-!!a{derivation}~$\delta$ کوډ دے او $y$ د~$!A$ ګوډل شمېره ده»،
+اړيکه $\Prf[\Gamma](x,y)$، چې وايي «$x$ د داسې بې‌فرضه
+!!a{derivation}~$\delta$ کوډ دے چې پايله ئې ځالي شرطي ده، مقدمات ئې
+په~$\Gamma$ کښې دي او تالي ئې~$!A$ دے، او $y$ د~$!A$ ګوډل شمېره ده»،
 بنسټيزه بازګشتي ده۔
 \end{prop}
 
@@ -169,16 +168,17 @@ $(d)_{\len{d}-1}$ د هغه د پاې-!!{formula} ګوډل شمېره راکوي
 پريديکات~$R_\Gamma(y)$ په واسطه ورکول کېږي۔ بايد وښيو چې اړيکه
 $\Prf[\Gamma](x,y)$ بنسټيزه بازګشتي ده؛
 $\Prf[\Gamma](x,y)$ هله صدق کوي چې
-$y$ د !!a{sentence}~$!A$ ګوډل شمېره وي او $x$ له~$\Gamma$ څخه
-د~$!A$ د !!a{derivation} کوډ وي۔
+$y$ د !!a{sentence}~$!A$ ګوډل شمېره وي او $x$ د داسې بې‌فرضه
+!!{derivation} کوډ وي چې پايله ئې ځالي شرطي ده، مقدمات ئې په~$\Gamma$
+کښې دي او تالي ئې~$!A$ دے۔
 
 د تېرې قضيې له مخې خاصيت $\fn{Deriv}(x)$، چې هله صدق کوي چې $x$ د
 يوه سم !!{derivation}~$\delta$ کوډ وي، بنسټيز بازګشتي دے۔ خو هغه
 تعريف سټ~$\Gamma$ د !!{derivation} د کرښو د توجيه د يوې اضافي لارې
 په توګه په پام کښې نۀ و نيولے۔ زموږ بنسټيز بازګشتي ازموينې چې يوه
 کرښه په \QR{} توجيه شوې که نۀ، دا شرط هم پرېښے و چې ثابت~$c$ ته په
-$\Gamma$ کښې د راتلو اجازه نشته۔ تعريف داسې سمولے شو چې $\Gamma$
-نېغ په نېغه په پام کښې ونيسي، خو د $\fn{Deriv}$ او د استنتاج د قضيې
+$\Gamma$ څخه د کارېدلو فرضونو په متناهي سټ کښې د راتلو اجازه نشته۔
+دغه متناهي سټ کوډولے او نېغ په نېغه ازمويلے شو، خو د $\fn{Deriv}$ او د استنتاج د قضيې
 کارول اسانه دي۔ $\Gamma\Proves !A$ هله صدق کوي چې د !!{sentence}s
 داسې کوم متناهي لست $!B_1$، \dots، $!B_n\in\Gamma$ وي چې
 $\{!B_1,\dots,!B_n\}\Proves !A$۔ او د استنتاج د قضيې له مخې دا هله
@@ -188,7 +188,8 @@ $\Proves(!B_1\lif(!B_2\lif\cdots(!B_n\lif !A)\cdots))$ وي۔ دا چې
 بنسټيز بازګشتي ډول ازمويلے شو۔ نو $x$ له~$\Gamma$ څخه د ګوډل
 شمېرې~$y$ لرونکې !!{sentence} د !!a{derivation} د ګوډل شمېرې په توګه
 نۀ اخلو، بلکې $x$ له~$\emptyset$ څخه د پورته بڼې د يوه ځالي شرطي د
-!!a{derivation} ګوډل شمېره اخلو۔
+!!a{derivation} ګوډل شمېره اخلو۔ د استنتاج قضيه ډاډ راکوي چې
+داسې شاهد هله او يوازې هله شته چې~$\Gamma\Proves !A$ وي۔
 
 لومړے، که د !!{sentence}s يوه لړۍ ولرو، د ټولو دغو جملو په مقدماتو
 او د يوې ورکړې !!{sentence} په تالي سره شرطي په بنسټيز بازګشتي ډول
@@ -199,7 +200,7 @@ $\Proves(!B_1\lif(!B_2\lif\cdots(!B_n\lif !A)\cdots))$ وي۔ دا چې
   \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
   \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
   \intertext{نو $\Prf[\Gamma](x,y)$ داسې تعريفولے شو:}
-  \Prf[\Gamma](x, y) & \defiff \fn{Sent}(y) \land \bexists{s < \fn{sequenceBound}(x,x)+1}{(} \\
+  \Prf[\Gamma](x, y) & \defiff \fn{Sent}(y) \land \bexists{s < \fn{sequenceBound}(x,x)+1}{(\fn{Seq}(s) \land {}} \\
   &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
   &\qquad\bforall{i<\len{s}}{(s)_i \in \Gamma} \land {} \\
   &\qquad\fn{Deriv}(x)).

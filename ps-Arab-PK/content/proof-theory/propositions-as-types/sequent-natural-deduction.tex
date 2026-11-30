@@ -19,10 +19,10 @@ $\Gamma$ تش وي، $\Sequent !A$ ليکو۔
 $\Gamma, !A_1, \dots, !A_n$، او د
 $\Gamma \cup \Delta$ دپاره $\Gamma, \Delta$ ليکو۔
 
-پام وکړئ: که $\Gamma \Sequent !A \land !A$
+پام وکړئ: که $\Gamma \Sequent !A \land !B$
 ولرو، معنا ئې دا ده چې !!a{derivation} شته چې
 !!{undischarged} فرضونه ئې $\Gamma$ او وروستے
-!!{formula} ئې $!A \land !A$ دے۔ په پاې کښې د
+!!{formula} ئې $!A \land !B$ دے۔ په پاې کښې د
 $\Elim{\land}$ په کارولو سره !!a{derivation}
 اخيستلے شو چې !!{undischarged} فرضونه ئې عين
 وي او پايله ئې $!A$ وي۔ په بله وينا، که
@@ -121,13 +121,13 @@ $\Gamma \Sequent !A \lif !B$۔ پام وکړئ چې د
 چې ترې !!{derive}d شوے دے۔
 
 \begin{prooftree}
+  \Axiom$!B \fCenter !B$
+  \Axiom$!B \fCenter !B$
   \Axiom$!A \fCenter !A$
-  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
-  \Axiom $!B \fCenter !B$
+  \UnaryInf$!A \fCenter !A \lor (!A \lif \lfalse)$
   \BinaryInf$!A, !B \fCenter \lfalse$
   \UnaryInf$!B \fCenter !A \lif \lfalse$
   \UnaryInf$!B \fCenter !A \lor (!A \lif \lfalse)$
-  \Axiom$!B \fCenter !B$
   \BinaryInf$!B \fCenter \lfalse$
   \UnaryInf$\fCenter !B \lif \lfalse$
 \end{prooftree}

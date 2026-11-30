@@ -1,4 +1,4 @@
-% Part: computability
+% Part: turing-machines
 % Chapter: machines-computations
 % Section: configuration
 
@@ -47,7 +47,7 @@
 \begin{defn}[لومړنی تشکيل]
 د ناتش ننوت $I \in \Sigma^*$ دپاره د~$M$ \emph{لومړنی تشکيل} دا دے:
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 که ننوت تشه لړۍ وي، لومړنی تشکيل دا دے:
 \[
@@ -57,7 +57,7 @@
 
 \begin{explain}
 نښه~$\frown$ د \emph{يوځاے کولو} دپاره ده---د ننوت رشته د کيڼ پای د
-نښې سملاسي ښي لوري ته پيلېږي۔
+نښې سملاسي ښي لوري ته پيلېږي۔ وروستۍ~$\TMblank$ دا تضمينوي چې~$1$ مربع موجود وي، که ننوت تش هم وي۔
 \end{explain}
 
 \begin{defn}

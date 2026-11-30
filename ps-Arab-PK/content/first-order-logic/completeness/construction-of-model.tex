@@ -132,7 +132,7 @@ $\Value{t}{M(\Gamma^*)} = t$۔
     تر لږه د يوې متغير-ګومارنې~$s$ دپاره
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ وي۔ ځکه
     $\Domain{M(\Gamma^*)}$ د~$\Lang{L}$ له تړلو ترمونو جوړ دے، دا
-    هله او يوازې هله کېږي چې لږ تر لږه يو تړلے ترم~$t$ وي، داسې چې
+    هله او يوازې هله کېږي چې يوه متغير-ګومارنه~$s$ او يو تړلے ترم~$t$ وي، داسې چې
     $s(x) = t$ او~$\Sat{M(\Gamma^*)}{!A(x)}[s]$۔ د
     \olref[fol][syn][ext]{prop:ext-formulas} له مخې، چې~$s(x) = t$
     وي، $\Sat{M(\Gamma^*)}{!A(x)}[s]$ هله او يوازې هله چې
@@ -145,8 +145,8 @@ $\Value{t}{M(\Gamma^*)} = t$۔
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ هله او يوازې هله چې د
     هرې متغير-ګومارنې~$s$ دپاره~$\Sat{M(\Gamma^*)}{!A(x)}[s]$ وي۔
     راياد کړئ چې~$\Domain{M(\Gamma^*)}$ د~$\Lang{L}$ له تړلو
-    ترمونو جوړ دے؛ نو د هر تړلي ترم~$t$ دپاره~$s(x) = t$ داسې يوه
-    متغير-ګومارنه ده، او د هرې متغير-ګومارنې دپاره~$s(x)$ کوم تړلے
+    ترمونو جوړ دے؛ نو د هر تړلي ترم~$t$ دپاره داسې يوه متغير-ګومارنه~$s$
+    شته چې~$s(x)=t$ وي، او د هرې متغير-ګومارنې دپاره~$s(x)$ کوم تړلے
     ترم~$t$ دے۔ د~\olref[fol][syn][ext]{prop:ext-formulas} له مخې،
     چې~$s(x) = t$ وي، $\Sat{M(\Gamma^*)}{!A(x)}[s]$ هله او يوازې
     هله چې~$\Sat{M(\Gamma^*)}{!A(t)}[s]$ وي۔ د
@@ -241,6 +241,19 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     $(!B \lif !C) \in \Gamma^*$ وي (د
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} له مخې)۔}}}{}
 
+\tagitem{prvIff}{%
+\iftag{probIff}{%
+  \indcase!{!A}{!B \liff !C}{}}{%
+  \indcase{!A}{!B \liff !C}
+    {د بياني قاعدو او
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} له مخې، د دواړو
+    شرطيتونو دپاره له~\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} سره،
+    $(!B\liff !C)\in\Gamma^*$ هله او يوازې هله چې~$!B$ او~$!C$ دواړه
+    په~$\Gamma^*$ کښې وي يا هېڅ يو پکښې نۀ وي۔ د استقرا د فرضيو له مخې،
+    دا هله او يوازې هله سم دي چې~$!B$ او~$!C$ په
+    \iftag{FOL}{$\Struct{M(\Gamma^*)}$}{$\pAssign{v(\Gamma^*)}$} کښې
+    د رښتياوالي يو شان قيمت ولري؛ او دا کټ مټ د~$!B\liff !C$ د صدق شرط دے۔}}}{}
+
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
@@ -270,7 +283,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
 \end{proof}
 
 
-\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
 د~\olref[fol][com][mod]{lem:truth} ثبوت بشپړ کړئ۔
@@ -278,7 +291,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
 
 \tagendprob
 
-\tagprob[notFOL]{probOr,probAnd,probIf}
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
 د~\olref[pl][com][mod]{lem:truth} ثبوت بشپړ کړئ۔

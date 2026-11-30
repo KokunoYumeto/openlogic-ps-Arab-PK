@@ -1,6 +1,6 @@
 % Part: normal-modal-logic
-% Chapter: frame-correspondence
-% Section: standard-translation
+% Chapter: frame-definability
+% Section: second-order-definability
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -43,8 +43,9 @@
   \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
       \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$.}}{}
   \end{enumerate}
-  په دوو وروستيو قواعدو کښې د کميت ټاکنې متغير تازه اخلو،
-  يعنې د روانې نړۍ له متغيره بېل متغير ټاکو۔
+  په دوو وروستيو قواعدو کښې د کميت ټاکنې متغير~$y$ تازه اخلو،
+  يعنې د روانې نړۍ له متغيره او ټولو چاپېرو تړلو متغيرونو څخه
+  بېل متغير ټاکو، او د اړتيا پر مهال تړلي متغيرونه بيا نوموو۔
 \end{defn}
 
 د بېلګې په توګه، $\ST_x(\Box p \lif p)$ دا دے:
@@ -96,7 +97,7 @@ $\lforall[y][(\Atom{Q}{x,y}
 
 \begin{proof}
   $\Sat{F'}{!A'}$ هله او يوازې هله چې د هر هغه
-  !!{structure}~$\mModel{M'}$ دپاره چې د چوکاټ هماغه ډومېن
+  !!{structure}~$\Struct{M'}$ دپاره چې د چوکاټ هماغه ډومېن
   او د لاسرسي هماغه اړيکه لري، او
   $\Assign{P_i}{M'} \subseteq W$ د $i = 1$،
   \dots،~$n$ دپاره ولري، او د هر داسې~$s$ دپاره
@@ -112,8 +113,8 @@ $\lforall[y][(\Atom{Q}{x,y}
 \begin{defn}
   د چوکاټونو يو ټولګے~$\mClass{F}$ \emph{د دويمې درجې
   له مخې تعريف‌وړ} دے، که د دويمې درجې په هغې ژبه کښې
-  چې يوازې يو دوه‌ځاييز !!{predicate}~$P$ او يوازې
-  پر يوځاييزو سټ‌متغيرونو کميت ټاکونکي لري، يوه
+  چې يوازې يو دوه‌ځاييز !!{predicate}~$P$ او د دويمې درجې
+  کميت ټاکونکي يوازې پر يوځاييزو سټ‌متغيرونو لري، يوه
   !!a{sentence}~$!A$ وي، داسې چې
   $\mModel{F} = \tuple{W, R} \in \mClass{F}$
   هله او يوازې هله چې په هغه
@@ -155,7 +156,7 @@ $x$ او $X$ په عمومي ډول کميت ټاکل شوي دي، پاتې
 توګه، د~$\Setabs{z}{Rxz}$ سټ دپاره، چې
 $R = \Assign{Q}{M}$ وي۔ نو د هر
 داسې~$s$ دپاره چې $s(x) \in W$
-او $s(X) = \Setabs{z}{Rxz}$ وي،
+او $s(X) = \Setabs{z}{R s(x) z}$ وي،
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{X}{y})] \lif \Atom{X}{x}}[s]$ لرو۔
 خو د~$s(X)$ د ټاکنې له مخې دا معنا لري چې

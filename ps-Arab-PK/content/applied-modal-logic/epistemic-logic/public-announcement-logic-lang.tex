@@ -1,6 +1,6 @@
-% Part: applied-modal-logics
+% Part: applied-modal-logic
 % Chapter: epistemic-logic
-% Section: language-epistemic-logic
+% Section: public-announcement-logic-lang
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -23,13 +23,14 @@
 \begin{enumerate}
   \tagitem{prvFalse}{د !!{falsity} قضيوي ثابت~$\lfalse$۔}{}
   \tagitem{prvTrue}{د !!{truth} قضيوي ثابت~$\ltrue$۔}{}
-  \item د !!{propositional variable}s يو !!{denumerable}s سټ: $\Obj
+  \item د !!{propositional variable}s يو !!{denumerable} سټ: $\Obj
     p_0$، $\Obj p_1$، $\Obj p_2$، \dots
   \item قضيوي نښلوونکي: \startycommalist
   \iftag{prvNot}{\ycomma $\lnot$ (نفي)}{}%
   \iftag{prvAnd}{\ycomma $\land$ (عطف)}{}%
   \iftag{prvOr}{\ycomma $\lor$ (فصل)}{}%
   \iftag{prvIf}{\ycomma $\lif$ (!!{conditional})}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (!!{biconditional})}{}%
   \item د پوهې عامل $\Knows_a$، چې $a \in G$ وي۔
   \item د عام اعلان عامل $[!B]$، چې $!B$ يو !!a{formula} وي۔
 \end{enumerate}

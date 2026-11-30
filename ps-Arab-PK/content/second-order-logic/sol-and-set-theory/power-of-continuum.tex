@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: power-of-continuum
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -116,7 +116,7 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
 \lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
       \fn{Pow}(Y, R, X)) \land \\
       \lforall[x][\lforall[y][((Y(x) \land {}
-      Y(y) \land \lforall[z][R(x,z) \liff R(y,z)]) \lif \eq[x][y])]])]]
+      Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
 \end{multline*}
 دا څرګندوي چې $\cardeq{s(Y)}{\Real}$۔
 \end{prop}

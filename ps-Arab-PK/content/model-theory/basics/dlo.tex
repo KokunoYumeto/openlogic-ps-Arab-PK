@@ -1,6 +1,6 @@
-% Part: first-order-logic
-% Chapter: model-theory
-% Section: partial-iso
+% Part: model-theory
+% Chapter: basics
+% Section: dlo
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -42,8 +42,10 @@
   $p \in \PIso{I}$ او د~$i = 1$، \dots،~$n$ دپاره
   $p(a_i) = b_i$، او د عموميت له زيان پرته فرض کړئ
   $a_1 <_1 a_2 <_1 \cdots <_1 a_n$۔ يو $a \in \Domain{M_1}$ چې
-  راکړل شي، $b \in \Domain{M_2}$ داسې ومومئ:
+  راکړل شي، که د کوم~$i$ دپاره $a = a_i$ وي، نو $q = p$ بس دے۔
+  کنه، $b \in \Domain{M_2}$ داسې ومومئ:
   \begin{enumerate}
+  \item که $p = \emptyset$ وي، يو اختياري $b \in \Domain{M_2}$ واخلئ؛
   \item که $a <_1 a_1$ وي، $b \in \Domain{M_2}$ داسې ونيسئ چې
     $b <_2 b_1$؛
   \item که $a_n <_1 a$ وي، $b \in \Domain{M_2}$ داسې ونيسئ چې

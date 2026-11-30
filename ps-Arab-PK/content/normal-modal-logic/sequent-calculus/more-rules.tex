@@ -177,21 +177,21 @@
       \hline
       منطق & د~$R$ خاصيت \dots & قاعدې\\
       \hline
-      $\Log{T} = \Log{KT}$ & انعکاسي &
+      $\Log{T} = \Log{KT}$ & انعکاسي & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & مسلسل &
+      $\Log{D} = \Log{KD}$ & مسلسل & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & متعدي &
+      $\Log{K4}$ & متعدي & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{4$\Box$}{}% 
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & انعکاسي، &
+      $\Log{B} = \Log{KTB}$ & انعکاسي، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -200,7 +200,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & انعکاسي، &
+      $\Log{S4} = \Log{KT4}$ & انعکاسي، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -209,7 +209,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & انعکاسي، &
+      $\Log{S5} = \Log{KT5}$ & انعکاسي، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -274,13 +274,15 @@
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter \lnot\Box\lnot!A \lif \Box\lnot\Box\lnot!A$
   \end{prooftree}
 \end{ex}
-}}{% only <> prmitive
+}}{% only <> primitive
 \begin{ex}
   دلته داسې سېکوېنټ !!{derivation} وړاندې کوو چې $\Log{S5} \Proves \Ax{5}$، يعنې
   $\Diamond!A \lif \Box\Diamond!A$.
@@ -307,7 +309,7 @@
 د جوړښتي قاعدو له لارې د دواړو اړخونو هره ممکنه کمونه چې
 يو اړخ تش کړي، يو نامعتبر سېکوېنټ ورکوي؛ تکراري نسخې هم
 د مودالي قاعدې شرط نۀ شي پوره کولے۔ دلته د~\Cut په کارولو
-يو !!a{derivation} دے:
+يو !!a{derivation} دے چې د هر~$!A$ لپاره سم دے:
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{% both [] and <> primitive
 \Axiom$\Box !A \fCenter \Box!A$
@@ -335,6 +337,8 @@
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -353,7 +357,9 @@
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

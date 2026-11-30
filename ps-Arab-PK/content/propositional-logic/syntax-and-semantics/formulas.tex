@@ -13,7 +13,7 @@
 د بياني منطق !!^{formula}s له \emph{!!{propositional
     variable}s}\iftag{prvFalse}{\iftag{prvTrue}{،}{ او} د دروغوالي له
   بياني ثابت~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
-    او}{} د رښتياوالي له بياني ثابت~$\ltrue$}{} څخه د \emph{منطقي
+    او}{ او} د رښتياوالي له بياني ثابت~$\ltrue$}{} څخه د \emph{منطقي
   نښلوونکو} په کارولو جوړېږي۔
 
 \begin{enumerate}
@@ -33,7 +33,7 @@
 
 د بياني منطق دا ژبه په $\Lang L_0$ ښيو۔
 
-\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}{%
 د پورته معرفي شويو بنسټيزو نښلوونکو تر څنګ، دا لاندې
 \emph{تعريف شوې} نښې هم کاروو:
 \startycommalist
@@ -43,9 +43,9 @@
   \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
   \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
   \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
-  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}}{}۔
+  \iftag{defTrue}{\ycomma $\ltrue$ (!!{truth})}{}۔}{}
 
-\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{explain}
 تعريف شوې نښه په رسمي توګه د ژبې برخه نۀ وي، خو د يوې غير رسمي
 لنډې نښې په توګه معرفي کېږي: په دې سره هغه فارمولونه لنډولے شو چې
@@ -127,11 +127,11 @@ $\Obj p_i$ حالتونه۔ په دې توګه ``اټومي !!{formula}'' د ه�
 جوړ شوے فارمول $(!B \ast !C)$ ليکو، ډېر ځله د قوسونو تر ټولو بهرنی
 جوړ پرېږدو او يوازې~$!B \ast !C$ ليکو۔
 
-\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
 \begin{defn}
 په تعريف شويو عملګرو جوړ شوي فارمولونه بايد داسې وپوهول شي:
 
-\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defEx,defAll}
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
 
 \tagitem{defTrue}{$\ltrue$ د دې لنډه نښه ده:
   \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ د کوم
@@ -152,7 +152,7 @@ $\Obj p_i$ حالتونه۔ په دې توګه ``اټومي !!{formula}'' د ه�
     \lnot !B)$}۔}{}
 
 \tagitem{defIf}{$!A \lif !B$ د دې لنډه نښه ده:
-  \iftag{prvOr}{$\lnot !A \lor !B$}{$\lnot (!A \land \lnot !B)$}۔}{}
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}۔}{}
 
 \tagitem{defIff}{$!A \liff !B$ د $(!A \lif !B) \land (!B
   \lif !A)$ لنډه نښه ده۔}{}

@@ -1,5 +1,5 @@
 % Part: second-order-logic
-% Chapter: sol-and-sets
+% Chapter: sol-and-set-theory
 % Section: comparing-sets
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -29,17 +29,17 @@ $\Sat{M}{\lexists[x][X(x)]}[s]$ هله او يوازې هله چې $s(X) \neq
 \end{prop}
 
 سټ~$X$ له سټ~$Y$ څخه لوے نۀ دے، $\cardle{X}{Y}$، هله او يوازې
-هله چې !!a{injective} تابع $f\colon X \to Y$ وي۔ دا چې د تابع
-يو پر يو والے او په~$X$ کښې د ورودي غړو د ارزښتونو په~$Y$
-کښې شتون څرګندولے شو، د تعريف ساحې د فرعي سټونو د اندازې د
+هله چې !!a{injective} تابع $f\colon X \to Y$ وي۔ دا چې د تابع، په~$X$ کښې د ورودي غړو دپاره، په~$Y$
+کښې د ارزښتونو لرل او يو پر يو والے څرګندولے شو، د تعريف ساحې د فرعي سټونو د اندازې د
 «لوے نۀ دے» اړيکه هم تعريفولے شو۔
 
 \begin{prop}
 لاندې فورمول
-\[
-\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land \lforall[x][\lforall[y][((X(x)\land X(y)\land \eq[u(x)][u(y)]) \lif
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
       \eq[x][y])]])]
-\]
+\end{multline*}
 د «لوے نۀ دے» اړيکه تعريفوي۔ د تابع محدودول لومړي سټ ته يو پر يو داخلونه ورکوي۔ له بلې خوا، د لومړي سټ يوه داخلونه د ټولې تعريف ساحې تابع ته په دې ډول غځوو چې له سټ څخه بهر هر غړے يوه ټاکلې پايلې ته ولېږو۔ د تعريف ساحه ناتشه ده۔
 \end{prop}
 

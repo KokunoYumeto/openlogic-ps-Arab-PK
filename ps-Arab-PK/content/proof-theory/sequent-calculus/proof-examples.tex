@@ -10,7 +10,7 @@
 
 \olsection{د ثبوتونو بېلګې}
 
-د سېکوېنټونو د !!{proof}s د ورکولو دپاره عموماً دا اسانه وي چې له وروستي سېکوېنټ څخه پورته خوا ته لاړ شو: په هغه کښې !!a{formula} د فعالې !!{formula} په توګه وټاکو، د اړوندې قاعدې مقدمې د سېکوېنټ د پاسه وليکو، او بيا دغه کړنه تر هغې تکرار کړو چې بديهي اصولو ته ورسېږو۔ د بېلګې په توګه، فرض کړئ غواړو دا سېکوېنټ ثابت کړو:
+د سېکوېنټونو د !!{proof}s د ورکولو دپاره عموماً دا اسانه وي چې له وروستي سېکوېنټ څخه پورته خوا ته لاړ شو: په هغه کښې !!a{formula} د اصلي !!{formula} په توګه وټاکو، د اړوندې قاعدې مقدمې د سېکوېنټ د پاسه وليکو، او بيا دغه کړنه تر هغې تکرار کړو چې بديهي اصولو ته ورسېږو۔ د بېلګې په توګه، فرض کړئ غواړو دا سېکوېنټ ثابت کړو:
 \[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
 $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے او د سېکوېنټ په ښۍ خوا کښې راځي۔ که ټول سېکوېنټ د \Log{G1c} له $\RightR{\lif}$ قاعدې سره برابر کړو،
 \[\Axiom$ !A, \Gamma \fCenter \Delta, !B$
@@ -23,7 +23,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-که همدغه لاره بيا وکاروو او $!D \lif !E$ د فعال فورمول په توګه وټاکو، نو دا ترلاسه کوو:
+که همدغه لاره بيا وکاروو او $!D \lif !E$ د اصلي فورمول په توګه وټاکو، نو دا ترلاسه کوو:
 \[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
@@ -123,7 +123,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \end{enumerate}
 \end{defn}
 
-دا ثابتول ګران نۀ دي چې د هر ترم~$t$ دپاره $\depth{A(x)} = \depth{A(t)}$ دے۔ زموږ دپاره مهمه خبره دا ده چې په هره قاعده کښې د اصلي !!{formula} ژوروالے تل د فعالو !!{formula}s له ژوروالي څخه زيات وي۔ د بېلګې په توګه، لرو:
+دا ثابتول ګران نۀ دي چې د هر ترم~$t$ دپاره $\depth{A(x)} = \depth{A(t)}$ دے۔ زموږ دپاره مهمه خبره دا ده چې په هره منطقي قاعده کښې د اصلي !!{formula} ژوروالے د فعالو !!{formula}s له ژوروالي څخه زيات وي، پرته د اصلي !!{formula} له ساتل شوو نقلونو څخه۔ د بېلګې په توګه، لرو:
 \begin{align*}
 \depth{P(x)} = \depth{P(a)} & = 0,\\
 \depth{\lforall[x][P(x)]} & = 1,\\
@@ -156,18 +156,18 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$!B, \fCenter !B$
+  \Deduce$!B \fCenter !B$
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!B, !C, \fCenter !B$
+  \UnaryInf$!B, !C \fCenter !B$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !C\fCenter !B$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
   \AxiomC{}
   \RightLabel{$\pi_2$}
-  \Deduce$!C, \fCenter !C$
+  \Deduce$!C \fCenter !C$
   \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!B, !C, \fCenter !C$
+  \UnaryInf$!B, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
@@ -211,7 +211,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \UnaryInf$\lnot !B \fCenter \lnot !B$
 \DisplayProof
 \]
-خو داسې سېکوېنټي نظامونه هم شته چې دغه لاره پکې کار نۀ کوي۔ شهودي سېکوېنټي حساب \Log{G1i} د \Log{G1c} په شان دے، او ټول سېکوېنټونه داسې محدودوي چې په ښۍ خوا کښې ئې تر يوه زياته !!{formula} نۀ وي۔ که $\Delta = \emptyset$ وي، نو لومړنے !!{proof} به په~\Log{G1i} کښې هم !!a{proof} وي، خو دويم به نۀ وي، ځکه په يوه سېکوېنټ کښې $!B$ او~$\lnot !B$ دواړه په ښۍ خوا کښې دي۔
+خو داسې سېکوېنټي نظامونه هم شته چې دغه لاره پکې کار نۀ کوي۔ شهودي سېکوېنټي حساب \Log{G1i} د \Log{G1c} په شان دے، او ټول سېکوېنټونه داسې محدودوي چې په ښۍ خوا کښې ئې تر يوه زياته !!{formula} نۀ وي۔ که د فرعي !!{proof}~$\pi_1$ په هر تالي کښې تر يوې زياتې !!{formula} نۀ وي، نو لومړنے !!{proof} به په~\Log{G1i} کښې هم !!a{proof} وي، خو دويم به نۀ وي، ځکه په يوه سېکوېنټ کښې $!B$ او~$\lnot !B$ دواړه په ښۍ خوا کښې دي۔
 له دې سره د شرط د کيڼې قاعدې لومړۍ مقدمه هم بدلېږي: د هغې په ښي لوري کښې يوازې د شرط مقدم وي؛ د پاتې ښي سياق کاپي پکې نۀ راځي۔ يوازې د سېکوېنټونو د شمېر شرط د شهودي نظام د تعريف دپاره کافي نۀ دے۔
 
 پام وکړئ چې ان په \Log{G1c} کښې هم، په هغه صورت کښې چې $!A \ident \lforall[x][!B(x)]$ وي، په عمومي ډول د قواعدو بل ترتيب نۀ شو کارولے۔ که ټاکلے ثابت په کيڼ فورمول کښې په رښتيا راځي، لاندې بڼه !!a{proof} \emph{نۀ ده}:
@@ -260,7 +260,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \DisplayProof
 \]
 
-د $!A \ident \lforall[x][!B(x)]$ دپاره، داسې !!a{constant} واخلئ چې په~$\lforall[x][!B(x)]$، $\Gamma$ يا~$\Delta$ کښې نۀ وي۔ د استقرا فرضيه د $!D = !B(c)$، $\Pi = \lforall[x][!B(x)], \Gamma$ او $\Lambda = \Delta$ دپاره تطبيق کړئ۔ دا د $!B(c),
+د $!A \ident \lforall[x][!B(x)]$ دپاره، داسې !!a{constant}~$c$ واخلئ چې په~$\lforall[x][!B(x)]$، $\Gamma$ يا~$\Delta$ کښې نۀ وي۔ د استقرا فرضيه د $!D = !B(c)$، $\Pi = \lforall[x][!B(x)], \Gamma$ او $\Lambda = \Delta$ دپاره تطبيق کړئ۔ دا د $!B(c),
 \lforall[x][!B(x)], \Gamma \Sequent \Delta, !B(c)$ !!a{proof}~$\pi_1$ راکوي چې له هغې څخه دا ترلاسه کوو:
 \[
 \AxiomC{}

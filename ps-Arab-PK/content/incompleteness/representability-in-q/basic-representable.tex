@@ -111,17 +111,17 @@ $\num k'$، $\num m$ دے۔
 \begin{proof}[د \olref{prop:rep-id} ثبوت]
 که~$n = m$ وي، نو~$\num{n}$ او~$\num{m}$ يو شان ترمونه دي، او
 $\Char{=}(n, m) = 1$۔ خو $\Th{Q} \Proves (\eq[\num{n}][\num{m}] \land
-\eq[\num{1}][\num{1}])$، نو~$!A_=(\num{n}, \num{m},
+\eq[\num{1}][\num{1}])$، نو~$!A_{\Char{=}}(\num{n}, \num{m},
 \num{1})$ ثابتوي۔ که~$n \neq m$ وي، نو~$\Char=(n, m) = 0$۔ د
 \olref{lem:q-proves-neq} له مخې،
 $\Th{Q} \Proves \eq/[\num{n}][\num{m}]$، او نو دا هم ثابتوي:
 $(\eq/[\num{n}][\num{m}] \land \Obj 0 = \Obj 0)$۔ له دې امله
-$\Th{Q} \Proves !A_=(\num{n}, \num{m}, \num{0})$۔
+$\Th{Q} \Proves !A_{\Char{=}}(\num{n}, \num{m}, \num{0})$۔
 
 د دويمې برخې دپاره هم دوه قضيې لرو۔ که~$n = m$ وي، بايد وښيو:
-$\Th{Q} \Proves \lforall[y][(!A_=(\num{n}, \num{m}, y)
+$\Th{Q} \Proves \lforall[y][(!A_{\Char{=}}(\num{n}, \num{m}, y)
   \lif \eq[y][\num{1}])]$۔ په غيرصوري ډول استدلال کوو، فرض کړئ
-$!A_=(\num{n}, \num{m}, y)$، يعنې
+$!A_{\Char{=}}(\num{n}, \num{m}, y)$، يعنې
 \[
 (\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
 (\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
@@ -129,7 +129,7 @@ $!A_=(\num{n}, \num{m}, y)$، يعنې
 کيڼ منفصل د منطق له مخې~$\eq[y][\num{1}]$ لازموي؛ ښے منفصل له
 $\eq[\num{n}][\num{n}]$ سره تناقض لري، چې په منطق ثابتېدونکے دے۔
 
-بل پلو، فرض کړئ~$n \neq m$۔ بيا~$!A_=(\num{n},
+بل پلو، فرض کړئ~$n \neq m$۔ بيا~$!A_{\Char{=}}(\num{n},
 \num{m}, y)$ دا دے:
 \[
 (\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor

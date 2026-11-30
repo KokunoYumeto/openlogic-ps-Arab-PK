@@ -71,24 +71,24 @@
 $(!A \land !B) \in \Gamma$ هله او يوازې هله چې $!A \in \Gamma$ او $!B \in \Gamma$ دواړه وي:
 
 د مخامخ جهت دپاره فرض کړئ چې $(!A \land !B) \in \Gamma$۔ نو $\Gamma \Proves !A \land !B$۔ د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-left},prfND/{fol:ntd:prv:prop:provability-land-left}}
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}}
 له مخې $\Gamma \Proves !A$ او $\Gamma \Proves !B$۔ د
 \olref{prop:mcs-prov-in} له مخې $!A \in \Gamma$ او $!B \in \Gamma$، لکه چې غوښتل شوي وو۔
 
 د معکوس جهت دپاره $!A \in \Gamma$ او $!B \in \Gamma$ ونيسئ۔ نو $\Gamma \Proves !A$ او $\Gamma \Proves !B$۔ د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-land-right},prfND/{fol:ntd:prv:prop:provability-land-right}}
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}}
 له مخې $\Gamma \Proves !A \land !B$۔ د \olref{prop:mcs-prov-in} له مخې $(!A \land !B) \in \Gamma$۔}}
 
 \tagitem{defOr}{}{%
 \iftag{probOr}{تمرين۔}{%
 $(!A \lor !B) \in \Gamma$ هله او يوازې هله چې يا $!A \in \Gamma$ يا $!B \in \Gamma$۔
 
-د مخامخ جهت د مقابل نقيض دپاره فرض کړئ چې $!A \notin \Gamma$ او $!B \notin \Gamma$۔ غواړو وښيو چې $(!A \lor !B) \notin \Gamma$۔ ځکه چې $\Gamma$ اعظمي سازګار دے، $\Gamma \cup \{!A\} \Proves \lfalse$ او $\Gamma \cup \{!B\} \Proves \lfalse$۔ د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}}
+د مخامخ جهت د مقابل نقيض دپاره فرض کړئ چې $!A \notin \Gamma$ او $!B \notin \Gamma$۔ غواړو وښيو چې $(!A \lor !B) \notin \Gamma$۔ ځکه چې $\Gamma$ اعظمي سازګار دے، $\Gamma \cup \{!A\} \Proves \lfalse$ او $\Gamma \cup \{!B\} \Proves \lfalse$۔ همدارنګه~\olref{prop:mcs-either-or} راکوي چې~$\lnot !A,\lnot !B\in\Gamma$۔ د انتقال او
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}
 له مخې $\Gamma \cup \{(!A \lor !B)\}$ ناسازګار دے۔ نو $(!A \lor !B) \notin \Gamma$، لکه چې غوښتل شوي وو۔
 
 د معکوس جهت دپاره فرض کړئ چې $!A \in \Gamma$ يا $!B \in \Gamma$۔ نو $\Gamma \Proves !A$ يا $\Gamma \Proves !B$۔ د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-right},prfND/{fol:ntd:prv:prop:provability-lor-right}}
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}
 له مخې $\Gamma \Proves !A \lor !B$۔ د \olref{prop:mcs-prov-in} له مخې $(!A \lor !B) \in \Gamma$، لکه چې غوښتل شوي وو۔}}
 
 \tagitem{defIf}{}{%
@@ -96,15 +96,15 @@ $(!A \lor !B) \in \Gamma$ هله او يوازې هله چې يا $!A \in \Gamma
 $(!A \lif !B) \in \Gamma$ هله او يوازې هله چې يا $!A \notin \Gamma$ يا $!B \in \Gamma$:
 
 د مخامخ جهت دپاره $(!A \lif !B) \in \Gamma$ ونيسئ، او برعکس فرض کړئ چې $!A \in \Gamma$ او $!B \notin \Gamma$۔ په دغو فرضونو $\Gamma \Proves !A \lif !B$ او $\Gamma \Proves !A$۔ د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-mp},prfND/{fol:ntd:prv:prop:provability-mp}}
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}}
 له مخې $\Gamma \Proves !B$۔ خو بيا د \olref{prop:mcs-prov-in} له مخې $!B \in \Gamma$، چې د $!B \notin \Gamma$ فرض سره په تناقض کښې دے۔
 
 د معکوس جهت دپاره، اول هغه حالت وګورئ چې $!A \notin \Gamma$۔ د \olref{prop:mcs-either-or} له مخې $\lnot !A \in \Gamma$، نو $\Gamma \Proves \lnot !A$۔ د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}}
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
 له مخې $\Gamma \Proves !A \lif !B$۔ بيا د \olref{prop:mcs-prov-in} له مخې راځي چې $(!A \lif !B) \in \Gamma$، لکه چې غوښتل شوي وو۔
 
 اوس هغه حالت وګورئ چې $!B \in \Gamma$۔ نو $\Gamma \Proves !B$، او د
-\tagrefs{prfSC/{fol:seq:prv:prop:provability-lif},prfND/{fol:ntd:prv:prop:provability-lif}}
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
 له مخې $\Gamma \Proves !A \lif !B$۔ د \olref{prop:mcs-prov-in} له مخې $(!A \lif !B) \in \Gamma$۔}}
 \end{enumerate}
 \end{proof}

@@ -1,6 +1,6 @@
 % Part: proof-theory
 % Chapter: sequent-calculus
-% Section: rules-G3c
+% Section: rules-G3i
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -38,16 +38,17 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \BinaryInf$!A \lor !B, \Gamma \fCenter \Delta$
 \DisplayProof
 &
+\begin{tabular}[t]{@{}r@{}}
 \Axiom$\Gamma \fCenter !A$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$ \Gamma \fCenter !A \lor !B$
 \DisplayProof
 \\[3ex]
-&
-\Axiom$\Gamma \fCenter !B$
+\Axiom$ \Gamma \fCenter !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$ \Gamma \fCenter !A \lor !B$
-\DisplayProof
+\DisplayProof\\[3ex]
+\end{tabular}
 \\[4ex]
 \Axiom$!A \lif !B, \Gamma \fCenter !A$
 \Axiom$!B, \Gamma \fCenter \Delta$
@@ -80,8 +81,10 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \UnaryInf$ \Gamma \fCenter \lexists[x][!A(x)]$
 \DisplayProof
 \end{tabular}
-\caption{د شهودي منطق د \Log{G3i} قواعد۔ په $\RightR{\forall}$ او $\LeftR{\exists}$ کښې !!{constant}~$a$ بايد په وروستي سېکوېنټ کښې رانۀ شي۔ $\Gamma$ د !!{formula}s څوګونې مجموعه ده؛ $\Delta$ تشه کېدے شي يا يو !!{formula} لرلے شي۔ د پېژندنې په بديهي اصولو کښې !!{formula}~$!C$ بايد اتومي وي۔ \Log{G1m} د \Log{G1i} هغه بڼه ده چې \RightR{\Weakening} او د $\lfalse \Sequent \quad$ بديهي اصل نۀ لري۔}
-\ollabel{tab:G3c}
+\caption{د شهودي منطق د \Log{G3i} قواعد۔ په $\RightR{\forall}$ او $\LeftR{\exists}$ کښې !!{constant}~$a$ بايد په وروستي سېکوېنټ کښې رانۀ شي۔ $\Gamma$ د !!{formula}s څوګونې مجموعه ده؛ $\Delta$ تشه کېدے شي يا يو !!{formula} لرلے شي۔ د پېژندنې په بديهي اصولو کښې !!{formula}~$!C$ بايد اتومي وي۔ لږ تر لږه حساب~\Log{G3m} د~\Log{G3i} هغه برخه کاروي چې ښۍ خواوې ئې
+ناتشې وي،~$\lnot !A$ د~$!A\lif\lfalse$ په توګه اخلي، او د نفي بنسټيزې
+قاعدې او د کذب بديهي اصول~$\lfalse,\Gamma\Sequent\Delta$ پرېږدي۔}
+\ollabel{tab:G3i}
 \end{table}
 
 \end{document}

@@ -123,6 +123,8 @@ $!A(x)$ ثبوت بېرته ورکوي؛ او د~$\lexists[x][!A(x)]$ ثبوت �
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -180,7 +182,9 @@ $!A^N$ د هغو له دوه‌ګونې نفي ژباړو څخه د اثبات �
 !!{element}s ``نړۍګانې'' يا ``د پوهې حالتونه'' ښيي؛ غړے
 $v \geq u$ د~$u$ يو ``ممکن راتلونکے حالت'' ښيي؛ او~$u$ ته ګومارل شوي
 بياني متغيرونه هغه قضيې دي چې په حالت~$u$ کښې رښتونې پېژندل شوې دي۔
-بيا د تحميل اړيکه~$\mSat{M}{!A}[w]$ دا اړيکه د ژبې ټولو
+د لاندې تحميل شرطونو دپاره~$\lnot !A$ د~$!A\lif\lfalse$،
+$!A\liff !B$ د~$(!A\lif !B)\land(!B\lif !A)$، او~$\ltrue$
+د~$\lfalse\lif\lfalse$ په توګه ولولئ۔ بيا د تحميل اړيکه~$\mSat{M}{!A}[w]$ دا اړيکه د ژبې ټولو
 !!{formula}s ته غځوي؛ $\mSat{M}{!A}[w]$ داسې ولولئ چې ``$!A$ په
 حالت~$w$ کښې رښتونے دے''۔ اړيکه په استقرايي ډول داسې تعريفېږي:
 \begin{enumerate}

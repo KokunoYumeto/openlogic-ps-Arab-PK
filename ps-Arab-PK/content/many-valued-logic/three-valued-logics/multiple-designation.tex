@@ -19,7 +19,7 @@
 \begin{defn}
 \emph{د پارادوکس منطق}~$\LogLP$ په دې ماتريس تعريفېږي:
 \begin{enumerate}
-  \item معياري بياني ژبه~$\Lang L_0$ چې
+  \item د~$\Lang L_0$ هغه فرعي ژبه چې يوازې
   $\lnot$, $\land$, $\lor$, $\lif$
   نښلوونکي لري۔
   \item د رښتياوالي د قيمتونو سټ~$V = \{\True, \Undef, \False\}$۔
@@ -31,9 +31,9 @@
 \begin{defn}
 د هالډېن \emph{د بې‌معنايۍ منطق}~$\LogHal$ په دې ماتريس تعريفېږي:
 \begin{enumerate}
-  \item معياري بياني ژبه~$\Lang L_0$ چې
+  \item د~$\Lang L_0$ هغه فرعي ژبه چې يوازې
   $\lnot$, $\land$, $\lor$, $\lif$
-  او يو $1$ ځايه نښلوونکے~$+$ لري۔
+  لري، له يو $1$ ځايه نښلوونکي~$+$ سره غځول شوې۔
   \item د رښتياوالي د قيمتونو سټ~$V = \{\True, \Undef, \False\}$۔
   \item $\True$ او~$\Undef$ دواړه ټاکل شوي دي؛ يعنې~$V^+ = \{\True, \Undef\}$۔
   \item صدق تابعې د کليني د کمزوري منطق له تابعو سره يو شان دي،
@@ -161,22 +161,33 @@
   \end{enumerate}
 \end{prob}
 
-که په~$\LogLuk[3]$ کښې~$\Undef$ هم ټاکلے وګرځوئ، نو څه کېږي؟
+که په~$\LogLuk[3]$ کښې~$\Undef$ هم ټاکلے وګرځوئ
+او د~$\lif$ د صدق تابعه هم بدله کړئ، نو څه کېږي؟
 
 \begin{defn}
-  \emph{دوه ټاکلي ارزښتونه لرونکے درې ارزښته لوکاشېوېچ منطق}~$\LogLuk[3]^{+}$ په دې ماتريس تعريفېږي:
+  \emph{درې ارزښته آر-مينګل منطق}~$\LogRM[3]$ په دې ماتريس تعريفېږي:
   \begin{enumerate}
     \item معياري بياني ژبه~$\Lang L_0$ چې
     $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$ نښلوونکي لري۔
     \item د رښتياوالي د قيمتونو سټ~$V = \{\True, \Undef, \False\}$۔
     \item $\True$ او~$\Undef$ دواړه ټاکل شوي دي؛ يعنې~$V^+ = \{\True, \Undef\}$۔
-    \item د دروغو ثابت~$\tf{\lfalse} = \False$ دے۔ د نورو نښلوونکو صدق تابعې د لوکاشېوېچ د منطق~$\LogLuk[3]$ له تابعو سره يو شان دي۔
+    \item د شرط د صدق تابعه دا ده:
+    \[
+      \begin{array}{c|ccc}
+        \tf{\lif} & \True & \Undef & \False\\
+        \hline
+        \True & \True & \False & \False\\
+        \Undef & \True & \Undef & \False\\
+        \False & \True & \True & \True
+      \end{array}
+    \]
+    د نورو نښلوونکو صدق تابعې د لوکاشېوېچ د منطق~$\LogLuk[3]$ له تابعو سره يو شان دي (چې~$\tf{\lfalse} = \False$ دے)۔
   \end{enumerate}
 \end{defn}
 په \href{https://pure.unamur.be/ws/portalfiles/portal/53362118/2016_DegauquierV_article.pdf}{معياري درې ارزښته آر-مينګل} کښې د شرط تابعې $\tf{\lif}[\LogRM[3]](\Undef,\False)=\False$ وي۔
 
 \begin{prob}
-  له لاندې اړيکو کومې په~$\LogLuk[3]^{+}$ کښې صدق کوي؟
+  له لاندې اړيکو کومې په~$\LogRM[3]$ کښې صدق کوي؟
   \begin{enumerate}
     \item $p, p \lif q \Entails q$
     \item $p \lor q, \lnot p \Entails q$

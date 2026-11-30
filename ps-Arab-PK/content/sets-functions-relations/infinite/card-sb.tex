@@ -22,16 +22,16 @@ $\sqrt{2}$ غير ناطق‌والے---هغه قضيه ده چې \emph{ډېر} 
 او بېل ثبوتونه لري۔
 
 د \olref[sfr][infinite][dedekind]{Closure} په شان نښه وکاروئ او د
-هر سټ $B$ او تابعې~$f$ دپاره وټاکئ:
+هرې تابعې~$f\colon U\to U$ او سټ~$B\subseteq U$ دپاره وټاکئ:
 \[
-\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X
+\Closureofunder{f}{B} = \bigcap \Setabs{X\subseteq U}{B \subseteq X
 \text{ او $X$ د $f$ له مخې بند دے}}
 \]
 په دې ډول تعريف شوے $\Closureofunder{f}{B}$ تر ټولو کوچنے داسې د
 $f$ له مخې بند سټ دے چې~$B$ رانغاړي، يعنې:
 
 \begin{lem}\ollabel{Closureprops}
-	د هرې تابع $f$ او هر $B$ دپاره:
+	د هرې تابعې~$f\colon U\to U$ او هر~$B\subseteq U$ دپاره:
 	\begin{enumerate}
 		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$؛ او
 		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ د $f$ له مخې بند دے؛ او
@@ -47,7 +47,7 @@ $f$ له مخې بند سټ دے چې~$B$ رانغاړي، يعنې:
 شروډر--برنشتاين ته د رسېدو دپاره يو وروستے حقيقت پکار دے:
 
 \begin{prop}\ollabel{sbhelper}
-که $A \subseteq B \subseteq C$ او $A \approx C$ وي، نو $\cardeq{\cardeq{A}{B}}{C}$۔
+که $A \subseteq B \subseteq C$ او $\cardeq{A}{C}$ وي، نو $\cardeq{A}{B}$ او~$\cardeq{B}{C}$۔
 \end{prop}
 
 \begin{proof}
@@ -61,9 +61,9 @@ $g$ داسې تعريف کړئ:
 			x & \text{که نۀ}
 	\end{cases}
 \]
-ښيو چې $g$ له $C \to B$ يوه !!a{bijection} ده؛ له دې به راووځي
-چې $\comp{f^{-1}}{g} \colon A \to B$ يوه !!a{bijection} ده، او
-ثبوت بشپړېږي۔
+ښيو چې $g$ له $C \to B$ يوه !!a{bijection} ده (يعنې
+$\cardeq{B}{C}$)۔ له دې به راووځي چې $\comp{f^{-1}}{g} \colon A \to B$
+يوه !!a{bijection} ده، او ثبوت بشپړېږي ($\cardeq{A}{B}$)۔
 
 لومړے ادعا کوو چې که $x \in F$ خو $y\notin F$ وي، نو
 $g(x) \neq g(y)$۔ د نقيض دپاره فرض کړئ چې برابر دي؛ نو

@@ -1,6 +1,6 @@
 % Part: turing-machines
 % Chapter: machines-computations
-% Section: well-behaved-machines
+% Section: disciplined-machines
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -39,7 +39,8 @@
 $\delta(q, \sigma) = \tuple{h, \sigma, N}$ په زياتولو کېږي چې اصلي
 $\delta$ پرې تعريف شوې نۀ وي۔ که څه هم ثبوت ئې ستړے کوونکے دے، خو
 دا رښتيا ده چې هر ټيورينګ ماشين~$M$ په داسې منضبط ټيورينګ ماشين~$M'$
-بدلېدے شي چې پر هماغو ننوتونو درېږي او هماغه وت پيدا کوي۔ مثلاً، که
+بدلېدے شي چې کله~$M$ وت ولري، هماغه وت پيدا کړي، او که~$M$ نۀ درېږي،
+دا هم ونۀ درېږي۔ مثلاً، که
 ټيورينګ ماشين ودرېږي او پر مربع~$1$ نۀ وي، داسې لارښوونې ور زياتولے
 شو چې سر تر هغه کيڼ لوري ته بوځي څو د پټې د پای نښه پيدا کړي، بيا يو
 مربع ښي لوري ته لاړ شي، او بيا ودرېږي۔ د نورو شرطونو د پوره کولو پر
@@ -48,7 +49,7 @@ $\delta$ پرې تعريف شوې نۀ وي۔ که څه هم ثبوت ئې ست�
 
 \begin{ex}
     په~\olref{fig:adder-disc} کښې د جمع ماشين چې په
-    \olref[una]{ex:adder} کښې و، په منضبط ماشين بدلوو۔
+    \olref[una]{ex:adder} کښې و، په داسې ماشين بدلوو چې پر ټاکلو عددي ننوتونو منضبط وي۔
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -68,7 +69,7 @@ $\delta$ پرې تعريف شوې نۀ وي۔ که څه هم ثبوت ئې ست�
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{يو منضبط جمع کوونکے ماشين}
+\]\caption{پر عددي ننوتونو منضبط جمع کوونکے ماشين}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
@@ -88,7 +89,8 @@ $\delta$ پرې تعريف شوې نۀ وي۔ که څه هم ثبوت ئې ست�
 
 \begin{prob}\label{tur:mac:dis:prob:copier}
 داسې منضبط ماشين پيدا کړئ چې پر ننوت $\TMstroke^n$ پيل شي او وت
-$\TMstroke^n \concat \TMblank \concat \TMstroke^n$ پيدا کړي۔
+$\TMstroke^n \concat \TMblank \concat \TMstroke^n$ د~$n>0$ دپاره پيدا کړي،
+او د~$n=0$ دپاره تش وت ولري۔
 \end{prob}
 
 \end{document}

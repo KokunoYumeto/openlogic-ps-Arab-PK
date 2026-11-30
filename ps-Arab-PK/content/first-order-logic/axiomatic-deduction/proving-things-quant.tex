@@ -15,6 +15,9 @@
 \lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$ يو
 !!a{derivation} ورکړو۔
 
+فرض کړئ چې د~$!A(x)$ او~$!B(y)$ يوازيني ممکن ازاد متغيرونه په خپل وار
+$x$ او~$y$ دي، او داسې~$a$ غوره کړئ چې په دواړو ماتريکسونو کښې نۀ راځي۔
+
 لومړے پام وکړئ چې
 \begin{align*}
   (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
@@ -27,7 +30,7 @@
     \lforall[y][!B(y)] & \lif !B(a)\\
     \intertext{په ترتيب د \olref[prp]{ax:land2} او \olref[qua]{ax:q1} بېلګې دي،}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
-    \intertext{د \olref[pro]{prop:chain} په وسيله د ثبوت وړ دے۔ د \olref[prp]{ax:land3} د يوې مناسبې بېلګې او د~\MP{} د دوو تطبيقونو په کارولو وينو چې}
+    \intertext{د \olref[pro]{prop:chain} په وسيله د ثبوت وړ دے۔ د \olref[prp]{ax:land3} او \olref[pro]{prop:chain} له مخې، لومړے شرطيت له هماغې مقدمې څخه $!B(a) \lif (!A(a) \land !B(a))$ ته شرطيت راکوي۔ د \olref[prp]{ax:lif2} اړونده بېلګه او ورپسې د~\MP{} دوه کارونې دا له دويم شرطيت سره يوځاے کوي او ښيي چې}
     (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
     \intertext{د ثبوت وړ دے۔ اوس \QR{} پلي کولے شو او دا ترلاسه کوو:}
 (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].

@@ -53,24 +53,27 @@ $\Gamma \cup \{\lnot !A\}$ ناسازګار وي۔
 \end{prop}
 
 \begin{proof}
-لومړے فرض کړئ $\Gamma \Proves !A$، يعنې د
-$\Gamma \Sequent !A$ !!a{derivation}~$\pi_0$ شته۔ د
+لومړے فرض کړئ $\Gamma \Proves !A$۔ يو متناهي فرعي سټ
+$\Gamma_0\subseteq\Gamma$ او د~$\Gamma_0 \Sequent !A$
+!!a{derivation}~$\pi_0$ غوره کړئ۔ د
 $\LeftR{\lnot}$ قاعدې په ورزياتولو د
-$\lnot !A, \Gamma \Sequent \quad$ !!a{derivation} ترلاسه کوو؛
-يعنې $\Gamma \cup \{\lnot !A\}$ ناسازګار دے۔
+$\lnot !A, \Gamma_0 \Sequent \quad$ !!a{derivation} ترلاسه کوو؛
+نو $\Gamma \cup \{\lnot !A\}$ ناسازګار دے۔
 
-که $\Gamma \cup \{\lnot !A\}$ ناسازګار وي، نو د
-$\lnot !A, \Gamma \Sequent \quad$ !!a{derivation}~$\pi_1$ شته۔
-لاندې د $\Gamma \Sequent !A$ !!a{derivation} دے:
+که $\Gamma \cup \{\lnot !A\}$ ناسازګار وي، د دې يو متناهي شاهد غوره کړئ۔
+د اړتيا په وخت په کمزوري کولو او تبادلې سره، د کوم متناهي
+$\Gamma_0\subseteq\Gamma$ دپاره د~$\lnot !A, \Gamma_0 \Sequent \quad$
+!!a{derivation}~$\pi_1$ شته۔ لاندې د~$\Gamma_0 \Sequent !A$
+!!a{derivation} دے، نو د~$\Gamma \Proves !A$ شاهد هم دے:
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 

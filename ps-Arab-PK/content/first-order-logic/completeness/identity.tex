@@ -88,11 +88,11 @@ $t_{i-1}$، $t_{i+1}$، \dots،~$t_n$ دپاره۔
 \begin{defn}
 فرض کړئ~$\Gamma^*$ په يوه ژبه~$\Lang L$ کښې يو سازګار او
 !!{complete} سټ دے،~$t$ يو تړلے ترم دے، او~$\approx$ د مخکښې
-تعريف اړيکه ده۔ بيا:
+تعريف اړيکه ده۔ $T_0$ د~$\Lang L$ د تړلو ترمونو سټ ونيسئ۔ بيا:
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
-او~$\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$۔
+او~$\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$۔
 \end{defn}
 
 \begin{defn}
@@ -101,7 +101,7 @@ $t_{i-1}$، $t_{i+1}$، \dots،~$t_n$ دپاره۔
 مدل دے چې په~\olref[mod]{defn:termmodel} کښې راغلے۔ بيا
 $\Struct{\equivclass{M}{\approx}}$ لاندې !!{structure} ده:
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$۔
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$۔
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$۔
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$۔
@@ -115,7 +115,7 @@ $\Struct{\equivclass{M}{\approx}}$ لاندې !!{structure} ده:
 \begin{explain}
 پام وکړئ چې~$\Assign{f}{\equivclass{M}{\approx}}$ او
 $\Assign{R}{\equivclass{M}{\approx}}$ مو د
-$\equivclass{\Trm[L]}{\approx}$ پر عناصرو داسې تعريف کړي چې هغوی
+$\equivclass{T_0}{\approx}$ پر عناصرو داسې تعريف کړي چې هغوی
 مو د~$\equivrep{t}{\approx}$ په بڼه ياد کړي؛ يعنې د
 \emph{استازو}~$t \in \equivrep{t}{\approx}$ له لارې۔ بايد باوري
 کړو چې دا تعريفونه د دې استازو پر انتخاب پورې تړلي نۀ دي؛ يعنې د

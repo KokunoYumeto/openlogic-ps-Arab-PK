@@ -20,17 +20,17 @@
 	داسې متناهي $\Th{T}$ وټاکئ چې $\Th{T} \Proves \ZF$ وي۔ نو
 	$\Th{T}$ انعکاس ثابتوي، يعنې \olref[sth][replacement][ref]{reflectionschema}۔
 	څرنګه چې $\Th{T}$ متناهي دے، د يوې عطفې $\theta$ په بڼه يې بيا ليکلے شو۔
-	د همدې فورمول په انعکاس سره $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$۔
+	د همدې فورمول په انعکاس سره له پړاو~$0$ نه پورته $\Th{T} \Proves \exists \beta(\beta>0\land(\theta \liff \theta^{V_\beta}))$۔
 	او ځکه چې په څرګنده $\Th{T} \Proves \theta$ دے، نو
-	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$ ترلاسه کوو۔
+	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$ ترلاسه کوو۔
 	
 	اوس دې $\psi(X)$ د لاندې فورمول لنډه نښه وي:
 	\[
-		\theta^X \land X\text{ متعدي دے} \land (\forall Y \in X)(Y\text{ متعدي دے}\lif \lnot \theta^{Y})
+		\theta^X \land X\ne\emptyset \land X\text{ متعدي دے} \land (\forall Y \in X)((Y\ne\emptyset\land Y\text{ متعدي دے})\lif \lnot \theta^{Y})
 	\]
 	په لنډ ډول، دا وايي چې $X$ د $\theta$ متعدي مدل دے، او په دې اړه
 	د $\in$ له مخې لږتر لږه دے۔ اوس دا په ياد ولرئ چې
-	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$؛ د $\ZF$
+	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$؛ د $\ZF$
 	دننه له هغو متعديو مدلونو يو د تر ټولو وړې رتبې سره ټاکلے شو۔
 	د ټاکلو لپاره د لومړي موندل شوي مدل تر رتبې پورې مناسب شاخصونه
 	په بېلونه راټول کړئ۔ د هغه هر غړے ټيټه رتبه لري، نو د
@@ -38,7 +38,7 @@
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
 	\end{equation}
-	د $\psi(X)$ د لومړي عطف له مخې، هرکله چې $\Th{T} \Proves \sigma$
+	د $\psi(X)$ د لومړيو دوو عطفونو له مخې، هرکله چې $\Th{T} \Proves \sigma$
 	وي، $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$ هم لرو۔ نو
 	د \eqref{Mpsi} له مخې:
 	\begin{align*}
@@ -46,9 +46,9 @@
 	\intertext{له دې او بيا له \eqref{Mpsi} څخه په ګټې اخيستو:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{نو په ځانګړې توګه:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ متعدي دے})^M \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\ne\emptyset\land N\text{ متعدي دے})^M \land (\theta^N)^M))
 	\intertext{نو د متعدي والي په اړه له بنسټيز استدلاله:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ متعدي دے} \land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\ne\emptyset\land N\text{ متعدي دے} \land \theta^N))
 	\end{align*} 
 	دا د ټاکل شوي مدل له لږوالي سره ټکر لري، نو $\Th{T}$ ناسازګاره
 	دے۔\footnote{د متعدي لوی مدل دننه د يوه غړي د متعدي والي
@@ -96,7 +96,9 @@
 \end{proof}
 \begin{prob}
 	وښيئ چې د بېلونې د هرې بېلګې $\sigma$ دپاره دا رښتيا ده:
-	$\Z \Proves \forall X(X\text{ متعدي او توانمن دے} \lif \sigma^X)$۔
+	\[
+	\Z \Proves \forall X(X\text{ متعدي او توانمن دے} \lif \sigma^X).
+	\]
 	(دا شېما مو په \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}
 	کښې کارولې وه۔)
 \end{prob}
@@ -125,6 +127,6 @@
 	%	\[
 	%		S = \Setabs{x \in A}{\phi^{V_\alpha}(x)}
 	%	\]
-	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A)$.
+	%	Now $S \in V_\alpha$, since $S \subseteq A \in V_\alpha$, and clearly $(\forall x \in V_\alpha)(x \in S \liff (\phi^{V_\alpha}(x) \land x \in A))$.
 
 \end{document}

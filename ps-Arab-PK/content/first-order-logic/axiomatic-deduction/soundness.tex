@@ -55,10 +55,19 @@
 
 \begin{thm}[سموالے]
 \ollabel{thm:soundness}
+\iftag{FOL}{فرض کړئ~$\Gamma$ د جملو سټ او~$!A$ يوه جمله ده۔ }{}
 که $\Gamma \Proves !A$ وي، نو $\Gamma \Entails !A$۔
 \end{thm}
 
 \begin{proof}
+\iftag{FOL}{د کارول شوو مقدمو يو متناهي سټ غوره کړئ۔ په متناهي
+!!{derivation} کښې د هر ازاد متغير پر ځاے يو جلا نوے ثابت کېږدئ، او په
+هر ازاد راتګ کښې هماغه بدلون وکاروئ۔ دا د جملو مقدمې او پايله نۀ بدلوي
+او ټول منځني فارمولونه جملې کوي۔ بدلونونه د اصولو بېلګې، مودوس پوننس او
+د کميت ټاکونکو قاعدې ساتي، ځکه نوي ثابتونه په !!{derivation} کښې له هر
+موجود ځانګړي ثابت څخه بېل دي۔ د اصلي ژبې هر جوړښت داسې پراختيا لري چې
+دا متناهي ډېر نوي ثابتونه تفسيروي۔ نو د مقدمو له دغه متناهي سټ څخه د همدې جملي
+!!{derivation} سموالے ثابتول کافي دي؛ دغه سټ بيا~$\Gamma$ بولو۔}{}
 له~$\Gamma$ څخه د~$!A$ د !!{derivation} پر اوږدوالي استقرا کوو۔
 که داسې هېڅ ګام نۀ وي چې په استنتاج توجيه شوے وي، نو په
 !!{derivation} کښې ټول !!{formula}s يا د بديهي اصولو بېلګې دي يا
@@ -66,6 +75,8 @@
 \iftag{FOL}{معتبر}{صدق‌تابع قضيې} دي؛ نو که $!A$ بديهي اصل وي،
 $\Gamma \Entails !A$۔ که $!A \in \Gamma$ وي، نو په څرګنده
 $\Gamma \Entails !A$۔
+
+همدا سمدستي استدلال هر کله چې وروستۍ کرښه بديهي اصل يا مقدمه وي، پلي کېږي، که مخکښې استنتاجي ګامونه هر څه وي۔
 
 که د~$!A$ د !!{derivation} وروستنے ګام په مودوس پوننس توجيه شوے
 وي، نو په !!{derivation} کښې !!{formula}s~$!B$ او~$!B \lif !A$
@@ -93,7 +104,7 @@ $\lforall[x][!B(x)]$ يوه !!a{sentence} ده، د دې معنٰی دا ده چ
 هرې متغير-ګومارنې~$s$ دپاره بايد $\Sat{M}{!B(x)}[s]$ وښيو
 (\olref[syn][ass]{prop:sat-quant})۔ ځکه $\Gamma \cup \{!C\}$ ټول
 له جملو جوړ دے، د هر~$!D \in \Gamma$ دپاره
-$\Sat{M}{!D}[s]$ د~\olref[syn][sat]{defn:satisfaction} له مخې دے۔
+$\Sat{M}{!D}[s]$ د~\olref[syn][ass]{defn:sat} او \olref[syn][ass]{defn:satisfaction} له مخې دے۔
 $\Struct{M'}$ داسې جوړښت ونيسئ چې د~$\Struct{M}$ په شان وي، خو
 $\Assign{c}{M'} = s(x)$ وي۔ ځکه $c$ په~$\Gamma$ يا~$!C$ کښې نۀ
 راځي، د~\olref[syn][ext]{cor:extensionality-sent} له مخې
@@ -124,12 +135,12 @@ $\Gamma \Entails !C \lif \lforall[x][!B(x)]$۔
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
-که $\Proves !A$ وي، نو $!A$ \iftag{FOL}{معتبر}{صدق‌تابع قضيه} دے۔
+که $\Proves !A$ وي\iftag{FOL}{ او~$!A$ جمله وي}{}، نو $!A$ \iftag{FOL}{معتبر}{صدق‌تابع قضيه} دے۔
 \end{cor}
 
 \begin{cor}
 \ollabel{cor:consistency-soundness}
-که $\Gamma$ د صدق وړ وي، نو سازګار دے۔
+که $\Gamma$ \iftag{FOL}{د جملو د صدق وړ سټ}{د صدق وړ} وي، نو سازګار دے۔
 \end{cor}
 
 \begin{proof}

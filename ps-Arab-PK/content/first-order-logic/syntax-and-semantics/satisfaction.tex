@@ -28,7 +28,7 @@
 صدق يا نه صدق سره سم تعريفوو۔
 
 دلته د سورو حالت لږ نازک دے، ځکه د سور لرونکي !!{formula} سمدستي
-!!{subformula} يو ازاد !!{variable} لري، او !!{structure}s د
+!!{subformula} ښايي يو ازاد !!{variable} ولري، او !!{structure}s د
 !!{variable}s !!{value}s نۀ ټاکي۔ د دې ستونزې د حل دپاره د
 \emph{متغير ګومارنې} هم معرفي کوو، او صدق يوازې د
 !!a{structure} په نسبت نۀ، بلکې د !!a{structure} او !!a{variable}
@@ -167,9 +167,7 @@ $m \in \Domain M$ وي، هغه د ژبې سمبول نۀ دے؛ نو $!B(m)$
 پر ځاے چې مثلاً ووايو
 \iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} په
 $\Struct M$ کښې هله او يوازې هله صدق کوي چې
-\iftag{prvEx}{لږ تر لږه د يوه $m \in \Domain{M}$ دپاره
-$\Sat{M}{!B(m)}$ وي}{د ټولو $m \in \Domain{M}$ دپاره
-$\Sat{M}{!B(m)}$ وي}، وايو چې دا په~$\Struct M$ کښې د~$s$
+$\Sat{M}{!B(m)}$ \iftag{prvEx}{لږ تر لږه د يوه $m \in \Domain{M}$ دپاره}{د هر $m \in \Domain{M}$ دپاره} وي، وايو چې دا په~$\Struct M$ کښې د~$s$
 \emph{په نسبت} هله او يوازې هله صدق کوي چې $!B(x)$ د
 $\Subst{s}{m}{x}$ په نسبت \iftag{prvEx}{لږ تر لږه د يوه}{د هر}
 $m \in \Domain M$ دپاره صدق وکړي۔
@@ -216,7 +214,7 @@ $\tuple{\Value{b}{M}, \Value{f(a,b)}{M}} = \tuple{2, 3} \in
 $\tuple{1, 3} \notin \Assign{R}{M}$۔
 
 د دې د معلومولو دپاره چې يو غير اټومي فارمول~$!A$ صدق کوي که نۀ، د
-استقرايي تعريف هغه شرط کاروئ چې پر اصلي نښلوونکي عملي کېږي۔ مثلاً د
+استقرايي تعريف هغه شرط کاروئ چې پر !!{main operator} (نښلوونکي يا سور) عملي کېږي۔ مثلاً د
 $R(a, a) \lif (R(b, x) \lor R(x, b))$ اصلي نښلوونکے~$\lif$ دے، او
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s] \text{ هله او يوازې هله چې }\\
@@ -366,8 +364,9 @@ $\Sat{M}{\lexists[y][R(x,y)]}[\Subst{s}{m}{x}]$ (که $m = 1$ يا $2$
 \]
 $\Sat{M}{R(a,x)}[\Subst{s}{m}{x}]$ يوازې د $m = 1$ او $m = 2$
 دپاره لرو۔ خو د~$m$ د دواړو دغو قيمتونو دپاره داسې
-$n \in \Domain M$ شته، يعنې $n = 4$، چې
-$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$؛ نو د $m = 1$ او
+$n \in \Domain M$ شته چې
+$\Sat/{M}{R(x,y)}[\Subst{\Subst{s}{m}{x}}{n}{y}]$؛
+د بېلګې په توګه، که $m=1$ وي نو $n=4$، او که $m=2$ وي نو $n=1$. نو د $m = 1$ او
 $m = 2$ دپاره
 $\Sat/{M}{\lforall[y][R(x,y)]}[\Subst{s}{m}{x}]$۔ په ټوله کښې داسې
 $m \in \Domain M$ نشته چې

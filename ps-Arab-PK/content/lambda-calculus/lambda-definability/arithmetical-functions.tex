@@ -1,5 +1,5 @@
 % Part: lambda-calculus
-% Chapter: lambda-definablity
+% Chapter: lambda-definability
 % Section: arithmetical-functions
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -119,15 +119,25 @@
 خو بيا بايد لومړے $\eta$-راکمول وڅرګندوو۔
 \end{editorial}
 
+\begin{prop}\ollabel{prop:mult-exp-ld}
+ضرب او توان د دې ترمونو په وسيله !!{lambda define}d کېدے شي:
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ او}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  تمرين۔
+\end{proof}
+
 \begin{prob}
-ضرب د دې ترم په وسيله !!{lambda define}d کېدے شي:
-\[
-  \fn{Mult}' \ident \lambd[ab][a (\fn{Add}\, b) \num{0}].
-\]
-لومړے آرګومېنټ د تکرار شمېر او دويم آرګومېنټ هر ځل جمع کېدونکے عدد دے۔
-څرګنده کړئ چې دا ولې کار کوي۔
+د ضرب په حد کښې، لومړے آرګومېنټ د تکرار شمېر او دويم آرګومېنټ هر ځل جمع کېدونکے عدد دے۔
+څرګنده کړئ چې په \olref{prop:mult-exp-ld} کښې د ضرب او توان
+تعريفونه ولې کار کوي۔
 \end{prob}
 
+\begin{editorial}
 د يو $\lambd$-ترم په توګه د توان تعريف په حيرانوونکې توګه
 ساده دے:
 \[
@@ -135,12 +145,11 @@
 \]
 د صفر توان په حالت کښې، د دوو پاراميټرونو بدنه لومړنی پاراميټر پر دويم لګوي۔ دغه ترم د چرچ د يو عددنښه ده۔
 لومړے آرګومېنټ $b$ بنسټ او دويم~$e$ توان دے۔ زموږ د
-عددونو د کوډولو له مخې، په شهودي ډول $e f$، $f^e$ دے۔
-که دا پوهېدل ګران وي، توان د تکراري ضرب له لارې هم
-تعريفولے شو:
-\[
-  \fn{Exp}' \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
-\]
+عددونو د کوډولو له مخې، په شهودي ډول $e b$، $b^e$ دے۔
+خو د سرچينې ناغځول شوې بڼه له $\eta$-اختزال پرته د~$0$ توان
+دپاره کار نۀ کوي۔
+
+\end{editorial}
 
 د چرچ پر عددنښو مخکنۍ شمېره او تفريق دومره ساده نۀ دي لکه
 چې ښايي فکر وکړو: د جوړو کوډولو ته اړتيا لري۔

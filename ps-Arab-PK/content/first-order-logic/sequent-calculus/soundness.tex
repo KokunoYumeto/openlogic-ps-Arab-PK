@@ -103,7 +103,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   
   که د کوم $!C \in \Gamma$ دپاره
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ وي، نو
-  $!C \in \Theta$ هم دے؛ ځکه $\Theta = !A, \Gamma$، نو د کوم
+  $!C \in \Theta$ هم دے؛ ځکه په کيڼ کمزوري کولو کښې~$\Theta = !A, \Gamma$ او په ښي کمزوري کولو کښې~$\Theta=\Gamma$ دے، نو د کوم
   $!C \in \Theta$ دپاره
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ دے۔ همدارنګه، که د کوم
   $!C \in \Delta$ دپاره
@@ -176,9 +176,9 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$، او ځکه
   $\Xi = \Delta$، $!C \in \Xi$ هم دے۔ نو په هر حالت کښې
   \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} د
-  $!A \land !B, \Gamma \Sequent \Delta$ سېکوېنټ پوره کوي۔
+  $!A \land !B, \Gamma \Sequent \Delta$، يعنې $\Theta \Sequent \Xi$، سېکوېنټ پوره کوي۔
   ځکه \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} اختياري و،
-  $!A \land !B, \Gamma \Sequent \Delta$ معتبر دے۔ هغه حالت چې
+  $\Theta \Sequent \Xi$ معتبر دے۔ هغه حالت چې
   $!A \land !B$ له $!B$ څخه استنتاج کېږي په همدې ډول، د $!A$ پر
   ځاے د $!B$ په راوړلو، حل کېږي۔
 \item وروستنے استنتاج \RightR{\lor} دے: دوه بڼې شته؛
@@ -239,9 +239,9 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   کوم $!C \in \Delta$ دپاره
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ دے۔ په هر حالت کښې
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} د
-  $\Gamma \Sequent \Delta, !A \lif !B$ سېکوېنټ پوره کوي۔ ځکه
+  $\Gamma \Sequent \Delta, !A \lif !B$، يعنې $\Theta \Sequent \Xi$، سېکوېنټ پوره کوي۔ ځکه
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} اختياري و،
-  $\Gamma \Sequent \Delta, !A \lif !B$ معتبر دے۔
+  $\Theta \Sequent \Xi$ معتبر دے۔
   \iftag{FOL}{%
 \item وروستنے استنتاج \LeftR{\lforall} دے: بيا داسې
   !!a{formula}~$!A(x)$ او تړلې اصطلاح~$t$ شته چې $\pi$ داسې
@@ -265,7 +265,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\Sat/{M}{\lforall[x][!A(x)]}$۔ په (ب) او (ج) حالتونو کښې
   $\Struct{M}$ هم $\lforall[x][!A(x)], \Gamma \Sequent \Delta$
   پوره کوي۔ ځکه $\Struct M$ اختياري و،
-  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ معتبر دے۔
+  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$، يعنې $\Theta \Sequent \Xi$، معتبر دے۔
 \item وروستنے استنتاج \RightR{\lexists} دے: تمرين۔
 \item وروستنے استنتاج \RightR{\lforall} دے: بيا داسې
   !!a{formula}~$!A(x)$ او !!a{constant}~$a$ شته چې $\pi$ داسې
@@ -348,7 +348,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} د
   $\Gamma \Sequent \Delta$ سېکوېنټ پوره کوي، کار بشپړ دے۔ نو فرض
   کړئ نۀ ئې پوره کوي۔ ځکه د استقرا د فرضيې له مخې
-  $\Gamma \fCenter \Delta, !A$ معتبر دے،
+  $\Gamma \Sequent \Delta, !A$ معتبر دے،
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ همدارنګه، ځکه
   $\Gamma \Sequent \Delta, !B$ معتبر دے،
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$۔ نو

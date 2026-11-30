@@ -12,24 +12,28 @@
 
 \olsection{قاعدې او \usetoken{P}{derivation}}
 
+په دې څپرکي کښې~$\ltrue$ د~$(\lfalse \lif \lfalse)$ او
+$(!A \liff !B)$ د~$((!A \lif !B) \land (!B \lif !A))$ لنډې نښې دي۔
+د قاعدو له پلي کولو مخکې دا لنډونونه په بازګشتي ډول پرانيزئ۔
+
 \begin{explain}
 د فطري استنتاج له نظامونو څخه موخه دا ده چې په رياضيکي ثبوت کښې له
 کارېدونکي غيررسمي استدلال سره نژدې موازي وي (همدا وجه ده چې تر يوه
 حده “فطري” دے)۔ د فطري استنتاج ثبوتونه له فرضيو پيلېږي۔ بيا د
 استنتاج قاعدې ورباندې کارول کېږي۔ فرضيې د~\Intro{\lnot}،
-\Intro{\lif}، \iftag{FOL}{\Elim{\lor} او \Elim{\lexists}}{ او
+\Intro{\lif}، \FalseCl، \iftag{FOL}{\Elim{\lor} او \Elim{\lexists}}{ او
   \Elim{\lor}} د استنتاج د قاعدو په وسيله “!!{discharged}” کېږي،
 او د روښانتيا دپاره د !!{discharged} شوې فرضيې نښان د استنتاج تر
 څنګ ليکل کېږي۔
 \end{explain}
 
 \begin{defn}[فرضيه]
-يوه \emph{فرضيه} هره هغه !!{sentence} ده چې د هرې څانګې په تر ټولو
-پورتني ځاے کښې وي۔
+يوه \emph{فرضيه} هغه !!{sentence} ده چې د يوې څانګې په تر ټولو
+پورتني ځاے کښې وي او د بې مقدمو استنتاج په وسيله نۀ وي توجيه شوې۔
 \end{defn}
 
 په فطري استنتاج کښې !!^{derivation}s د !!{sentence}s ځانګړې ونې دي؛
-تر ټولو پورتنۍ !!{sentence}s فرضيې وي، او که يوه !!a{sentence} تر
+هره تر ټولو پورتنۍ !!{sentence} فرضيه يا د بې مقدمو استنتاج پايله وي، او که يوه !!a{sentence} تر
 يوې، دوو يا دريو نورو جملو لاندې وي، بايد په سمه توګه د استنتاج له
 يوې قاعدې څخه پايله شي۔ د استنتاج په سر کښې !!{sentence}s د هغې
 \emph{مقدمې} او لاندې !!{sentence} د استنتاج \emph{پايله} بلل کېږي۔
@@ -42,12 +46,12 @@
 دواړو ته نښانونه ورکوو۔ دا د فرضيې په “$\Discharge{!A}{n}$” ليکلو
 ښودل کېږي۔
 
-% Only include this sentence is on of \land, lor, lif or lnot is defined.
+% Only include this sentence if one of \land, lor, lif or lnot is defined.
 
-\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}%
-	{دا دود دے چې د ټولو !!{operator}s~$\land$، $\lor$، $\lif$،
+\iftag{defNot,defAnd,defOr,defIf}%
+  {دا دود دے چې د ټولو !!{operator}s~$\land$، $\lor$، $\lif$،
     $\lnot$ او~$\lfalse$ دپاره قاعدې په پام کښې ونيول شي، که څه هم
-    ځينې ئې تعريف شوي وي۔}
+    ځينې ئې تعريف شوي وي۔}{}
 
 
 

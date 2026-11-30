@@ -14,7 +14,20 @@
       {\olfileid{pl}{axd}{prv}}
 
 \olsection{د \usetoken{S}{derivability} ځانګړتياوې}
-دا بحث د هيلبرټ د استنتاج هغه بڼه کاروي چې د اصولو کلي تړنې هم اصول ګڼي۔ د عمومي کولو په ثبوت کښې درې قاعدوي شېماوې په کار دي: د کلي فارمول ځانګړي کول، پر شرطيت د کميت وېش، او پر داسې متغير عمومي کول چې په مقدمې کښې ازاد نۀ وي۔ په دې بحث کښې Ax1، Ax2 او Ax3 په همدې ترتيب دغو شېماوو ته اشاره کوي۔
+\begin{editorial}
+دا برخه يو جلا کلاسيکي بديهي وړاندې کول کاروي۔ Ax0 د ټولو بياني صدق‌تابع
+قضيو له بېلګو جوړ دے۔ Ax1 له~$\lforall[x][!A] \lif \Subst{!A}{t}{x}$
+جوړ دے، چې~$t$ د~$x$ دپاره !!{free for} وي؛ Ax2 دا دے:
+$\lforall[x][(!A \lif !B)] \lif (\lforall[x][!A] \lif \lforall[x][!B])$؛
+او Ax3 دا دے: $!A \lif \lforall[x][!A]$، کله چې~$x$ په~$!A$ کښې ازاد نۀ وي۔
+د دې اصولو ټولې متناهي کلي تړنې هم اصول دي۔ که وجودي کميت ټاکونکے بنسټيز
+وي، د~$\lexists[x][!A] \liff \lnot\lforall[x][\lnot !A]$ ټولې متناهي کلي
+تړنې هم ورسره شاملې کړئ۔ يوازينۍ استنتاجي قاعده مودوس پوننس ده۔ دلته
+$\mathsf{Thm}_\Gamma$ هغه سټ دے چې له اصولو او~$\Gamma$ څخه په همدې
+قاعده ترلاسه کېږي، نو هر !!{derivation} يوازې متناهي ډېرې مقدمې کاروي۔
+د Ax0--Ax3 نومونه او لاندې ثبوتونه همدې وړاندې کولو ته اشاره کوي،
+د~\olref[qua]{sec} د کميت ټاکونکو قاعدو ته نۀ۔
+\end{editorial}
 
 \begin{prop}[يکنواختي] که $\Gamma \subseteq \Delta$ او $\Gamma \Proves !A$ وي، نو $\Delta \Proves !A$ هم دے۔ \end{prop}
 
@@ -22,7 +35,7 @@
 
 \begin{prop}\ollabel{prop:provability} $\Gamma \Proves !A$ هغه او يوازې هغه وخت دے چې $\Gamma\cup \{\lnot!A \}$ نامتسق وي۔ \end{prop}
 
-\begin{prop} \begin{enumerate}
+\begin{prop}\ollabel{prop:provability-properties} \begin{enumerate}
 \item \ollabel{prop:provability-contr} که $\Gamma \Proves !A$ او $\Gamma
 \cup \{ !A\} \Proves \lfalse$ وي، نو $\Gamma$ نامتسق دے۔
 
@@ -124,7 +137,7 @@ $\Gamma \Proves !B$۔}{}
 \tagitem{defAnd}{}{\iftag{probAnd}{تمرين۔}{تمرين۔}}
 
 % prop:provability-mp 
-\tagitem{defIf}{}{ \iftag{probIf}{تمرين۔}{ فرض کوو چې $\Gamma_0 \Proves !A$ او $\Gamma_0 \Proves !A \lif !B $ دواړه دي۔
+\tagitem{defIf}{}{ \iftag{probIf}{تمرين۔}{ داسې ګډ متناهي~$\Gamma_0\subseteq\Gamma$ غوره کړئ چې $\Gamma_0 \Proves !A$ او $\Gamma_0 \Proves !A \lif !B $ دواړه وي۔
 
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A$ & فرض \\ 
@@ -132,7 +145,7 @@ $\Gamma \Proves !B$۔}{}
 3. & $\Gamma_0 \Proves !B$ & مودوس پوننس 1, 2\\
 \end{derivation}
 
-ځکه چې $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$، له دې څخه $\Gamma \Proves !B$ راځي۔}}
+ځکه چې $\Gamma_0 \subseteq \Gamma$، له دې څخه $\Gamma \Proves !B$ راځي۔}}
 
 % prop:provability-lif 
 \tagitem{defIf}{}{\iftag{probIf}{تمرين۔}{لومړے فرض کړئ چې $\Gamma \Proves \lnot !A$۔
@@ -154,7 +167,7 @@ $\Gamma \Proves !B$۔}{}
 \end{enumerate} 
 \end{proof}
 
-\begin{probtag}{probOr,probAnd,probIf} د \olref[fol][axd][prv]{prop:provability} ثبوت بشپړ کړئ۔
+\begin{probtag}{probOr,probAnd,probIf} د \olref[fol][axd][prv]{prop:provability-properties} ثبوت بشپړ کړئ۔
 \end{probtag}
 
 \begin{thm}[عمومي کول] \ollabel{thm:Generalization} که $\Gamma \Proves !A$ وي او $x$ د $\Gamma$ په هېڅ !!{formula} کښې ازاد نۀ وي، نو $\Gamma \Proves \lforall[x][!A]$۔

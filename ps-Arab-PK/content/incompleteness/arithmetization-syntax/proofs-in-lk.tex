@@ -38,9 +38,10 @@ $\Gamma \Sequent \Delta$ ګوډل شمېره دا ده:
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
   \]
 \item که $\pi$ په داسې استنتاج پاې ته رسېږي چې يو يا دوه مقدمات
-  لري، پايله ئې $\Gamma \Sequent \Delta$ وي، او $\pi_1$ او $\pi_2$
-  هغه سمدستي فرعي ثبوتونه وي چې د وروستي استنتاج پر مقدماتو پاې ته
-  رسېږي، نو $\Gn{\pi}$ په ترتيب له دې دوو څخه يو دے:
+  لري، پايله ئې $\Gamma \Sequent \Delta$ وي، او $\pi_1$ (او د دوو
+  مقدماتو په حالت کښې $\pi_2$ هم) هغه سمدستي فرعي ثبوتونه وي چې
+  د وروستي استنتاج پر اړوندو مقدماتو پاې ته رسېږي، نو $\Gn{\pi}$
+  په ترتيب له دې دوو څخه يو دے:
   \begin{align*}
     & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ يا}\\
     & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k},
@@ -76,7 +77,7 @@ $\Gamma \Sequent \Delta$ ګوډل شمېره دا ده:
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter (!A \land !B) \lif !A$
   \end{prooftree}
-  د ابتدايي سېکوېنټ ګوډل شمېره به
+  د يوې غوټې لرونکي !!{derivation} ګوډل شمېره به
   $p_0=\tuple{0, \Gn{!A \Sequent !A}}$ وي۔ د هغه !!{derivation}
   ګوډل شمېره چې د~$\LeftR{\land}$ پر پايله ختمېږي،
   $p_1=\tuple{1,p_0,\Gn{!A \land !B \Sequent !A},9}$ ده
@@ -99,7 +100,8 @@ $\fn{EndSequent}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل �
 راکوي، او $\fn{LastRule}(p)=(p)_{(p)_0+2}$ د هغه د وروستۍ قاعدې
 کوډ راکوي۔ خاصيت $\fn{Sequent}(s)$ چې داسې تعريفېږي:
 \[
-  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+  \fn{Seq}(s) \land \len{s} = 2 \land
+  \fn{SentSeq}((s)_0) \land \fn{SentSeq}((s)_1)
 \]
 هله د~$s$ په اړه صدق کوي چې $s$ د !!{sentence}s لرونکي يوه
 سېکوېنټ ګوډل شمېره وي۔ ځينې نور عمليات ډېر ستونزمن دي۔ لږ تر لږه د
@@ -107,6 +109,18 @@ $\fn{EndSequent}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل �
 له~$\Gamma$ څخه د~$!A$ يو !!a{derivation} دے» د~$\pi$ او~$!A$ د
 ګوډل شمېرو بنسټيزه بازګشتي اړيکه ده۔
 \end{explain}
+
+دلته $\fn{SentSeq}(u)$ د لاندې شرط لنډون دے:
+$\fn{Seq}(u)\land\bforall{i<\len{u}}{\fn{Sent}((u)_i)}$.
+بنسټيز بازګشتي پريديکات $\fn{Node}(p)$ هم کاروو:
+\begin{multline*}
+\fn{Seq}(p)\land\fn{Sequent}(\fn{EndSequent}(p))\land{}\\
+[((p)_0=0\land\len{p}=2)\lor
+ ((p)_0=1\land\len{p}=4)\lor{}\\
+ ((p)_0=2\land\len{p}=5)].
+\end{multline*}
+دا د څوګونې ټاکلې بڼه او پاې-سېکوېنټ ازمېيي؛ د استنتاج او
+د هغه د فرعي اشتقاقونو سموالى په جلا توګه ازمويل کېږي۔
 
 \begin{prop}\ollabel{prop:followsby}
   خاصيت $\fn{Correct}(p)$، چې هله صدق کوي چې د ګوډل شمېرې~$p$
@@ -117,16 +131,23 @@ $\fn{EndSequent}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل �
 \begin{proof}
   $\Gamma \Sequent \Delta$ هله ابتدايي سېکوېنټ دے چې يا داسې
   !!a{sentence}~$!A$ وي چې $\Gamma \Sequent \Delta$ همدا
-  $!A \Sequent !A$ وي، يا داسې ترم~$t$ وي چې
+  $!A \Sequent !A$ وي، يا داسې تړلے ترم~$t$ وي چې
   $\Gamma \Sequent \Delta$ همدا $\emptyset \Sequent \eq[t][t]$ وي۔
   د ګوډل شمېرو په ژبه، $\fn{InitSeq}(s)$ هله صدق کوي چې
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
-  \bexists{t<s}{} (\fn{Term}(t) & \land
-  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
+  \iftag{prvTrue}{\\
+  {}\lor s &= \tuple{0,\tuple{\Gn{\ltrue}}}}{}
+  \iftag{prvFalse}{\\
+  {}\lor s &= \tuple{\tuple{\Gn{\lfalse}},0}}{}.
   \end{align*}
+
+  \iftag{prvTrue}{د رښتيا ابتدايي سېکوېنټ هم شامل دے۔}{}
+  \iftag{prvFalse}{د دروغ ابتدايي سېکوېنټ هم شامل دے۔}{}
 
   د استنتاج د هرې قاعدې~$R$ دپاره دا هم بايد وښيو چې اړيکه
   $\fn{FollowsBy}_R(p)$ بنسټيزه بازګشتي ده؛
@@ -159,7 +180,10 @@ $\fn{EndSequent}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل �
   $(s)_0=\Gn{\Gamma}$ او $(s)_1=\Gn{\Delta}$ دي۔ نو
   $\fn{FollowsBy}_{\RightR{\land}}(p)$ هله صدق کوي چې
 \begin{align*}
+& \fn{Node}(p)\land\fn{Node}((p)_1)\land\fn{Node}((p)_2)\land{}\\
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land
+  \fn{Sent}(a)\land\fn{Sent}(b)\land{}\\
 & \qquad \fn{EndSequent}(p) =
   \tuple{g, d \concat
     \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
@@ -179,13 +203,16 @@ $\RightR\land$ (په شمېره~$10$) ده»۔
 
 په~$\pi$ کښې وروستے استنتاج هله د $\RightR\lexists$ سم پلي کول
 دي چې داسې لړۍ $\Gamma$ او $\Delta$، داسې !!a{formula}~$!A$، متغير
-$x$ او ترم~$t$ شته چې د~$\pi$ پاې-سېکوېنټ
+$x$ او تړلے ترم~$t$ شته چې د~$\pi$ پاې-سېکوېنټ
 $\Gamma \Sequent \Delta,\lexists[x][!A]$ او د~$\pi_1$
 پاې-سېکوېنټ $\Gamma \Sequent \Delta,\Subst{!A}{t}{x}$ وي۔ نو د
 ګوډل شمېرو په ژبه $\fn{FollowsBy}_{\RightR\lexists}(p)$ هله صدق کوي
 چې
 \begin{align*}
+  & \fn{Node}(p)\land\fn{Node}((p)_1)\land{}\\
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land\fn{Frm}(a)\land{}\\
+  & \qquad \fn{Var}(x)\land\fn{ClTerm}(t)\land{}\\
   & \qquad \fn{EndSequent}(p) =
   \tuple{
     g,
@@ -200,11 +227,11 @@ $\Gamma \Sequent \Delta,\lexists[x][!A]$ او د~$\pi_1$
 \end{align*}
 بيا $\fn{Correct}(p)$ داسې تعريفوو:
 \begin{multline*}
-  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
+  \fn{Node}(p) \land {}\\
   [(\fn{LastRule}(p) = 1 \land
   \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
-  (p)_0 = 0 \land \fn{InitialSeq}(\fn{EndSequent}(p))]
+  (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
 لومړۍ کرښه باوري کوي چې د~$p$ پاې-سېکوېنټ په رښتيا د
 !!{sentence}s يو سېکوېنټ دے۔ وروستۍ کرښه هغه حالت رانغاړي چې $p$

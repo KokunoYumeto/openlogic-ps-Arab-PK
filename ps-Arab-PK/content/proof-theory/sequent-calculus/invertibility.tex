@@ -21,10 +21,10 @@
 \DisplayProof
 \]
 په يو نظام کښې \emph{د معکوسولو وړ} ده، که هر کله $\Proves S$
-وي، نو $\Proves[h_i] S_i$ د $i = 1$، \dots،~$n$ دپاره وي۔
+وي، نو $\Proves S_i$ د $i = 1$، \dots،~$n$ دپاره وي۔
 دا په يو نظام کښې \emph{!!{height} ساتونکې او د معکوسولو وړ}
-(يا \emph{!!{hp}-د معکوسولو وړ}) ده، که هر کله $\Proves_n S$
-وي، نو $\Proves[n] S_i$ د $i =
+(يا \emph{!!{hp}-د معکوسولو وړ}) ده، که د هر~$h$ دپاره، هر کله $\Proves[h] S$
+وي، نو $\Proves[h] S_i$ د $i =
 1$، \dots،~$n$ دپاره وي۔
 \end{defn}
 
@@ -174,7 +174,7 @@ $!A, !B, \Gamma' \Sequent \Delta, !C$ او $!A, !B, \Gamma',
   فرعي !!{proof}~$\pi_1$ د $\pheight{\pi_1} < \pheight{\pi}$ شرط
   پوره کوي۔ سربېره پر دې، د ځانګړي متغير شرط راکوي چې $a$
   په $\Gamma$، $\Delta$ يا $\lforall[x][!A(x)]$ کښې نۀ راځي۔
-  ځکه فرض کولے شو چې $\pi_1$ منظم دے، نو
+  ځکه فرض کولے شو چې $\pi_1$ منظم دے او ځانګړي متغيرونه ئې له~$a$ او~$c$ څخه بېل دي، نو
   $\Subst{\pi_1}{c}{a}$ د $\Gamma \Sequent \Delta, !A(c)$ يو
   !!a{proof} دے چې !!{height} ئې هماغه دے، د
   \olref[qua]{lem:subst-regular} له مخې۔
@@ -378,7 +378,7 @@ $\pi_1'$ منظم دے او د بدلولو دواړه ثابتونه پکې د 
 \DisplayProof
 \]
 د استقرا فرضيه پر~$\pi_1$ تطبيقېږي، او
-!!a{proof}s~$\pi_1'$ د $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
+!!a{proof}~$\pi_1'$ د $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
 !B(t)$ دپاره شته۔ (په ياد ولرئ چې دلته د معکوسولو لمّې ته
 هېڅ اړتيا نۀ شته!) بيا !!{proof}~$\pi'$ دا دے:
 \[

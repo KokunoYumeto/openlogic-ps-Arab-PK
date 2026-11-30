@@ -56,6 +56,9 @@ $\OCon[\Th{PA}]$ هم نۀ !!{derive} کولے شي۔
 $\OCon[\Th{PA}]$ نۀ !!{derive} کوي۔ دا په~$\Th{PA}$ کښې د
 ثبوت لنډه نقشه ده۔ (د آسانتيا دپاره د~$\Th{PA}$ لاندې ليکونه
 پرېږدو۔)
+ځکه چې~$\Th{PA}$، $\eq[0][1]\liff\lfalse$ ثابتوي، شرطونه~P1 او~P2
+د هغو د اثبات‌وړتيا د بيانونو اړوند هم‌ارزي راکوي۔ نو~$\Th{PA}$،
+$\OCon\liff\lnot\OProv(\gn{\lfalse})$ ثابتوي۔
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ د ګوډل جمله ده}\notag \\
@@ -82,7 +85,8 @@ $\OCon[\Th{PA}]$ نۀ !!{derive} کوي۔ دا په~$\Th{PA}$ کښې د
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
   & \qquad \text{له \olref{G2-6} او \olref{G2-7} څخه د منطق له مخې}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-  & \qquad\text{د \olref{G2-8} متقابل عکس او $\OCon \ident \lnot \OProv(\gn{\lfalse})$}\notag \\
+  & \qquad\text{د \olref{G2-8} متقابل عکس او د اثبات وړ هم‌ارزي}\notag \\
+  & \qquad\text{$\OCon \liff \lnot \OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
   & \qquad\text{له \olref{G2-1} او \olref{G2-9} څخه د منطق له مخې}\notag
 \end{align}

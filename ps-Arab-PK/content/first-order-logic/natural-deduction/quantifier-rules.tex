@@ -55,11 +55,8 @@
 !!{undischarged} پاتې وي (د~$!A(a)$ فرضيو پرته)۔ موږ $a$ د
 \Elim{\lexists} استنتاج \emph{ځانګړے متغير} بولو۔
 
-هغه شرط چې په~\Intro{\lforall} يا~\Elim{\lexists} استنتاج کښې
-ځانګړے متغير په پايله يا په هرې هغې فرضيې کښې نۀ راځي چې مقدمو ته
-په رسېدونکو !!{derivation}s کښې !!{undischarged} وي، او د وجود د ايستلو په قاعده کښې
-په وجودي مقدمه کښې هم نۀ راځي، \emph{د ځانګړي
-متغير شرط} بلل کېږي۔
+د~\Intro{\lforall} او~\Elim{\lexists} دپاره همدا اوس بيان شوي
+د نۀ راتلو اړوند بنديزونه \emph{د ځانګړي متغير شرطونه} بلل کېږي۔
 
 \begin{explain}
 هغه دود راياد کړئ چې کله $!A$ داسې !!a{formula} وي چې
@@ -98,7 +95,7 @@ $\Atom{\Obj P}{a,a}$ څخه $\lforall[x][\Atom{\Obj P}{a,x}]$ په سمه
   \AxiomC{$\Discharge{!A(a)}{1}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[x][!A(x)]$}
-  \RightLabel{\Elim{\lexists}}
+  \DischargeRule{\Elim{\lexists}}{1}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree}
 خو $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$۔

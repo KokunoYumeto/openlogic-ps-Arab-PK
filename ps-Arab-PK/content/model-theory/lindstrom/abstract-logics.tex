@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: lindstrom
 % Section: abstract-logics
 
@@ -56,6 +56,9 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   راکمونې پورې اړه لري؛ يعنې که~$\Struct{M}$ او~$\Struct{N}$ پر
   $\Lang{L'}$ يوه راکمونه ولري، نو~$\Struct{M} \models_L !E$ هله او
   يوازې هله چې~$\Struct{N} \models_L !E$ وي۔
+  په عمومي ډول، که~$!E \in L(\Lang{L'})$ او~$\Lang{L'} \subseteq \Lang{L}$ وي،
+  نو يو~$\Lang{L}$-!!{structure} هله او يوازې هله~$!E$ پوره کوي چې
+  د هغه~$\Lang{L'}$-راکمونه ئې پوره کړي۔
 \item (\emph{د آيزومورفيزم خاصيت}) که~$\Struct{M} \models_L !E$ او
   $\Struct{M} \simeq \Struct{N}$ وي، نو~$\Struct{N} \models_L !E$
   هم وي۔
@@ -99,7 +102,8 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   \]
   چې~$\Struct{N}$ د~$\Struct{M}$ هغه فرعي جوړښت دے چې !!{domain} ئې
   $\Domain{N} = \Setabs{a\in \Domain{M}}{\tuple{a,b_1,\ldots,b_n}\in X}$
-  دے (\olref[bas][sub]{rem:substructure} وګورئ)، او
+  دے (\olref[bas][sub]{rem:substructure} وګورئ)، په دې شرط چې دغه ساحه تشه نۀ وي
+  او د~$\Lang{L}$ د ټولو ثابتونو تفسيرونه ولري؛ او
   $\Expan{M}{X, b_1, \ldots, b_n}$ د~$\Struct{M}$ هغه غځونه ده چې
   $R$،~$c_1$، \dots،~$c_n$ په ترتيب سره په~$X$،~$b_1,$
   \dots،~$b_n$ تفسيروي (چې~$X \subseteq \Domain{M}^{n+1}$)۔
@@ -125,9 +129,10 @@ $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$ وي۔
   دے۔ په حقيقت کښې، پورته خاصيتونه تر ډېره د لومړۍ درجې منطق دپاره
   سملاسي دي۔ يوازې دومره يادوو چې د غځونې خاصيت له مصداقيت څخه
   راځي، او پر~$\Atom{R}{x, c_1, \dots, c_n}$ د !!a{sentence}~$!E$
-  نسبي کول د هرې !!{subformula}~$\lforall[x][!F]$ په
+  نسبي کول داسې تر لاسه کېږي: لومړے وجودي کميت ټاکونکي د نفي او عمومي
+  کميت ټاکونکو په وسيله وليکو، بيا په بازګشتي ډول هره !!{subformula}~$\lforall[x][!F]$ په
   $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$ بدلولو
-  سره تر لاسه کېږي۔ سربېره پر دې، که~$\tuple{L, \models_L}$ نورمال
+  سره بدله کړو۔ سربېره پر دې، که~$\tuple{L, \models_L}$ نورمال
   وي، نو~$\tuple{F, \models} \leq \tuple{L, \models_{L}}$، لکه چې
   دا خبره د لومړۍ درجې پر !!{formula}s په استقرا ښودل کېدے شي۔ نو له
   عموميت څخه بې له کوم زيان څخه فرض کولے شو چې د لومړۍ درجې هره

@@ -83,16 +83,16 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
       \in \Gamma$ او $\mSat{M}{p}[v]$ دي؛ نو
       $\mSat{M}{\indfrm}[w]$۔}
 
-    \tagitem{prvNot}{\iftag{probNot}{تمرين۔}{\indcase{!A}{\lnot
-          !B}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
+    \tagitem{prvNot}{\indcase{!A}{\lnot
+          !B}{\iftag{probNot}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
           $\mSat/{M}{!B}[w]$۔ د استقرا فرضيې له مخې
           $\mSat/{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat/{M^*}{!B}[{[w]}]$۔ په پای کښې
           $\mSat/{M^*}{!B}[{[w]}]$ هله او يوازې هله چې
           $\mSat{M^*}{\indfrm}[{[w]}]$۔}}}{}
 
-    \tagitem{prvAnd}{\iftag{probAnd}{تمرين۔}{\indcase{!A}{(!B \land
-          !C)}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+          !C)}{\iftag{probAnd}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
           $\mSat{M}{!B}[w]$ او $\mSat{M}{!C}[w]$ دواړه وي۔ د استقرا
           فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
@@ -101,8 +101,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           $\mSat{M^*}{!B}[{[w]}]$ او
           $\mSat{M^*}{!C}[{[w]}]$ دواړه وي۔}}}{}
 
-    \tagitem{prvOr}{\iftag{probOr}{تمرين۔}{\indcase{!A}{(!B \lor
-          !C)}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{\iftag{probOr}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
           $\mSat{M}{!B}[w]$ يا $\mSat{M}{!C}[w]$ وي۔ د استقرا
           فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
@@ -111,8 +111,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           $\mSat{M^*}{!B}[{[w]}]$ يا
           $\mSat{M^*}{!C}[{[w]}]$ وي۔}}}{}
 
-    \tagitem{prvIf}{\iftag{probIf}{تمرين۔}{\indcase{!A}{(!B \lif
-          !C)}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{\iftag{probIf}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
           $\mSat/{M}{!B}[w]$ يا $\mSat{M}{!C}[w]$ وي۔ د استقرا
           فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
@@ -121,8 +121,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           $\mSat/{M^*}{!B}[{[w]}]$ يا
           $\mSat{M^*}{!C}[{[w]}]$ وي۔}}}{}
 
-    \tagitem{prvIff}{\iftag{probIff}{تمرين۔}{\indcase{!A}{(!B \liff
-          !C)}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{\iftag{probIff}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
           $\mSat{M}{!B}[w]$ او $\mSat{M}{!C}[w]$ دواړه وي، يا
           $\mSat/{M}{!B}[w]$ او $\mSat/{M}{!C}[w]$ دواړه وي۔ د
           استقرا فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
@@ -134,8 +134,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           $\mSat/{M^*}{!B}[{[w]}]$ او
           $\mSat/{M^*}{!C}[{[w]}]$ دواړه وي۔}}}{}
 
-    \tagitem{prvBox}{\iftag{probBox}{تمرين۔}{\indcase{!A}{\Box
-          !B}{فرض کړئ $\mSat{M}{\indfrm}[w]$۔ د دې د ښودلو لپاره
+    \tagitem{prvBox}{\indcase{!A}{\Box
+          !B}{\iftag{probBox}{تمرين۔}{فرض کړئ $\mSat{M}{\indfrm}[w]$۔ د دې د ښودلو لپاره
           چې $\mSat{M^*}{\indfrm}[{[w]}]$، داسې $v$ واخلئ چې
           $R^*[w][v]$ وي۔ د
           \olref{defn:filtration}\olref{defn:filtration-R2} له مخې
@@ -150,8 +150,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           فرضيې له مخې $\mSat{M}{!B}[v]$، او ځکه $v$ اختياري وه،
           $\mSat{M}{\indfrm}[w]$ ثابت شو۔}}}{}
 
-    \tagitem{prvDiamond}{\iftag{probDiamond}{تمرين۔}{\indcase{!A}{\Diamond
-          !B}{فرض کړئ $\mSat{M}{\indfrm}[w]$۔ نو د يوې $v \in W$
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond
+          !B}{\iftag{probDiamond}{تمرين۔}{فرض کړئ $\mSat{M}{\indfrm}[w]$۔ نو د يوې $v \in W$
           لپاره $Rwv$ او $\mSat{M}{!B}[v]$ وي۔ د استقرا فرضيې له
           مخې $\mSat{M^*}{!B}[{[v]}]$، او د
           \olref{defn:filtration}\olref{defn:filtration-R1} له مخې

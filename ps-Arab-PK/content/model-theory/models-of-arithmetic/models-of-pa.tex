@@ -1,4 +1,4 @@
-% Part: first-order-logic
+% Part: model-theory
 % Chapter: models-of-arithmetic
 % Section: models-of-pa
 
@@ -53,7 +53,7 @@ $\Th{PA}$ دا ثابتوي:
 \begin{enumerate}
 \item $\lforall[x][\lnot x < x]$
 \item $\lforall[x][\lforall[y][\lforall[z][((x < y \land y < z) \lif x < z)]]]$
-\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y]))]]$
+\item $\lforall[x][\lforall[y][((x < y \lor y < x) \lor \eq[x][y])]]$
 \end{enumerate}
 \end{proof}
 
@@ -110,9 +110,9 @@ $y\in\Domain{M}$ د سټ په توګه ځانګړې کېدے شي چې د کوم
 \end{prop}
 
 \begin{proof}
-داسې سټ~$[x]$ تل شته، ځکه د~$\Domain{M}$ هر !!{element}~$y$
-يوازينے جانشين~$y^\nssucc$ لري او که دغه غړے نامعياري وي،
-يوازينے مخکښېنی~$^\nssucc y$ لري۔ د پرله‌پسې !!{element}s $y$ او~$y^\nssucc$
+داسې سټ~$[x]$ تل شته، ځکه د~$\Domain{M}$ هر نامعياري !!{element}~$y$
+يوازينے جانشين~$y^\nssucc$ او يوازينے مخکښېنی~$^\nssucc y$ لري،
+چې دواړه بيا نامعياري دي۔ د پرله‌پسې !!{element}s $y$ او~$y^\nssucc$
 دپاره $y\nsless y^\nssucc$، او $y^\nssucc$ د~$\nsless$ له مخې
 د~$\Domain{M}$ تر ټولو کوچنے هغه !!{element} دے چې $y$ ترې
 $\nsless$ وي۔ څرنګه چې تل
@@ -168,7 +168,7 @@ $z\nsless u$۔ که $z\in[y]$ هم واے، $z\nsless z$ به مو لرلے۔
 
 \begin{explain}
 دا معنا لري چې بلاکونه پخپله داسې ترتيبېدے شي چې د~$\nsless$ درناوی
-وکړي: $[x]\nsless[y]$ هله او يوازې هله چې $x\nsless y$؛ يا په
+وکړي: $[x]\nsless[y]$ هله او يوازې هله چې $[x] \neq [y]$ او $x\nsless y$ وي؛ يا په
 هم‌ارزه توګه، چې د هر $u\in[x]$ او $v\in[y]$ دپاره
 $u\nsless v$ وي۔ څرګنده ده چې معياري بلاک~$[0]$ تر ټولو کوچنے بلاک
 دے۔ له هېڅ نامعياري بلاک سره تقاطع نۀ لري، او هېڅ دوه نامعياري
@@ -208,7 +208,7 @@ $y\notin[x]$۔
 \end{proof}
 
 \begin{prop}
-تر ټولو لوے بلاک نشته۔
+که $\Struct{M}$ نامعياري وي، تر ټولو لوے بلاک نشته۔
 \end{prop}
 
 \begin{proof}
@@ -242,7 +242,8 @@ $[x]\neq[z]$ او $[z]\neq[y]$ دي؟
 \end{prob}
 
 \begin{explain}
-له دې امله، په هر شمېرېدونکي نامعياري مدل کښې نامعياري بلاکونه د
+که~$\Struct{M}$ نامعياري وي، نامعياري بلاکونه ئې ګڼ خطي ترتيب بې له
+سرحدي ټکو جوړوي۔ په هر شمېرېدونکي نامعياري مدل کښې نامعياري بلاکونه د
 ناطقو په شان ترتيب لري: يو !!a{denumerable} ګڼ خطي ترتيب بې له
 سرحدي ټکو جوړوي۔ ښودل کېدے شي چې هر دوه داسې !!{denumerable}
 ترتيبونه آيزومورف دي۔ نو د رښتيني حساب د هر دوه !!{enumerable}

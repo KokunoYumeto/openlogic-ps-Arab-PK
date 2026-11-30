@@ -35,16 +35,18 @@
 \end{cor}
 
 \begin{proof}
-د \olref[nat][tgi]{prop:G2i-to-N2i} د ثبوت په کتنه: د
-!!{proof}s په پاے کښې !!{introduction} قواعد ورزياتوو، او
-!!{elimination} قواعد يوازې د !!{proof}s په پاسنۍ برخه کښې
-ورزياتوو۔ نو هېڅکله !!{introduction} قاعده د
-!!a{elimination} قاعدې د پاسه نۀ راولو۔
+د \olref[nat][tgi]{prop:G2i-to-N2i} د ثبوت په کتنه: د اړول شوو
+!!{proof}s په پاے کښې !!{introduction} قواعد ورزياتوو۔ هغه
+!!{elimination} قواعد چې د کيڼو قواعدو له اړولو راځي، تازه فرض د لويې
+مقدمې په توګه لري، او ورسره يوځاے شوي اړول شوي ثبوتونه د کوچنيو مقدمو
+په ځايونو کښې وي۔ نو د معرفي کولو يا~\FalseInt هېڅ پايله د ايستلو د
+لويو مقدمو پر ځنځير نۀ ايښودل کېږي، او د حالتي ايستلو هېڅ برخه پرېکون
+نۀ ګرځي۔ حاصل شوے ثبوت عادي دے۔
 \end{proof}
 
 خو په \olref[nat][tgi]{prop:G2i-to-N2i} کښې د \Cut{} قاعدې
 ورکړل شوے اړول په \Log{N2i}-!!{proof}~$\delta$ کښې
-پرېکونونه پيدا کولے شي۔ که \Log{G2i} !!{proof} په~\Cut{}
+پرېکونونه پيدا کولے شي۔ که $\Log{G2i}+\Cut$ !!{proof} په~\Cut{}
 پاے ته رسېږي او نږدې فرعي !!{proof}s ئې $\pi_1$ او $\pi_2$
 په ترتيب سره $\Gamma_1 \Sequent !A$ او
 $!A, \Gamma_2 \Sequent \Delta_2$ ثابتوي، نو د~$\pi_1$
@@ -58,14 +60,15 @@ $x:!A \Sequent !A$ د !!a{elimination} قاعدې لويه مقدمه
 په \Log{N2i} کښې !!{proof}s په~\Log{G2i} کښې
 !!{proof}s ته هم اړولے شو۔ د \olref[nat][tni]{prop:N2-to-G2}
 په ثبوت کښې د \Elim{\land}، \Elim{\lif}، \Elim{\lnot}
-او \Elim{\lforall} اړول په حاصل شوي \Log{G2i} !!{proof}
+او \Elim{\lforall} اړول په حاصل شوي $\Log{G2i}+\Cut$ !!{proof}
 کښې~\Cut{} استنتاجونه راولي۔ خو که هغه \Log{N2i}-!!{proof}
 چې ترې پيل کوو عادي وي، د دې مخنيوے کېدے شي۔
 
-په \Log{N2i}-!!{proof}~$\delta$ کښې د سيکوېنټ د
-موردونو لړۍ $S_1$، \dots،~$S_n$ \emph{څانګه} بولو که
-$S_1$ بديهيت وي، او هر وخت چې $S_i$ د استنتاج لويه مقدمه
-وي، $S_{i+1}$ ئې پايله وي۔ په بله وينا، څانګه په~$\delta$
+په \Log{N2i}-!!{proof} $\delta$ کښې د سيکوېنټ د
+موردونو اعظمي لړۍ $S_1$، \dots،~$S_n$ \emph{څانګه} بولو که
+$S_1$ بديهيت وي او د هر~$i<n$ دپاره~$S_i$ د داسې استنتاج لويه مقدمه
+وي چې پايله ئې~$S_{i+1}$ وي۔ نو~$S_n$ يا پاييز سيکوېنټ دے يا د
+!!{elimination} استنتاج کوچنۍ مقدمه ده۔ په بله وينا، څانګه په~$\delta$
 کښې له بديهيتونو سيکوېنټونه لاندې تعقيبوي، خو د
 !!{elimination} قواعدو پر کوچنيو مقدمو درېږي۔ د~$\delta$
 \emph{اصلي څانګه} هغه څانګه ده چې $S_n$ ئې پاييز سيکوېنټ
@@ -73,22 +76,31 @@ $S_1$ بديهيت وي، او هر وخت چې $S_i$ د استنتاج لويه
 ځکه هره قاعده لږ تر لږه يوه لويه مقدمه لري؛ يوازې
 \Intro{\land} دوه لويې مقدمې لري۔
 
+په کلاسيکي~\Log{N2c} کښې له عادي‌والي پرته هم بې‌پرېکونه
+\Log{G2c} ثبوت شته: \olref[nat][tni]{prop:N2-to-G2} او د کلاسيکي
+پرېکون لرې کولو قضيه وکاروئ۔ د~\Log{G2c} او~\Log{G3c} تر منځ
+ساختاري اړونې دا قضيه دلته د کارولو وړ کوي؛ دغه اړونې کمزوري کول او
+راغونډول ورزياتوي، خو پرېکون نۀ ورزياتوي۔ اوس د حدسي عادي ثبوتونو
+مستقيمه جوړونه ورکوو۔
+
 \begin{prop}\ollabel{prop:normal-N2i-to-G2i}
-که $\delta$ د~$\Gamma \Sequent !A$ عادي $\Log{N2c}$ يا
-$\Log{N2i}$-!!{proof} وي، نو د $\Gamma' \Sequent \Delta$
-بې‌پرېکونه $\Log{G2c}$-!!{proof}، يا په ترتيب سره
-$\Log{G2i}$-!!{proof}~$\pi$، شته۔ دلته $\Gamma'$ هغه
+که $\delta$ د~$\Gamma \Sequent !A$ عادي $\Log{N2i}$-!!{proof}
+وي، نو د~$\Gamma' \Sequent \Delta$ بې‌پرېکونه
+$\Log{G2i}$-!!{proof}~$\pi$ شته۔ دلته $\Gamma'$ هغه
 د !!{formula}s څوګونے سېټ دے چې له $\Gamma$ څخه د نښو په
 لرې کولو حاصلېږي؛ که $!A$~د~$\lfalse$ فارمول نۀ وي،
 $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
-لاندې د اصلي څانګې استدلال حدسي حالت ثابتوي۔ په کلاسيکي
-نظام کښې د دروغو قاعده فرضونه هم باسي، نو د فرضونو د
-ساتلو استدلال په هغه حالت کښې جلا ثبوت غواړي۔
 \end{prop}
 
 \begin{proof}
 دا ځل استقرا د $\Gamma \Sequent !A$ په !!{proof}~$\delta$
-کښې د استنتاجونو پر شمېر کوو۔ که په~$\delta$ کښې استنتاج
+کښې د استنتاجونو پر شمېر کوو۔ د اصلي څانګې له بدلولو مخکې، په ټول
+$\delta$ کښې د پرانيستو فرضونو بېلو موردونو ته بېلې تازه نښې ورکړئ او
+سياقونه د قاعدو له مقدمو بيا محاسبه کړئ۔ ايستل شوي موردونه له خپلو
+تړونکو سره هماغسې پرېږدئ۔ په دې سره نه فارمولونه او نه د استنتاجونو
+شمېر بدلېږي، او عادي‌والے ساتل کېږي۔ په پاے کښې هغه بې‌نښو زيات نقلونه
+راغونډ کړئ چې اصلاً ئې يوه نښه لرله، څو کټ مټ~$\Gamma'$ بېرته ترلاسه
+شي۔ که په~$\delta$ کښې استنتاج
 نۀ وي، دا بديهيت $x:!A \Sequent !A$ دے، او $\pi$ اړوند
 بديهيت $!A \Sequent !A$ دے، يا که $!A \ident \lfalse$
 وي، $\lfalse \Sequent \ $ دے۔
@@ -99,7 +111,7 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   اړول کټ مټ د \olref[nat][tni]{prop:N2-to-G2} د ثبوت په
   شان کېږي او~\Cut ته اړتيا نۀ لري۔
 
-  که د~$\delta$ وروستۍ قاعده~$R$ د !!a{elimination}
+  \item که د~$\delta$ وروستۍ قاعده~$R$ د !!a{elimination}
   قاعده وي، لاندې خبرې وګورئ:
   \begin{enumerate}
     \item د~$\delta$ له اصلي څانګې هېڅ !!{introduction}
@@ -118,7 +130,8 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
     عادي نۀ و، ځکه د ځاے بدلولو بدلون به تطبيقېده۔
     \item له \Elim{\lor} او \Elim{\lexists} پرته نور
     !!{elimination} قواعد فرضونه نۀ باسي، يعنې د سيکوېنټ
-    کيڼ سياق نۀ کموي۔ \Elim{\lor} او \Elim{\lexists}
+    کيڼ سياق نۀ کموي۔ نور ايستونکي قواعد د خپلو کوچنيو مقدمو پرانيستي
+    فرضونه ورزياتولے شي۔ \Elim{\lor} او \Elim{\lexists}
     يوازې د کوچنۍ مقدمې د پاسه فرضونه باسي، يعنې يوازې د
     خپلو کوچنيو مقدمو کيڼ سياقونه کموي۔ نو که د~$\delta$
     په اصلي څانګه کښې سيکوېنټ $S_i$ سياق~$\Gamma_1$ ولري،
@@ -146,7 +159,7 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   د $x:!D \land !E$ د سياق !!{formula}s د اصلي څانګې په
   اوږدو کښې پاتې کېږي، که څۀ هم له کوچنيو څانګو نور فرضونه
   ورزياتېدې شي۔ له همدې امله پاييز سياق~$x:!D \land !E$
-  لري۔ سرچينه وړانديز کوي چې !!{proof} $\delta$ په
+  لري۔ د پورته تازه نښو له ټاکلو وروسته !!{proof} $\delta$ په
   !!{proof}~$\delta_1$ داسې بدل کړو: په \Elim{\land}
   پاے ته رسېدونکے فرعي !!{proof} په $x:!D \Sequent !D$
   بدل کړو او د اصلي څانګې د هر سيکوېنټ په سياق کښې
@@ -164,40 +177,27 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   \Deduce$x:!D, \Gamma_1 \fCenter !A$
   \DisplayProof
   \]
-  که وړانديز شوے بدلون صحيح فرعي ثبوت راکړي، د استقرا
+  د پورته تازه نښو د ټاکلو له امله بدلون صحيح ثبوت راکوي، نو د استقرا
   فرضيه پر $\delta_1$ تطبيقېږي، ځکه په $\delta$
   کښې د استنتاجونو شمېر په $\delta_1$ کښې له شمېر څخه
   په~$1$ زيات دے۔
-  د دې بدلولو پر وخت د کوچنيو څانګو پرانيستي فرضونه هم په
-  پام کښې نيسو۔ که پخوانے نښه لرونکے فرض هلته هم کارېدلے
-  وي، د هغه حذف د کوچنۍ څانګې يوه لازمه مقدمه له منځه وړلے
-  شي۔ د نوې مقدمې د نښې او د پخواني فرض د نښې ټکر هم بايد
-  حل شي۔ په داسې حالت کښې پورته رسم د بدلون د بشپړ ثبوت
-  دپاره بس نۀ دے۔
+  د پرانيستو موردونو بېلې نښې د کوچنيو څانګو خپلواک فرضونه ساتي او
+  د نوې مقدمې او پخوانيو نښو ټکر له منځه وړي۔
 
-  د استقرا د فرضيې له مخې، د $!D, \Gamma_1' \Sequent !A$
-  يو \Log{G2i}-!!{proof} $\pi_1$ شته۔
-  د \LeftR{\land} په تطبيق !!{proof}~$\pi$ اخلو:
+  د استقرا د فرضيې له مخې، د~$!D, \Gamma_1' \Sequent \Delta$
+  يو \Log{G2i}-!!{proof}~$\pi_1$ شته۔ د~\LeftR{\land} په تطبيق
+  !!{proof}~$\pi$ اخلو:
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \Deduce$!D, \Gamma_1' \fCenter \Delta$
   \RightLabel{\LeftR{\land}}
-  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter \Delta$
   \DisplayProof
   \]
-  که $!A \ident \lfalse$ وي، \RightR{\Weakening}
-  ورزياتوو، مثلاً:
-\[
-  \AxiomC{}
-  \RightLabel{$\pi_1$}
-  \Deduce$!D, \Gamma_1' \fCenter $
-  \RightLabel{\LeftR{\land}}
-  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
-  \RightLabel{\RightR{\Weakening}}
-  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
-  \DisplayProof
-  \]
+  که~$!A\ident\lfalse$ وي، $\Delta$ تش دے؛ ښي کمزوري کولو ته اړتيا
+  نشته، ځکه غوښتل شوے پاييز ښے اړخ له مخکې تش دے۔
+
   \item که $!C \ident !D \lor !E$ وي، ضرور د
   \Elim{\lor} لويه مقدمه ده او دا استنتاج په اصلي څانګه
   کښې وروستے استنتاج~$R$ دے۔ يعنې $\delta$ دا بڼه لري:
@@ -213,43 +213,24 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
   \DisplayProof
   \]
-  د استقرا فرضيه پر !!{proof}s $\delta_1$ او $\delta_2$
-  تطبيقېږي؛ د $!D, \Gamma_1' \Sequent !A$ او
-  $!E, \Gamma_2' \Sequent !A$ دپاره \Log{G2i}-!!{proof}s
-  $\pi_1$ او $\pi_2$ اخلو۔ د~$\pi$ د ترلاسه کولو دپاره
-  $\LeftR{\lor}$ تطبيقوو:
+  د استقرا فرضيه پر~$\delta_1$ او~$\delta_2$ تطبيقوو او د
+  $!D,\Gamma_1'\Sequent\Delta$ او~$!E,\Gamma_2'\Sequent\Delta$
+  ثبوتونه اخلو۔ که له ښودل شوو ايستل کېدونکو فرضونو کوم يو نۀ وي، لومړے
+  ئې په~\LeftR{\Weakening} ورزياتوو۔ د ګډ ښي اړخ~\LeftR{\lor}
+  قاعده تطبيقوو:
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \Deduce$!D, \Gamma_1' \fCenter \Delta$
   \AxiomC{}
   \RightLabel{$\pi_2$}
-  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \Deduce$!E, \Gamma_2' \fCenter \Delta$
   \RightLabel{\LeftR{\lor}}
-  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
   \DisplayProof
   \]
-  که $\Elim{\lor}$ فرض $y: !D$ يا $z: !E$ نۀ باسي، يعنې
-  د کوچنيو مقدمو په سياق کښې دا فرضونه نۀ وي، يا که~$!A$
-  د~$\lfalse$ فارمول وي، بايد ځينې \LeftR{\Weakening}
-  او \RightR{\Weakening} ورزياتې کړو، مثلاً:
-\[
-  \AxiomC{}
-  \RightLabel{$\pi_1$}
-  \Deduce$\Gamma_1' \fCenter $
-  \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!D, \Gamma_1' \fCenter $
-  \AxiomC{}
-  \RightLabel{$\pi_2$}
-  \Deduce$\Gamma_2' \fCenter $
-  \RightLabel{\LeftR{\Weakening}}
-  \UnaryInf$!E, \Gamma_2' \fCenter $
-  \RightLabel{\LeftR{\lor}}
-  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
-  \RightLabel{\RightR{\Weakening}}
-  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
-  \DisplayProof
-  \]
+  دا هغه وخت هم تطبيقېږي چې~$!A\ident\lfalse$ وي او~$\Delta$ تش وي۔
+  د پورته بيان له مخې د کيڼ اړخ زيات نقلونه راغونډوو۔
 
   \item $!C \ident !D \lif !E$۔ بيا $\delta$ دا بڼه لري:
 \[
@@ -270,7 +251,7 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   $x:!D \lif !E, \Gamma_1$ د سياق !!{formula}s د اصلي
   څانګې په اوږدو کښې پاتې کېږي؛ نور فرضونه ورزياتېدې شي۔
   له دې امله پاييز سياق~$x:!D \lif !E, \Gamma_1$ لري۔
-  سرچينه وړانديز کوي چې د !!{proof} ټوټه $\delta_2$ په
+  د پورته تازه نښو له ټاکلو وروسته د !!{proof} ټوټه $\delta_2$ په
   صحيح !!{proof}~$\delta_2'$ داسې بدله شي: په
   \Elim{\lif} پاے ته رسېدونکے فرعي !!{proof} په
   $x:!E \Sequent !E$ بدل شي او د اصلي څانګې د هر سيکوېنټ
@@ -289,7 +270,7 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   \Deduce$x:!E, \Gamma_2 \fCenter !A$
   \DisplayProof
   \]
-  که وړانديز شوے بدلون صحيح فرعي ثبوت راکړي، د استقرا
+  د پورته تازه نښو د ټاکلو له امله بدلون صحيح ثبوت راکوي، نو د استقرا
   فرضيه پر $\delta_1$ او $\delta_2'$ تطبيقېږي،
   ځکه په $\delta$ کښې د استنتاجونو شمېر په $\delta_1$ او
   ~$\delta_2$ کښې د استنتاجونو د شمېرونو مجموعه ده، او
@@ -298,41 +279,26 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
   وروستے استنتاج~$R$ هم وي، نو $\delta_2$ د $0$
   استنتاجونو ټوټه ده۔
   د کوچنۍ مقدمې د استنتاجونو شمېر له دې څخه نۀ ټاکل کېږي۔
-  د کوچنيو څانګو د پرانيستو فرضونو په اړه د مخکيني حالت
-  هماغه شرط دلته هم پکار دے۔
+  د کوچنيو څانګو خپلواک پرانيستي فرضونه د پورته بېلو نښو له امله ساتل کېږي۔
 
-  د استقرا د فرضيې له مخې، د $\Gamma_1' \Sequent !D$
-  او $!E, \Gamma_2' \Sequent !A$ دپاره په ترتيب سره
-  \Log{G2i}-!!{proof}s $\pi_1$ او $\pi_2$ شته۔
-  د \LeftR{\lif} په تطبيق !!{proof}~$\pi$ اخلو:
+  د استقرا د فرضيې له مخې، $\pi_1$ د~$\Gamma_1'\Sequent !D$
+  ثبوت دے (که~$!D\ident\lfalse$ وي، ښے اړخ ئې تش دے)، او~$\pi_2$
+  د~$!E,\Gamma_2'\Sequent\Delta$ ثبوت دے۔ که~$!D\ident\lfalse$
+  وي، لومړے پر~$\pi_1$ د~\RightR{\Weakening} په تطبيق فعال فارمول
+  $!D$ برابروو۔ بيا~$\pi$ په~\LeftR{\lif} ترلاسه کوو:
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
   \Deduce$\Gamma_1' \fCenter !D$
   \AxiomC{}
   \RightLabel{$\pi_2$}
-  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \Deduce$!E, \Gamma_2' \fCenter \Delta$
   \RightLabel{\LeftR{\lif}}
-  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
   \DisplayProof
   \]
-  که $!D$ د دروغو فارمول وي، او/يا $!A \ident \lfalse$
-  وي، يو يا دوه \RightR{\Weakening} ورزياتوو، مثلاً:
-\[
-  \AxiomC{}
-  \RightLabel{$\pi_1$}
-  \Deduce$\Gamma_1' \fCenter $
-  \RightLabel{\RightR{\Weakening}}
-  \UnaryInf$\Gamma_1' \fCenter !D$
-  \AxiomC{}
-  \RightLabel{$\pi_2$}
-  \Deduce$!E, \Gamma_2' \fCenter $
-  \RightLabel{\RightR{\Weakening}}
-  \UnaryInf$!E, \Gamma_2' \fCenter !A$
-  \RightLabel{\LeftR{\lif}}
-  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
-  \DisplayProof
-  \]
+  که~$!A\ident\lfalse$ وي، پاييز ښے اړخ تش پاتې کېږي۔ د پورته بيان
+  له مخې د کيڼ اړخ زيات نقلونه راغونډوو۔
 
 \end{enumerate}
 پاتې حالتونه په ورته طريقه څېړل کېږي او د مشقونو په توګه
@@ -340,21 +306,20 @@ $\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
 \end{proof}
 
 \begin{cor}
-په عادي \Log{N1i} يا \Log{N2i}-!!{proof} کښې هر راغلے
-!!{formula} د پاييز !!{formula} يا د پاتې پرانيستو فرضونو
-فرعي‌!!{formula}، يا د پاييز سيکوېنټ اړوند فرعي فارمول دے؛
-په لومړي ترتيب کښې اړوند کمي تعويضي موردونه هم مراد دي۔
+په عادي~\Log{N1i}-!!{proof} کښې هر راغلے !!{formula} د پاييز فارمول
+يا پرانيستي فرض فرعي‌!!{formula} دے؛ د کميتي فرعي فارمولونو د متنونو
+تعويضي موردونه، چې موجود ازاد پارامترونه پکې هماغسې پاتې وي، او منطقي
+ثابت~$\lfalse$ هم منل کېږي۔ د عادي~\Log{N2i}-!!{proof} پاييز
+سيکوېنټ له مخکې پرانيستي فرضونه رانغاړي، او همدغه قيدونه پرې تطبيقېږي۔
 \end{cor}
 
 \begin{proof}
-د \olref{prop:normal-N2i-to-G2i} له مخې، هر عادي
-\Log{N2i}-!!{proof} په \Log{G2i}-!!{proof} اړولے شو۔ د
-ثبوت کتنه ښيي چې په \Log{N2i}-!!{proof} کښې هر راغلے
-!!{formula}، د دروغو د پايلې له استثنا سره، په
-\Log{G2i}-!!{proof} کښې هم راځي؛ د دروغو پايله دلته په
-تش ښي اړخ ښودل کېږي۔ \Log{G2i} د \Cut{} قاعده نۀ لري،
-نو د اړوند فرعي‌!!{formula} خاصيت لري۔ د اصلي جوړونې
-پورته څرګند شوي پاتې حالتونه د بشپړې کتنې ځاے نۀ نيسي۔
+د~\olref{prop:normal-N2i-to-G2i} له مخې، هر عادي~\Log{N2i}-!!{proof}
+په بې‌پرېکونه~\Log{G2i}-!!{proof} اړولے شو۔ د ثبوت کتنه ښيي چې په
+\Log{N2i}-!!{proof} کښې هر راغلے فارمول چې~$\lfalse$ نۀ وي، په
+\Log{G2i}-!!{proof} کښې هم راځي۔ د دروغو پايله هلته په تش ښي اړخ
+ښودل کېدے شي۔ بې‌پرېکونه~\Log{G2i} د کميتي متنونو د معمولو تعويضي
+موردونو سره د فرعي‌!!{formula} خاصيت لري۔ دا ياد شوے مقيد حد ثابتوي۔
 \end{proof}
 
 \end{document}
