@@ -748,7 +748,7 @@ def main() -> None:
             "edition": dict(EDITION),
             "release_tag": args.release_tag,
             "repository": "https://github.com/KokunoYumeto/openlogic-ps-Arab-PK",
-            "doi": "10.5281/zenodo.22307197",
+            "doi": "",
             "source_revision": SOURCE_REVISION,
             "coverage_state": "partial",
             "source_units": draft_units,

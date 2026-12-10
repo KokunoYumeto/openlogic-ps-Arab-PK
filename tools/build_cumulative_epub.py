@@ -2635,11 +2635,7 @@ def title_page(translated_bundle_units: int) -> bytes:
             "Translation catalogue",
             "https://github.com/KokunoYumeto/OpenLogic-translations",
         ),
-        (
-            "Edition lineage",
-            "https://doi.org/10.5281/zenodo.22307197",
-        ),
-    ]
+        ]
     for index, (label, href) in enumerate(links):
         link = etree.SubElement(
             p2, etree.QName(XHTML_NS, "a"), href=href
