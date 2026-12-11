@@ -1,0 +1,5 @@
+% Bibliography LTR English typography (TeX Gyre Pagella) and clean URL spacing. New adapter MIT.
+\RequirePackage{xpatch}
+\makeatletter
+\xpatchcmd{\thebibliography}{\bibsection}{\bibsection\selectlanguage{english}\def\urlprefix{URL~}\urlstyle{same}}{}{\PackageError{olp-bib-font}{Native interface mismatch}{}}
+\makeatother

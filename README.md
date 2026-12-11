@@ -1,15 +1,94 @@
-# اوپن لاجک په پاکستانۍ پښتو کښې
+# Open Logic — پښتو
 
-[PDF ولولئ](readers/openlogic-ps-Arab-PK-complete.pdf) · [EPUB](readers/openlogic-ps-Arab-PK-complete.epub) · [د لوستونکي لاټېک](releases/openlogic-ps-Arab-PK-complete.tex) · [سمون‌وړ سرچينه](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/download/v1.1.2/openlogic-ps-Arab-PK-complete-source.zip) · [English](README.en.md)
+<!-- olp-release:begin -->
+## اوسنۍ خپرونه / Current release: [`v1.2.0-olp-a699128f`](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.2.0-olp-a699128f)
 
-دا د اوپن لاجک د ټولو ۷۲۲ سرچينه‌يي واحدونو سمه شوې، په مصنوعي ځيرکتيا ژباړل شوې بڼه ده۔ متن په عربي ليکدود کښې د پاکستانۍ پښتو کارونه راخلي۔ موضوعات ئې سټونه، اړيکې او تابعې، د ثبوت لارې، د قضيو او لومړۍ درجې منطق، مدل تيوري، محاسبه کېدنه، د ټيورينګ ماشينونه، ناتکميلي، د دويمې درجې او ناکلاسيک منطقونه، سټ نظريه، ثبوت تيوري، لامبدا حساب او د منطق او سټ نظريې تاريخ دے۔ تعريفونه، بېلګې، تمرينونه، ثبوتونه، شکلونه او سرچينې ورسره دي۔
+- `01-open-logic-ps-complete-a699128f.pdf` — بشپړ پښتو متن / complete Pashto text (`latexmk open-logic-complete` → `open-logic-complete-ps.pdf`)
+- `02-open-logic-ps-source-a699128f.zip` — د دې خپرونې بشپړ زېرمتون / this release's complete repository
+- `SHA256SUMS.txt` — SHA-256
 
-**د ۲۰۲۶ کال د نومبر ۳۰مه نوې بڼه (v1.1.0):** له ژباړې وروسته په انګرېزي اصل کښې دوه ډوله بدلونونه راغلل۔ اوپن لاجک پروژې تر [2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce) نسخې پورې (د ۲۰۲۶ کال د نومبر ۲۴مه) ۷۱ واحدونه بدل کړل؛ او د دې ټولګې د ژباړو له خوا موندل شويو تېروتنو نه جوړې ۱۵۴ انګرېزي سمونې د ۲۰۲۶ کال د نومبر په ۲۹مه اوپن لاجک پروژې ته وړاندې شوې (د يوځاے کولو غوښتنې [451](https://github.com/OpenLogicProject/OpenLogic/pull/451)–[460](https://github.com/OpenLogicProject/OpenLogic/pull/460))۔ دا بڼه دا ټول بدلونونه پښتو متن ته راوړي او بل هېڅ نۀ بدلوي؛ ۳۷۰ واحدونه بدل شول۔ بدلونونه GPT-6.0 Astra (OpenAI)، د ChatGPT Pro حالت، راوړي دي؛ يوځاے کول، جوړول او کتنه Claude Opus 5.5 (Anthropic)، effort max، کړې ده۔ بشپړ ثبت: [`evidence/sync-20261130/`](evidence/sync-20261130/README.md)۔ په v1.1.2 کښې EPUB هم له همدې متن نه بيا جوړ شوے دے۔ په v1.1.1 کښې د انګرېزي اصل درې زړې تېروتنې، چې پښتو متن هم درلودې، په پښتو کښې هم سمې شوې ([تفصيل](evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv))۔
+د پخوانۍ خپرونې [`v1.1.2`](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.1.2) فایلونه (له EPUB او بشپړ LaTeX سره) په هماغه خپرونه کښې پاتې دي. The files of the earlier release [`v1.1.2`](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.1.2), including its cumulative LaTeX and EPUB, remain available in that release.
+<!-- olp-release:end -->
 
-د اصل ليکوالان د [اوپن لاجک پروژې ونډه‌وال](https://openlogicproject.org/people/) دي۔ ژباړه [د اصل 9620cc7 نسخه](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0) راخلي۔ د متن جواز [Creative Commons Attribution 4.0 International](LICENSE.md) دے۔ د بېلو اجزاوو جوازونه په سمون‌وړه سرچينه کښې راغلي دي۔ په لوستونکي کښې رياضيکي شکلونه او ژوندليکونه شته۔ د عکسونو نسبت او د هغو د جوازونو تړوني په سرچينه کښې خوندي دي۔
 
-پښتو ژباړه او سمونونه اوپن اې‌آی کوډېکس جوړ کړي دي۔ GPT-5.6 Sol د ۱ تر ۳۱۱، GPT-6 Sol د ۳۱۲ تر ۶۰۸ او GPT-6.1 Sol د ۶۰۹ تر ۷۲۲ واحدونو ژباړه کړې ده۔ GPT-6.1 Sol پخوانی متن هم کتلے او سم کړے دے۔ په هر پړاو کښې Ultra استدلال کارول شوے دے۔
+## جوړول او سمون
 
-په سمون‌وړه سرچينه کښې جلا پښتو واحدونه، د ټول کتاب لاټېک، د جوړولو وسيلې، کتابښود او د شکلونو فايلونه شته۔ د PDF او EPUB د جوړولو لارښوونې د ZIP په دننه کښې دي۔ د `bussproofs-extra` بېل جواز [LPPL 1.3 يا وروستۍ بڼه](https://www.latex-project.org/lppl/lppl-1-3c/) دے۔ د فونټونو جوازونه په [انګرېزي لارښود](README.en.md) کښې راغلي دي۔
+دا پښتو نسخه د Open Logic Project له انګرېزي متن (`a699128f`، `722/722` واحدونه) څخه په مصنوعي ځيرکتيا (AI) ژباړل شوې ده؛ خپلواکه انساني يا مورنۍ ژبې کتنه پکې نۀ ده شوې. دا نسخه د انګرېزي متن 1,112 وړانديز شوې سمونې هم رانغاړي چې لا هم د اصلي پروژې د کتنې په تمه دي او په `PROPOSED_CORRECTIONS_CARRIED.tsv` کښې ثبت شوې دي.
 
-[لوست او ښکته کول](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.1.2) · [د ژباړو فهرست](https://github.com/KokunoYumeto/OpenLogic-translations) · [پخوانۍ چاپي بڼې](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases)
+دا زېرمتون د OpenLogic په locale/ps کې کلون کړئ. لاندې امرونه بشپړ متن، د تېروتنو د موندنې نسخه او یو څپرکی جوړوي. د content/ د فایلونو د سمون لپاره د بدلون غوښتنه واستوئ. د اصطلاحاتو لپاره TERMS.tsv وګورئ او د «د X اصطلاح باید Y وژباړل شي» تر سرلیک لاندې وړاندیز ثبت کړئ.
+
+```sh
+latexmk open-logic-complete
+latexmk open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -xelatex sets
+latexmk -xelatex basics
+```
+
+
+# Open Logic — Pashto
+
+Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/ps`. Start the following commands in `locale/ps`. The root `latexmkrc` selects xelatex; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
+
+```sh
+latexmk open-logic-complete
+latexmk open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -xelatex sets
+latexmk -xelatex basics
+```
+
+Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
+
+Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This edition is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 1,112 proposed corrections to the English text that are still pending upstream review, listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
+
+The original credits and licenses remain in this repository. This Pashto edition is AI-translated by GPT-5.6 Sol (units 1–311), GPT-6 Sol (units 312–608), and GPT-6.1 Sol (units 609–722 and revision of earlier material) in OpenAI Codex, each at reasoning effort ultra, from the upstream Open Logic Project English text, synchronized to commit `a699128f`; November 2026 synchronization, layout migration, native link coverage, and documentation by GPT-6 Astra (ChatGPT Pro mode); `a699128f` synchronization, RTL/typography fixes, and release packaging by Gemini 4 Neon (Google) at extra high effort; integration, coordination, and review by Claude Opus 5.5 (Anthropic) at effort max. No independent human or native-speaker review is claimed.
+
+## Provenance and earlier instructions
+
+The supplied release instructions and credits are preserved byte for byte:
+
+- [README.en.md](edition/README.en.original.md)
+- [README.md](edition/README.original.md)
+- [README.ps-Arab-PK.md](edition/README.ps-Arab-PK.original.md)
+
+The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
+
+[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Exact migration record](README_MIGRATION.json)
+
+[Published editions](EDITIONS.tsv)
+
+[LICENSE.md](LICENSE.md)
+
+[Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
+
+New documentation: CC BY 4.0.
+
+
+## د پایلې دوتنې / Output filenames (26.12)
+
+- `open-logic-complete-ps.pdf`
+- `open-logic-debug-ps.pdf`
+
+The source filenames stay unchanged. `latexmk` writes `<source>-ps.pdf`, including commands run in `content/`. The matching auxiliary files use the same suffix. Each driver supplies its original basename as `\oljobname`, so the complete-text tags are loaded.
+
+## د PDF د تړنو جوړول
+
+د لاندې `latexmk` امرونو لپاره Python 3.11 یا نوې نسخه پکار ده. د دې زېرمتون په اصلي پوښۍ کې `python3 -m pip install -r requirements-native-links.txt` وچلوئ. که Python بل اجرایي نوم یا ځای ولري، `PYTHON` هماغه اجرایي فایل ته وټاکئ.
+
+## Native PDF link coverage
+
+The documented `latexmk` commands use Python 3.11 or later to keep each PDF
+link aligned with its linked text or graphic. From this repository's root,
+install the pinned Python dependencies into the interpreter used for building:
+
+```sh
+python3 -m pip install -r requirements-native-links.txt
+```
+
+Set `PYTHON` to that interpreter's executable when it is not `python3`.
+The build writes `<source>-<language>.olp-links.json.gz` beside each PDF.
+It records the converter and helper hashes, the exact source XDV, link scopes,
+glyph and graphic coverage, and the complete page-preservation checks.
+The converter stops with an explicit finding when a coverage proof remains open.
+The existing `latexmk` commands also apply when started in a content subdirectory.

@@ -1,0 +1,9 @@
+{
+  "source": "ps/repo/tools/cumulative-reader-preamble-v107.tex",
+  "sha256": "195599874f4cd9b35226ae9ad48fd27ee18fff2937e299dc2815d5f001091496",
+  "source_definition": "\\renewcommand\\tagform@[1]{\\maketag@@@{\\LR{\\latinfont(\\ignorespaces#1\\unskip\\@@italiccorr)}}}",
+  "replacement": "\\renewcommand\\tagform@[1]{\\maketag@@@{\\foreignlanguage{english}{(\\foreignlanguage{\\ollanguage}{\\ignorespaces#1\\unskip\\@@italiccorr})}}}",
+  "mapping": "Preserve the outer tag box and every punctuation, argument and italic-correction token. Map source LR to the configured English direction span; enclose the unchanged tag argument in the current native language/font span. Native control pages establish correct numeric parentheses and shaped native textual tags with embedded k+1; the earlier all-English argument produced44 missing glyphs per full reader and is explicitly refuted. Counters and reference construction are outside this wrapper.",
+  "validation": "records/EQUATION_TAG_NATIVE_SCOPE_REVIEW.json binds the two numeric/native controls and all5 pages of the actual offending translated unit. Fresh complete/debug builds remain required after application.",
+  "content_changes": 0
+}

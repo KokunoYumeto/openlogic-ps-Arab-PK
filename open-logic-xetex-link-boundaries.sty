@@ -1,0 +1,37 @@
+% XeTeX annotation boundary adapter. New code MIT.
+% Preserve each original link operation and its exact content/target tokens.
+% The installed bidi hyperref driver places annotation specials in beginL/endL
+% and restores RTL inside that boundary. This scoped adapter uses Babel's
+% actual text-direction flag and retains the original annotation-level logic.
+\makeatletter
+\AddToHook{begindocument/end}[olp-xetex-link-boundaries]{%
+ \let\OLPOriginalBeginAnnot\Hy@BeginAnnot
+ \let\OLPOriginalEndAnnot\Hy@EndAnnot
+ \long\def\Hy@BeginAnnot#1{%
+  \begingroup
+  \ifmmode
+   \def\OLPLinkBoundaryMode{0}%
+  \else
+   \ifnum\bbl@thetextdir>\z@
+    \def\OLPLinkBoundaryMode{2}%
+   \else\def\OLPLinkBoundaryMode{1}\fi
+   \beginL
+  \fi
+  % The pinned Nastaliq face has hhea ascent1904/descent-596 per1000em.
+  % Reserve that exact native annotation metric on the line. The width is0,
+  % so no visible glyph, horizontal position, content or target token changes.
+  % This prevents a tall link box reaching into an adjacent paragraph line.
+  \ifnum\OLPLinkBoundaryMode=2
+   \edef\OLPLinkFontTest{\noexpand\in@{\detokenize{NotoNastaliqUrdu}}{\fontname\font}}%
+   \OLPLinkFontTest
+   \ifin@\vrule width0pt height1.904em depth.596em\relax\fi
+  \fi
+  \OLPOriginalBeginAnnot{#1}%
+  \ifnum\OLPLinkBoundaryMode=2 \beginR\fi}%
+ \def\Hy@EndAnnot{%
+  \ifnum\OLPLinkBoundaryMode=2 \endR\fi
+  \OLPOriginalEndAnnot
+  \ifnum\OLPLinkBoundaryMode>0 \endL\fi
+  \endgroup}%
+}
+\makeatother

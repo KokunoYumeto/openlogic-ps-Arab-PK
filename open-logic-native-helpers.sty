@@ -1,0 +1,22 @@
+% Native helper names; new adapter code MIT. Existing native words retain their source licence.
+\providecommand*\OLPNativeHelperNames{}
+\renewcommand*\OLPNativeHelperNames{%
+\renewcommand*\stageshier{\emph{پړاوونه بنسټ دي}}%
+\renewcommand*\stagesord{\emph{پړاوونه مرتب دي}}%
+\renewcommand*\stagesacc{\emph{پړاوونه تجمع کوي}}%
+\renewcommand*\stagessucc{\emph{پړاوونه دوام کوي}}%
+\renewcommand*\stagesinf{\emph{پړاوونه نامتناهيت ته رسېږي}}%
+\renewcommand*\limofsize{\emph{د اندازې محدوديت}}%
+\renewcommand*\stagesinex{\emph{پړاوونه نۀ ختمېږي}}%
+\renewcommand*\stagescofin{\emph{د هر سټ په شاخصونو ټاکلو پړاوونو نه وروسته يو پړاو شته}}%
+\crefname{equation}{معادله}{معادلې}%
+\Crefname{equation}{معادله}{معادلې}%
+}
+\RenewDocumentCommand\indcase{s t{!} m m +m}{%
+ \DeclareDocumentMacro\indfrm{#3}%
+ \DeclareDocumentMacro\indfrmp{#3}%
+ \DeclareDocumentMacro\indcomplex{#4}%
+ \IfBooleanTF{#1}{$#3$ اټومي دے: }{$#3 \ident #4$: }%
+ \IfBooleanTF{#2}{تمرين۔}{#5}}
+\AddToHook{begindocument/end}[olp-native-helper-names]{\OLPNativeHelperNames}
+\expandafter\addto\csname extraspashto\endcsname{\OLPNativeHelperNames}

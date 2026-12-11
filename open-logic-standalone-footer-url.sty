@@ -1,0 +1,8 @@
+% Pashto standalone footer URL arguments. New code MIT.
+\AddToHook{begindocument/end}{%
+ \xpatchcmd{\olshortlicensetext}{\href{\OLTlinkname}{\jobname}}%
+  {\href{https://github.com/OpenLogicProject/OpenLogic}{\jobname}}%
+  {}{\PackageError{olp-ps-standalone-footer}{Short footer URL witness mismatch}{Review the exact original short-license URL before adapting it.}}%
+ \xpatchcmd{\ifgitinfo}{\href{\OLTlinkname/commits/master}}%
+  {\href{https://github.com/OpenLogicProject/OpenLogic/commits/master}}%
+  {}{\PackageError{olp-ps-standalone-footer}{Revision URL witness mismatch}{Review the exact original revision URL before adapting it.}}}

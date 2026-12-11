@@ -1,0 +1,101 @@
+{
+  "language": "ps",
+  "witnesses": [
+    {
+      "path": "open-logic-config.sty",
+      "sha256": "7bbdf5a9d2d43e314cf231fd14676ed7a26e7c3e6456b64feffcb3f693358b9d",
+      "name_bindings": 0,
+      "caption_keys": [],
+      "conjunction_keys": []
+    },
+    {
+      "path": "open-logic-locale.sty",
+      "sha256": "e6d6f49d832d8638567393f122597e6b73aa108954775f580d138fe6d66e8ff1",
+      "name_bindings": 0,
+      "caption_keys": [
+        "theorem",
+        "lemma",
+        "proposition",
+        "corollary",
+        "definition",
+        "axiom",
+        "example",
+        "problem",
+        "problems",
+        "remark",
+        "note",
+        "case",
+        "convention",
+        "proof",
+        "figure",
+        "table",
+        "part",
+        "chapter",
+        "contents",
+        "bib",
+        "photocredits",
+        "history",
+        "reading",
+        "appendix",
+        "appendices",
+        "OLP",
+        "OLT",
+        "license",
+        "instigator",
+        "editorialboard",
+        "contributors",
+        "OLTlink"
+      ],
+      "conjunction_keys": []
+    },
+    {
+      "path": "ps/repo/tools/cumulative-reader-preamble-v107.tex",
+      "sha256": "195599874f4cd9b35226ae9ad48fd27ee18fff2937e299dc2815d5f001091496",
+      "name_bindings": 12,
+      "caption_keys": [
+        "part",
+        "chapter"
+      ],
+      "conjunction_keys": [
+        "crefpairconjunction",
+        "crefmiddleconjunction",
+        "creflastconjunction",
+        "crefpairgroupconjunction",
+        "crefmiddlegroupconjunction",
+        "creflastgroupconjunction",
+        "crefrangeconjunction"
+      ]
+    }
+  ],
+  "exact_name_bindings": 36,
+  "caption_fallback_keys": [
+    "probd",
+    "axiom",
+    "note",
+    "case",
+    "figure",
+    "table"
+  ],
+  "conjunctions": {
+    "crefpairconjunction": " او ",
+    "crefmiddleconjunction": "، ",
+    "creflastconjunction": " او ",
+    "crefpairgroupconjunction": " او ",
+    "crefmiddlegroupconjunction": "، ",
+    "creflastgroupconjunction": " او ",
+    "crefrangeconjunction": " تر "
+  },
+  "new_pair_word": null,
+  "derived_forms": {
+    "figure_plural": {
+      "form": "شکلونه",
+      "derivation": "supplied شکل + regular count plural ونه; generated, not attested in the supplied caption table"
+    },
+    "table_plural": {
+      "form": "جدولونه",
+      "witness": "content/many-valued-logic/infinite-valued-logics/lukasiewicz.tex:44"
+    }
+  },
+  "structural_reference_decisions": [],
+  "scope": "Names, finite source-derived structural formats and conjunction initialization only; labels, counters, target selection and translated source bytes are unchanged. Complete and standalone native fixtures test the emitted interface."
+}

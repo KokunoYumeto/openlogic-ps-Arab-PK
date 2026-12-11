@@ -1,0 +1,37 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: axioms-rules-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ps]{fol}{axd}{qua}
+
+\olsection{د کميت ټاکونکو دپاره بديهي اصول او قاعدې}
+
+\begin{defn}[د کميت ټاکونکو بديهي اصول]
+پر کميت ټاکونکو واکمن \emph{بديهي اصول} د لاندې ټولو بڼو بېلګې دي:
+\begin{align}
+\ollabel{ax:q1} & \lforall[x][!B] \lif !B(t), \\
+\ollabel{ax:q2} & !B(t) \lif \lexists[x][!B].
+\end{align}
+د هر تړلي ترم~$t$ دپاره۔
+\end{defn}
+
+\begin{defn}[د کميت ټاکونکو قاعدې]
+\begin{enumerate}
+\item که $!B \lif !A(a)$ له وړاندې په !!{derivation} کښې راغلے وي
+  او $a$ داسې ثابت وي چې په~$\Gamma$، $!B$ يا~$!A(x)$ کښې نۀ راځي، نو
+  $!B \lif \lforall[x][!A(x)]$ سم استنتاجي ګام دے۔
+\item که $!A(a) \lif !B$ له وړاندې په !!{derivation} کښې راغلے وي
+  او $a$ داسې ثابت وي چې په~$\Gamma$، $!B$ يا~$!A(x)$ کښې نۀ راځي، نو
+  $\lexists[x][!A(x)] \lif !B$ سم استنتاجي ګام دے۔
+\end{enumerate}
+\end{defn}
+
+له دغو دواړو هره يوه به په ``\QR'' لنډوو۔
+
+دلته~$\Gamma$ د مقدمو هغه متناهي سټ دے چې د اشتقاق‌وړتيا د شاهد په توګه غوره شوے دے۔
+
+\end{document}

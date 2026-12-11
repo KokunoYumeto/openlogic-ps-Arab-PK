@@ -1,0 +1,21 @@
+% Debug-only XeTeX RTL token color boundary.
+% Register after the locale page layout. Token boxes contain their own
+% color push/pop so RTL output cannot reverse them across neighboring text.
+\makeatletter
+% This top-level hook chunk follows the page-layout top-level chunk.
+\AddToHook{begindocument/end}{%
+  \def\tokenformat#1{%
+    \begingroup
+    \ifmmode
+      \textcolor[rgb]{0,.5,0}{#1}%
+    \else
+      \ifnum\bbl@thetextdir>\z@
+        \mbox{\beginL\textcolor[rgb]{0,.5,0}{\beginR#1\endR}\endL}%
+      \else
+        \textcolor[rgb]{0,.5,0}{#1}%
+      \fi
+    \fi
+    \endgroup}%
+  \pdfstringdefDisableCommands{\def\tokenformat#1{#1}}%
+}
+\makeatother

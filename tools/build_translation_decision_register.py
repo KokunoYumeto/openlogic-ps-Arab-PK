@@ -7,6 +7,22 @@ aligned source/target semantic segment, byte span, line span, and file hash.
 
 from __future__ import annotations
 
+def _olp_live_path(base, *parts):
+    """Resolve edition-relative inputs after the audited locale migration."""
+    import json as _olp_json
+    from pathlib import Path as _olp_Path
+    relative = _olp_Path(*parts).as_posix()
+    mapping = _olp_json.loads((base / 'LIVE_PATH_MAP.json').read_text(encoding='utf-8'))
+    destination = mapping['relative_files'].get(relative)
+    if destination is None:
+        destination = relative
+        for old, new in sorted(mapping['relative_directories'].items(), key=lambda item: len(item[0]), reverse=True):
+            if relative == old or relative.startswith(old + '/'):
+                destination = new + relative[len(old):]
+                break
+    return base / destination
+
+
 import argparse
 import csv
 import hashlib
@@ -341,7 +357,7 @@ def make_occurrence(
     context: str,
 ) -> dict:
     segment_id = alignment["segment_id"]
-    target_file = REPO / "ps-Arab-PK" / alignment["source_path"]
+    target_file = _olp_live_path(REPO, alignment["source_path"])
     part_title, chapter_title, section_title = titles_for_path(alignment["source_path"], target_file)
     source_term = entry.get("english_sense") or entry.get("source_term_or_sense") or entry["entry_id"]
     intended = entry.get("english_sense") or entry.get("rationale") or entry["entry_type"]

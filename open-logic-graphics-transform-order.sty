@@ -1,0 +1,18 @@
+% Preserve graphics transform order while retaining its preboxed content.
+% New code MIT. Original graphics package definitions retain their license.
+\RequirePackage{xpatch}
+\makeatletter
+\xpatchcmd{\Gscale@box}
+ {\setbox\tw@\hbox{\Gscale@start\rlap{\copy\z@}\Gscale@end}}
+ {\setbox\tw@\hbox{\babelsublr{\Gscale@start\rlap{\copy\z@}\Gscale@end}}}
+ {}{\PackageError{olp-graphics-transform-order}{Gscale outer-box witness mismatch}{Retain the native failure and inspect the loaded graphics interface.}}
+% The final dimensioned wrapper also preserves its left-to-right kern order.
+\xpatchcmd{\Gscale@box}
+ {\hb@xt@-#1\wd\z@{\kern-#1\wd\z@\box\tw@\hss}}
+ {\babelsublr{\hb@xt@-#1\wd\z@{\kern-#1\wd\z@\box\tw@\hss}}}
+ {}{\PackageError{olp-graphics-transform-order}{Gscale negative-width witness mismatch}{Retain the native failure.}}
+\xpatchcmd{\Gscale@box}
+ {\hb@xt@#1\wd\z@{\box\tw@\kern#1\wd\z@\hss}}
+ {\babelsublr{\hb@xt@#1\wd\z@{\box\tw@\kern#1\wd\z@\hss}}}
+ {}{\PackageError{olp-graphics-transform-order}{Gscale positive-width witness mismatch}{Retain the native failure.}}
+\makeatother

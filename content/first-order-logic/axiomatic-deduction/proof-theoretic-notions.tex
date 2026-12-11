@@ -1,0 +1,153 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ps]{fol}{axd}{ptn}}
+      {\olfileid[ps]{pl}{axd}{ptn}}
+
+\olsection{ثبوت-تيوريکي مفاهيم}
+
+\begin{explain}
+لکه څنګه چې مو يو شمېر مهم معنايي مفاهيم
+(\iftag{FOL}{اعتبار}{صدق‌تابع قضيه}، معنايي لازميت او د صدق وړتيا)
+تعريف کړي دي، اوس ورسره سم \emph{ثبوت-تيوريکي مفاهيم} تعريفوو۔
+دا د !!{structure}s په دننه کښې د !!{sentence}s پوره کېدو ته په
+رجوع نۀ، بلکې د ځينو فارمولونو !!{derivability} يا
+!!{nonderivability} ته په رجوع تعريفېږي۔ دا يوه مهمه موندنه وه چې
+دغه مفاهيم يو شان راځي۔ د هغو يو شان راتلل د \emph{سموالي} او
+\emph{بشپړوالي د قضيو} منځپانګه ده۔
+\end{explain}
+
+\begin{defn}[!!^{derivability}]
+!!^a{formula}~$!A$ هله له~$\Gamma$ څخه \emph{!!{derivable}} دے،
+چې $\Gamma \Proves !A$ ليکو، چې له~$\Gamma$ څخه داسې
+!!a{derivation} وي چې په~$!A$ پاے ته رسېږي۔
+\iftag{FOL}{د مقدمو د خپل‌سري سټ دپاره~$\Gamma \Proves !A$ دا معنٰی
+لري چې له کوم متناهي فرعي سټ~$\Gamma_0\subseteq\Gamma$ څخه داسې
+!!{derivation} شته۔ نوي ثابتونه د ژبې په يوه متناهي پراختيا کښې غوره
+کېدلے شي؛ د کميت ټاکونکو د قاعدو د نويوالي شرطونه د مقدمو همدې غوره شوي
+متناهي سټ ته اشاره کوي۔}{}
+\end{defn}
+
+\begin{defn}[قضيې]
+!!^a{formula}~$!A$ هله \emph{قضيه} ده چې له تش سټ څخه د~$!A$ يو
+!!a{derivation} وي۔ که $!A$ قضيه وي $\Proves !A$، او که نۀ وي
+$\Proves/ !A$ ليکو۔
+\end{defn}
+
+\begin{defn}[سازګاري]
+د !!{formula}s يو سټ~$\Gamma$ هله او يوازې هله \emph{سازګار} دے
+چې $\Gamma\Proves/ \lfalse$؛ که داسې نۀ وي \emph{ناسازګار} دے۔
+\end{defn}
+
+\begin{prop}[انعکاس]
+\ollabel{prop:reflexivity}
+که $!A \in \Gamma$ وي، نو $\Gamma \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+  يوازې !!{formula}~$!A$ له~$\Gamma$ څخه د~$!A$ يو
+  !!a{derivation} دے۔
+\end{proof}
+
+\begin{prop}[زياتېدنه]
+\ollabel{prop:monotonicity}
+که $\Gamma \subseteq \Delta$ او $\Gamma \Proves !A$ وي، نو
+$\Delta \Proves !A$۔
+\end{prop}
+
+\begin{proof}
+\iftag{FOL}{هغه متناهي~$\Gamma_0\subseteq\Gamma$ چې د~$\Gamma\Proves !A$
+شاهد دے، د~$\Delta$ متناهي فرعي سټ هم دے۔ نو له~$\Gamma_0$ څخه هماغه
+!!{derivation} د~$\Delta\Proves !A$ شاهد هم دے۔}{له~$\Gamma$ څخه د~$!A$ هر
+!!{derivation} له~$\Delta$ څخه هم د~$!A$ يو !!a{derivation} دے۔}
+\end{proof}
+
+\begin{prop}[انتقال]
+\ollabel{prop:transitivity}
+که $\Gamma \Proves !A$ او $\{!A\} \cup \Delta \Proves !B$ وي،
+نو $\Gamma \cup \Delta \Proves !B$۔
+\end{prop}
+
+\begin{proof}
+\iftag{FOL}{لومړے په دواړو !!{derivation}s کښې د کارول شوو مقدمو متناهي سټونه غوره کړئ۔
+له يوځاے کولو مخکې د کميت ټاکونکي د هرې قاعدې ځانګړے ثابت د مقدمو د دغو سټونو
+د اتحاد په نسبت نوے کړئ: د هغې قاعدې مقدمې ته رسېدونکے فرعي اشتقاق نقل
+کړئ او په ټول نقل کښې ئې ځانګړے ثابت په نوي ثابت بدل کړئ۔ د قاعدې پايله
+او اصلي مقدمې دا ځانګړے ثابت نۀ لري، نو نۀ بدلېږي۔ دا کار د قاعدو د متناهي
+ډېرو کارونو دپاره تکرار کړئ؛ دواړه !!{derivation}s به د مقدمو پر ګډ سټ روا شي۔}{}
+  فرض کړئ $\{!A\} \cup \Delta \Proves !B$۔ بيا له
+  $\{!A\} \cup \Delta$ څخه يو !!a{derivation}
+  \OLPLatinPhrase{$!B_1$, \dots, $!B_l = !B$} شته۔ په دې !!{derivation} کښې ځينې
+  ګامونه به د هغې قاعدې له مخې سم وي چې کومې مخکښې کرښې
+  $!B_i = !A$ ته رجوع کوي۔ د فرض له مخې له~$\Gamma$ څخه د~$!A$
+  يو !!a{derivation} شته؛ يعنې داسې !!a{derivation}
+  \OLPLatinPhrase{$!A_1$, \dots, $!A_k = !A$} چې هر $!A_i$ يا بديهي اصل وي، يا
+  د~$\Gamma$ يو !!a{element} وي، يا د استنتاج د قاعدې له مخې سم
+  وي۔ اوس دا لړۍ په پام کښې ونيسئ:
+  \[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  دا له~$\Gamma \cup \Delta$ څخه د~$!B$ سم !!{derivation} دے؛ ځکه
+  هر $!B_i = !A$ اوس هماغه توجيه لري چې
+  $!A_k = !A$ توجيه کوي۔
+\end{proof}
+
+پام وکړئ چې په ځانګړي ډول دا معنٰی لري: که
+$\Gamma \Proves !A$ او $!A \Proves !B$ وي، نو
+$\Gamma \Proves !B$۔ له دې څخه دا هم راځي چې که
+$!A_1, \dots, !A_n \Proves !B$ او د هر~$i$ دپاره
+$\Gamma \Proves !A_i$ وي، نو $\Gamma \Proves !B$۔
+
+\begin{prop}
+\ollabel{prop:incons}
+$\Gamma$ هله او يوازې هله ناسازګار دے چې د هر~$!A$ دپاره
+$\Gamma \Proves !A$ وي۔
+\end{prop}
+
+\begin{proof}
+تمرين۔
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+\olref[fol][axd][ptn]{prop:incons} ثابت کړئ۔
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+\olref[pl][axd][ptn]{prop:incons} ثابت کړئ۔
+\end{prob}
+\tagendprob
+
+\begin{prop}[تراکم]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item که $\Gamma \Proves !A$ وي، نو داسې متناهي فرعي سټ
+    $\Gamma_0 \subseteq \Gamma$ شته چې $\Gamma_0 \Proves !A$۔
+  \item که د~$\Gamma$ هر متناهي فرعي سټ سازګار وي، نو $\Gamma$
+    سازګار دے۔
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item که $\Gamma \Proves !A$ وي، نو د !!{formula}s داسې متناهي
+      لړۍ \OLPLatinPhrase{$!A_1$, \dots,~$!A_n$} شته چې $!A \ident !A_n$؛ او هر
+      $!A_i$ يا منطقي بديهي اصل وي، يا د~$\Gamma$ يو !!a{element}
+      وي، يا د يوې استنتاجي قاعدې له مخې له مخکښو !!{formula}s څخه راځي۔
+      $\Gamma_0$ د هغو !!{formula}s سټ ونيسئ چې د مقدمې د ګامونو په توګه کارول شوي دي۔ بيا
+      همدا !!{derivation} له~$\Gamma_0$ څخه هم يو !!a{derivation}
+      دے، نو $\Gamma_0 \Proves !A$۔
+    \item دا د ځانګړي حالت~$!A \ident \lfalse$ دپاره د~(۱) مقابل
+      عکس دے۔
+\end{enumerate}
+\end{proof}
+
+\end{document}

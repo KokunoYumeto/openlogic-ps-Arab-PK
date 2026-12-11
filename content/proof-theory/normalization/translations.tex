@@ -1,0 +1,325 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ps]{pt}{nor}{tr}
+
+\olsection{د عادي \Log{N2i}-\usetoken{P}{proof} او \Log{G2i} تر منځ اړول}
+
+په \Log{N2i} کښې !!^{proof}s په \Log{G2i} کښې
+!!{proof}s ته اړولے شو او برعکس هم۔ لومړے، د بې‌پرېکونه
+\Log{G2i} !!{proof}s اړول عادي \Log{N2i}-!!{proof}s ورکوي۔
+
+د دې نتيجې د بيانولو دپاره لږ اصطلاحي تيارے پکار دے، څو
+په~\Log{N2i} او~\Log{G2i} کښې د سيکوېنټونو کيڼ سياقونه په
+اسانۍ سره ونښلوو۔ د نښه لرونکو !!{formula}s سېټ~$\Gamma'$
+له بې‌نښو !!{formula}s د څوګوني سېټ~$\Gamma$ سره
+\emph{مطابقت لري} که د هر !!{formula}~$!A$ دپاره په~$\Gamma'$
+کښې د $x : !A$ په بڼه د !!{element}s شمېر په~$\Gamma$ کښې
+د~$!A$ له تکراري شمېر څخه کم يا ورسره برابر وي۔
+
+\begin{cor}
+که بې‌پرېکونه $\Log{G2i} \Proves \Gamma \Sequent \Delta$
+وي، نو د $\Gamma' \Sequent !C$ يو عادي
+\Log{N2i}-!!{proof}~$\delta$ شته، چې دلته د پايلې فارمول
+د مخکني حکم د ښي اړخ يوازنے فارمول، او په تش ښي اړخ کښې
+د دروغو فارمول دے۔ د نښه لرونکو !!{formula}s سېټ~$\Gamma'$
+له څوګوني سېټ~$\Gamma$ سره مطابقت لري: يعنې د هر
+!!{formula}~$!A$ دپاره په~$\Gamma'$ کښې د $x : !A$ په بڼه
+د !!{element}s شمېر په~$\Gamma$ کښې د~$!A$ له تکراري شمېر،
+يعنې د~$!A$ د نقلونو له شمېر، څخه کم يا ورسره برابر وي۔
+\end{cor}
+
+\begin{proof}
+د \olref[nat][tgi]{prop:G2i-to-N2i} د ثبوت په کتنه: د اړول شوو
+!!{proof}s په پاے کښې !!{introduction} قواعد ورزياتوو۔ هغه
+!!{elimination} قواعد چې د کيڼو قواعدو له اړولو راځي، تازه فرض د لويې
+مقدمې په توګه لري، او ورسره يوځاے شوي اړول شوي ثبوتونه د کوچنيو مقدمو
+په ځايونو کښې وي۔ نو د معرفي کولو يا~\FalseInt{} هېڅ پايله د ايستلو د
+لويو مقدمو پر ځنځير نۀ ايښودل کېږي، او د حالتي ايستلو هېڅ برخه پرېکون
+نۀ ګرځي۔ حاصل شوے ثبوت عادي دے۔
+\end{proof}
+
+خو په \olref[nat][tgi]{prop:G2i-to-N2i} کښې د \Cut{} قاعدې
+ورکړل شوے اړول په \Log{N2i}-!!{proof}~$\delta$ کښې
+پرېکونونه پيدا کولے شي۔ که $\Log{G2i}+\Cut$ !!{proof} په~\Cut{}
+پاے ته رسېږي او نږدې فرعي !!{proof}s ئې $\pi_1$ او $\pi_2$
+په ترتيب سره $\Gamma_1 \Sequent !A$ او
+$!A, \Gamma_2 \Sequent \Delta_2$ ثابتوي، نو د~$\pi_1$
+اړول شوے $\delta_1$ د~$\pi_2$ په اړول شوي~$\delta_2$ کښې
+د $x:!A \Sequent !A$ بديهيتونو پر ځاے پېوندول کېږي۔ که
+$\delta_1$ د !!a{introduction} په قاعده پاے ته رسېږي چې
+اصلي !!{formula} ئې~$!A$ دے، او په~$\delta_2$ کښې بديهيت
+$x:!A \Sequent !A$ د !!a{elimination} قاعدې لويه مقدمه
+وي، په~$\delta$ کښې پرېکون پيدا کېږي۔
+
+په \Log{N2i} کښې !!{proof}s په~\Log{G2i} کښې
+!!{proof}s ته هم اړولے شو۔ د \olref[nat][tni]{prop:N2-to-G2}
+په ثبوت کښې د \Elim{\land}، \Elim{\lif}، \Elim{\lnot}
+او \Elim{\lforall} اړول په حاصل شوي $\Log{G2i}+\Cut$ !!{proof}
+کښې~\Cut{} استنتاجونه راولي۔ خو که هغه \Log{N2i}-!!{proof}
+چې ترې پيل کوو عادي وي، د دې مخنيوے کېدے شي۔
+
+په \Log{N2i}-!!{proof} $\delta$ کښې د سيکوېنټ د
+موردونو اعظمي لړۍ \OLPLatinPhrase{$S_1$, \dots,~$S_n$} \emph{څانګه} بولو که
+$S_1$ بديهيت وي او د هر~$i<n$ دپاره~$S_i$ د داسې استنتاج لويه مقدمه
+وي چې پايله ئې~$S_{i+1}$ وي۔ نو~$S_n$ يا پاييز سيکوېنټ دے يا د
+!!{elimination} استنتاج کوچنۍ مقدمه ده۔ په بله وينا، څانګه په~$\delta$
+کښې له بديهيتونو سيکوېنټونه لاندې تعقيبوي، خو د
+!!{elimination} قواعدو پر کوچنيو مقدمو درېږي۔ د~$\delta$
+\emph{اصلي څانګه} هغه څانګه ده چې $S_n$ ئې پاييز سيکوېنټ
+وي۔ هر !!{proof}~$\delta$ لږ تر لږه يوه اصلي څانګه لري،
+ځکه هره قاعده لږ تر لږه يوه لويه مقدمه لري؛ يوازې
+\Intro{\land} دوه لويې مقدمې لري۔
+
+په کلاسيکي~\Log{N2c} کښې له عادي‌والي پرته هم بې‌پرېکونه
+\Log{G2c} ثبوت شته: \olref[nat][tni]{prop:N2-to-G2} او د کلاسيکي
+پرېکون لرې کولو قضيه وکاروئ۔ د~\Log{G2c} او~\Log{G3c} تر منځ
+ساختاري اړونې دا قضيه دلته د کارولو وړ کوي؛ دغه اړونې کمزوري کول او
+راغونډول ورزياتوي، خو پرېکون نۀ ورزياتوي۔ اوس د حدسي عادي ثبوتونو
+مستقيمه جوړونه ورکوو۔
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i}
+که $\delta$ د~$\Gamma \Sequent !A$ عادي $\Log{N2i}$-!!{proof}
+وي، نو د~$\Gamma' \Sequent \Delta$ بې‌پرېکونه
+$\Log{G2i}$-!!{proof}~$\pi$ شته۔ دلته $\Gamma'$ هغه
+د !!{formula}s څوګونے سېټ دے چې له $\Gamma$ څخه د نښو په
+لرې کولو حاصلېږي؛ که $!A$~د~$\lfalse$ فارمول نۀ وي،
+$\Delta = \{!A\}$، او که وي، $\Delta = \emptyset$ دے۔
+\end{prop}
+
+\begin{proof}
+دا ځل استقرا د $\Gamma \Sequent !A$ په !!{proof}~$\delta$
+کښې د استنتاجونو پر شمېر کوو۔ د اصلي څانګې له بدلولو مخکې، په ټول
+$\delta$ کښې د پرانيستو فرضونو بېلو موردونو ته بېلې تازه نښې ورکړئ او
+سياقونه د قاعدو له مقدمو بيا محاسبه کړئ۔ ايستل شوي موردونه له خپلو
+تړونکو سره هماغسې پرېږدئ۔ په دې سره نه فارمولونه او نه د استنتاجونو
+شمېر بدلېږي، او عادي‌والے ساتل کېږي۔ په پاے کښې هغه بې‌نښو زيات نقلونه
+راغونډ کړئ چې اصلاً ئې يوه نښه لرله، څو کټ مټ~$\Gamma'$ بېرته ترلاسه
+شي۔ که په~$\delta$ کښې استنتاج
+نۀ وي، دا بديهيت $x:!A \Sequent !A$ دے، او $\pi$ اړوند
+بديهيت $!A \Sequent !A$ دے، يا که $!A \ident \lfalse$
+وي، $\lfalse \Sequent \ $ دے۔
+
+که $\delta$ په استنتاجي قاعده پاے ته رسېږي، حالتونه بېلوو:
+\begin{enumerate}
+  \item که $R$ د !!a{introduction} قاعده يا~\FalseInt{} وي،
+  اړول کټ مټ د \olref[nat][tni]{prop:N2-to-G2} د ثبوت په
+  شان کېږي او~\Cut{} ته اړتيا نۀ لري۔
+
+  \item که د~$\delta$ وروستۍ قاعده~$R$ د !!a{elimination}
+  قاعده وي، لاندې خبرې وګورئ:
+  \begin{enumerate}
+    \item د~$\delta$ له اصلي څانګې هېڅ !!{introduction}
+    قاعده نۀ تېرېږي؛ کنه د اصلي څانګې په اوږدو کښې به د
+    !!a{introduction} قاعدې يا~\FalseInt{} ورپسې
+    !!a{elimination} قاعده راتله، او $\delta$ به عادي نۀ و۔
+    \item ځکه د~$\delta$ په اصلي څانګو کښې
+    !!{introduction} قاعدې نشته، يوازې يوه اصلي څانګه ده۔
+    يوازې \Intro{\land} دوه لويې مقدمې لري، نو څو اصلي
+    څانګې به د \Intro{\land} قاعدې له مقدمو تېرېدې۔
+    \item که په اصلي څانګه کښې د \Elim{\lor} يا
+    \Elim{\lexists} لويه مقدمه وي، داسې قاعده يوازې يوه ده
+    او همدا وروستۍ، يعنې~$R$ ده۔ کنه په اصلي څانګه کښې به
+    داسې \Elim{\lor} يا \Elim{\lexists} قاعده وه چې پايله
+    ئې د !!a{elimination} قاعدې لويه مقدمه وي؛ نو ثبوت به
+    عادي نۀ و، ځکه د ځاے بدلولو بدلون به تطبيقېده۔
+    \item له \Elim{\lor} او \Elim{\lexists} پرته نور
+    !!{elimination} قواعد فرضونه نۀ باسي، يعنې د سيکوېنټ
+    کيڼ سياق نۀ کموي۔ نور ايستونکي قواعد د خپلو کوچنيو مقدمو پرانيستي
+    فرضونه ورزياتولے شي۔ \Elim{\lor} او \Elim{\lexists}
+    يوازې د کوچنۍ مقدمې د پاسه فرضونه باسي، يعنې يوازې د
+    خپلو کوچنيو مقدمو کيڼ سياقونه کموي۔ نو که د~$\delta$
+    په اصلي څانګه کښې سيکوېنټ $S_i$ سياق~$\Gamma_1$ ولري،
+    د هغه استنتاج پايله~$S_{i+1}$ چې $S_i$ ئې لويه مقدمه
+    ده، سياق $\Gamma_1' \supseteq \Gamma_1$ لري۔
+    \item له دې امله، که $x: !C \Sequent !C$ د اصلي
+    څانګې تر ټولو پاسنے سيکوېنټ~$S_1$ وي، نو
+    $x:!C \in \Gamma$ دے۔
+  \end{enumerate}
+  اوس د~$!C$ د بڼې له مخې حالتونه بېلوو۔ ځکه په اصلي
+  څانګه کښې له وروستي سېکوېنټ پرته هر $S_i$ د !!a{elimination} قاعدې لويه مقدمه
+  ده، دا خبره په ځانګړي ډول د څانګې پر لومړي سېکوېنټ $x:!C \Sequent !C$ تطبيقېږي۔
+
+  \item $!C \ident !D \land !E$۔ بيا $\delta$ دا بڼه لري:
+\[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  په اصلي څانګه کښې $x:!D \land !E \Sequent !D$ راځي۔
+  هلته د \Intro{\lif} يا \Intro{\lnot} لويه مقدمه، يا د
+  \Elim{\lor} يا \Elim{\lexists} کوچنۍ مقدمه نشته؛ نو
+  د سياق !!{formula}~$x:!D \land !E$ د اصلي څانګې په
+  اوږدو کښې پاتې کېږي، که څۀ هم له کوچنيو څانګو نور فرضونه
+  ورزياتېدې شي۔ له همدې امله پاييز سياق~$x:!D \land !E$
+  لري۔ د پورته تازه نښو له ټاکلو وروسته !!{proof} $\delta$ په
+  !!{proof}~$\delta_1$ داسې بدل کړو: په \Elim{\land}
+  پاے ته رسېدونکے فرعي !!{proof} په $x:!D \Sequent !D$
+  بدل کړو او د اصلي څانګې د هر سيکوېنټ په سياق کښې
+  $x:!D \land !E$ په $x:!D$ بدل کړو، يعنې دا بدلون:
+\[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{په دې}\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  د پورته تازه نښو د ټاکلو له امله بدلون صحيح ثبوت راکوي، نو د استقرا
+  فرضيه پر $\delta_1$ تطبيقېږي، ځکه په $\delta$
+  کښې د استنتاجونو شمېر په $\delta_1$ کښې له شمېر څخه
+  په~$1$ زيات دے۔
+  د پرانيستو موردونو بېلې نښې د کوچنيو څانګو خپلواک فرضونه ساتي او
+  د نوې مقدمې او پخوانيو نښو ټکر له منځه وړي۔
+
+  د استقرا د فرضيې له مخې، د~$!D, \Gamma_1' \Sequent \Delta$
+  يو \Log{G2i}-!!{proof}~$\pi_1$ شته۔ د~\LeftR{\land} په تطبيق
+  !!{proof}~$\pi$ اخلو:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter \Delta$
+  \DisplayProof
+  \]
+  که~$!A\ident\lfalse$ وي، $\Delta$ تش دے؛ ښي کمزوري کولو ته اړتيا
+  نشته، ځکه غوښتل شوے پاييز ښے اړخ له مخکې تش دے۔
+
+  \item که $!C \ident !D \lor !E$ وي، ضرور د
+  \Elim{\lor} لويه مقدمه ده او دا استنتاج په اصلي څانګه
+  کښې وروستے استنتاج~$R$ دے۔ يعنې $\delta$ دا بڼه لري:
+\[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  د استقرا فرضيه پر~$\delta_1$ او~$\delta_2$ تطبيقوو او د
+  $!D,\Gamma_1'\Sequent\Delta$ او~$!E,\Gamma_2'\Sequent\Delta$
+  ثبوتونه اخلو۔ که له ښودل شوو ايستل کېدونکو فرضونو کوم يو نۀ وي، لومړے
+  ئې په~\LeftR{\Weakening} ورزياتوو۔ د ګډ ښي اړخ~\LeftR{\lor}
+  قاعده تطبيقوو:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter \Delta$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter \Delta$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
+  \DisplayProof
+  \]
+  دا هغه وخت هم تطبيقېږي چې~$!A\ident\lfalse$ وي او~$\Delta$ تش وي۔
+  د پورته بيان له مخې د کيڼ اړخ زيات نقلونه راغونډوو۔
+
+  \item $!C \ident !D \lif !E$۔ بيا $\delta$ دا بڼه لري:
+\[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  پام وکړئ چې په اصلي څانګه کښې $x:!D \lif !E,
+  \Gamma_1 \Sequent !E$ راځي؛ د \Intro{\lif} يا
+  \Intro{\lnot} لويه مقدمه، يا د \Elim{\lor} يا
+  \Elim{\lexists} کوچنۍ مقدمه نۀ لري۔ نو د
+  $x:!D \lif !E, \Gamma_1$ د سياق !!{formula}s د اصلي
+  څانګې په اوږدو کښې پاتې کېږي؛ نور فرضونه ورزياتېدې شي۔
+  له دې امله پاييز سياق~$x:!D \lif !E, \Gamma_1$ لري۔
+  د پورته تازه نښو له ټاکلو وروسته د !!{proof} ټوټه $\delta_2$ په
+  صحيح !!{proof}~$\delta_2'$ داسې بدله شي: په
+  \Elim{\lif} پاے ته رسېدونکے فرعي !!{proof} په
+  $x:!E \Sequent !E$ بدل شي او د اصلي څانګې د هر سيکوېنټ
+  په سياق کښې $x:!D \lif !E, \Gamma_1$ په $x:!E$
+  بدل شي، يعنې:
+\[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{په دې}\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  د پورته تازه نښو د ټاکلو له امله بدلون صحيح ثبوت راکوي، نو د استقرا
+  فرضيه پر $\delta_1$ او $\delta_2'$ تطبيقېږي،
+  ځکه په $\delta$ کښې د استنتاجونو شمېر په $\delta_1$ او
+  ~$\delta_2$ کښې د استنتاجونو د شمېرونو مجموعه ده، او
+  ~$1$ د اصلي څانګې په پيل کښې د \Elim{\lif} استنتاج
+  دپاره ورسره زياتېږي۔ که همدغه استنتاج په $\delta$ کښې
+  وروستے استنتاج~$R$ هم وي، نو $\delta_2$ د $0$
+  استنتاجونو ټوټه ده۔
+  د کوچنۍ مقدمې د استنتاجونو شمېر له دې څخه نۀ ټاکل کېږي۔
+  د کوچنيو څانګو خپلواک پرانيستي فرضونه د پورته بېلو نښو له امله ساتل کېږي۔
+
+  د استقرا د فرضيې له مخې، $\pi_1$ د~$\Gamma_1'\Sequent !D$
+  ثبوت دے (که~$!D\ident\lfalse$ وي، ښے اړخ ئې تش دے)، او~$\pi_2$
+  د~$!E,\Gamma_2'\Sequent\Delta$ ثبوت دے۔ که~$!D\ident\lfalse$
+  وي، لومړے پر~$\pi_1$ د~\RightR{\Weakening} په تطبيق فعال فارمول
+  $!D$ برابروو۔ بيا~$\pi$ په~\LeftR{\lif} ترلاسه کوو:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter \Delta$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter \Delta$
+  \DisplayProof
+  \]
+  که~$!A\ident\lfalse$ وي، پاييز ښے اړخ تش پاتې کېږي۔ د پورته بيان
+  له مخې د کيڼ اړخ زيات نقلونه راغونډوو۔
+
+\end{enumerate}
+پاتې حالتونه په ورته طريقه څېړل کېږي او د مشقونو په توګه
+پرېښودل شوي دي۔
+\end{proof}
+
+\begin{cor}
+په عادي~\Log{N1i}-!!{proof} کښې هر راغلے !!{formula} د پاييز فارمول
+يا پرانيستي فرض !!{subformula} دے؛ د کميتي فرعي فارمولونو د متنونو
+تعويضي موردونه، چې موجود ازاد پارامترونه پکې هماغسې پاتې وي، او منطقي
+ثابت~$\lfalse$ هم منل کېږي۔ د عادي~\Log{N2i}-!!{proof} پاييز
+سيکوېنټ له مخکې پرانيستي فرضونه رانغاړي، او همدغه قيدونه پرې تطبيقېږي۔
+\end{cor}
+
+\begin{proof}
+د~\olref{prop:normal-N2i-to-G2i} له مخې، هر عادي~\Log{N2i}-!!{proof}
+په بې‌پرېکونه~\Log{G2i}-!!{proof} اړولے شو۔ د ثبوت کتنه ښيي چې په
+\Log{N2i}-!!{proof} کښې هر راغلے فارمول چې~$\lfalse$ نۀ وي، په
+\Log{G2i}-!!{proof} کښې هم راځي۔ د دروغو پايله هلته په تش ښي اړخ
+ښودل کېدے شي۔ بې‌پرېکونه~\Log{G2i} د کميتي متنونو د معمولو تعويضي
+موردونو سره د !!{subformula} خاصيت لري۔ دا ياد شوے مقيد حد ثابتوي۔
+\end{proof}
+
+\end{document}

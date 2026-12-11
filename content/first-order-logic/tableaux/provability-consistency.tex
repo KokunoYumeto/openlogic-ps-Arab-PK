@@ -1,0 +1,145 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[ps]{fol}{tab}{prv}}
+      {\olfileid[ps]{pl}{tab}{prv}}
+
+\olsection{\usetoken{S}{derivability} او سازګاري}
+
+اوس د~!!{derivability} اړيکې يو شمېر خاصيتونه ثابتوو۔ دوئ په
+خپلواک ډول هم په زړه پورې دي، خو هر يو به د بشپړتيا قضیې په ثبوت
+کښې ونډه ولري۔
+
+\begin{prop}\ollabel{prop:provability-contr}
+  که $\Gamma \Proves !A$ او $\Gamma \cup \{!A\}$ ناسازګار وي،
+  نو $\Gamma$ ناسازګار دے۔
+\end{prop}
+
+\begin{proof}
+داسې متناهي
+$\Gamma_0 = \{!B_1, \dots, !B_n\}$ او
+$\Gamma_1 =\{!C_1, \dots, !C_m\} \subseteq \Gamma$ شته چې
+  \begin{align*}
+    \{\sFmla{\False}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  تړلي !!{tableau}s لري۔ \iftag{FOL}{د هر تابلو له نښلولو مخکې ئې ځانګړي ثابتونه په يو شان
+نويو ثابتونو بدلوو چې په ګډو فرضونو او د قطع په فارمول کښې نۀ راځي۔
+اصلي فرضونه له دغو ځانګړو ثابتونو هېڅ يو نۀ لري، نو هماغسې پاتې کېږي؛
+د قاعدو ټولې کارونې او د څانګو تړل هم ساتل کېږي۔}{}
+پر~$!A$ د~\Cut{} قاعدې په کارولو دا په
+  يوه تړلي !!{tableau} کښې يو ځاے کولے شو چې د
+  $\Gamma_0 \cup \Gamma_1$ ناسازګاري ښيي۔ ځکه
+  $\Gamma_0 \subseteq \Gamma$ او~$\Gamma_1 \subseteq \Gamma$،
+  نو $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$؛ له دې امله
+  $\Gamma$ ناسازګار دے۔
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ هله او يوازې هله چې
+$\Gamma \cup \{\lnot !A\}$ ناسازګار وي۔
+\end{prop}
+
+\begin{proof}
+لومړے فرض کړئ $\Gamma \Proves !A$، يعنې د لاندې دپاره تړلے
+!!{tableau} شته:
+\[
+\{\sFmla{\False}{!A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+\]
+د~$\TRule{\True}{\lnot}$ قاعدې په کارولو دا د لاندې دپاره په تړلي
+!!{tableau} اړولے شو:
+\[
+\{\sFmla{\True}{\lnot !A},
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
+\]
+
+بل لوري ته، فرض کړئ چې د وروستي سټ دپاره تړلے !!{tableau} شته۔
+له لومړيو فرضونو پيل وکړئ او پر~$\lnot !A$ د~\Cut{} قاعده پلې کړئ۔
+پر هغه څانګه چې~$\sFmla{\True}{\lnot !A}$ لري، د ورکړل شوي تړلي
+!!{tableau} ټول فرضونه موجود دي؛ د فرضونو لاندې برخه ئې ونښلوئ او ټول
+!!{signed formula}s او د قاعدو کارونې ئې وساتئ۔ هره راوتلې څانګه تړل کېږي۔
+پر هغه څانګه چې~$\sFmla{\False}{\lnot !A}$ لري، د~$\TRule{\False}{\lnot}$
+قاعده پلې کړئ څو~$\sFmla{\True}{!A}$ ترلاسه شي۔ دا څانګه له لومړني
+فرض~$\sFmla{\False}{!A}$ سره تړل کېږي۔ نو لومړے سټ هم تړلے !!{tableau} لري۔
+\end{proof}
+
+\begin{prob}
+ثابت کړئ چې $\Gamma \Proves \lnot !A$ هله او يوازې هله چې
+$\Gamma \cup \{!A\}$ ناسازګار وي۔
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  که $\Gamma \Proves !A$ او~$\lnot !A \in \Gamma$ وي، نو
+  $\Gamma$ ناسازګار دے۔
+\end{prop}
+
+\begin{proof}
+  فرض کړئ $\Gamma \Proves !A$ او~$\lnot !A \in \Gamma$۔ بيا داسې
+  \OLPLatinPhrase{$!B_1$, \dots, $!B_n \in \Gamma$} شته چې
+  \[
+  \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+  \]
+  تړلے تابلو لري۔ فرض~\sFmla{\False}{!A} په
+  \sFmla{\True}{\lnot !A} بدل کړئ، او د فرضونو وروسته هغه
+  \sFmla{\False}{!A} پايله ورننباسئ چې پر
+  \sFmla{\True}{\lnot !A} د~\TRule{\True}{\lnot} له کارونې
+  راځي۔ په زوړ !!{tableau} کښې هره !!{sentence} چې د~$1$ کرښې په
+  حواله توجيه شوې وه، اوس د~$n+2$ کرښې په حواله توجيه کېږي۔ له فرضونو وروسته د زړې
+  تابلو نورې کرښې هم يوه کرښه وروسته ځي، او حوالې يې په همدې حساب
+  بدلېږي۔ که
+  زوړ !!{tableau} تړلے و، نوے !!{tableau} هم تړلے دے۔ دا د~$\Gamma$ ناسازګاري
+  ښيي؛ ځکه ټول فرضونه په~$\Gamma$ کښې دي۔
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  که $\Gamma \cup \{!A\}$ او~$\Gamma \cup \{\lnot !A\}$ دواړه
+  ناسازګار وي، نو $\Gamma$ ناسازګار دے۔
+\end{prop}
+
+\begin{proof}
+  که داسې \OLPLatinPhrase{$!B_1$, \dots, $!B_n \in \Gamma$} او
+  \OLPLatinPhrase{$!C_1$, \dots, $!C_m \in \Gamma$} وي چې
+  \begin{align*}
+    \{\sFmla{\True}{!A}, &
+    \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{ او}\\
+    \{\sFmla{\True}{\lnot !A}, &
+    \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
+  \end{align*}
+  دواړه تړلي !!{tableau}s ولري، يو داسې ګډ !!{tableau} جوړولے شو
+  چې د~$\Gamma$ ناسازګاري ښيي۔ د فرضونو په توګه
+  \OLPLatinPhrase{$\sFmla{\True}{!B_1}$, \dots, $\sFmla{\True}{!B_n}$} له
+  \OLPLatinPhrase{$\sFmla{\True}{!C_1}$, \dots, $\sFmla{\True}{!C_m}$} سره يو
+  ځاے کاروو، او بيا د~\Cut{} قاعده پلې کوو۔ دا دوه څانګې ورکوي:
+  يوه په~$\sFmla{\True}{!A}$ او بله په~$\sFmla{\False}{!A}$ پيلېږي۔
+  
+  \iftag{FOL}{د هر تابلو له نښلولو مخکې ئې ځانګړي ثابتونه په يو شان
+نويو ثابتونو بدلوو چې په ګډو فرضونو او د قطع په فارمول کښې نۀ راځي۔
+اصلي فرضونه له دغو ځانګړو ثابتونو هېڅ يو نۀ لري، نو هماغسې پاتې کېږي؛
+د قاعدو ټولې کارونې او د څانګو تړل هم ساتل کېږي۔}{}
+
+  په کيڼ لوري کښې د لومړي !!{tableau} د فرضونو لاندې برخه ورزياته
+  کړئ۔ دلته د قاعدې هره کارونه لا هم سمه ده؛ ځکه د لومړي
+  !!{tableau} هر فرض، د~$\sFmla{\True}{!A}$ په شمول، موجود دے۔
+  نو د~$\sFmla{\True}{!A}$ لاندې هره څانګه تړل کېږي۔
+  
+  په ښي لوري کښې، چې~$\sFmla{\False}{!A}$ پکې موجود دے، پر~$\lnot !A$
+  د~\Cut{} قاعده پلې کړئ۔ د~$\sFmla{\True}{\lnot !A}$ پر څانګه د دويم
+  !!{tableau} ټول فرضونه موجود دي۔ د فرضونو لاندې برخه ئې ونښلوئ، او ټول
+  !!{signed formula}s او د قاعدو کارونې ئې وساتئ؛ هره راوتلې څانګه تړل کېږي۔
+  د~$\sFmla{\False}{\lnot !A}$ پر څانګه د~$\TRule{\False}{\lnot}$ په
+  پلي کولو~$\sFmla{\True}{!A}$ واخلئ، چې له~$\sFmla{\False}{!A}$ سره
+  تړل کېږي۔ نو د اصلي قطع دواړه خواوې تړل کېږي او~$\Gamma$ ناسازګار دے۔
+\end{proof}
+
+\end{document}
+

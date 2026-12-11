@@ -1,0 +1,119 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ps]{mod}{int}{sep}
+
+\olsection{د \printtoken{P}{sentence} بېلول}
+
+د منځګړيتوب د قضيې ثبوت ته تر تلو مخکې لږ بنسټيز کار پکار دے۔ د
+$!A$ او~$!B$ منځګړی د دواړو په ګډه ژبه کښې داسې !!a{sentence}~$!C$ ده چې
+$!A \Entails !C$ او $!C \Entails !B$ وي۔ د نقيض عکس له مخې،
+وروستۍ خبره هله او يوازې هله رښتونې ده چې
+$\lnot !B \Entails \lnot !C$ وي۔ هغه !!^a{sentence}~$!C$ چې دا
+خاصيت ولري، ويل کېږي چې $!A$ او~$\lnot !B$ \emph{بېلوي}۔ نو د
+$!A$ او~$!B$ د يو منځګړي موندل د دواړو په ګډه ژبه کښې د داسې !!a{sentence} له موندلو سره
+برابر دي چې $!A$ او~$\lnot !B$ بېل کړي۔ د معمول په څېر به د يوې
+عمومي شوې بڼې څېړل ګټور وي: داسې جمله چې د !!{sentence}s دوه
+\emph{سټونه} بېل کړي۔
+
+\begin{defn}
+يوه جمله~$!C$ د جملو سټونه~$\Gamma$ او~$\Delta$ هله او يوازې هله
+\emph{بېلوي} چې $\Gamma \Entails !C$ او
+$\Delta \Entails \lnot !C$ وي۔ که داسې هېڅ !!{sentence} نۀ وي،
+نو~$\Gamma$ او~$\Delta$ \emph{نه بېلېدونکي} دي۔
+\end{defn}
+
+د~$\Gamma$، $\Delta$ او~$!C$ د مدلونو د ټولګيو تر منځ د شاملېدو
+اړيکې لاندې ښودل شوې دي:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$};
+    \path node at (4.5,1.5) {\Large $\Delta$};
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{$!C$، $\Gamma$ او~$\Delta$ بېلوي}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+فرض کړئ~$\Lang{L}_0$ هغه ژبه ده چې هر هغه !!{constant}،
+!!{function} او !!{predicate} (له~$\doteq$ پرته) لري چې په
+$\Gamma$ او~$\Delta$ \emph{دواړو} کښې راځي؛ او~$\Lang{L}'_0$ د
+هر~$n \ge 0$ دپاره د نامتناهي ډېرو نويو !!{constant}s~$\Obj c_n$
+په ورزياتولو ترې ترلاسه شوې وي۔ بيا که~$\Gamma$ او~$\Delta$ په
+$\Lang{L}_0$ کښې نه بېلېدونکي وي، په~$\Lang{L}'_0$ کښې هم نه
+بېلېدونکي دي۔
+\end{lem}
+
+\begin{proof}
+په غيرمستقيم ډول پر مخ ځو: د تناقض په موخه فرض کړئ چې~$\Gamma$ او
+$\Delta$ په~$\Lang{L}'_0$ کښې بېلېږي۔ د بېلوونکې جملې يو نوی !!{constant}~$c$ واخلئ او په يوه تازه ازاده متغيره نښه ئې بدل کړئ۔ ترلاسه شوې بڼه~$!C$ وبولئ، نو بېلوونکې جمله~$\Subst{!C}{c}{x}$ ده او $\Gamma \Entails \Subst{!C}{c}{x}$ او $\Delta \Entails \lnot \Subst{!C}{c}{x}$ لرو۔ تر څو چې بل نوی !!{constant} پاته وي، همدا ګام بيا کاروو۔ د متناهي شاهد له مخې د~$\Gamma$ يو
+متناهي فرعي سټ~$\Gamma_0$ او د~$\Delta$ يو متناهي فرعي
+سټ~$\Delta_0$ شته، داسې چې
+$\Gamma_0 \Entails \Subst{!C}{c}{x}$ او
+$\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$ وي۔ پرېږدئ~$!G$ په
+$\Gamma_0$ کښې د ټولو !!{formula}s عطف، او~$!H$ په~$\Delta_0$
+کښې د ټولو !!{formula}s عطف وي۔ بيا
+\begin{align*}
+  !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+ځکه چې~$c$ په~$!G$ او~$!H$ کښې نۀ راځي، په هر مدل کښې هر غړے د~$c$ تفسير کېدے شي۔ له لومړي استلزام څخه~$!G \Entails \lforall[x][!C]$ ترلاسه کوو۔ له دويم څخه~$!H \Entails \lforall[x][\lnot !C]$ ترلاسه کوو، او ځکه چې د مدل ساحه تشه نۀ ده، $!H \Entails \lnot \lforall[x][!C]$ هم لرو۔ د يکنواختۍ له مخې
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], &
+  \Delta & \Entails \lnot \lforall[x][!C],
+\end{align*}
+نو~$\lforall[x][!C]$ په~$\Lang{L}_0$ کښې~$\Gamma$ او~$\Delta$
+بېلوي۔
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+فرض کړئ~$\Gamma \cup \{ \lexists[x][!S] \}$ او~$\Delta$ نه
+بېلېدونکي دي، او~$c$ يو نوی !!{constant} دے چې په~$\Gamma$،
+$\Delta$ يا~$!S$ کښې نۀ راځي۔ بيا
+$\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ او
+$\Delta$ هم نه بېلېدونکي دي۔
+\end{lem}
+
+\begin{proof}
+د تناقض دپاره فرض کړئ چې~$!C$،
+$\Gamma \cup \{\lexists[x][!S], \Subst{!S}{c}{x}\}$ او
+$\Delta$ بېلوي، خو په عين وخت کښې
+$\Gamma \cup \{\lexists[x][!S] \}$ او~$\Delta$ نه بېلېدونکي دي۔
+دوه حالتونه بېلوو:
+\begin{enumerate}
+\item $c$ په~$!C$ کښې نۀ راځي: په دې حالت کښې
+  $\Gamma \cup \{\lexists[x][!S], \lnot!C \}$ د صدق وړ دے (که
+  داسې نۀ وے، $!C$ به~$\Gamma \cup \{\lexists[x][!S] \}$ او
+  $\Delta$ بېل کړي وو)۔ په داسې مدل کښې د وجودي جملې يو شاهد د نوي ثابت تفسير
+  وګرځوئ؛ نو د شاهد د جملې تر ورزياتولو وروسته هم~$!C$
+  $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ او
+  $\Delta$ نۀ بېلوي۔
+\item $c$ په بېلوونکې جمله کښې راځي۔ هغه د~$\Subst{!C}{c}{x}$ په بڼه ليکو،
+  چې~$!C$ د~$c$ پر ځاے له يو نوي ازاد متغير څخه جوړ شوے دے۔ بيا لرو چې
+  \[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
+  \]
+  نو د استنتاج د قضيې او تعميم له مخې
+  $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$،
+  او په پای کښې
+  $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$۔
+  له بلې خوا، $\Delta \Entails \lnot \Subst{!C}{c}{x}$ او ځکه د
+  تعميم له مخې~$\Delta \Entails \lnot \lexists[x][!C]$۔ نو
+  $\Gamma \cup \{\lexists[x][!S] \}$ او~$\Delta$ د بېلېدو وړ دي؛
+  دا تناقض دے۔
+\end{enumerate}
+\end{proof}
+
+\end{document}

@@ -1,3 +1,19 @@
+
+def _olp_live_path(base, *parts):
+    """Resolve edition-relative inputs after the audited locale migration."""
+    import json as _olp_json
+    from pathlib import Path as _olp_Path
+    relative = _olp_Path(*parts).as_posix()
+    mapping = _olp_json.loads((base / 'LIVE_PATH_MAP.json').read_text(encoding='utf-8'))
+    destination = mapping['relative_files'].get(relative)
+    if destination is None:
+        destination = relative
+        for old, new in sorted(mapping['relative_directories'].items(), key=lambda item: len(item[0]), reverse=True):
+            if relative == old or relative.startswith(old + '/'):
+                destination = new + relative[len(old):]
+                break
+    return base / destination
+
 from pathlib import Path
 from collections import Counter
 import json,re,hashlib,unicodedata
@@ -82,7 +98,7 @@ def lineblocks(s):
 results=[]; alignment=[]; use=[]
 for uid,consult in plan['units'].items():
  row=manifest[uid]; p=row['source_path']
- a=(REPO/'upstream'/p).read_bytes(); b=(REPO/'ps-Arab-PK'/p).read_bytes()
+ a=(REPO/'upstream'/p).read_bytes(); b=(_olp_live_path(REPO, p)).read_bytes()
  assert H(a)==row['source_sha256']
  sa=a.decode(); sb=b.decode(); aa=re.split(r'\n\s*\n',sa.strip()); bb=re.split(r'\n\s*\n',sb.strip())
  try: sm,tm=math(sa),math(sb)

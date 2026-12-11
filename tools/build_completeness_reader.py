@@ -6,6 +6,22 @@ tools/guard_tex.ps1, which owns the global mutex and captured Windows job.
 
 from __future__ import annotations
 
+def _olp_live_path(base, *parts):
+    """Resolve edition-relative inputs after the audited locale migration."""
+    import json as _olp_json
+    from pathlib import Path as _olp_Path
+    relative = _olp_Path(*parts).as_posix()
+    mapping = _olp_json.loads((base / 'LIVE_PATH_MAP.json').read_text(encoding='utf-8'))
+    destination = mapping['relative_files'].get(relative)
+    if destination is None:
+        destination = relative
+        for old, new in sorted(mapping['relative_directories'].items(), key=lambda item: len(item[0]), reverse=True):
+            if relative == old or relative.startswith(old + '/'):
+                destination = new + relative[len(old):]
+                break
+    return base / destination
+
+
 import argparse
 import hashlib
 import json
@@ -755,7 +771,7 @@ def main() -> None:
     input_files: list[dict] = []
     for row in selected:
         upstream = ROOT / "upstream" / row["source_path"]
-        target = ROOT / "ps-Arab-PK" / row["source_path"]
+        target = _olp_live_path(ROOT, row["source_path"])
         if not upstream.is_file() or not target.is_file():
             raise FileNotFoundError(f"missing source/target pair for {row['unit_id']}")
         if sha256(upstream) != row["source_sha256"]:
@@ -796,7 +812,7 @@ def main() -> None:
     translated_bundle_units = sum(
         1
         for row in rows
-        if (ROOT / "ps-Arab-PK" / row["source_path"]).is_file()
+        if (_olp_live_path(ROOT, row["source_path"])).is_file()
     )
     preamble = ROOT / "tools" / "completeness-reader-preamble.tex"
     preamble_text = preamble.read_text(encoding="utf-8")

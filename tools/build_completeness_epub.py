@@ -2,6 +2,22 @@
 
 from __future__ import annotations
 
+def _olp_live_path(base, *parts):
+    """Resolve edition-relative inputs after the audited locale migration."""
+    import json as _olp_json
+    from pathlib import Path as _olp_Path
+    relative = _olp_Path(*parts).as_posix()
+    mapping = _olp_json.loads((base / 'LIVE_PATH_MAP.json').read_text(encoding='utf-8'))
+    destination = mapping['relative_files'].get(relative)
+    if destination is None:
+        destination = relative
+        for old, new in sorted(mapping['relative_directories'].items(), key=lambda item: len(item[0]), reverse=True):
+            if relative == old or relative.startswith(old + '/'):
+                destination = new + relative[len(old):]
+                break
+    return base / destination
+
+
 import argparse
 import bisect
 import hashlib
@@ -398,7 +414,7 @@ def load_units() -> tuple[list[Unit], dict]:
     input_files: list[dict] = []
     for row in selected:
         upstream = ROOT / "upstream" / row["source_path"]
-        target = ROOT / "ps-Arab-PK" / row["source_path"]
+        target = _olp_live_path(ROOT, row["source_path"])
         if not upstream.is_file() or not target.is_file():
             raise FileNotFoundError(row["unit_id"])
         if sha256(upstream) != row["source_sha256"]:
@@ -451,7 +467,7 @@ def load_units() -> tuple[list[Unit], dict]:
     translated_bundle_units = sum(
         1
         for row in manifest_rows
-        if (ROOT / "ps-Arab-PK" / row["source_path"]).is_file()
+        if (_olp_live_path(ROOT, row["source_path"])).is_file()
     )
     provenance = {
         "profile_resolution": {
@@ -2036,7 +2052,7 @@ def title_page(translated_bundle_units: int) -> bytes:
             "Translation catalogue",
             "https://github.com/KokunoYumeto/OpenLogic-translations",
         ),
-        ]
+    ]
     for index, (label, href) in enumerate(links):
         link = etree.SubElement(
             p2, etree.QName(XHTML_NS, "a"), href=href

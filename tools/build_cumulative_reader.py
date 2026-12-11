@@ -7,6 +7,22 @@ Windows job remain authoritative.
 
 from __future__ import annotations
 
+def _olp_live_path(base, *parts):
+    """Resolve edition-relative inputs after the audited locale migration."""
+    import json as _olp_json
+    from pathlib import Path as _olp_Path
+    relative = _olp_Path(*parts).as_posix()
+    mapping = _olp_json.loads((base / 'LIVE_PATH_MAP.json').read_text(encoding='utf-8'))
+    destination = mapping['relative_files'].get(relative)
+    if destination is None:
+        destination = relative
+        for old, new in sorted(mapping['relative_directories'].items(), key=lambda item: len(item[0]), reverse=True):
+            if relative == old or relative.startswith(old + '/'):
+                destination = new + relative[len(old):]
+                break
+    return base / destination
+
+
 import argparse
 import hashlib
 import json
@@ -171,7 +187,7 @@ def photo_inputs(body: str) -> tuple[str, dict, set[Path]]:
         directory = ROOT / "assets" / "photos" / photo_id
         image = directory / f"{photo_id}-small.png"
         original = directory / f"{photo_id}-credit.tex"
-        localized = ROOT / "ps-Arab-PK" / "photocredits" / f"{photo_id}-credit.tex"
+        localized = _olp_live_path(ROOT, "photocredits", f"{photo_id}-credit.tex")
         for path in (image, original, localized, directory / "README.md"):
             if not path.is_file():
                 raise FileNotFoundError(f"required portrait dependency: {path.relative_to(ROOT)}")
@@ -186,10 +202,10 @@ def photo_inputs(body: str) -> tuple[str, dict, set[Path]]:
         )
     if photo_ids:
         assets.add(ROOT / "assets" / "photos" / "README.md")
-        assets.add(ROOT / "ps-Arab-PK" / "photocredits" / "INTRO.tex")
+        assets.add(_olp_live_path(ROOT, "photocredits", "INTRO.tex"))
         tex = (r"\clearpage\chapter*{د انځورونو سرچينې او د کارولو شرطونه}"
                + "\n" + r"\addcontentsline{toc}{chapter}{د انځورونو سرچينې او د کارولو شرطونه}"
-               + "\n" + (ROOT / "ps-Arab-PK" / "photocredits" / "INTRO.tex").read_text(encoding="utf-8")
+               + "\n" + (_olp_live_path(ROOT, "photocredits", "INTRO.tex")).read_text(encoding="utf-8")
                + "\n" + "\n".join(sections))
     else:
         tex = ""
@@ -959,7 +975,7 @@ def main() -> None:
     asset_paths: set[Path] = set()
     for row in selected:
         upstream = ROOT / "upstream" / row["source_path"]
-        target = ROOT / "ps-Arab-PK" / row["source_path"]
+        target = _olp_live_path(ROOT, row["source_path"])
         if not upstream.is_file() or not target.is_file():
             raise FileNotFoundError(row["unit_id"])
         if sha256(upstream) != row["source_sha256"]:

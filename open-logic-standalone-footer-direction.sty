@@ -1,0 +1,19 @@
+% Finite standalone English license footer direction. New adapter MIT.
+\RequirePackage{xpatch}
+\makeatletter
+\newcommand*\OLPFooterFrameDirection{%
+ \let\OLPNativeEvenFooter\openlogic@evenfoot
+ \let\OLPNativeOddFooter\openlogic@oddfoot
+ \def\openlogic@evenfoot{\begingroup\bbl@setdirs\z@\OLPNativeEvenFooter\endgroup}%
+ \def\openlogic@oddfoot{\begingroup\bbl@setdirs\z@\OLPNativeOddFooter\endgroup}}
+\AddToHook{begindocument/end}[olp-footer-direction]{%
+ \xpatchcmd{\ps@openlogic}{\@nameuse{openlogicpshook}}
+  {\@nameuse{openlogicpshook}\OLPFooterFrameDirection}
+  {}{\PackageError{olp-footer-direction}{Native openlogic page-style interface mismatch}{Preserve the exact native definition and inspect the failed witness.}}%
+ \OLPFooterFrameDirection
+
+ \xpatchcmd{\shortollicense}
+  {\ollicensefont \olshortlicensetext{\href{http://openlogicproject.org/}{OLP}}}
+  {\foreignlanguage{english}{\ollicensefont \olshortlicensetext{\href{http://openlogicproject.org/}{OLP}}}}
+  {}{\PackageError{olp-footer-direction}{Native short-license interface mismatch}{Preserve the exact native definition and inspect the failed witness.}}}
+\makeatother

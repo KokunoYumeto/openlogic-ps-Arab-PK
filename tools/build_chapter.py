@@ -24,16 +24,16 @@ def prepare(s):
  # Bidi's explicit LTR wrapper isolates each inline formula.
  s=re.sub(r'\$([^$]+)\$',lambda m:r'\LR{$'+m[1]+'$}',s)
  return s
-preamble=(REPO/'tools/sets-preamble.tex').read_text(encoding='utf-8')
+preamble=(REPO/'edition/previous-drivers/tools/sets-preamble.tex').read_text(encoding='utf-8')
 preamble=preamble.replace('OLP_UPSTREAM_PATH',str(REPO/'upstream').replace('\\','/'))
-driver=REPO/'ps-Arab-PK/content/sets-functions-relations/sets/sets.tex'
+driver=REPO/'content/sets-functions-relations/sets/sets.tex'
 driver_text=driver.read_text(encoding='utf-8')
 title=re.search(r'\\olchapter\{sfr\}\{set\}\{([^}]+)\}',driver_text).group(1)
 assert re.findall(r'\\olimport\{([^}]+)\}',driver_text)==parts
 preamble=preamble.replace('SETS_CHAPTER_TITLE',title)
 pieces=[];inputs=[{'path':str(driver.relative_to(REPO)),'sha256':hashlib.sha256(driver.read_bytes()).hexdigest(),'role':'chapter-title-and-import-order'}]
 for n in parts:
- p=REPO/'ps-Arab-PK/content/sets-functions-relations/sets'/f'{n}.tex'
+ p=REPO/'content/sets-functions-relations/sets'/f'{n}.tex'
  inputs.append({'path':str(p.relative_to(REPO)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
  pieces.append(prepare(p.read_text(encoding='utf-8')))
 text=preamble+'\n'+''.join(pieces)+'\n\\end{document}\n'

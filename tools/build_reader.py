@@ -37,7 +37,7 @@ def prepare(s):
  return s
 body=[]
 for directory,driver_name in chapters:
- root=R/'ps-Arab-PK/content/sets-functions-relations'/directory
+ root=R/'content/sets-functions-relations'/directory
  driver=root/(driver_name+'.tex');s=driver.read_text(encoding='utf-8')
  title=re.search(r'\\olchapter\{([^}]+)\}\{([^}]+)\}\{([^}]+)\}',s)
  assert title
@@ -63,8 +63,8 @@ bibliography=r'''
 \end{LTR}
 \end{document}
 '''
-preamble=R/'tools/reader-preamble.tex'
-draft_units=sum(1 for p in (R/'ps-Arab-PK/content').rglob('*.tex'))
+preamble=R/'edition/previous-drivers/tools/reader-preamble.tex'
+draft_units=sum(1 for p in (R/'content').rglob('*.tex'))
 text=preamble.read_text(encoding='utf-8').replace('OLP_UPSTREAM_PATH',(R/'upstream').as_posix()).replace('OLP_READER_UNITS',str(len(inputs))).replace('OLP_DRAFT_UNITS',str(draft_units))+'\n'+'\n'.join(body)+bibliography
 (B/'reader.tex').write_bytes(text.encode('utf-8'))
 record={'input_files':inputs,'preamble_sha256':H(preamble),'builder_sha256':H(Path(__file__)),'generated_tex_sha256':H(B/'reader.tex'),'bibliography_sha256':H(bib),'cited_entry_sha256':hashlib.sha256(entry.encode()).hexdigest(),'reader_units':len(inputs),'editorial_notes':{'path':notes.relative_to(R).as_posix(),'sha256':H(notes),'role':'edition-authored notation clarifications; not source translation or extra source-unit credit','language_witnesses':['PK-IQRAM-P1-PROSE','AF-NIAZMAN-P109-RELATION','AF-NIAZMAN-P138-EQUALITY']},'status':'prepared','conditional_content':'The original cumul-part condition is false in this partial reader; both translated source branches are retained. The full reader must resolve against the full part graph.'}

@@ -1,0 +1,7 @@
+# Local output naming; the documented command selects the engine.
+$jobname = '%A-ps';
+
+# BEGIN OLP NATIVE LINK INK COVERAGE
+my $olp_links_python = $ENV{'PYTHON'} || 'python3';
+$xdvipdfmx = '"' . $olp_links_python . '" "../../tools/olp_xdv_links.py" -E -o %D %O %S';
+# END OLP NATIVE LINK INK COVERAGE

@@ -1,0 +1,13 @@
+% Pashto native geometry boundaries; new adapter code MIT.
+% The figure body, font selection, list contents and label text are retained.
+% PGF's completed raw picture box is placed in an explicit LTR span.
+% The list-margin selector is the exact Babel xebabel.def physical-margin rule.
+\RequirePackage{xpatch}
+\makeatletter
+\let\OLPOriginalPictureBox\pgfsys@typesetpicturebox
+\def\pgfsys@typesetpicturebox#1{\babelsublr{\OLPOriginalPictureBox#1}}
+\newcommand*\OLPPhysicalListMargin{\ifcase\bbl@thepardir\leftmargin\else\rightmargin\fi}
+\xpatchcmd\list{\@totalleftmargin\leftmargin}
+ {\@totalleftmargin\OLPPhysicalListMargin}{}
+ {\PackageError{olp-ps-geometry}{List margin witness mismatch}{Retain the native failure.}}
+\makeatother

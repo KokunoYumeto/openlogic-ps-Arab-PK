@@ -1,15 +1,73 @@
-# Open Logic Text in Pashto — Pakistan
+# Open Logic — Pashto
 
-[Read the PDF](readers/openlogic-ps-Arab-PK-complete.pdf) · [EPUB](readers/openlogic-ps-Arab-PK-complete.epub) · [Reader LaTeX](releases/openlogic-ps-Arab-PK-complete.tex) · [Editable source ZIP](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/download/v1.1.2/openlogic-ps-Arab-PK-complete-source.zip) · [پښتو](README.ps-Arab-PK.md)
+<!-- olp-release:begin -->
+## Current release: [`v1.2.0-olp-a699128f`](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.2.0-olp-a699128f)
 
-This corrected, AI-translated edition covers all 722 source units of the Open Logic Text in Pakistani Pashto in Arabic script. It includes sets, relations and functions, proof methods, propositional and first-order logic, model theory, computability, Turing machines, incompleteness, second-order and nonclassical logics, set theory, proof theory, lambda calculus, and the history of logic and set theory. It includes definitions, examples, exercises, proofs, diagrams and a bibliography.
+- `01-open-logic-ps-complete-a699128f.pdf` — complete Pashto text (`latexmk open-logic-complete` → `open-logic-complete-ps.pdf`)
+- `02-open-logic-ps-source-a699128f.zip` — this release's complete repository
+- `SHA256SUMS.txt` — SHA-256
 
-**Update of 30 November 2026 (v1.1.0):** the changes to the English source since the translation are carried into the Pashto text: the Open Logic Project's revisions up to [2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d0957dca5effe1e739efb13018573bbc41ce) (24 November 2026), which changed 71 units, and the 154 corrections of the English proposed upstream on 29 November 2026 from errors this collection's translations found (pull requests [451](https://github.com/OpenLogicProject/OpenLogic/pull/451)–[460](https://github.com/OpenLogicProject/OpenLogic/pull/460)); 370 units changed, nothing else. Carried over by GPT-6.0 Astra (OpenAI), ChatGPT Pro mode; integration, build and checks by Claude Opus 5.5 (Anthropic), effort max. Record: [`evidence/sync-20261130/`](evidence/sync-20261130/README.md). In v1.1.2 the EPUB is rebuilt from this text as well. v1.1.1 also corrects three older errors of the English that the Pashto text followed ([details](evidence/sync-20261130/ENGLISH_ERRATA_CARRIED.tsv)).
+The files of the earlier release [`v1.1.2`](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.1.2), including its cumulative LaTeX and EPUB, remain available in that release.
+<!-- olp-release:end -->
 
-The original authors are the [Open Logic Project contributors](https://openlogicproject.org/people/). The translation follows [upstream revision 9620cc7](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0). The text uses [Creative Commons Attribution 4.0 International](LICENSE.md), with component notices preserved in the source package. The reader includes mathematical diagrams and biographical text. Photograph provenance remains in the source package, with links to the credited images and their separate terms.
 
-OpenAI Codex produced the Pashto translation and corrections. GPT-5.6 Sol produced units 1–311, GPT-6 Sol produced units 312–608, and GPT-6.1 Sol produced units 609–722 and revised earlier material. Each used Ultra reasoning.
+Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/ps`. Start the following commands in `locale/ps`. The root `latexmkrc` selects xelatex; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
 
-The editable package includes the Pashto units, cumulative LaTeX, build tools, bibliography and figure inputs. Use the build guide inside the ZIP to reproduce the PDF and EPUB. The unchanged `bussproofs-extra` component uses the [LaTeX Project Public License 1.3 or later](https://www.latex-project.org/lppl/lppl-1-3c/). The [original package source](https://ctan.org/pkg/bussproofs-extra) is available through CTAN. Amiri ([OFL 1.1](https://github.com/aliftype/amiri/blob/main/OFL.txt)), Latin Modern ([GUST Font License](https://ctan.org/tex-archive/fonts/lm)), AMS and Computer Modern ([AMS Fonts](https://ctan.org/tex-archive/fonts/amsfonts)), and the [hfbright](https://ctan.org/pkg/hfbright), [St Mary Road](https://ctan.org/pkg/stmaryrd) and [TX Fonts](https://ctan.org/pkg/txfonts) math fonts retain their own licences.
+```sh
+latexmk open-logic-complete
+latexmk open-logic-debug
+cd content/sets-functions-relations/sets
+latexmk -xelatex sets
+latexmk -xelatex basics
+```
 
-[Reader and downloads](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases/tag/v1.1.2) · [Translation catalogue](https://github.com/KokunoYumeto/OpenLogic-translations) · [GitHub editions](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/releases)
+Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
+
+Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This edition is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 1,112 proposed corrections to the English text that are still pending upstream review, listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
+
+The original credits and licenses remain in this repository. This Pashto edition is AI-translated by GPT-5.6 Sol (units 1–311), GPT-6 Sol (units 312–608), and GPT-6.1 Sol (units 609–722 and revision of earlier material) in OpenAI Codex, each at reasoning effort ultra, from the upstream Open Logic Project English text, synchronized to commit `a699128f`; November 2026 synchronization, layout migration, native link coverage, and documentation by GPT-6 Astra (ChatGPT Pro mode); `a699128f` synchronization, RTL/typography fixes, and release packaging by Gemini 4 Neon (Google) at extra high effort; integration, coordination, and review by Claude Opus 5.5 (Anthropic) at effort max. No independent human or native-speaker review is claimed.
+
+## Provenance and earlier instructions
+
+The supplied release instructions and credits are preserved byte for byte:
+
+- [README.en.md](edition/README.en.original.md)
+- [README.md](edition/README.original.md)
+- [README.ps-Arab-PK.md](edition/README.ps-Arab-PK.original.md)
+
+The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
+
+[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Exact migration record](README_MIGRATION.json)
+
+[Published editions](EDITIONS.tsv)
+
+[LICENSE.md](LICENSE.md)
+
+[Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
+
+New documentation: CC BY 4.0.
+
+
+## د پایلې دوتنې / Output filenames (26.12)
+
+- `open-logic-complete-ps.pdf`
+- `open-logic-debug-ps.pdf`
+
+The source filenames stay unchanged. `latexmk` writes `<source>-ps.pdf`, including commands run in `content/`. The matching auxiliary files use the same suffix. Each driver supplies its original basename as `\oljobname`, so the complete-text tags are loaded.
+
+## Native PDF link coverage
+
+The documented `latexmk` commands use Python 3.11 or later to keep each PDF
+link aligned with its linked text or graphic. From this repository's root,
+install the pinned Python dependencies into the interpreter used for building:
+
+```sh
+python3 -m pip install -r requirements-native-links.txt
+```
+
+Set `PYTHON` to that interpreter's executable when it is not `python3`.
+The build writes `<source>-<language>.olp-links.json.gz` beside each PDF.
+It records the converter and helper hashes, the exact source XDV, link scopes,
+glyph and graphic coverage, and the complete page-preservation checks.
+The converter stops with an explicit finding when a coverage proof remains open.
+The existing `latexmk` commands also apply when started in a content subdirectory.

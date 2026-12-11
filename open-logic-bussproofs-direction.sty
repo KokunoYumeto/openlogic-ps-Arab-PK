@@ -1,0 +1,20 @@
+% Private control candidate. New macro adapter MIT; source formulas untouched.
+\RequirePackage{xpatch}
+\makeatletter
+\newif\ifOLPBussDirectionScope
+\newcommand*\OLPBussDirectionBegin{%
+  \ifnum\theLevel=\z@
+    \if@inlabel\leavevmode\fi
+    \begingroup
+    \OLPBussDirectionScopetrue
+    \bbl@setdirs\z@
+  \fi}
+\newcommand*\OLPBussDirectionEnd{%
+  \ifOLPBussDirectionScope
+    \endgroup
+  \else
+    \PackageError{olp-buss-direction}{Proof direction scope mismatch}{Retain the native failure.}%
+  \fi}
+\xpretocmd{\prepAxiom}{\OLPBussDirectionBegin}{}{\PackageError{olp-buss-direction}{prepAxiom witness mismatch}{}}
+\xpatchcmd{\DisplayProof}{\ignorespaces}{\OLPBussDirectionEnd\ignorespaces}{}{\PackageError{olp-buss-direction}{DisplayProof tail witness mismatch}{}}
+\makeatother

@@ -1,0 +1,51 @@
+% Active locale adapter for upstream drivers. Original edition definitions retain CC BY 4.0.
+\setlocalecaption{pashto}{theorem}{قضيه}
+\setlocalecaption{pashto}{lemma}{لم}
+\setlocalecaption{pashto}{proposition}{قضيه}
+\setlocalecaption{pashto}{corollary}{نتيجه}
+\setlocalecaption{pashto}{definition}{تعريف}
+\setlocalecaption{pashto}{axiom}{بديهي اصل}
+\setlocalecaption{pashto}{example}{بېلګه}
+\setlocalecaption{pashto}{problem}{تمرين}
+\setlocalecaption{pashto}{problems}{تمرينونه}
+\setlocalecaption{pashto}{remark}{يادونه}
+\setlocalecaption{pashto}{note}{يادونه}
+\setlocalecaption{pashto}{case}{حالت}
+\setlocalecaption{pashto}{convention}{د ليکنې دود}
+\setlocalecaption{pashto}{proof}{ثبوت}
+\setlocalecaption{pashto}{figure}{شکل}
+\setlocalecaption{pashto}{table}{جدول}
+\setlocalecaption{pashto}{part}{برخه}
+\setlocalecaption{pashto}{chapter}{باب}
+\setlocalecaption{pashto}{contents}{فهرست}
+\setlocalecaption{pashto}{bib}{سرچينې}
+\setlocalecaption{pashto}{photocredits}{د انځورونو سرچينې}
+\setlocalecaption{pashto}{history}{تاريخي يادښتونه}
+\setlocalecaption{pashto}{reading}{نور لوستل}
+\setlocalecaption{pashto}{appendix}{ضميمه}
+\setlocalecaption{pashto}{appendices}{ضميمې}
+
+\setlocalecaption{pashto}{OLP}{اوپن لاجک پروژه}
+\setlocalecaption{pashto}{OLT}{د اوپن لاجک متن}
+\setlocalecaption{pashto}{license}{د کرييټيو کامنز نسبت ۴٫۰ نړيوال جواز}
+\setlocalecaption{pashto}{instigator}{پيل کوونکے}
+\setlocalecaption{pashto}{editorialboard}{د سمون ډله}
+\setlocalecaption{pashto}{contributors}{ونډه‌وال}
+\setlocalecaption{pashto}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+
+% Keep the repository URL directly expandable in footer hyperlinks.
+\usetikzlibrary{babel}
+\AddToHook{begindocument/end}{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
+\expandafter\addto\csname extraspashto\endcsname{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
+
+\input{\olpath/locale/\ollangid/open-logic-proof-graphics.sty}
+
+% OLP syntax adapter: native left-to-right text span, witnessed by the edition web tools.
+\providecommand{\LR}[1]{\foreignlanguage{english}{#1}}
+
+% Foreign prose direction metadata; exact original argument retained.
+% This wrapper changes direction only, retaining the current native font.
+\DeclareRobustCommand\OLPLatinPhrase[1]{\babelsublr{#1}}
+\AddToHook{begindocument/end}{%
+ \pdfstringdefDisableCommands{\def\OLPLatinPhrase#1{#1}}%
+}

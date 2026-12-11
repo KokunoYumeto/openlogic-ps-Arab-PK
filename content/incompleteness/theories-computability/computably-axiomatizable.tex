@@ -1,0 +1,40 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: computably-axiomatizable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ps]{inc}{tcp}{cax}
+
+\olsection{\printtoken{S}{axiomatizable} تيورۍ}
+
+يوه تيوري~$\Th{T}$ هله~\emph{!!{axiomatizable}} بلل کېږي چې د بديهي
+اصولو يو محاسبه کېدونکے سټ~$A$ ولري۔ (دا ويل چې~$A$ د~$\Th{T}$
+د بديهي اصولو سټ دے، معنا ئې دا ده چې
+$T = \Setabs{!B}{A \Proves !B}$۔)
+د طبيعي عددونو هره «معقوله» بديهي کول به دا خاصيت لري۔ په ځانګړې
+توګه، هره هغه تيوري چې د بديهي اصولو متناهي سټ ولري،
+!!{axiomatizable} وي۔
+
+\begin{lem}
+فرض کړئ~$\Th{T}$، !!{axiomatizable} ده۔ بيا~$\Th{T}$،
+!!{computably
+enumerable} ده۔
+\end{lem}
+
+\begin{proof}
+فرض کړئ~$A$ د~$\Th{T}$ د بديهي اصولو يو محاسبه کېدونکے سټ دے۔ د
+دې دپاره چې د~$!A \in T$ لپاره يو مثبت شاهد ومومو، له بديهي اصولو څخه
+د~$!A$ د !!a{derivation} پلټنه کوو۔ د ممکنو ثبوتونو کوډونه په ترتيب ګورو؛ په هر کوډ کښې کتلے شو چې آيا ثبوت سم دے او کارول شوي بديهي اصول په ټاکلي سټ کښې دي۔ که جمله ثابتېدونکې وي، پلټنه ئې يو ثبوت مومي۔ که ثبوت ونۀ لري، پلټنه روانه پاتې کېږي۔
+
+لږ په بله وينا، $!A$ هله او يوازې هله په~$\Th{T}$ کښې ده چې
+په~$A$ کښې د بديهي اصولو يو متناهي لست~\OLPLatinPhrase{$!B_1$, \dots, $!B_k$} او
+په لومړۍ درجې منطق کښې د~$(!B_1 \land \dots \land !B_k) \lif !A$
+يو !!a{derivation} وي۔ خو موږ لا پوهېږو چې هر هغه سټ چې تعريف ئې د
+«داسې \dots{} شته چې \dots» په بڼه وي، !!{c.e.} وي، په دې شرط چې
+دويم «\dots» محاسبه کېدونکے وي۔
+\end{proof}
+
+\end{document}
