@@ -62,6 +62,8 @@ The commands above use the current common layout. Historical release and packagi
 
 [LICENSE.md](LICENSE.md)
 
+Photographs in `assets/photos/` are not covered by CC BY 4.0. Their terms, and the permission under which this edition prints them with their credits, are in [assets/photos/README.md](assets/photos/README.md) and in the README of each photograph.
+
 [Earlier migrated README, preserved exactly](edition/README.before-instruction-migration.md)
 
 New documentation: CC BY 4.0.
