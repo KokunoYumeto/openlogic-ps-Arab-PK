@@ -45,10 +45,10 @@
 \def\crefmiddlegroupconjunction{، }%
 \def\creflastgroupconjunction{ او }%
 \def\crefrangeconjunction{ تر }%
-\crefformat{enumi}{\,#2\babelsublr{(#1)}#3}%
-\Crefformat{enumi}{\,#2\babelsublr{(#1)}#3}%
-\crefformat{enumii}{\,#2\babelsublr{(#1)}#3}%
-\Crefformat{enumii}{\,#2\babelsublr{(#1)}#3}%
+\crefformat{enumi}{\,##2\babelsublr{(##1)}##3}%
+\Crefformat{enumi}{\,##2\babelsublr{(##1)}##3}%
+\crefformat{enumii}{\,##2\babelsublr{(##1)}##3}%
+\Crefformat{enumii}{\,##2\babelsublr{(##1)}##3}%
 }
 \AddToHook{begindocument/end}{\OLPLocaleReferenceNames}
 \expandafter\addto\csname extraspashto\endcsname{\OLPLocaleReferenceNames}

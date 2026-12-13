@@ -89,7 +89,7 @@ $\eq[t_1][t_2]$۔ په وروستيو دوو حالتونو کښې يوازې د
     \]
     د \OLPLatinPhrase{$i = 1$, \dots,~$k$} دپاره، د \olref{prop:valindep} له مخې
     $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$۔ نو دا هم لرو چې
-    $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
     \in \Assign{R}{M}$؛ ځکه $\Sat{M}{\indfrm}[s_2]$۔}
 \item
   \indcase{!A}{\eq[t_1][t_2]}{فرض کړئ $\Sat{M}{\indfrm}[s_1]$۔
@@ -105,10 +105,8 @@ $\eq[t_1][t_2]$۔ په وروستيو دوو حالتونو کښې يوازې د
     نو $\Sat{M}{\eq[t_1][t_2]}[s_2]$۔}
 \end{enumerate}
 
-اوس فرض کړئ چې د~$!A$ څخه د لږ پېچليو ټولو !!{formula}s~$!B$ او د
-متغيرونو د ټولو هغو ګومارنو $s_1$ او $s_2$ دپاره چې د~$!B$ پر ازادو
-متغيرونو سره موافقې وي، $\Sat{M}{!B}[s_1]$ هله او يوازې هله چې
-$\Sat{M}{!B}[s_2]$۔ استقرايي
+اوس فرض کړئ چې د~$!A$ څخه د لږ پېچليو ټولو !!{formula}s~$!B$ دپاره
+$\Sat{M}{!B}[s_1]$ هله او يوازې هله چې $\Sat{M}{!B}[s_2]$۔ استقرايي
 ګام د~$!A$ د اصلي چلوونکي له مخې په حالتونو وېشل کېږي۔ په هر
 حالت کښې يوازې د !!{biconditional} مخامخ لور ثابتوو؛ د شاتني لور
 ثبوت ئې هم‌شکله دے۔ د سورو له حالتونو پرته، په ټولو حالتونو کښې
@@ -186,8 +184,8 @@ $\Sat{M}{!B}[s_2]$۔ استقرايي
       $m \in \Domain{M}$ دپاره
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ هم صدق کوي۔ يو خپل‌سري
       $m \in \Domain{M}$ ونيسئ، او
-      $s_1' = \Subst{s_1}{m}{x}$ او $s_2' =
-      \Subst{s_2}{m}{x}$ په پام کښې ونيسئ۔
+      $s_1' = \Subst{s}{m}{x}$ او $s_2' =
+      \Subst{s}{m}{x}$ په پام کښې ونيسئ۔
       $\Sat{M}{!B}[s_1']$ لرو۔ د~$!B$ ازاد متغيرونه د $x_1$،
       \dots، $x_n$ او~$x$ په منځ کښې دي۔
       $s_1'(x_i) = s_2'(x_i)$، ځکه $s_1'$ او~$s_2'$ په ترتيب سره
@@ -289,11 +287,11 @@ $!A \in \Gamma$ دپاره $\Sat{M}{!A}$۔
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}
-فرض کړئ~$\Lang L$ له !!{function}s پرته ژبه ده۔ د اړتيا په صورت کښې ئې په نوو ثابتونو پراخه کړئ۔ د
+فرض کړئ~$\Lang L$ له !!{function}s پرته ژبه ده۔ د
 !!{structure}~$\Struct M$، !!a{constant}~$c$، او
 $a \in \Domain M$ په لرلو سره، $\Struct M[a/c]$ هغه !!{structure}
 تعريف کړئ چې کټ مټ د~$\Struct M$ په شان دے، خو
-$\Assign{c}{M[a/c]} = a$ (که~$c$ نوے وي، ژبه پراخوو)۔ د !!{sentence}s~$!A$ دپاره
+$\Assign{c}{M[a/c]} = a$۔ د !!{sentence}s~$!A$ دپاره
 $\Struct M \VDash !A$ داسې تعريف کړئ:
 \begin{enumerate}
 \tagitem{prvFalse}{%
@@ -348,7 +346,7 @@ $\Struct M \VDash !A$ داسې تعريف کړئ:
   په~$!B$ کښې نۀ وي راغلے۔}}{}
 \end{enumerate}
 فرض کړئ \OLPLatinPhrase{$x_1$, \dots, $x_n$} په~$!A$ کښې ټول ازاد !!{variable}s،
-\OLPLatinPhrase{$c_1$, \dots, $c_n$} هغه يو له بله بېل ثابت سمبولونه دي چې په~$!A$ کښې نۀ دي،
+\OLPLatinPhrase{$c_1$, \dots, $c_n$} هغه ثابت سمبولونه دي چې په~$!A$ کښې نۀ دي،
 \OLPLatinPhrase{$a_1$, \dots, $a_n \in \Domain M$}، او $s(x_i) = a_i$۔
 
 وښيئ چې $\Sat{M}{!A}[s]$ هله او يوازې هله چې
@@ -367,7 +365,7 @@ $\Struct M'$ شته چې $\Sat{M'}{\lforall[x][!A(x,f(x))]}$۔
 
 (دا مسئله د سکولم د قضيې په نامه د پېژندل شوې قضيې يو ځانګړے حالت
 دے؛ $\lforall[x][!A(x,f(x))]$ ته د
-$\lforall[x][\lexists[y][!A(x,y)]]$ \emph{د سکولم په طريقه بدله شوې بڼه} ويل
+$\lforall[x][\lexists[y][!A(x,y)]]$ \emph{د سکولم نورماله بڼه} ويل
 کېږي۔)
 \end{prob}
 

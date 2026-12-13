@@ -640,7 +640,7 @@ Source record: `records/indic_hi_auto/occurrence_findings_121_213.md`.
 
 # Hindi automatic occurrence audit, queue indices 121–213
 
-Reviewer: `/root/edit_arabic_pashto`. All 93 assigned queue entries were read against the chronological native text and the applicable English delta. Exact edit anchors were checked in context, including repeated tree labels, branch direction, formula position, and local indexing conventions. The authoritative decisions are in `manual_decisions.jsonl`; the `indic_hi_auto_121_130.py` through `indic_hi_auto_201_213.py` scripts reproduce this assigned review.
+Reviewer: `edit_arabic_pashto`. All 93 assigned queue entries were read against the chronological native text and the applicable English delta. Exact edit anchors were checked in context, including repeated tree labels, branch direction, formula position, and local indexing conventions. The authoritative decisions are in `manual_decisions.jsonl`; the `indic_hi_auto_121_130.py` through `indic_hi_auto_201_213.py` scripts reproduce this assigned review.
 
 ## Corrections to the provisional automatic results
 
@@ -696,7 +696,7 @@ Source record: `records/indic_ta_auto/occurrence_findings.md`.
 
 # Tamil automatic occurrence audit
 
-Reviewer: `/root/edit_arabic_pashto`. Scope: all 192 remaining automatic-complete hunks frozen in `automatic_queue_through140.json`. Every entry was read against the actual chronological Tamil passage and its English delta. The authoritative decisions include specific evidence for no-change cases and exact native replacements for required edits. No source text was edited.
+Reviewer: `edit_arabic_pashto`. Scope: all 192 remaining automatic-complete hunks frozen in `automatic_queue_through140.json`. Every entry was read against the actual chronological Tamil passage and its English delta. The authoritative decisions include specific evidence for no-change cases and exact native replacements for required edits. No source text was edited.
 
 ## Changes to provisional automatic decisions
 

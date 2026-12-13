@@ -32,12 +32,11 @@
 
 \begin{proof}
   \begin{enumerate}
-  \item فرض کړئ $\mSat{M}{\Gamma}[w]$۔ ځکه $\Gamma \Entails !A$
-    دے، د استلزام له تعريفه $\mSat{M}{!A}[w]$ راځي۔
-  \item فرض کړئ $\mSat{M}{\Gamma}$۔ نو د هر $u \in W$ لپاره
-    $\mSat{M}{\Gamma}[u]$ وي۔ په تېره بيا د هرې نړۍ لپاره
-    $\mSat{M}{\Gamma}[w]$ وي؛ د \olref{prop:sat-entails1} له مخې
-    $\mSat{M}{!A}[w]$ هم وي۔ نو قضيه په ټول مدل کښې رښتيا ده۔
+  \item فرض کړئ $\mSat{M}{\Gamma}$۔ ځکه $\Gamma \Entails !A$
+    دے، پوهېږو چې که $\mSat{M}{\Gamma}[w]$ وي، نو $\mSat{M}{!A}[w]$ وي۔
+    ځکه د هر $u \in W$ لپاره $\mSat{M}{\Gamma}[u]$ وي، نو
+    $\mSat{M}{\Gamma}[w]$ وي۔ نو $\mSat{M}{!A}[w]$ وي۔
+  \item د \olref{prop:sat-entails1} له مخې سمدستي راځي۔
   \end{enumerate}
 \end{proof}
 
@@ -51,9 +50,6 @@
     R_w  & = R \cap (W_w)^2, \text{ او}\\
     V_w(p) & = V(p) \cap W_w.
   \end{align*}
-  انعکاسيت د پيل نړۍ په محدود مدل کښې ساتي۔ تعدي دا تضمينوي چې
-  له هرې پاتې نړۍ څخه هره د لاسرسي وړ نړۍ هم په محدود مدل کښې
-  پاتې کېږي۔
 \end{defn}
 
 \begin{prop}\ollabel{prop:restrict}
@@ -61,10 +57,7 @@
 \end{prop}
 
 \begin{prob}
-  \olref[int][sem][sem]{prop:restrict} ثابت کړئ۔ د فارمول پر
-  جوړښت په استقرا وښيئ چې په هره پاتې نړۍ کښې له محدودونې مخکې
-  او وروسته رښتياوالے يو شان دے۔ بيا د رښتياوالي يورخيزه
-  زياتېدنه او په محدود مدل کښې د پيل نړۍ غړيتوب وکاروئ۔
+  \olref[int][sem][sem]{prop:restrict} ثابت کړئ۔
 \end{prob}
 
 \begin{prop}

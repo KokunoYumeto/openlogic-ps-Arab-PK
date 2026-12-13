@@ -2342,26 +2342,26 @@ M4. Exact signature '$V(p) = \\Setabs{\\sigma 0}{\\sigma \\in \\Bin^*}$': Englis
 M5. Exact signature '$V(q) = W \\cap \\Setabs{\\sigma 1}{\\sigma \\in \\Bin^* \\setminus \\{1\\}}$': English count 0→1; native count 1→1. The native signature is retained at output line(s) 191. Its unchanged count reflects the documented prior repair or local exposition, rather than a failure to apply this source hunk. Reviewed correspondence: C:121:content/normal-modal-logic/filtrations/examples-of-filtrations.tex:5: Automatic occurrence audit: Pashto’s binary-string model already intersects both displayed valuation sets with W. Its following explanation restricts truth to model worlds ending in zero or one, so no outside string enters a valuation.
 M6. Exact signature '$V(q) = \\Setabs{\\sigma 1}{\\sigma \\in \\Bin^* \\setminus \\{1\\}}$': English count 1→0; native count 0→0. This literal English signature is absent from both native versions; its localized or already repaired counterpart is the native passage identified in the reviewed hunk evidence. Reviewed correspondence: C:121:content/normal-modal-logic/filtrations/examples-of-filtrations.tex:5: Automatic occurrence audit: Pashto’s binary-string model already intersects both displayed valuation sets with W. Its following explanation restricts truth to model worlds ending in zero or one, so no outside string enters a valuation."	bb87872969a1f698ccdf96d54d71dbdb6fbb942aa640e98549135a2fef3bac8f	2026-11-30T01:39:22.663372+00:00	0
 ps	content/normal-modal-logic/filtrations/filtrations-def.tex	"Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""work/tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""work/tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""work/tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
+FileNotFoundError: [Errno 2] No such file or directory: 'work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
 "	"EXCEPTION	Traceback (most recent call last):
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 97, in <module>
+  File ""work/tools/check_unit.py"", line 97, in <module>
     main(*sys.argv[1:])
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in main
+  File ""work/tools/check_unit.py"", line 58, in main
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
     ^^^^^^^^^^^^^^^
-  File ""/workspace/scratch/46f06c57d1af/work/tools/check_unit.py"", line 58, in <genexpr>
+  File ""work/tools/check_unit.py"", line 58, in <genexpr>
     rev, fa, eo, en = (open(p, encoding=""utf-8"").read() for p in (rev_p, fa_p, eo_p, en_p))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
-The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': '/workspace/scratch/46f06c57d1af/work/english/9620cc73/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 e7f0f36522a5549a046c4c7999dec2c80751ed486edb72efaa3c3962bb4d02d1. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/normal-modal-logic/filtrations/filtrations-def.tex:3', 'side': 'after', 'missing_path': '/workspace/scratch/46f06c57d1af/work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 288027623e7e36375921e4481e457eb7b419bd48cd2acc2fecbdbf9b7ecf2851. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	7fbaff7c566973c6155f6c78cb00001b5479c58bf7eab0150b77bbde631d58e2	2026-11-30T01:39:22.655998+00:00	1
+FileNotFoundError: [Errno 2] No such file or directory: 'work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'
+The supplied command raised FileNotFoundError because its requested English snapshot path is absent from the sparse attachment. Base comparison source: {'method': 'supplied snapshot', 'path': 'work/english/9620cc73/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 e7f0f36522a5549a046c4c7999dec2c80751ed486edb72efaa3c3962bb4d02d1. Final comparison source: {'method': 'chronological hunk reconstruction; supplied path absent', 'change_id': 'U:9620cc73:content/normal-modal-logic/filtrations/filtrations-def.tex:3', 'side': 'after', 'missing_path': 'work/english/corrected-115e277/content/normal-modal-logic/filtrations/filtrations-def.tex'}; SHA-256 288027623e7e36375921e4481e457eb7b419bd48cd2acc2fecbdbf9b7ecf2851. The exact chronological hunk reconstruction supplies the missing English text without modifying the sources. The native formulas, labels and references were compared in the recorded hunk review; the original checker functions were additionally executed against these recovered strings. Expanded comparison: 0 literal math discrepancies, structure OK, brace balance OK, 0 new detector Latin runs. Every remaining discrepancy has its individual explanation in this same unit record. No parser exception is treated as an OK result."	7fbaff7c566973c6155f6c78cb00001b5479c58bf7eab0150b77bbde631d58e2	2026-11-30T01:39:22.655998+00:00	1
 ps	content/normal-modal-logic/filtrations/filtrations.tex	"math	OK
 struct	OK
 braces	OK

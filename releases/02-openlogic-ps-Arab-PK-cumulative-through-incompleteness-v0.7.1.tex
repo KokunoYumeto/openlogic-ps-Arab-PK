@@ -8,7 +8,7 @@
 \usepackage{graphicx,tikz,xcolor,framed,comment,longtable,multirow,array,booktabs,verbatim}
 \usetikzlibrary{arrows,automata,positioning,calc,decorations.pathmorphing}
 \usepackage{bussproofs}
-\input{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/sty/bussproofs-extra.sty}
+\input{upstream/sty/bussproofs-extra.sty}
 \usepackage[tableaux]{prooftrees}
 \usepackage[authoryear]{natbib}
 \usepackage[unicode,colorlinks,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
@@ -25,9 +25,9 @@
 \newcommand*{\DeclareDocumentMacro}[2]{\def#1{#2}}
 \NewDocumentCommand{\settexttoken}{m s m m o o}{}
 \makeatletter
-\input{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/sty/open-logic-formulas.sty}
-\input{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/sty/open-logic-selective.sty}
-\input{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/open-logic-config.sty}
+\input{upstream/sty/open-logic-formulas.sty}
+\input{upstream/sty/open-logic-selective.sty}
+\input{upstream/open-logic-config.sty}
 \makeatother
 \newbox\gnBoxA
 \newdimen\gnCornerHgt
@@ -478,7 +478,7 @@ S = \Setabs{x}{x \text{\RL{ د رېچرډ ورور يا خور دے}}}.
 
 \olpseganchor{OLP-0008-B006}{start}
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/union.tikz}
+  \olasset{upstream/assets/diagrams/union.tikz}
   \caption{د دوو سټونو اتحاد \LR{$A \cup B$} د~\LR{$A$} د غړو او د~\LR{$B$} د غړو ګډ سټ دے۔}
   \ollabel{fig:union}
 \end{figure}
@@ -522,7 +522,7 @@ A \cup B = \Setabs{x}{x \in A \lor x \in B}
 \begin{explain}
 د اتحاد يو ``دوه ګونے'' عمل هم په پام کښې نيولے شو۔ دا هغه عمل دے چې د هغو ټولو غړو سټ جوړوي چې د~\LR{$A$} غړي وي او د~\LR{$B$} هم غړي وي۔ دې عمل ته \emph{تقاطع} وئيل کېږي، او لکه په \olref{fig:intersection} کښې ښودل کېدے شي۔
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/intersection.tikz}
+  \olasset{upstream/assets/diagrams/intersection.tikz}
   \caption{د دوو سټونو تقاطع \LR{$A \cap B$} د هغو د ګډو غړو سټ دے۔}
   \ollabel{fig:intersection}
 \end{figure}
@@ -623,7 +623,7 @@ A \cap B = \Setabs{x}{x \in A \land x \in B}
 
 \olpseganchor{OLP-0008-B027}{start}
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/difference.tikz}
+  \olasset{upstream/assets/diagrams/difference.tikz}
   \caption{د دوو سټونو تفاضل \LR{$A \setminus B$} د~\LR{$A$} د هغو غړو سټ دے چې د~\LR{$B$} غړي نۀ وي۔}
   \ollabel{difference}
 \end{figure}
@@ -1847,7 +1847,7 @@ R = \Setabs{x}{x \notin x}
 
 \olpseganchor{OLP-0021-B012}{start}
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/function.tikz}
+  \olasset{upstream/assets/diagrams/function.tikz}
   \caption{تابع د يوه سټ د هر غړي د بل سټ له
     يوه غړي سره تړون دے۔ غشے د تعريف په ساحه کښې
     له يوه ارګومېنټ څخه په هدف سټ کښې ورته قيمت ته ځي۔}
@@ -1969,7 +1969,7 @@ h(x) =
 
 \olpseganchor{OLP-0022-B007}{start}
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/surjective.tikz}
+  \olasset{upstream/assets/diagrams/surjective.tikz}
   \caption{پر هدف سټ بشپړه تابع د هدف سټ هر غړے د قيمت په توګه لري۔}
   \ollabel{fig:surjective}
 \end{figure}
@@ -2010,7 +2010,7 @@ h(x) =
 تابعو ته يو پر يو ويل کېږي، او د \olref{fig:injective} په شان
 ئې ښودلے شو۔
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/injective.tikz}
+  \olasset{upstream/assets/diagrams/injective.tikz}
   \caption{يو پر يو تابع هېڅکله دوه بېل ارګومېنټونه له يوه قيمت سره نۀ تړي۔}
   \ollabel{fig:injective}
 \end{figure}
@@ -2070,7 +2070,7 @@ h(x) =
 کله کله \emph{يو پر يو مطابقتونه} هم بلل کېږي، ځکه چې د هدف سټ
 غړي د تعريف د ساحې له غړو سره په يوازيني ډول جوړوي۔
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/bijective.tikz}
+  \olasset{upstream/assets/diagrams/bijective.tikz}
   \caption{دوه اړخيزه يو پر يو تابع د هدف سټ غړي د تعريف د ساحې له غړو سره په يوازيني ډول جوړوي۔}
   \ollabel{fig:bijective}
 \end{figure}
@@ -2457,7 +2457,7 @@ g(y) = \begin{cases}
 کړئ، چې يو \LR{$f(x) = y \in B$} به ورکړي؛ بيا تابع \LR{$g$} پر~\LR{$y$} تطبيق
 کړئ، چې يو \LR{$g(f(x)) = g(y) = z \in C$} به ورکړي۔
 \begin{figure}
-  \olasset[2\olphotowidth]{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/composition.tikz}
+  \olasset[2\olphotowidth]{upstream/assets/diagrams/composition.tikz}
   \caption{د دوو تابعو \LR{$f$} او~\LR{$g$} ترکيب \LR{$g \circ f$}۔}
   \ollabel{fig:composition}
 \end{figure}
@@ -29980,7 +29980,7 @@ v & \text{\RL{که \LR{$u = 0$} وي}} \\
 \olpseganchor{OLP-0254-B007}{start}
 د بېلګې په توګه، په~\olref{fig:tm} کښې حالت وګورئ۔
 \begin{figure}
-  \olasset{C:/interlanguage-production/openlogic-ps-Arab-PK/repo/upstream/assets/diagrams/turing-machine.tikz}
+  \olasset{upstream/assets/diagrams/turing-machine.tikz}
   \caption{يو ټيورينګ ماشين چې خپل پروګرام عملي کوي۔}
   \ollabel{fig:tm}
 \end{figure}

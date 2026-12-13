@@ -19,7 +19,7 @@
 \begin{defn}
 \emph{د پارادوکس منطق}~$\LogLP$ په دې ماتريس تعريفېږي:
 \begin{enumerate}
-  \item د~$\Lang L_0$ هغه فرعي ژبه چې يوازې
+  \item معياري بياني ژبه~$\Lang L_0$ چې
   $\lnot$, $\land$, $\lor$, $\lif$
   نښلوونکي لري۔
   \item د رښتياوالي د قيمتونو سټ~$V = \{\True, \Undef, \False\}$۔
@@ -31,9 +31,9 @@
 \begin{defn}
 د هالډېن \emph{د بې‌معنايۍ منطق}~$\LogHal$ په دې ماتريس تعريفېږي:
 \begin{enumerate}
-  \item د~$\Lang L_0$ هغه فرعي ژبه چې يوازې
+  \item معياري بياني ژبه~$\Lang L_0$ چې
   $\lnot$, $\land$, $\lor$, $\lif$
-  لري، له يو $1$ ځايه نښلوونکي~$+$ سره غځول شوې۔
+  او يو $1$ ځايه نښلوونکے~$+$ لري۔
   \item د رښتياوالي د قيمتونو سټ~$V = \{\True, \Undef, \False\}$۔
   \item $\True$ او~$\Undef$ دواړه ټاکل شوي دي؛ يعنې~$V^+ = \{\True, \Undef\}$۔
   \item صدق تابعې د کليني د کمزوري منطق له تابعو سره يو شان دي،
@@ -86,11 +86,8 @@
   \True$۔
   \begin{enumerate}
     \item د استقرا بنسټ:~$!A \ident p$۔ د~\olref[syn][val]{defn:pValue}
-    له مخې~$\pValue v(!A)[\LogKs] = \pAssign v(p)$ دے۔ که دا قيمت
-    دروغ وي، تعريف شوې نوې ټاکنه هم دروغ ورکوي؛ او که رښتيا وي،
-    نوې ټاکنه هم رښتيا ورکوي۔ له همدې امله (الف) او (ب) دواړه پوره دي۔
-    په ناټاکلي مدخل کښې نوې ټاکنه رښتيا ورکوي۔ (الف) او (ب) يوازې د
-    رښتيا او دروغو مدخلونه رانغاړي۔
+    له مخې~$\pValue v(!A)[\LogKs] = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$
+    دے، چې له دې څخه (الف) او (ب) دواړه راځي۔
     
     د استقرايي ګام دپاره لاندې حالتونه وګورئ:
     \item $!A \ident \lnot !B$۔ 
@@ -109,13 +106,13 @@
     \begin{enumerate}
       \item فرض کړئ~$\pValue v(!B \land !C)[\LogKs] = \False$۔ د
       $\tf{\land}[\LogKs]$ د تعريف له مخې يا~$\pValue v(!B)[\LogKs]  =
-      \False$ وي، يا~$\pValue v(!C)[\LogKs]  = \False$ وي۔ د
+      \False$ وي، يا~$\pValue v(!B)[\LogKs]  = \False$ وي۔ د
       استقرايي فرض د (الف) حالت له مخې يا~$\pValue {v'}(!B)[\LogCL]  = \False$
       وي، يا~$\pValue {v'}(!C)[\LogCL]  = \False$؛ نو~$\pValue {v'}(!B \land
       !C)[\LogCL] = \False$۔
       \item فرض کړئ~$\pValue v(!B \land !C)[\LogKs] = \True$۔ د
       $\tf{\land}[\LogKs]$ د تعريف له مخې~$\pValue v(!B)[\LogKs]  =
-      \True$ او~$\pValue v(!C)[\LogKs]  = \True$۔ د
+      \True$ او~$\pValue v(!B)[\LogKs]  = \True$۔ د
       استقرايي فرض د (ب) حالت له مخې~$\pValue {v'}(!B)[\LogCL]  = \True$
       او~$\pValue {v'}(!C)[\LogCL]  = \True$؛ نو~$\pValue {v'}(!B \land
       !C)[\LogCL] = \True$۔
@@ -161,30 +158,18 @@
   \end{enumerate}
 \end{prob}
 
-که په~$\LogLuk[3]$ کښې~$\Undef$ هم ټاکلے وګرځوئ
-او د~$\lif$ د صدق تابعه هم بدله کړئ، نو څه کېږي؟
+که په~$\LogLuk[3]$ کښې~$\Undef$ هم ټاکلے وګرځوئ، نو څه کېږي؟
 
 \begin{defn}
-  \emph{درې ارزښته آر-مينګل منطق}~$\LogRM[3]$ په دې ماتريس تعريفېږي:
+  \emph{درې ارزښته آر-مينګل}~$\LogRM[3]$ په دې ماتريس تعريفېږي:
   \begin{enumerate}
     \item معياري بياني ژبه~$\Lang L_0$ چې
     $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$ نښلوونکي لري۔
     \item د رښتياوالي د قيمتونو سټ~$V = \{\True, \Undef, \False\}$۔
     \item $\True$ او~$\Undef$ دواړه ټاکل شوي دي؛ يعنې~$V^+ = \{\True, \Undef\}$۔
-    \item د شرط د صدق تابعه دا ده:
-    \[
-      \begin{array}{c|ccc}
-        \tf{\lif} & \True & \Undef & \False\\
-        \hline
-        \True & \True & \False & \False\\
-        \Undef & \True & \Undef & \False\\
-        \False & \True & \True & \True
-      \end{array}
-    \]
-    د نورو نښلوونکو صدق تابعې د لوکاشېوېچ د منطق~$\LogLuk[3]$ له تابعو سره يو شان دي (چې~$\tf{\lfalse} = \False$ دے)۔
+    \item صدق تابعې د لوکاشېوېچ د منطق~$\LogLuk[3]$ له تابعو سره يو شان دي۔
   \end{enumerate}
 \end{defn}
-په \href{https://pure.unamur.be/ws/portalfiles/portal/53362118/2016_DegauquierV_article.pdf}{معياري درې ارزښته آر-مينګل} کښې د شرط تابعې $\tf{\lif}[\LogRM[3]](\Undef,\False)=\False$ وي۔
 
 \begin{prob}
   له لاندې اړيکو کومې په~$\LogRM[3]$ کښې صدق کوي؟

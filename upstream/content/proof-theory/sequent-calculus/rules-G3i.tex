@@ -1,6 +1,6 @@
 % Part: proof-theory
 % Chapter: sequent-calculus
-% Section: rules-G3c
+% Section: rules-G3i
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -38,10 +38,17 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \BinaryInf$!A \lor !B, \Gamma \fCenter \Delta$
 \DisplayProof
 &
-\Axiom$\Gamma \fCenter !A, !B$
+\begin{tabular}[t]{@{}r@{}}
+\Axiom$\Gamma \fCenter \Delta, !A$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter !A \lor !B$
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
 \DisplayProof
+\\[3ex]
+\Axiom$ \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+\DisplayProof\\[3ex]
+\end{tabular}
 \\[4ex]
 \Axiom$!A \lif !B, \Gamma \fCenter !A$
 \Axiom$!B, \Gamma \fCenter \Delta$
@@ -54,7 +61,7 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \UnaryInf$ \Gamma \fCenter !A \lif !B $
 \DisplayProof
 \\[4ex]
-\Axiom$ !A(t), \lforall[x][!A(x)]\Gamma \fCenter \Delta$
+\Axiom$ !A(t), \lforall[x][!A(x)], \Gamma \fCenter \Delta$
 \RightLabel{\LeftR{\lforall}}
 \UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
 \DisplayProof
@@ -81,7 +88,7 @@ not occur in the conclusion sequent. $\Gamma$ is a multisets of
 !!{formula}. In axioms, the !!{formula}~$!C$ must be atomic.
 \Log{G1m} is \Log{G1i} without axioms $\lfalse, \Gamma \Sequent
 \Delta$.}
-\ollabel{tab:G3c}
+\ollabel{tab:G3i}
 \end{table}
 
 \end{document}

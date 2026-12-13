@@ -1,5 +1,5 @@
 % Part: lambda-calculus
-% Chapter: lambda-definablity
+% Chapter: lambda-definability
 % Section: arithmetical-functions
 
 \documentclass[../../../include/open-logic-section]{subfiles}
@@ -65,7 +65,7 @@ Addition is !!{lambda define}d by the terms
 \intertext{or, alternatively,}
   \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
 \intertext{The first addition works as follows: $\fn{Add}$ first
-  accept two numbers ${a}$ and ${b}$. The result is a function that
+  accepts two numbers ${a}$ and ${b}$. The result is a function that
   accepts $f$ and $x$ and returns $af(bfx)$. If $a$ and $b$ are Church
   numerals $\num{n}$ and $\num{m}$, this reduces to $f^{n+m}(x)$,
   which is identical to $f^{n}(f^{m}(x))$. Or, slowly:}
@@ -114,28 +114,34 @@ We can actually simplify this term further by $\eta$-reduction:
 But then we first have to explain $\eta$-reduction.
 \end{editorial}
 
+\begin{prop}\ollabel{prop:mult-exp-ld}
+Multiplication and exponentiation can be !!{lambda define}d by the terms
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ and}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  Exercise.
+\end{proof}
+
 \begin{prob}
-Multiplication can be !!{lambda define}d by the term
-\[
-  \fn{Mult}' \ident \lambd[ab][a (\fn{Add}\, a) \num{0}].
-\]
-Explain why this works.
+  Explain why the definitions of multiplication and exponentiation
+  given in \olref{prop:mult-exp-ld} work.
 \end{prob}
 
-The definition of exponentiation as a $\lambd$-term is
-surprisingly simple:
+\begin{editorial}
+A surprisingly simple definition of exponentiation as a $\lambd$-term is:
 \[
   \fn{Exp} \ident \lambd[be][e b].
 \]
 The first argument $b$ is the base and the second~$e$ is the exponent.
-Intuitively, $e f$ is $f^e$ by our encoding of numbers. If you find it
-hard to understand, we can still define exponentiation also by
-iterated multiplication:
-\[
-  \fn{Exp}' \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
-\]
+Intuitively, $e b$ is $b^e$ by our encoding of numbers. Without
+$\eta$-reduction, this does not work for exponent~$0$ however.
+\end{editorial}
 
-Predecessor and subtraction on Church numeral is not as simple as we
-might think: it requires encoding of pairs.
+Predecessor and subtraction on Church numerals are not as easy to
+define as we might think: it requires encoding of pairs.
 
 \end{document}

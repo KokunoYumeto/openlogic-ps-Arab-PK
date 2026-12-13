@@ -11,8 +11,11 @@
 \olsection{د \Log{K} سموالی}
 
 \begin{editorial}
-  دا ثبوت د قضيېيزو رابطو او مودالي عملګرو قاعدې په يوه چوکاټ
-  کښې څېړي۔ د مخکښونو تفسير پر څانګه د نړۍو د لاسرسي اړيکه ساتي۔
+  د سموالي دا ثبوت د کلاسيک قضيېيز منطق د سموالي ثبوت بيا کاروي، يعنې
+  هر څه له سره ثابتوي۔ که د سموالي يو خپلواک ثبوت غواړئ، دا سمه ده۔
+  که مو د عادي تابلو سموالی له مخکې ليدلے وي، دا به تکراري وي۔
+  په پلان کښې ده چې د خپلواکې بڼې او پر نامودالي حالت ولاړې بڼې تر منځ
+  د اوښتو امکان برابر شي۔
 \end{editorial}
 
 \begin{explain}
@@ -35,7 +38,7 @@
   څانګه ولري۔
 
   د دې لارې د مودالي حالت لپاره کارولو ته بايد د «پوره کېدو»
-  تعريف مودالي مدلونو او مخکښونو ته وغځوو۔
+  تعريف مودالي مدلونو او مخکښونو ته وغځوو۔ خو له دې سره بيا ثبوت اسانه دے۔
 \end{explain}
 
 \begin{defn}
@@ -84,9 +87,7 @@
 
 \begin{thm}[سموالی]
   \ollabel{thm:tableau-soundness}
-  فرض کړئ د~$\Gamma$ د هر مخکښ ټولې ناتشې پيلنۍ برخې هم په
-  همدې سټ کښې د فارمولونو مخکښونه وي۔ که دا سټ تړلے !!{tableau}
-  ولري، نو $\Gamma$ نۀ شي پوره کېدے۔
+  که د~$\Gamma$ تړلے !!{tableau} وي، نو $\Gamma$ نۀ شي پوره کېدے۔
 \end{thm}
 
 \begin{proof}
@@ -98,9 +99,7 @@
 غځول بيا هم پوره کېدونکے !!{tableau} جوړوي۔ له دې نه قضيه
 ثابتېږي: د تړلي !!{tableau} پيلنيو فرضونو ته په کتو، د قاعدو
 په پلي کولو له هماغه پيلني !!{tableau} څخه د~$\Gamma$ تړلې
-تابلو جوړېږي۔ قاعده يا هماغه مخکښ ساتي يا پر يوه موجود
-مخکښ يوه نوې شمېره پسې نښلوي؛ نو د پيلنيو برخو شرط په هره
-څانګه کښې پاتې کېږي۔ که $\Gamma$ پوره کېدونکے وای، د هغه
+تابلو جوړېږي۔ که $\Gamma$ پوره کېدونکے وای، د هغه
 هر !!{tableau} به هم پوره کېدونکے و۔ خو تړلے !!{tableau}
 ښکاره نۀ شي پوره کېدے، ځکه ټولې څانګې يې تړلې او تړلې
 څانګې نۀ‌پوره کېدونکې دي۔
@@ -120,7 +119,8 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
 چې غځېدلې څانګه، يعنې $\Gamma$ او د قاعدې پايلې، لا
 هم پوره کېدونکې ده۔ که قاعده څانګه ووېشي، بايد وښيو چې له
 دوو نويو څانګو لږ تر لږه يوه پوره کېدونکې ده۔
-لومړے هغه قاعدې ګورو چې څانګه نۀ وېشي۔
+\tagfalse{prvDiamond}
+لومړے هغه استنتاجونه ګورو چې يوازې يوه مقدمه لري۔
 \begin{enumerate}
 \item پر $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ د
   $\TRule{\True}{\lnot}$ په پلي کولو څانګه غځېږي۔ نو په
@@ -142,7 +142,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
   يعنې $\mModel{M}$ د~$f$ په نسبت دواړه
   $\sFmla{\True}{!B}[\sigma]$ او
   $\sFmla{\True}{!C}[\sigma]$ پوره کوي۔
-\item پر $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ د
+\item پر $\sFmla{\False}{!B \lor !C} \in \Gamma$ د
   $\TRule{\False}{\lor}$ په پلي کولو څانګه غځېږي: تمرين۔
 \item پر $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\lif}$ په پلي کولو څانګه غځېږي۔ په څانګه
@@ -172,7 +172,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
 \item پر $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\Box}$ په پلي کولو څانګه غځېږي:
   \iftag{probBox}{تمرين۔}{نوے !!{signed
-      formula}~$\sFmla{\False}{!B}[\sigma.n]$ راځي؛
+      formula}~$\sFmla{\False}{!A}[\sigma.n]$ راځي؛
     $\sigma.n$ په څانګه کښې نوے مخکښ دے، يعنې
     $\sigma.n \notin P(\Gamma)$۔ ځکه $\Gamma$ پوره کېدونکے
     دے، داسې مودالي
@@ -187,9 +187,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
   $Rf(\sigma)w$ او $\mSat/{M}{!B}[w]$ وي۔ $f'$ د~$f$ په شان
   واخلئ، يوازې $f'(\sigma.n) = w$ دې وي۔ ځکه
   $f'(\sigma) = f(\sigma)$ او $Rf(\sigma)w$، نو
-  $Rf'(\sigma)f'(\sigma.n)$ وي۔ د نوې پيلنۍ برخې هېڅ اوږد غځون
-له مخکې په څانګه کښې نشته؛ نو دا يوازينے نوے لاسرسے دے چې
-تفسير ئې بايد وساتي۔ ځکه $f'$ د
+  $Rf'(\sigma)f'(\sigma.n)$ وي۔ ځکه $f'$ د
   $P(\Gamma) \cup \{\sigma.n\}$ تفسير دے۔ ښکاره ده چې
   $\mSat/{M}{!B}[f'(\sigma.n)]$ وي۔ د هر
   $\sigma' \in P(\Gamma)$ لپاره $f(\sigma') = f'(\sigma')$،
@@ -201,7 +199,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
 \item پر $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ د
   $\TRule{\True}{\Diamond}$ په پلي کولو څانګه غځېږي:
   \iftag{probDiamond}{تمرين۔}{نوے !!{signed
-      formula}~$\sFmla{\True}{!B}[\sigma.n]$ راځي؛
+      formula}~$\sFmla{\True}{!A}[\sigma.n]$ راځي؛
     $\sigma.n$ په څانګه کښې نوے مخکښ دے، يعنې
     $\sigma.n \notin P(\Gamma)$۔ ځکه $\Gamma$ پوره کېدونکے
     دے، داسې مودالي
@@ -216,9 +214,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
   $Rf(\sigma)w$ او $\mSat{M}{!B}[w]$ وي۔ $f'$ د~$f$ په شان
   واخلئ، يوازې $f'(\sigma.n) = w$ دې وي۔ ځکه
   $f'(\sigma) = f(\sigma)$ او $Rf(\sigma)w$، نو
-  $Rf'(\sigma)f'(\sigma.n)$ وي۔ د نوې پيلنۍ برخې هېڅ اوږد غځون
-له مخکې په څانګه کښې نشته؛ نو دا يوازينے نوے لاسرسے دے چې
-تفسير ئې بايد وساتي۔ ځکه $f'$ د
+  $Rf'(\sigma)f'(\sigma.n)$ وي۔ ځکه $f'$ د
   $P(\Gamma) \cup \{\sigma.n\}$ تفسير دے۔ ښکاره ده چې
   $\mSat{M}{!B}[f'(\sigma.n)]$ وي۔ د هر
   $\sigma' \in P(\Gamma)$ لپاره $f(\sigma') = f'(\sigma')$،
@@ -237,7 +233,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
     $\sFmla{\False}{!B}[\sigma.n]$ پوره کوي۔}
   }{}
 \end{enumerate}
-اوس هغه استنتاجونه ګورو چې له يوې مقدمې دوه پايله‌څانګې جوړوي۔
+اوس هغه ممکن استنتاجونه ګورو چې دوه مقدمې لري۔
 \begin{enumerate}
 \item پر $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\land}$ په پلي کولو څانګه غځېږي او دوه
@@ -280,7 +276,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
   د~$f$ په نسبت $\Delta$ پوره کوي۔ خو د
   \olref{thm:tableau-soundness} له مخې، $\Delta$ نۀ شي پوره
   کېدے، ځکه تړلے !!{tableau} لري؛ دا تناقض دے۔ نو
-  $\Gamma \Entails !A$۔
+  $\Gamma \Proves !A$۔
 \end{proof}
 
 \begin{cor}

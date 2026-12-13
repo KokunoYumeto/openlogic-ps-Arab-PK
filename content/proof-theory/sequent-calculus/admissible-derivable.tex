@@ -116,7 +116,7 @@ $\LeftR{\land}_3$ په~\Log{G1c} کښې د اشتقاق وړ قاعده ده؛ �
 \item \Axiom$\Gamma, !A, !B \fCenter \Delta$
 \Axiom$\Gamma \fCenter \Delta, !A, !B$
 \RightLabel{\LeftR{\liff}}
-\BinaryInf$!A \liff !B, \Gamma \fCenter \Delta$
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \item
 \Axiom$!A, \Gamma \fCenter \Delta, !B$
@@ -125,7 +125,7 @@ $\LeftR{\land}_3$ په~\Log{G1c} کښې د اشتقاق وړ قاعده ده؛ �
 \BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \end{enumerate}
-په~\Log{G1c} کښې د اشتقاق وړ دي۔ په~\Log{G3c} کښې وښيئ چې ښۍ قاعده د اشتقاق وړ ده او دواړه قاعدې مجازې دي۔
+په (a)~\Log{G1c} او (b)~\Log{G3c} کښې د اشتقاق وړ دي۔
 \end{prob}
 
 \begin{ex}\ollabel{ex:weak-adm}
@@ -138,15 +138,11 @@ $\LeftR{\land}_3$ په~\Log{G1c} کښې د اشتقاق وړ قاعده ده؛ �
 \]
 په~\Log{G3c} کښې مجاز ده۔ د ثبوت نظر ساده دے: فرض کړئ يو
 !!a{proof}~$\pi$ د مقدمې $\Gamma \Sequent \Delta$ دپاره په~\Log{G3c}
-کښې موجود دے۔ لومړے د ټول
-ثبوت ځانګړي متغيرونه داسې تازه نومونو ته واړوئ چې
-په ورزياتېدونکي فورمول کښې نۀ راځي۔ بيا سياق پراخ
-کړئ؛ ګنې د کمي قواعدو د ځانګړي متغير شرط ماتېدلے شي۔
-دا نوم بدلول د ثبوت لوړوالے نۀ بدلوي۔
+کښې موجود دے۔
 !!{formula}~$!A$ په~$\pi$ کښې د هر سېکوېنټ ښۍ
 خوا ته ورزيات کړئ۔
 بديهيات بديهيات پاتې کېږي، او سم استنتاجونه لا هم سم استنتاجونه
-دي۔ د نوي !!{proof} وروستنے سېکوېنټ دا دے: $\Gamma \Sequent
+دي۔ د نوي !!{proof} وروستۍ !!{formula} دا دے: $\Gamma \Sequent
 \Delta, !A$۔
 
 خو قاعده $\RightR{\Weakening}$ په~\Log{G3c} کښې د اشتقاق وړ
@@ -219,10 +215,10 @@ $\pheight{\pi} = \pheight{\pi_1}$ لرو، خو دا اړينه نۀ ده۔
   بايد وښيو چې که $\Log{G3c} \Proves \Gamma \Sequent \Delta$
   له يو !!{proof}~$\pi$ سره وي چې !!{height}~$\pheight{\pi} = n$ لري،
   نو يو \Log{G3c}-!!{proof} $\pi'$ د $\Gamma \Sequent \Delta, !A$ دپاره
-  موجود دے چې $\pheight{\pi'} = n$ وي۔ لومړے د ثبوت ځانګړي متغيرونه داسې تازه کوو چې په ورزياتېدونکي فورمول کښې نۀ راځي۔ دا پر~$n$ د استقرا په
+  موجود دے چې $\pheight{\pi'} = n$ وي۔ دا پر~$n$ د استقرا په
   وسيله ثابتوو۔ که $n=0$ وي، نو $\pi$ يوازې بديهيه
   $\Gamma \Sequent \Delta$ ده (يعنې يو اتومي $!C$ په دواړو
-  $\Gamma$ او~$\Delta$ کښې راځي، يا $\lfalse$ په $\Gamma$ کښې راځي)، او $\Gamma
+  $\Gamma$ او~$\Delta$ کښې راځي)، او $\Gamma
   \Sequent \Delta, !A$ هم بديهيه ده۔ که $n = \pheight{\pi} >0$
   وي، نو !!{proof}~$\pi$ يو وروستے استنتاج لري۔ د کارول شوې
   قاعدې له مخې بېلابېل صورتونه جلا کوو۔ يوازې يوه بېلګه ورکوو:

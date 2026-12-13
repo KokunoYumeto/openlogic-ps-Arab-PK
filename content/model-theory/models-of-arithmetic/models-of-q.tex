@@ -103,7 +103,7 @@ $\Sat{K}{\lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]}$ لږه
   $\prime$ سره سلا دي۔ اوس فرض کړئ $x \in \Domain{K}$۔ بيا}
 (x \nsplus a^\nssucc) & = (x \nsplus a) = a = a^\nssucc = (x \nsplus a)^\nssucc
 \intertext{پاتې حالت دا دے چې $y \in \Domain{K}$ وي خو $x=a$۔
-  دلته هم بايد وڅېړو چې $y=n$ معياري دے يا $y=a$:}
+  دلته هم بايد وڅېړو چې $y=n$ معياري دے يا $y = b$:}
 (a \nsplus n^\nssucc) & = (a \nsplus (n+1)) = a = a^\nssucc = (a \nsplus n)^\nssucc\\
 (a \nsplus a^\nssucc) & = (a \nsplus a) = a = a^\nssucc = (a \nsplus a)^\nssucc
 \end{align*}
@@ -134,8 +134,7 @@ $\Struct{K}$ د~$\Th{Q}$ پاتې بديهي اصول پوره کوي:
 \begin{ex}
 \ollabel{ex:model-L-of-Q} هغه !!{structure}~$\Struct{L}$ ونيسئ چې
 تعريف ساحه ئې $\Domain{L} = \Nat \cup \{a,b\}$ او تفسيرونه
-$\Assign{\Obj{0}}{L} = 0$، $\Assign{\prime}{L} = \nssucc$،
-$\Assign{+}{L} = \nsplus$ د لاندې
+$\Assign{\prime}{L} = \nssucc$، $\Assign{+}{L} = \nsplus$ د لاندې
 جدولونو له مخې وي:
 \[
 \begin{array}{c|c}
@@ -166,7 +165,7 @@ $y$ دواړه نامعياري وي، څلور حالتونه لرو:
 \begin{align*}
 &  a \nsplus a^\nssucc  = b = b^\nssucc = (a \nsplus a)^\nssucc\\
 &  b \nsplus b^\nssucc  = a = a^\nssucc = (b \nsplus b)^\nssucc\\
-&  b \nsplus a^\nssucc  = b = b^\nssucc = (b \nsplus a)^\nssucc\\
+&  b \nsplus a^\nssucc  = b = b^\nssucc = (b \nsplus y)^\nssucc\\
 &  a \nsplus b^\nssucc  = a = a^\nssucc = (a \nsplus b)^\nssucc\\
 \intertext{که $x$ معياري خو $y$ نامعياري وي، لرو:}
 &  n \nsplus a^\nssucc  = n \nsplus a = b = b^\nssucc = (n \nsplus a)^\nssucc\\

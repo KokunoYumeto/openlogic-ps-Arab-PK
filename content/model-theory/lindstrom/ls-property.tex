@@ -21,8 +21,7 @@
 
 \begin{defn}
 $\tuple{L, \models_L}$ \emph{د لوېنهايم--سکولم ښکته خاصيت} لري که
-د يوې !!{enumerable} !!{language} د !!{sentence}s هر د صدق وړ سټ~$\Gamma$
-يو !!a{enumerable} مدل ولري۔
+هر د صدق وړ~$\Gamma$ يو !!a{enumerable} مدل ولري۔
 \end{defn}
 
 
@@ -49,10 +48,7 @@ $\Struct{M} \models_L !E$ او~$\Struct{N} \not\models_L !E$ هم وي۔ د
 آيزومورفيزم د خاصيت له مخې فرض کولے شو چې~$\Domain{M}$ او
 $\Domain{N}$ سره بېل دي؛ او د غځونې د خاصيت له مخې فرض کولے شو چې
 $!E \in L(\Lang{L})$ د يوې متناهي !!{language}~$\Lang{L}$ دپاره
-وي۔ د دواړو برخو دپاره د دې ژبې بېلې بيا نومول شوې نسخې، او د غړو
-او لړيو د ساحو بېل نښه شوي نقلونه اخلو۔ لاندې د برخو جوړښتونه د اړوندو
-نقل شوو ژبو راکمونې دي؛ د پرتله کولو پر وخت نومونه بېرته اصلي نومونو ته اړوو۔
-$\mathcal{I}$ دې د~$\Struct{M}$ او~$\Struct{N}$ تر منځ د جزوي
+وي۔ $\mathcal{I}$ دې د~$\Struct{M}$ او~$\Struct{N}$ تر منځ د جزوي
 آيزومورفيزمونو يو سټ وي؛ له عموميت څخه بې له زيان څخه دا هم فرض کړئ
 چې که~$p \in \mathcal{I}$ او~$q \subseteq p$ وي، نو
 $q \in \mathcal{I}$ هم وي۔
@@ -72,22 +68,21 @@ $\mathbf{c} = a_1, \dots a_n, b$ وي۔ دوه نوي درې‌ځاييز
 داسې جوړ کړئ چې جهان ئې~$\Domain{M} \cup \Domain{M}^{<\omega}$ وي،
 $\Struct{M}$ د فرعي جوړښت په توګه ولري، او~$P$ او~$Q$ په نښلوونکو
 اړيکو~$S$ او~$T$ تفسير کړي؛ نو~$\Struct{M}^*$ د
-!!{language}~$\Lang{L} \cup \{ P, Q\}$ جوړښت دے۔ د اړتيا پر وخت د
-جهان د دوو برخو بېل نقلونه اخلو، څو دا اتحاد سره بېل کوډ شوے وي۔
+!!{language}~$\Lang{L} \cup \{ P, Q\}$ جوړښت دے۔
 
 $\Domain{N}^{<\omega}$،~$S'$،~$T'$،~$P'$،~$Q'$ او
 $\Struct{N}^*$ په ورته ډول تعريف کړئ۔ ځکه چې د فرض له مخې
 $\Struct{M} \simeq_p \Struct{N}$، د~$\Domain{M}^{<\omega}$ او
 $\Domain{N}^{<\omega}$ تر منځ داسې اړيکه~$I$ شته چې
 $I(\mathbf{a}, \mathbf{b})$ هله او يوازې هله صدق کوي چې
-$\mathbf{a}$ او~$\mathbf{b}$ د~$\mathcal{I}$ يوه جزوي نقشه وښيي؛ دغه سټ د
+$\mathbf{a}$ او~$\mathbf{b}$ آيزومورف وي او د
 \olref[bas][pis]{defn:partialisom} د مخ او شا شرط پوره کړي۔ اوس
-$\Struct{K}$ هغه !!{structure} ونيسئ چې !!{domain} ئې د
+$\Struct{M}$ هغه !!{structure} ونيسئ چې !!{domain} ئې د
 $\Struct{M}^*$ او~$\Struct{N}^*$ د !!{domain}s سره بېل کوډ شوے اتحاد
-وي،~$\Struct{M}^*$ او~$\Struct{N}^*$ د اړوندو راکمونو د فرعي !!{structure}s په توګه
+وي،~$\Struct{M}^*$ او~$\Struct{N}^*$ د فرعي !!{structure}s په توګه
 ولري، او !!{language} ئې يو اضافي دوه‌ځاييز !!{predicate}~$R$ ولري چې په
 اړيکه~$I$ تفسيرېږي، او داسې !!{predicate}s هم ولري چې د دواړو برخو
-!!{domain}s~$\Domain{M}^*$ او~$\Domain{N}^*$ ټاکي۔
+!!{domain}s~$\Domain{M}^*$ او~$\Domain{N}*$ ټاکي۔
 
 \begin{figure}[h]
   \centering
@@ -97,7 +92,7 @@ $\Struct{M}^*$ او~$\Struct{N}^*$ د !!{domain}s سره بېل کوډ شوے ا
     \draw (2,2) circle (1.25cm);
     \draw (6,2) circle (0.5cm);
     \draw (6,2) circle (1.25cm);
-    \path node at (0.75,3.5) {\large $\Struct{K}$};
+    \path node at (0.75,3.5) {\large $\Struct{M}$};
     \path node at (2,2) {\large $\Struct{M}$};
     \path node at (6,2) {\large $\Struct{N}$};
     \path node at (3.5,1) {\large $\Struct{M}^*$};
@@ -106,19 +101,19 @@ $\Struct{M}^*$ او~$\Struct{N}^*$ د !!{domain}s سره بېل کوډ شوے ا
     \node (Irng) at (5.2,2) {};
     \draw[<->, bend left] (Idom) to node {\large $I$} (Irng) ;
   \end{tikzpicture}
-  \caption{!!{structure}~$\Struct{K}$ او د هغه دننه جزوي
+  \caption{!!{structure}~$\Struct{M}$ او د هغه دننه جزوي
     آيزومورفيزم۔}
 \end{figure}
 
-مهمه کتنه دا ده چې د~!!{structure}~$\Struct{K}$ په !!{language} کښې يوه د
-انتزاعي منطق !!{sentence}~$!D_1$ شته چې په~$\Struct{K}$ کښې رښتونې
+مهمه کتنه دا ده چې د~!!{structure}~$\Struct{M}$ په !!{language} کښې يوه د
+انتزاعي منطق !!{sentence}~$!D_1$ شته چې په~$\Struct{M}$ کښې رښتونې
 ده او وايي~$\Struct{M} \models_L !E$ او
 $\Struct{N} \not\models_L !E$؛ د دې دپاره د نسبي کولو خاصيت پکار
-دے۔ همدارنګه، يوه د لومړۍ درجې !!{sentence}~$!D_2$ په~$\Struct{K}$
+دے۔ همدارنګه، يوه د لومړۍ درجې !!{sentence}~$!D_2$ په~$\Struct{M}$
 کښې رښتونې ده او وايي چې~$\Struct{M} \simeq_p \Struct{N}$ د جزوي
-آيزومورفيزم~$I$ له لارې۔ په دې جمله کښې د تشو لړيو جوړه شاملوو، له هرې جوړې د اټومي معلوماتو د ساتنې غوښتنه کوو، او د دواړو خواوو د هر غړي د ورزياتولو دپاره په هماغه اړيکه کښې يوه غځېدلې جوړه غواړو۔ د متناهي ژبې د هر محمول دپاره د لړيو د برابر ځايونو غړي پرتله کوو؛ د نښلون ترڅنګ د ځاے لوستلو محمول هم په پراخه ژبه کښې کاروو۔ د لوېنهايم--سکولم د خاصيت له مخې،~$!D_1$
-او~$!D_2$ په ګډه په يوه !!a{enumerable} مدل~$\Struct{K}_0$ کښې
-رښتونې دي؛ په دې مدل کښې د برخو په جزوي ډول آيزومورف راکمونې
+آيزومورفيزم~$I$ له لارې۔ د لوېنهايم--سکولم د خاصيت له مخې،~$!D_1$
+او~$!D_2$ په ګډه په يوه !!a{enumerable} مدل~$\Struct{M}_0$ کښې
+رښتونې دي؛ په دې مدل کښې په جزوي ډول آيزومورف فرعي جوړښتونه
 $\Struct{M}_0$ او~$\Struct{N}_0$ شته، داسې چې
 $\Struct{M}_0 \models_L !E$ او~$\Struct{N}_0 \not\models_L !E$۔ خو
 !!{enumerable} او په جزوي ډول آيزومورف !!{structure}s د

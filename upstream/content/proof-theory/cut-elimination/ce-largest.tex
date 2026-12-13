@@ -163,7 +163,7 @@ of \olref[top]{lem:cut-adm-G3c}.
   \]
   \item $!A \ident (!B \lor !C)$. The !!{proof}s $\pi_1$ and $\pi_2$
   end in $\Gamma \Sequent \Delta, !B \lor !C$ and $!B \lor !C, \Gamma
-  \Sequent \Delta$. By \olref{lem:inv-G3c-cut} (inversion for for
+  \Sequent \Delta$. By \olref{lem:inv-G3c-cut} (inversion for
   \RightR{\lor} applied to~$\pi_1$), there is !!a{proof} $\pi_1'$ of
   $\Gamma \Sequent \Delta, !B, !C$. By \olref{lem:inv-G3c-cut}
   (inversion for \LeftR{\lor} applied to~$\pi_2$), there is !!a{proof}
@@ -284,7 +284,7 @@ of \olref[top]{lem:cut-adm-G3c}.
 
 \begin{prob}
 Verify the case where $!A \ident (!B \land !C)$ in the proof of
-\olref{lem:inv-G3c-cut}. That is, show that if there is
+\olref{lem:max-cut-red-G3c}. That is, show that if there is
 !!a{proof}~$\pi$ ending in 
 \[
 \AxiomC{}
@@ -308,7 +308,7 @@ containing only cuts of rank $<\depth{!B \land !C}$.
 % \end{prob}
 
 
-\olref[top]{lem:cut-adm-G3c} establishes that we can replace a \CutCS{}
+\olref{lem:max-cut-red-G3c} establishes that we can replace a \CutCS{}
 inference of highest rank in !!a{proof} by \CutCS{} inferences of
 lower rank. We can again use this lemma to show that we can eliminate
 any number of \CutCS{} inferences from !!a{proof} by successively

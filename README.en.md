@@ -11,7 +11,7 @@ The files of the earlier release [`v1.1.2`](https://github.com/KokunoYumeto/open
 <!-- olp-release:end -->
 
 
-Clone upstream OpenLogic, then clone this repository as `OpenLogic/locale/ps`. Start the following commands in `locale/ps`. The root `latexmkrc` selects xelatex; a command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
+Check out upstream OpenLogic at `a699128f`, then clone this repository as `OpenLogic/locale/ps`. Start the following commands in `locale/ps`. The root `latexmkrc` selects xelatex. A command started in a content subdirectory names its engine explicitly. Install TeX Live with the packages and fonts in BUILD.md.
 
 ```sh
 latexmk open-logic-complete
@@ -23,9 +23,9 @@ latexmk -xelatex basics
 
 Use the corresponding filename for any part, chapter, or standalone section. The files in `include/` are templates loaded by content files.
 
-Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This edition is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). This edition carries 1,112 proposed corrections to the English text that are still pending upstream review, listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
+Send a pull request changing a file under `content/`. For a terminology correction, consult `TERMS.tsv`, identify the token and its `set_in` location, and open an issue saying “term X should be translated as Y”. `STATUS.tsv` records the source revision and hashes. This edition is synchronized to the accepted upstream English baseline `a699128f` (`722/722` units). The 24 proposed corrections to the English still under upstream review are listed in `PROPOSED_CORRECTIONS_CARRIED.tsv`.
 
-The original credits and licenses remain in this repository. This Pashto edition is AI-translated by GPT-5.6 Sol (units 1–311), GPT-6 Sol (units 312–608), and GPT-6.1 Sol (units 609–722 and revision of earlier material) in OpenAI Codex, each at reasoning effort ultra, from the upstream Open Logic Project English text, synchronized to commit `a699128f`; November 2026 synchronization, layout migration, native link coverage, and documentation by GPT-6 Astra (ChatGPT Pro mode); `a699128f` synchronization, RTL/typography fixes, and release packaging by Gemini 4 Neon (Google) at extra high effort; integration, coordination, and review by Claude Opus 5.5 (Anthropic) at effort max. No independent human or native-speaker review is claimed.
+The Open Logic Project contributors wrote the English text. GPT-5.6 Sol in OpenAI Codex at reasoning effort ultra translated units 1–311 into Pashto. GPT-6 Sol in OpenAI Codex at reasoning effort ultra translated units 312–608. GPT-6.1 Sol in OpenAI Codex at reasoning effort ultra translated units 609–722 and revised earlier material. GPT-6 Astra (ChatGPT Pro mode) carried out the November 2026 synchronization, layout migration, native PDF link work and documentation. Claude Opus 5.5 (Anthropic) at effort max coordinated, integrated and reviewed the earlier work. Gemini 4 Neon (Google) at extra high effort prepared the initial update to a699128f, right-to-left typesetting fixes and release package. GPT-6 Astra (ChatGPT Pro mode) checked the accepted English, restored divergent passages and prepared the current release. This is an AI translation. No independent human or native-speaker review is claimed.
 
 ## Provenance and earlier instructions
 
@@ -37,7 +37,7 @@ The supplied release instructions and credits are preserved byte for byte:
 
 The commands above use the current common layout. Historical release and packaging commands remain in those linked originals.
 
-[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Exact migration record](README_MIGRATION.json)
+[Contribution guide](CONTRIBUTING.md) · [Terminology](TERMS.tsv) · [Source status](STATUS.tsv) · [Historical migration record](README_MIGRATION.json)
 
 [Published editions](EDITIONS.tsv)
 

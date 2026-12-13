@@ -31,7 +31,7 @@
 \end{lem}
 
 \begin{proof}
-ثبوت د پرېکون پر !!{height} او رتبه په دوه‌ګونې استقرا کوو؛ رتبه لومړے د کمېدو معيار دے، او په عين رتبه کښې لوړوالے کمېږي۔ !!{proof}~$\pi$ داسې ختمېږي:
+ثبوت د پرېکون پر !!{height} او رتبه په دوه‌ګونې استقرا کوو۔ !!{proof}~$\pi$ داسې ختمېږي:
 \[
 \AxiomC{}
 \RightLabel{$\pi_1$}
@@ -48,9 +48,7 @@
 
 اوس د دې له مخې بېلابېل ممکن حالتونه جلا کوو چې $\pi_1$ او $\pi_2$ بديهي اصول دي که په استنتاج ختمېږي، او دا چې $!A$~په هغه استنتاج کښې اصلي فارمول دے که نۀ۔ لومړے او دويم حالت، \LR{A} او~\LR{B}، د استقرا بنسټ رانغاړي۔ د استقرا په ګام کښې فرض کوو چې $\cheight{\pi} > 0$ يا $\cutrank{\pi} > 0$، يا دواړه۔ د استقرا فرض کارولے شو: د هر هغه !!{proof} وروستۍ~\CutCS{} لرې کېدے شي چې په يوه~\CutCS{} ختمېږي او يا ئې د پرېکون رتبه $= \cutrank{\pi}$ او د پرېکون !!{height} $< \cheight{\pi}$ وي، يا ئې د پرېکون رتبه~$<
 \cutrank{\pi}$ وي۔ د $\cheight{\pi} = 0$ حالت، چې دواړه مقدمې بديهي اصول وي، لومړے او دويم حالت رانغاړي۔ د $\cheight{\pi} >
-0$ حالتونه درېم، څلورم او پنځم حالت، \LR{C} تر~\LR{E}، رانغاړي۔
-
-د لومړي او دويم حالت، \LR{A} او~\LR{B}، لومړۍ بڼې فرض کوي چې بديهي اصول د اټومي هويت بديهي اصول دي؛ لاندې بديلې بڼې د دروغو بديهي اصول هم رانغاړي۔
+0$ حالتونه درېم او څلورم حالت، \LR{C} تر~\LR{D}، رانغاړي۔
 
 \paragraph{لومړے حالت \LR{A}:}
 کوم $!B$ هم په $\Gamma$ او هم په~$\Delta$ کښې راځي۔ نو $\Gamma \Sequent \Delta$ بديهي اصل دے، که $!B$~اټومي وي؛ کنه، د \olref[seq][ex]{prop:G3c-axioms} له مخې په \Log{G3c} کښې بې له \CutCS{} يو !!a{proof}~$\pi'$ لري۔ دا د استقرا د بنسټ (الف) حالت رانغاړي: که $!A$ په $\Gamma
@@ -64,7 +62,7 @@
 \end{center}
 
 \paragraph{لومړے حالت \LR{A}:} د پرېکون يوه مقدمه د $!C, \Gamma' \Sequent \Delta', !C$ په بڼه بديهي اصل دے، چې $!C$~اټومي دے۔ که $!C$ د پرېکون !!{formula}~$!A$ نۀ وي، نو $!C$ بايد هم په $\Gamma$ او هم په~$\Delta$ کښې راشي۔ په دې حالت کښې $\Gamma \Sequent \Delta$ بديهي اصل دے، او همدا د~$\pi'$ په توګه اخيستلے شو۔ که $!C \ident !A$ د پرېکون !!{formula} وي، نو يا کيڼه مقدمه بديهي اصل ده، $!A \in \Gamma$ او $\Gamma = \Gamma', !A$؛ يا ښۍ مقدمه بديهي اصل ده، $!A \in
-\Delta$ او $\Delta = \Delta', !A$۔ په لومړي صورت کښې $\pi_2$ د $!A, !A, \Gamma' \Sequent \Delta$ يو !!a{proof} دے، او د \LeftR{\Contraction} د منلو وړتيا، \olref[seq][inv]{prop:G3c-cont-adm}، د $\Gamma \Sequent \Delta$ يو !!a{proof} راکوي۔ په دويم صورت کښې $\pi_1$ د $\Gamma \Sequent \Delta', !A, !A$ يو !!a{proof} دے، او د \RightR{\Contraction} د منلو وړتيا په وسيله د $\Gamma \Sequent
+\Delta$ او $\Delta = \Delta', !A$۔ په لومړي صورت کښې $\pi_2$ د $!A, !A, \Gamma' \Sequent \Delta$ يو !!a{proof} دے، او د \LeftR{\Contraction} د منلو وړتيا، \olref[seq][inv]{prop:G3c-cont-adm}، د $\Gamma \Sequent \Delta$ يو !!a{proof} راکوي۔ په دويم صورت کښې $\pi_2$ د $\Gamma \Sequent \Delta', !A, !A$ يو !!a{proof} دے، او د \RightR{\Contraction} د منلو وړتيا په وسيله د $\Gamma \Sequent
 \Delta$ يو !!a{proof} ترلاسه کوو۔
 
 \paragraph{دويم حالت \LR{B}:} يوه مقدمه د~$\lfalse, \Gamma' \Sequent \Delta'$ په بڼه بديهي اصل ده۔ که کيڼه مقدمه داسې بديهي اصل وي، نو $\lfalse \in \Gamma$، او $\Gamma \Sequent \Delta$ هم بديهي اصل دے۔ که ښۍ مقدمه داسې بديهي اصل وي، نو يا $\lfalse \in \Gamma$، چې بيا $\Gamma \Sequent \Delta$ بديهي اصل دے، يا $!A \ident \lfalse$۔ په وروستي صورت کښې $\pi_1$ د $\Gamma \Sequent \Delta, \lfalse$ يو !!a{proof} دے۔ په~$\pi_1$ کښې د هر سېکوېنټ له تالي څخه د~$\lfalse$ د يوه نقل په لرې کولو ئې د~$\Gamma \Sequent \Delta$ په يوه !!a{proof} بدلولے شو۔ (تمرين: دا پر~$\pheight{\pi_1}$ د استقرا په وسيله وڅېړئ۔)
@@ -100,7 +98,7 @@
 \RightLabel{\CutCS}
 \BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
 \RightLabel{$R$}
-\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
 \DisplayProof
 \]
 د !!{height} ساتونکي کمزوري کولو په وسيله له $\pi_1$ او $\pi_3$ څخه په ترتيب سره $\pi_1'$ او $\pi_3'$ ترلاسه کوو۔
@@ -165,7 +163,7 @@
 \UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
 \RightSubproofLabel{$\pi_2$}
 \RightLabel{\CutCS}
-\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\BinaryInf$\Gamma' \fCenter \Delta$
 \DisplayProof
 \]
 د استقرا فرض بيا پر دې لګوو:
@@ -221,7 +219,7 @@
 \[
 \AxiomC{}
 \RightLabel{$\pi_1''$}
-\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
 \AxiomC{}
 \RightLabel{$\pi_4'$}
 \Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
@@ -241,7 +239,7 @@
 \RightLabel{$\pi_6$}
 \Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
 \RightLabel{\RightR{\land}}
-\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
 \DisplayProof
 \]
 د $\Gamma \Sequent \Delta$، يعنې $\Gamma \fCenter
@@ -250,7 +248,7 @@
 \paragraph{پنځم حالت \LR{E}: د پرېکونونو راکمول۔}
 وروستے حالت هغه دے چې $\pi_1$ او $\pi_2$ دواړه په داسې استنتاجونو ختمېږي چې $!A$ پکښې اصلي فارمول دے۔ شپږ حالتونه شته، د~$!A$ د هر ممکن !!{main operator} دپاره يو۔
 
-په هر حالت کښې د پرېکون !!{formula}~$!A$ لرونکے \CutCS{} د~$!A$ پر حقيقي فرعي !!{formula}s يا د هغې د کميتي متن پر تعويضي بېلګو په يوه يا ډېرو پرېکونونو بدلوو، چې ټولې لږ ژوروالے لري؛ يعنې د هغو استنتاجونو پر فعالو !!{formula}s چې~$!A$ ئې اصلي !!{formula} دے۔ له همدې کبله دې حالتونو ته ډېر ځله د پرېکون د استنتاج «راکمونه» يا «بدلونه» وايي۔
+په هر حالت کښې د پرېکون !!{formula}~$!A$ لرونکے \CutCS{} د~$!A$ پر فرعي !!{formula}s په يوه يا ډېرو پرېکونونو بدلوو؛ يعنې د هغو استنتاجونو پر فعالو !!{formula}s چې~$!A$ ئې اصلي !!{formula} دے۔ له همدې کبله دې حالتونو ته ډېر ځله د پرېکون د استنتاج «راکمونه» يا «بدلونه» وايي۔
 
 \begin{enumerate}
 \item که $!A \ident \lnot !B$ وي، نو $\pi$ داسې ختمېږي:
@@ -362,8 +360,8 @@
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
@@ -415,7 +413,7 @@
 چې $\pi_1''$ له $\pi_1$ څخه، نۀ له~$\pi_1'$ څخه، د !!{height} ساتونکي کمزوري کولو په وسيله ترلاسه شوے دے۔ دا !!{proof} د پرېکون عين رتبه، خو د پرېکون ټيټ !!{height} لري۔ د $!B(t), \Gamma \fCenter \Delta$ يو !!a{proof}~$\pi_2''$ راکوي۔
 
 !!{proof}~$\pi_1'$ وروستے سېکوېنټ $\Gamma \Sequent \Delta,
-!B(c)$ لري، چې $c$~د~$\RightR{\lforall}$ د يوه استنتاج ځانګړے متغير دے۔ نو $c$~په~$!B(x)$، $\Gamma$ يا~$\Delta$ کښې نۀ راځي۔ فرض کوو چې !!{proof}~$\pi$ منظم دے: $c$~يوازې د ورپسې~$\RightR{\lforall}$ د استنتاج ځانګړے متغير دے او يوازې له هغه پورته راځي؛ يعنې يوازې په~$\pi_1'$ کښې راځي او په~$\pi_1'$ کښې د کوم استنتاج ځانګړے متغير نۀ دے۔ که $x$ په~$!B(x)$ کښې آزاد نۀ وي، نو $t$ يو تازه ثابت غوره کړئ؛ دا~$!B(t)$ نۀ بدلوي۔ د~$\pi_1'$ هر هغه ځانګړے متغير چې په~$t$ کښې راځي په تازه ثابت ونوموئ، بې له دې چې وروستے سېکوېنټ يا لوړوالے بدل شي۔ د \olref[seq][qua]{lem:subst-regular} له مخې !!{proof}~$\Subst{\pi_1'}{t}{c}$ د $\Gamma \Sequent \Delta,
+!B(c)$ لري، چې $c$~د~$\RightR{\lforall}$ د يوه استنتاج ځانګړے متغير دے۔ نو $c$~په~$!B(x)$، $\Gamma$ يا~$\Delta$ کښې نۀ راځي۔ فرض کوو چې !!{proof}~$\pi$ منظم دے: $c$~يوازې د ورپسې~$\RightR{\lforall}$ د استنتاج ځانګړے متغير دے او يوازې له هغه پورته راځي؛ يعنې يوازې په~$\pi_1'$ کښې راځي او په~$\pi_1'$ کښې د کوم استنتاج ځانګړے متغير نۀ دے۔ څرنګه چې $c$ په~$\pi_2$ کښې نۀ راځي، په~$t$ کښې هم نۀ شي راتلے۔ د \olref[seq][qua]{lem:subst-regular} له مخې !!{proof}~$\Subst{\pi_1'}{t}{c}$ د $\Gamma \Sequent \Delta,
 !B(t)$ يو !!a{proof} دے۔ اوس د استقرا فرض پر دې !!{proof} لګوو:
 \[
 \AxiomC{}
@@ -438,7 +436,7 @@
 \end{prob}
 
 \begin{prob}
-د \olref{lem:cut-adm-G3c} په ثبوت کښې د درېم حالت \LR{C} هغه فرعي حالت وڅېړئ چې $!A$ د~$\pi_1$ په وروستي استنتاج کښې اصلي فارمول نۀ وي او هغه په~$\LeftR{\lforall}$ ختمېږي۔
+د \olref{lem:cut-adm-G3c} په ثبوت کښې د څلورم حالت \LR{D} هغه فرعي حالت وڅېړئ چې $!A$ د~$\pi_1$ په وروستي استنتاج کښې اصلي فارمول نۀ وي او هغه په~$\LeftR{\lforall}$ ختمېږي۔
 \end{prob}
 
 \begin{prob}
@@ -459,16 +457,16 @@
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
 \RightLabel{\CutCS}
-\BinaryInf$\Gamma \fCenter \Delta$
+\BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
-د $\pi_1'$ او $\pi_2''$ تر منځ پاسنے \CutCS{} له~$\pi$ څخه هم د پرېکون ټيټه رتبه او هم ټيټ !!{height} لري۔ خو د پاسني پرېکون په لرې کولو ترلاسه شوے !!{proof} ښايي زيات !!{height} ولري؛ نو هغه لاندې پرېکون چې دا ثبوت کاروي، اړينه نۀ ده چې له~$\pi$ څخه د پرېکون ټيټ !!{height} ولري۔ بيا هم څرنګه چې د لاندې \CutCS{} د پرېکون !!{formula} $!B$ دے، د پرېکون \emph{رتبه} ئې د~$\pi$ د پرېکون له رتبې څخه ټيټه ده۔
+د $\pi_1'$ او $\pi_2''$ تر منځ پاسنے \CutCS{} له~$\pi$ څخه هم د پرېکون ټيټه رتبه او هم ټيټ !!{height} لري۔ خو !!{proof}~$\pi_1''$، چې د استقرا د فرض د لګولو پايله ده، نور له~$\pi$ څخه د پرېکون د ټيټ !!{height} شرط نۀ تضمينوي۔ بيا هم څرنګه چې د لاندې \CutCS{} د پرېکون !!{formula} $!B$ دے، د پرېکون \emph{رتبه} ئې د~$\pi$ د پرېکون له رتبې څخه ټيټه ده۔
 
 \olref{lem:cut-adm-G3c} ثابتوي چې له يوه !!a{proof} څخه د~\CutCS{} يو تر ټولو پاسنے استنتاج لرې کولے شو۔ د همدې لېمې په پرله‌پسې لګولو پر هغو تر ټولو پاسنيو فرعي !!{proof}s چې په~\CutCS ختمېږي، له يوه !!a{proof} څخه هر شمېر \CutCS{} استنتاجونه لرې کولے شو۔
 

@@ -10,7 +10,7 @@
 
 \olsection{له سېکوېنټونو سره فطري استنتاج: \Log{N2c} او~\Log{N2i}}
 
-په \Log{N1c} يا \Log{N1i} کښې !!^a{proof}~$\delta$
+په \Log{G1c} يا \Log{G1i} کښې !!^a{proof}~$\delta$
 ښيي چې پاييز !!{formula} ئې~$!A$ له پرانيستو فرضونو څخه
 نتيجه کېږي۔ که $\Gamma$ د هغو !!{formula}s~$!B$ سټ وي چې
 $!B^x$ ئې په~$\delta$ کښې د پرانيستي فرض په توګه راځي، نو
@@ -45,8 +45,6 @@ $!B^x$ ئې په~$\delta$ کښې د پرانيستي فرض په توګه راځ
 \Log{N2c} او~\Log{N2i} کښې د اړوندو قواعدو سمې کارونې هغه
 وخت هم منو چې اړوند سياقي !!{formula}s $!A$، $!B$ او
 $!A(a)$ د اړوندې مقدمې په سياق کښې نۀ وي۔
-همدا دود په~\Log{N2c} کښې پر~\FalseCl{} هم لګېږي: ښودل شوے منفي فرض ئې
-د مقدمې له سياق څخه نشت کېدے شي۔
 
 \begin{prop}
 که $\delta$ په~\Log{N1c} يا \Log{N1i} کښې د~$!A$
@@ -143,13 +141,13 @@ $!B^x$ وي۔
   \DisplayProof
   \]
   د استقرا له فرضيې، په~\Log{N1c} (\Log{N1i}) کښې د~$!C$
-  !!a{proof}~$\delta_1'$ شته۔ په لومړي حالت کښې $!B^x$
-  د~$\delta_1'$ پرانيستے فرض دے؛ په دويم کښې نۀ دے۔
+  !!a{proof} شته۔ په لومړي حالت کښې $!B^x$
+  د~$\delta'$ پرانيستے فرض دے؛ په دويم کښې نۀ دے۔
   !!{proof}~$\delta'$ په ترتيب داسې اخستلے شو:
   \[
   \bottomAlignProof
   \AxiomC{$\Discharge{!B}{x}$}
-  \RightLabel{$\delta_1'$}
+  \RightLabel{$\delta_1$}
   \DeduceC{$!C$}
   \DischargeRule{\Intro{\lif}}{x}
   \UnaryInfC{$!B \lif !C$}
@@ -157,14 +155,12 @@ $!B^x$ وي۔
   \quad\text{ يا }\quad
   \bottomAlignProof
   \AxiomC{}
-  \RightLabel{$\delta_1'$}
+  \RightLabel{$\delta_1$}
   \DeduceC{$!C$}
   \RightLabel{\Intro{\lif}}
   \UnaryInfC{$!B \lif !C$}
   \DisplayProof
   \]
-  په لومړي رسم کښې وروستۍ قاعده نښه شوے فرض باسي؛ په دويم کښې
-  پاييزه پايله له هماغو پخوانيو فرضونو څخه ثابته ده۔
 \end{proof}
 
 \end{document}

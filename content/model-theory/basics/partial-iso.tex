@@ -24,7 +24,7 @@
     $\langle a_1, \dots, a_n\rangle \in \Assign P M$ هله او يوازې
     هله چې $\langle p(a_1), \dots, p(a_n) \rangle \in \Assign P N$؛
   \item د هر $n$-ځاييز !!{function}~$f$ دپاره: که $a_1$،
-    \dots،~$a_n$ او~$\Assign f M (a_1,\dots,a_n)$ د~$p$ د تعريف په ساحه کښې وي، نو
+    \dots،~$a_n$ د~$p$ د تعريف په ساحه کښې وي، نو
     $p(\Assign f M (a_1, \dots,a_n)) =
     \Assign f N (p(a_1), \dots, p(a_n))$۔
   \end{enumerate}
@@ -66,7 +66,7 @@
     داسې $p_{n+1} \in I$ ومومئ چې $p_n \subseteq p_{n+1}$ او~$a_r$
     د~$p_{n+1}$ د تعريف په ساحه کښې وي؛
   \item که $n+1$ جفت وي، يعنې $n+1 =2r$، نو د شا خاصيت په کارولو
-    داسې $p_{n+1} \in I$ ومومئ چې $p_n \subseteq p_{n+1}$ او~$b_{r-1}$
+    داسې $p_{n+1} \in I$ ومومئ چې $p_n \subseteq p_{n+1}$ او~$b_r$
     د~$p_{n+1}$ د قيمتونو په ساحه کښې وي۔
   \end{enumerate}
 اوس که
@@ -92,10 +92,9 @@ p = \bigcup_{n\ge 0} p_n,
 
 \begin{proof}
   پر !!{formula}s په استقرا ښودل کېږي چې که \OLPLatinPhrase{$a_1$, \dots,~$a_n$} او
-  \OLPLatinPhrase{$b_1$, \dots,~$b_n$} داسې وي چې يو جزوي آيزومورفيزم~$p\in I$ وي، چې $I$ د~\olref{defn:partialisom} په څېر سټ دے، او $p$ هر~$a_i$
+  \OLPLatinPhrase{$b_1$, \dots,~$b_n$} داسې وي چې يو جزوي آيزومورفيزم~$p$ هر~$a_i$
   پر~$b_i$ وړي، او $s_1(x_i) =a_i$ او $s_2(x_i) =b_i$ وي (د
-  \OLPLatinPhrase{$i =1$, \dots,~$n$} دپاره)، او د~$!A$ ټول ازاد !!{variable}s
-  د~\OLPLatinPhrase{$x_1$, \dots,~$x_n$} په منځ کښې وي، نو $\Sat{M}{!A}[s_1]$ هله او يوازې هله
+  \OLPLatinPhrase{$i =1$, \dots,~$n$} دپاره)، نو $\Sat{M}{!A}[s_1]$ هله او يوازې هله
   چې $\Sat{N}{!A}[s_2]$ وي۔ د~$n=0$ حالت
   $\Struct{M} \elemequiv \Struct{N}$ راکوي۔
 \end{proof}
@@ -122,7 +121,7 @@ $\Struct{M}$ پر توليد شوي فرعي !!{structure} او د~$b_1$،
 \end{defn}
 
 \begin{prop}\ollabel{prop:qr-finite}
-  فرض کړئ $\Lang{L}$ يوه متناهي !!{language} ده، يعنې
+  فرض کړئ $\Lang{L}$ يوه متناهي سوچه اړيکيزه !!{language} ده، يعنې
   داسې !!{language} چې متناهي شمېر !!{predicate}s او !!{constant}s
   لري او !!{function}s نۀ لري۔ بيا د هر $n \in \Nat$ دپاره، له
   منطقي هم‌ارزۍ پرته، د~$\Lang{L}$ په !!{language} کښې يوازې متناهي ډېرې داسې
@@ -131,7 +130,7 @@ $\Struct{M}$ پر توليد شوي فرعي !!{structure} او د~$b_1$،
 \end{prop}
 
 \begin{proof}
-  پر~$n$ په استقرا، د هغو !!{formula}s دپاره چې ازاد !!{variable}s ئې د !!{variable}s په يو ټاکلي متناهي سټ کښې وي۔
+  پر~$n$ په استقرا۔
 \end{proof}
 
 \begin{defn}
@@ -145,14 +144,14 @@ $\Struct{M}$ پر توليد شوي فرعي !!{structure} او د~$b_1$،
   !!{structure}s $\Struct{M}$ او $\Struct{N}$ راکړل شي۔ د يو شان
   اوږدوالي لړيو تر منځ اړيکې
   $I_n \subseteq \Domain M^{<\omega} \times \Domain N^{<\omega}$
-  پر~$n$ په بازګښت داسې تعريفوو: شاخص د پاتې غځونو شمېر دے؛ هره جوړه کېدے شي له مخکې هر متناهي اوږدوالے ولري۔
+  پر~$n$ په بازګښت داسې تعريفوو:
    \begin{enumerate}
    \item $I_0(\mathbf{a},\mathbf{b})$ هله او يوازې هله چې
      $\mathbf{a}$ او $\mathbf{b}$ په~$\Struct{M}$ او~$\Struct{N}$
-     کښې يو شان اټومي !!{formula}s پوره کړي؛ يعنې که د دواړو لړيو
-     اوږدوالی~$k$ وي، $s_1(x_i) = a_i$ او $s_2(x_i) = b_i$ وي، او
+     کښې يو شان اټومي !!{formula}s پوره کړي؛ يعنې که
+     $s_1(x_i) = a_i$ او $s_2(x_i) = b_i$ وي، او
      $!A$ داسې اټومي فارمول وي چې ټول !!{variable}s ئې په
-     \OLPLatinPhrase{$x_1$, \dots,~$x_k$} کښې وي، نو $\Sat{M}{!A}[s_1]$ هله او يوازې
+     \OLPLatinPhrase{$x_1$, \dots,~$x_n$} کښې وي، نو $\Sat{M}{!A}[s_1]$ هله او يوازې
      هله چې $\Sat{N}{!A}[s_2]$ وي۔
    \item $I_{n+1} (\mathbf{a},\mathbf{b})$ هله او يوازې هله چې د هر
      $a\in \Domain M$ دپاره داسې $b\in \Domain N$ وي چې
@@ -170,9 +169,7 @@ $\Struct{M}$ پر توليد شوي فرعي !!{structure} او د~$b_1$،
 \begin{thm}\ollabel{thm:b-n-f}
   فرض کړئ $\Lang{L}$ يوه سوچه اړيکيزه !!{language} ده۔ بيا
   $I_n(\mathbf{a},\mathbf{b})$ دا لازموي چې د هر داسې~$!A$ دپاره چې
-  $\QuantRank{!A} \le n$ وي او ټول ازاد !!{variable}s ئې د~$x_1$،
-  \dots،~$x_k$ په منځ کښې وي، چې~$k$ د ټوپلونو اوږدوالے دے،
-  $\Sat{M}{!A}[\mathbf{a}]$ هله او يوازې
+  $\QuantRank{!A} \le n$ وي، $\Sat{M}{!A}[\mathbf{a}]$ هله او يوازې
   هله چې $\Sat{N}{!A}[\mathbf{b}]$ وي (دلته هم، $\mathbf{a}$ هغه
   وخت~$!A$ پوره کوي چې هره داسې~$s$ چې $s(x_i) = a_i$ وي، $!A$ پوره
   کړي)۔ سربېره پر دې، که $\Lang{L}$ متناهي وي، معکوس هم صدق کوي۔
@@ -200,8 +197,7 @@ $\Struct{M}$ پر توليد شوي فرعي !!{structure} او د~$b_1$،
 
   يو $a \in \Domain M$ راکړل شي۔ $!T^a_n$ د رتبې تر~$n$ پورې د هغو
   !!{formula}s~$!B(x,\mathbf{y})$ سټ ونيسئ چې $\mathbf{a}a$ ئې
-  په~$\Struct{M}$ کښې پوره کوي؛ $!T^a_n$ له منطقي هم‌ارزۍ پرته
-  متناهي دے (\olref{prop:qr-finite})، نو د غړو د تړون په اخيستو ئې يو د لومړۍ درجې
+  په~$\Struct{M}$ کښې پوره کوي؛ $!T^a_n$ متناهي دے، نو دا يو د لومړۍ درجې
   !!{formula} ګڼلے شو۔ له دې پايله کېږي چې $\mathbf{a}$
   $\lexists[x][!T^a_n(x,\mathbf{y})]$ پوره کوي، چې د کميت ټاکونکو
   رتبه ئې تر~$n+1$ زياته نۀ ده۔ د فرض له مخې $\mathbf{b}$ هماغه

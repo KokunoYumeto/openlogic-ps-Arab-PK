@@ -1,3 +1,11 @@
+# Historical Pashto source review
+
+دا د پخوانيو نسخو د کتنې ثبت دے۔ اوسنۍ خپرونه د انګرېزي منل شوې نسخې `a699128f` له مخې ده۔
+
+These notes describe earlier Pashto drafts. Their references, hashes and correction decisions apply to those drafts. The current release follows the accepted English at `a699128f` and retains the corrections listed in [the proposal register](PROPOSED_CORRECTIONS_CARRIED.tsv). See [the current instructions](README.md) and [source status](STATUS.tsv).
+
+---
+
 # Source corrections
 
 The frozen English source bytes remain unchanged. Adopted corrections below are applied only to the Pashto edition; unresolved source gaps retain the original claim with an adjacent disclosure. Every treatment has exact source and target hashes.

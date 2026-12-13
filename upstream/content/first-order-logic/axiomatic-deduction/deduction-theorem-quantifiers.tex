@@ -41,11 +41,11 @@ thus have that
   \intertext{Since the eigenvariable condition still applies, we can add a step to this !!{derivation} justified by \QR, and get}
     \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
     \intertext{We also have}
-    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)]),\\
+    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)])),\\
     \intertext{so by modus ponens,}
     \Gamma & \Proves !A \lif (!C \lif \lforall[x][!D(x)]),
 \end{align*}
-i.e., $\Gamma \Proves !B$.
+i.e., $\Gamma \Proves !A \lif !B$.
 
 We leave the case where $!B$ is justified by the rule \QR, but is of
 the form $\lexists[x][!D(x)] \lif !C$, as an exercise.

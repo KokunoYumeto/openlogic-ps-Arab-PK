@@ -265,6 +265,16 @@
     \noindent\makebox[1.8em][r]{\@makefnmark\kern2pt}#1}%
 }
 
+\RequirePackage{collcell}
+\ExplSyntaxOn
+\newcommand\OLPPsDerivationCell[1]{%
+  \regex_match:NnTF \c_olp_ps_arabic_regex { #1 }
+    {\foreignlanguage{pashto}{#1}}
+    {\tl_if_in:nnTF {#1}{\olref}
+      {\foreignlanguage{pashto}{#1}}
+      {#1}}}
+\ExplSyntaxOff
+
 % 6. RTL tabular cells + Amiri Naskh row padding (except inside LTR derivation/oltableau)
 \newif\ifOLPInLTRTabular
 \newif\ifOLPCompactTabular
@@ -284,10 +294,10 @@
      \fi}
     {}{\PackageError{olp-ps-tabular-rtl}{tabular patch mismatch}{}}%
   % 7. LTR derivation and oltableau environments (fixes reversed line numbers & rule citations)
-  \renewenvironment{derivation}{%
+  \RenewDocumentEnvironment{derivation}{+b}{%
     \if@inlabel\leavevmode\nopagebreak\@nobreaktrue\fi
-    \begin{center}\leavevmode\hbox\bgroup\OLPInLTRTabulartrue\csname otherlanguage*\endcsname{english}\begin{tabular}[b]{@{}rll@{}}}
-    {\end{tabular}\csname endotherlanguage*\endcsname\egroup\hskip1sp\relax\end{center}}%
+    \begin{center}\leavevmode\hbox\bgroup\OLPInLTRTabulartrue\csname otherlanguage*\endcsname{english}\begin{tabular}[b]{@{}rl>{\collectcell\OLPPsDerivationCell}l<{\endcollectcell}@{}}#1\\%
+    \end{tabular}\csname endotherlanguage*\endcsname\egroup\hskip1sp\relax\end{center}}{}%
   \renewenvironment{oltableau}{%
     \if@inlabel\leavevmode\nopagebreak\@nobreaktrue\fi
     \center\leavevmode\hbox\bgroup\OLPInLTRTabulartrue\csname otherlanguage*\endcsname{english}\tableau{}}%

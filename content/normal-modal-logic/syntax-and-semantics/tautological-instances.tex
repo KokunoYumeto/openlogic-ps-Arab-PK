@@ -69,7 +69,7 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې}.
+        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -120,7 +120,7 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
         \text{يا خو } \pSat{v}{!B} \text{ او } \pSat{v}{!C}\\
         & \text{ يا } \pSat/{v}{!B} \text{ او } \pSat/{v}{!C}\\
         &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې}\\

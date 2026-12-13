@@ -34,8 +34,8 @@
 چې د تړلو !!{tableau}s د معنايي خاصيتونو په اړه يو څه ثابت کړو۔
 لومړے به تعريف کړو چې د يو !!a{signed
   formula} پوره کېدل په يو
-\iftag{FOL}{جوړښت}{ارزښت ټاکنه} کښې څه معنٰی لري؛ بيا به وښيو چې که يو !!{tableau} تړلے وي،
-هېڅ \iftag{FOL}{جوړښت}{ارزښت ټاکنه} ئې ټول فرضونه نۀ پوره کوي۔ وروسته \OLPLatinPhrase{\addfontfeatures{Script=Latin,Language=English}(۱)--(۳)} د دې پايلې
+جوړښت کښې څه معنٰی لري؛ بيا به وښيو چې که يو !!{tableau} تړلے وي،
+هېڅ جوړښت ئې ټول فرضونه نۀ پوره کوي۔ وروسته \OLPLatinPhrase{\addfontfeatures{Script=Latin,Language=English}(۱)--(۳)} د دې پايلې
 د لازمو نتيجو په توګه راځي۔
 \end{explain}
 
@@ -67,11 +67,9 @@ $\sFmla{S}{!A} \in \Gamma$ پوره کړي۔ $\Gamma$ هله \emph{د صدق و�
 ثابته کړي: هر تړلے !!{tableau} د~$\Gamma$ يوازې له فرضونو څخه جوړ
 !!{tableau} ته د استنتاج د قاعدو په پلي کولو تر لاسه کېږي۔ نو که
 $\Gamma$ د صدق وړ واے، د هغې هر !!{tableau} به د صدق وړ و۔ خو تړلے
-!!{tableau} په څرګند ډول د صدق وړ نۀ دے: هېڅ \iftag{FOL}{جوړښت}{ارزښت ټاکنه}
-نۀ شي کولے چې~$\sFmla{\True}{!A}$ او~$\sFmla{\False}{!A}$ دواړه پوره کړي۔
-\iftag{prvTrue}{همدارنګه~$\sFmla{\False}{\ltrue}$ نۀ شي پوره کولے۔}{}
-\iftag{prvFalse}{همدارنګه~$\sFmla{\True}{\lfalse}$ نۀ شي پوره کولے۔}{}
-نو هره تړلې څانګه د صدق وړ نۀ ده۔
+!!{tableau} په څرګند ډول د صدق وړ نۀ دے: هره څانګه دواړه
+$\sFmla{\True}{!A}$ او $\sFmla{\False}{!A}$ لري، او هېڅ جوړښت
+نۀ شي کولے چې $!A$ هم پوره او هم نۀ پوره کړي۔
 
 فرض کړئ يو د صدق وړ !!{tableau} لرو، يعنې داسې !!a{tableau} چې لږ
 تر لږه يوه د صدق وړ څانګه لري۔ د استنتاج قاعده يا يوې څانګې ته
@@ -81,7 +79,7 @@ $\Gamma$ د صدق وړ واے، د هغې هر !!{tableau} به د صدق وړ 
 پراخ شوے تابلو د صدق وړ دے۔ ځکه يوازې هغه حالت څېړل پکار دي چې
 قاعده پر يوې د صدق وړ څانګې پلي کېږي۔
 
-$\Gamma$ پر هغې څانګې د !!{signed formula}s سټ وبولئ، او له~\Cut{} پرته
+$\Gamma$ پر هغې څانګې د !!{signed formula}s سټ وبولئ، او
 $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
 پرې پلي کېږي۔ که قاعده څانګه نۀ وېشي، بايد وښيو چې پراخه شوې څانګه،
 يعنې $\Gamma$ له قاعدوي پايلو سره، لا هم د صدق وړ ده۔ که قاعده
@@ -124,7 +122,7 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
   $\sFmla{\True}{!B}$ او $\sFmla{\False}{!C}$ پوره کوي۔
 
 \iftag{FOL}{%
-\item څانګه پر $\sFmla{\True}{\lforall[x][!A(x)]} \in \Gamma$ د
+\item څانګه پر $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$ د
   $\TRule{\True}{\lforall}$ په پلي کولو پراخېږي۔ له دې څخه پر څانګه
   يو نوے !!{signed formula}~$\sFmla{\True}{!A(t)}$ ترلاسه کېږي۔
   فرض کړئ $\Sat{M}{\Gamma}$، او په ځانګړي ډول
@@ -132,19 +130,19 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
   \olref[syn][sem]{prop:quant-terms} له مخې $\Sat{M}{!A(t)}$۔ نو
   $\Struct{M}$، $\sFmla{\True}{!A(t)}$ پوره کوي۔
 
-\item څانګه پر $\sFmla{\False}{\lforall[x][!A(x)]} \in \Gamma$ د
+\item څانګه پر $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ د
   $\TRule{\False}{\lforall}$ په پلي کولو پراخېږي۔ له دې څخه پر
   څانګه يو نوے !!{signed formula}~$\sFmla{\False}{!A(a)}$ ترلاسه
   کېږي، چې $a$ داسې !!a{constant} دے چې په~$\Gamma$ کښې نۀ راځي۔
   ځکه $\Gamma$ د صدق وړ دے، داسې $\Struct{M}$ شته چې
   $\Sat{M}{\Gamma}$، او په ځانګړي ډول
-  $\Sat/{M}{\lforall[x][!A(x)]}$۔ بايد وښيو چې
+  $\Sat/{M}{\lforall[x][!B(x)]}$۔ بايد وښيو چې
   $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ د صدق وړ دے۔ د دې دپاره
   مناسب~$\Struct{M'}$ داسې تعريفوو۔
 
   د \olref[syn][ass]{prop:sat-quant} له مخې
-  $\Sat/{M}{\lforall[x][!A(x)]}$ هله او يوازې هله چې د کوم~$s$
-  دپاره $\Sat/{M}{!A(x)}[s]$۔ اوس $\Struct{M'}$ د~$\Struct{M}$ په
+  $\Sat/{M}{\lforall[x][!B(x)]}$ هله او يوازې هله چې د کوم~$s$
+  دپاره $\Sat/{M}{!B(x)}[s]$۔ اوس $\Struct{M'}$ د~$\Struct{M}$ په
   شان وبولئ، خو $\Assign{a}{M'} = s(x)$۔ د
   \olref[syn][ext]{cor:extensionality-sent} له مخې، د هر
   $\sFmla{\True}{!C} \in \Gamma$ دپاره $\Sat{M'}{!C}$، او د هر

@@ -22,7 +22,7 @@ every free variable of~$N$, $\Gamma$ contains exactly one pair $x : !A$.
 \end{defn}
 
 Note that the definition does not require that $\Gamma$ contains
-$x:!A$ \emph{only} for free variables of~$N$. This, e.g., $\Gamma =
+$x:!A$ \emph{only} for free variables of~$N$. Thus, e.g., $\Gamma =
 \{x:!A, y:!B, z:!C\}$ is a context for $\pair{x}{y}$.
 
 \begin{defn}\ollabel{defn:type}
@@ -37,10 +37,10 @@ $x:!A$ \emph{only} for free variables of~$N$. This, e.g., $\Gamma =
   has type $!A \land !B$.
   \item If $N$ has type~$!A_1 \land !A_2$, then $\proj{i}{N}$ has type~$!A_i$.
   \item If $N$ has type $!A$, then
-    $\inj[!B]{i}{!M}$ has type $!A \lor !B$ if $i=1$ and type $!B \lor
+    $\inj[!B]{i}{N}$ has type $!A \lor !B$ if $i=1$ and type $!B \lor
     !A$ if $i=2$.
-  \item If $M$ has type $!A \lor !B$, and $N_1$ has type $!C$ relative
-  to $x:!A, \Gamma$ and $N_2$ has type~$!C$ relative to $y:!B,
+  \item If $M$ has type $!A \lor !B$, $N_1$ has type $!C$ relative
+  to $x_1:!A, \Gamma$, and $N_2$ has type~$!C$ relative to $x_2:!B,
   \Gamma$, then $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ has type~$!C$.
   \item If $N$ has type~$\lfalse$, then
     $\abort{!A}{N}$ has type~$!A$.
@@ -49,7 +49,8 @@ $x:!A$ \emph{only} for free variables of~$N$. This, e.g., $\Gamma =
 
 \begin{prop}
 Every proof term~$N$ has exactly one type relative to a
-context~$\Gamma$ for~$N$.
+context~$\Gamma$ for~$N$, if it has a type at all (i.e., is a correct
+proof term).
 \end{prop}
 
 \begin{proof}
@@ -60,13 +61,13 @@ We write $\Gamma \Sequent N : !A$ if the type of $N$ relative to
 $\Gamma$ is~$!A$. The clauses in \olref{defn:type} should seem familiar:
 they are precisely the rules of \Log{tN2i} with one slight difference:
 the context~$\Gamma$ is the same throughout. We can codify the
-definition as a calculus \Log{tN3i} with the rules given in \olref{tab:tN2ip}.
+definition as a calculus \Log{tN3i} with the rules given in \olref{tab:tN3ip}.
 
 \subfile{rules-tN3}
 
 Proof terms are terms in a version of the $\lambd$-calculus, the
 \emph{typed $\lambd$-calculus with products, sums, and empty type}. The
-classical $\lambd$-calculus only has term built from variables,
+classical $\lambd$-calculus only has terms built from variables,
 \emph{$\lambd$-abstracts}~$\lambd[x][N]$ and application $(MN)$, and
 it lacks the annotation by~$!A$ of the typed $\lambd$-abstract
 $\lambd[\typeof{x}{!A}][N]$. The $\lambd$-calculus is a model of
@@ -103,7 +104,7 @@ The operators of the typed $\lambd$-calculus produce terms that
 intuitively name the right sort of thing, provided the terms it is
 applied to name certain things. E.g., ``if $N_1 : !A$ and $N_2 : !B$,
 then $\pair{N_1}{N_2} : !A \land !B$'' says that if $N_1$ names
-somethign of type~$!A$ and $N_2$ names something of type~$!B$, then
+something of type~$!A$ and $N_2$ names something of type~$!B$, then
 $\pair{N_1}{N_2}$ names something of type $!A \land !B$.
 
 \end{document}

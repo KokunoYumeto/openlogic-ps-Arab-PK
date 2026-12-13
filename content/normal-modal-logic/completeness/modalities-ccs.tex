@@ -52,7 +52,7 @@ $!A \in \Delta$، دا غواړي چې په ځانګړي ډول د هغو !!{for
   \subseteq \Delta'$۔}{له ښي نه کيڼ لوري ته پام وکړئ: دا وايي
   چې که $!A \in \Delta'$ وي، نو $\Diamond!A \in \Delta$ وي، د
   هر $!A$ او هر داسې $\Delta'$ دپاره چې $R^\Sigma\Delta\Delta'$
-  وي۔ که دا وټاکو چې $R^\Sigma\Delta\Delta'$ هله او يوازې هله
+  وي۔ که دا وټاکو چې $R^\Sigma\Delta\Delta'$ هر کله
   وي چې $\Diamond!A \in \Delta$ د ټولو هغو $!A \in \Delta'$
   دپاره وي، نو دا شرط پوره کېږي۔
   د «هله او يوازې هله» ښي اړخ شرط داسې په لنډ ډول ليکلے شو:
@@ -96,12 +96,10 @@ $\Box$ پيل کېږي، خو د پيل $\Box$ نښې ئې لرې شوې وي۔ 
 \end{lem}
 
 \begin{proof}
-  که $\Gamma \Proves[\Sigma] !A$ وي او د فرضيو لړۍ تشه وي،
-  د لزوم قاعده د نظام پر خپله بې‌فرضيې نتيجې پلي کوو۔ په ناتشه
-  لړۍ کښې داسې \OLPLatinPhrase{$!B_1$, \dots}،
+  که $\Gamma \Proves[\Sigma] !A$ وي، نو داسې \OLPLatinPhrase{$!B_1$, \dots}،
   $!B_k \in \Gamma$ شته چې $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
-  (!B_k \lif !A)\cdots)$۔ چې $\Sigma$ عادي دے، نو د \RK{}
-  قاعدې له مخې $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_k \lif
+  (!B_n \lif !A)\cdots)$۔ چې $\Sigma$ عادي دے، نو د \RK{}
+  قاعدې له مخې $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
   \Box!A)\cdots)$، چې په څرګند ډول $\Box!B_1$، \dots،
   $\Box!B_k \in \Box\Gamma$ دي۔ نو د تعريف له مخې
   $\Box\Gamma \Proves[\Sigma] \Box !A$۔
@@ -115,7 +113,7 @@ $\Box$ پيل کېږي، خو د پيل $\Box$ نښې ئې لرې شوې وي۔ 
 \begin{proof}
   فرض کړئ چې $\Box^{-1}\Gamma \Proves[\Sigma] !A$؛ بيا د
   \olref{lem:box1} له مخې
-  $\Box\Box^{-1}\Gamma \Proves[\Sigma] \Box!A$۔ څرنګه چې
+  $\Box\Box^{-1}\Gamma \Proves \Box!A$۔ څرنګه چې
   $\Box\Box^{-1}\Gamma \subseteq \Gamma$، نو د يکنواختۍ له مخې
   $\Gamma \Proves[\Sigma] \Box!A$ هم دے۔
 \end{proof}
@@ -201,8 +199,6 @@ $\Box$ پيل کېږي، خو د پيل $\Box$ نښې ئې لرې شوې وي۔ 
   $\lnot!A \in \Delta$ وي، چې دا د $\Delta$ له سازګارۍ سره په
   ټکر کښې دے (ځکه $!A \in \Delta$)۔ نو
   $\Box\lnot!A \notin \Gamma$، لکه چې غوښتل شوي وو۔
-  بيا د دوه‌ګونتيا او اشتقاقي تړلتيا له مخې د امکان مطلوب
-  فارمول هم د سټ غړے دے۔
 
   د «که» لور: فرض کړئ چې $\Diamond\Delta \subseteq \Gamma$۔ د
   نقيض عکس له لارې استدلال کوو: د $\Box!A \notin \Gamma$ د ښودلو

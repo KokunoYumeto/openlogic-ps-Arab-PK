@@ -39,14 +39,14 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \DisplayProof
 &
 \begin{tabular}[t]{@{}r@{}}
-\Axiom$\Gamma \fCenter !A$
+\Axiom$\Gamma \fCenter \Delta, !A$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter !A \lor !B$
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
 \DisplayProof
 \\[3ex]
-\Axiom$ \Gamma \fCenter !B$
+\Axiom$ \Gamma \fCenter \Delta, !B$
 \RightLabel{\RightR{\lor}}
-\UnaryInf$ \Gamma \fCenter !A \lor !B$
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
 \DisplayProof\\[3ex]
 \end{tabular}
 \\[4ex]
@@ -81,9 +81,7 @@ $!C, \Gamma \Sequent !C$ & $\lfalse, \Gamma \Sequent \Delta$
 \UnaryInf$ \Gamma \fCenter \lexists[x][!A(x)]$
 \DisplayProof
 \end{tabular}
-\caption{د شهودي منطق د \Log{G3i} قواعد۔ په $\RightR{\forall}$ او $\LeftR{\exists}$ کښې !!{constant}~$a$ بايد په وروستي سېکوېنټ کښې رانۀ شي۔ $\Gamma$ د !!{formula}s څوګونې مجموعه ده؛ $\Delta$ تشه کېدے شي يا يو !!{formula} لرلے شي۔ د پېژندنې په بديهي اصولو کښې !!{formula}~$!C$ بايد اتومي وي۔ لږ تر لږه حساب~\Log{G3m} د~\Log{G3i} هغه برخه کاروي چې ښۍ خواوې ئې
-ناتشې وي،~$\lnot !A$ د~$!A\lif\lfalse$ په توګه اخلي، او د نفي بنسټيزې
-قاعدې او د کذب بديهي اصول~$\lfalse,\Gamma\Sequent\Delta$ پرېږدي۔}
+\caption{د شهودي منطق د \Log{G3i} قواعد۔ په $\RightR{\forall}$ او $\LeftR{\exists}$ کښې !!{constant}~$a$ بايد په وروستي سېکوېنټ کښې رانۀ شي۔ $\Gamma$ د !!{formula}s څوګونې مجموعه ده؛ $\Delta$ تشه کېدے شي يا يو !!{formula} لرلے شي۔ په بديهي اصولو کښې !!{formula}~$!C$ بايد اتومي وي۔ \Log{G1m} هماغه \Log{G1i} دے چې د $\lfalse, \Gamma \Sequent \Delta$ بديهي اصول نۀ لري۔}
 \ollabel{tab:G3i}
 \end{table}
 

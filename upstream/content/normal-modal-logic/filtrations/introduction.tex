@@ -28,7 +28,7 @@ worlds. For each one, we can test if~$!A$ is true at all worlds,
 simply by computing the truth value of~$!A$ in each. Of course, we
 also have to check all possible accessibility relations, but there are
 only finitely many relations on~$n$ worlds as well (specifically, the
-number of subsets of $W \times W$, i.e., $2^{n^2}$.
+number of subsets of $W \times W$, i.e., $2^{n^2}$).
 
 If we are not interested in the logic~\Log{K}, but a logic defined by
 some class of models (e.g., the reflexive transitive models), we also
@@ -72,13 +72,13 @@ structure which behave the same way in relevant respects. If there are
 infinitely many worlds in~$\mModel{M}$ that behave the same in
 relevant respects, then we may be able to collect \emph{all} worlds in
 finitely many (possibly infinite) ``classes'' of such worlds. In other
-words, we should partition the set of worlds in the right way, i.e.,
+words, we could try to partition the set of worlds in the right way, i.e.,
 in such a way that each partition contains infinitely many worlds, but
 there are only finitely many partitions. Then we define a new
 model~$\mModel{M^*}$ where the worlds are the partitions. Finitely
 many partitions in the old model give us finitely many worlds in the
 new model, i.e., a finite model. Let's call the partition a world~$w$
-is in $[w]$. We'll want it to be the case that $\mSat{M}{!A}[w]$ iff
+is in~$[w]$. We'll want it to be the case that $\mSat{M}{!A}[w]$ iff
 $\mSat{M^*}{!A}[{[w]}]$, since we want the new model to be a
 countermodel to~$!A$ if the old one was. This requires that we define
 the partition, as well as the accessibility relation of~$\mModel{M^*}$

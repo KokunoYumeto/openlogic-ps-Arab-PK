@@ -22,7 +22,7 @@
 عدد $x$ هله د يوه اټومي !!{formula} ګوډل شمېره ده چې له لاندې څخه
 يو حالت صدق وکړي:
 \begin{enumerate}
-\item داسې $n$، $j<x$ او $z \le p_{k-1}^{k(x+1)}$ شته، چې $k=\len{x}$ دے، څو $\len{z}=n$ وي او د هر $i<n$ دپاره
+\item داسې $n$، $j<x$ او $z<x$ شته چې د هر $i<n$ دپاره
   $\fn{Term}((z)_i)$ وي او $x = $
 \[
 \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
@@ -45,13 +45,10 @@
 
 \begin{proof}
 د سمبولونو لړۍ~$s$ هله !!a{formula} ده چې د !!{formula}s داسې
-جوړښتي لړۍ~\OLPLatinPhrase{$s_0$, \dots, $s_{m-1}=s$} وي چې د جوړښتي قاعدو له مخې
-له اټومي !!{formula}s څخه د~$s$ جوړېدل ثبت کړي۔ داسې لړۍ غوره کړئ
-چې يوازې د~$s$ فرعي فارمولونه ولري۔ که~$x$ د~$s$ کوډ او
-$k=\len{x}$ وي، د دې لړۍ اوږدوالے~$m\leq k$ دے، د هر عنصر
-کوډ~$\Gn{s_i}$ تر~$x$ زيات نۀ دے، او د لړۍ کوډ
-$\tuple{\Gn{s_0},\dots,\Gn{s_{m-1}}}$ تر~$p_{k-1}^{k(x+1)}$
-زيات نۀ دے۔
+جوړښتي لړۍ~\OLPLatinPhrase{$s_0$, \dots, $s_{k-1} = s$} وي چې د جوړښتي قاعدو له مخې
+له اټومي !!{formula}s څخه د~$s$ جوړېدل ثبت کړي۔ د هر~$s_i$ کوډ
+(او په حقيقت کښې د لړۍ $\tuple{s_0, \dots, s_{k-1}}$ کوډ هم)
+د~$s$ له کوډ~$x$ څخه کم دے۔
 \end{proof}
 
 \begin{prob}
@@ -85,7 +82,7 @@ $\tuple{\Gn{s_0},\dots,\Gn{s_{m-1}}}$ تر~$p_{k-1}^{k(x+1)}$
 !!{sentence} داسې !!a{formula} دے چې د !!{variable}s ازادې پېښې
 نۀ لري۔ نو $\fn{Sent}(x)$ هله صدق کوي چې
 \begin{multline*}
-\fn{Frm}(x) \land \bforall{i<\len{x}}{\bforall{z<x}{}}\\
+\bforall{i<\len{x}}{\bforall{z<x}{}}\\
 (\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
 \end{multline*}
 \end{proof}

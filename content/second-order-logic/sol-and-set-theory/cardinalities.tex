@@ -20,25 +20,23 @@
 \begin{prop}
 فورمول $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][((X(x)\land X(y)\land \eq[u(x)][u(y)]) \lif
-      \eq[x][y])]] \land {} \\\lforall[x][(X(x) \lif X(u(x)))] \land {} \\
-\lexists[y][(X(y) \land \lforall[x][(X(x)
-      \lif \eq/[y][u(x)])])])]
+\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+      \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
+      \lif \eq/[y][u(x)])]])]
 \end{multline*}
 د متغيرونو د ارزښت‌ټاکنې~$s$ له مخې هله او يوازې هله صدق کوي
-چې $s(X)$ نامتناهي وي، د ټاکنې د اصل تر معمول فرض لاندې۔ په متناهي سټ کښې هره يو پر يو ځانته تابع پر سر ده۔ په نامتناهي سټ کښې يوه د شمېر وړ نامتناهي لړۍ غوره کوو، د هغې هر غړے خپل تالي ته لېږو، او نور غړي پر خپل ځاے پرېږدو۔ لومړنے غړے په انځور کښې نۀ راځي۔
+چې $s(X)$ نامتناهي وي۔
 \end{prop}
 
 \begin{prop}
 فورمول $\fn{Count}(X) \ident $
 \begin{multline*}
-\lnot \lexists[x][X(x)] \lor {} \\
-\lexists[z][\lexists[u][(X(z) \land
+\lexists[z][\lexists[u][(X(z) \land 
     \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
 \end{multline*}
 د متغيرونو د ارزښت‌ټاکنې~$s$ له مخې هله او يوازې هله صدق کوي
-چې $s(X)$ !!{enumerable} وي۔ په ناتش حالت کښې د ټاکلي لومړي غړي مدار د تابعې پر وړاندې تړلے دے، نو ټول سټ رانغاړي؛ د ځانته تابعې له شرطه مدار پخپله په ټاکلي سټ کښې دے۔ برعکس، متناهي سټ په يوه لړۍ کښې راوړئ او وروستے غړے پر خپل ځاے پرېږدئ۔ په نامتناهي شمېر وړ سټ کښې هر غړے په لړۍ کښې خپل تالي ته ولېږئ۔
+چې $s(X)$ !!{enumerable} وي۔
 \end{prop}
 
 د کانتور له قضيې پوهېږو چې !!{nonenumerable} سټونه شته، او د
@@ -51,14 +49,12 @@
 اندازه ده چې يو سټ ئې لرلے شي خو د شمېر وړ نۀ وي (يعنې
 اندازه ئې~$\aleph_0$ نۀ وي)۔ «$X$ د~$\aleph_0$ اندازه لري»
 داسې تعريفولے شو: $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$۔
-$X$ د~$\aleph_1$ اندازه هله لري چې پخپله د شمېر وړ نۀ وي،
-خو هر هغه فرعي سټ ئې چې له ټاکلي سټ څخه په شمېرنيزه اندازه
-کوچنے وي، متناهي يا د~$\aleph_0$ اندازه ولري۔ نو دا په
-دې توګه د~$\aleph_0$ تر کچې د کوچنيو اندازو شرط دے۔ دا په
-لاندې فورمول څرګندېږي:
-$\fn{Aleph_1}(X) \ident \lnot \fn{Count}(X) \land
-\lforall[Y][((Y \subseteq X \land \lnot \cardeq{X}{Y}) \lif
-  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$۔ د~$\aleph_2$
+$X$ د~$\aleph_1$ اندازه هله لري چې ټول فرعي سټونه ئې متناهي يا
+د~$\aleph_0$ اندازه ولري، خو پخپله د~$\aleph_0$ اندازه ونۀ لري۔
+نو دا په لاندې فورمول څرګندولے شو:
+$\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
+\fn{Aleph}_0(X)$۔ د~$\aleph_2$
 اندازه هم په ورته ډول تعريفېږي۔
 
 يوه اندازه ځانګړې پاملرنه غواړي: د پيوستار شمېرنيزه اندازه۔

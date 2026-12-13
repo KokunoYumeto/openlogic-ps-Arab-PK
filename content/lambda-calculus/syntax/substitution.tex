@@ -36,10 +36,8 @@ $\lambd[y][y]$، کېږدو۔ په دې سره $\lambd[x][(\lambd[y][y]) x]$
 د \olref{defn:substitution} د \olref{defn:substitution-4} بند له مخې، $x
 \neq y$ ځکه شرط دے چې په~$M$ کښې د متغير~$x$ \emph{تړلي} موردونه
 په~$N$ بدل نۀ کړو۔ مثلاً، که د
-$\Subst{\lambd[x][x]}{y}{x}$ پر معنا غور وکړو، د تړلي متغير بدلول
-به $\lambd[x][y]$ ورکړي، حال دا چې د ازادو موردونو د بدلولو
-مقصودي پايله هماغه $\lambd[x][x]$ ده۔ د پورته رسمي تعريف له مخې
-خو په دې حالت کښې تعويض ناټاکلے دے۔
+$\Subst{\lambd[x][x]}{y}{x}$ تعويض محاسبه کړو، پايله بايد
+$\lambd[x][y]$ نۀ وي، بلکې يوازې $\lambd[x][x]$ وي۔
 
 کله چې په $\lambd[y][P]$ کښې د~$x$ پر ځاے~$N$ تعويضوو، دا هم شرط
 دے چې $y \notin \FV{N}$ وي۔ مثلاً، په $\lambd[y][x]$ کښې د $x$
@@ -75,7 +73,7 @@ $\Subst{\lambd[x][x]}{y}{x}$ پر معنا غور وکړو، د تړلي متغ�
     $\Subst{\lambd[y][P]}{N}{x}$ ټاکلے دے، نو دا بايد
     $\lambd[y][\Subst{P}{N}{x}]$ وي۔ له دې کبله
     $\Subst{P}{N}{x}$ هم ټاکلے دے؛ سربېره پر دې، $x \neq y$ او
-    $x \notin \FV{P}$۔ نو:
+    $x \notin \FV{Q}$۔ نو:
     \begin{multline*}
       \FV{\Subst{\lambd[y][P]}{N}{x}} \\
     \begin{aligned}
@@ -105,7 +103,7 @@ $\Subst{\lambd[x][x]}{y}{x}$ پر معنا غور وکړو، د تړلي متغ�
   \begin{enumerate}
   \item $M$ يو متغير دے: تمرين۔
   \item $M$ د $PQ$ په بڼه دے: څرنګه چې
-    $\Subst{(PQ)}{N}{x}$ ټاکلے دے، نو دا بايد
+    $\Subst{(PQ)}{N}{y}$ ټاکلے دے، نو دا بايد
     $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$ وي او دواړه دننني
     تعويضونه هم ټاکلي وي۔ همدارنګه، چې $x \in \FV{PQ}$ دے، نو
     $x \in \FV{P}$ يا $x \in \FV{Q}$ يا دواړه۔ پاتې ثبوت تمرين دے۔
@@ -113,17 +111,18 @@ $\Subst{\lambd[x][x]}{y}{x}$ پر معنا غور وکړو، د تړلي متغ�
     $\Subst{\lambd[y][P]}{N}{x}$ ټاکلے دے، نو دا بايد
     $\lambd[y][\Subst{P}{N}{x}]$ وي؛ $\Subst{P}{N}{x}$ هم
     ټاکلے دے، $x \neq y$ او $y \notin \FV{N}$ دي۔ له دې سره،
-    ځکه چې $x \in \FV{\lambd[y][P]}$ دے، $x \in \FV{P}$ هم دے۔
+    ځکه چې $y \in
+    \FV{\lambd[x][P]}$ دے، $y \in \FV{P}$ هم دے۔
     اوس:
     \begin{multline*}
       \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
       \begin{aligned}
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
-      & = ((\FV{P} \setminus \{x\}) \cup \FV{N}) \setminus \{y\}
-        && \text{د استقرا د فرضيې له مخې} \\
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+       && \text{د استقرا د فرضيې له مخې} \\
       & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
-        && y \notin \FV{N} \\
+       && x \notin \FV{N} \\
       & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
       \end{aligned}
     \end{multline*}
@@ -165,11 +164,8 @@ $\Subst{\lambd[x][x]}{y}{x}$ پر معنا غور وکړو، د تړلي متغ�
       &= (PQ) \text{ د استقرا د فرضيې له مخې}
     \end{align*}
   \item $M$ د $\lambd[z][N]$ په بڼه دے۔ څرنګه چې
-    $\Subst{\lambd[z][N]}{y}{x}$ ټاکلے دے، نو $z \neq x$ او
-    $z \neq y$ دي او دنننے تعويض هم ټاکلے دے۔ د قضيې له بل فرض
-    او د تړونکي له نابرابرۍ څخه راځي چې y د N ازاد متغير نۀ دے۔
-    په معکوس تعويض کښې هم د تړونکي شرطونه د همدې دوو نابرابريو
-    له مخې پوره دي۔ نو:
+    $\Subst{\lambd[z][N]}{y}{x}$ ټاکلے دے، نو پوهېږو چې
+    $z \neq y$ دے۔ نو:
     \begin{align*}
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
       & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\

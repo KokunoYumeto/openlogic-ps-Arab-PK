@@ -13,8 +13,14 @@ latexmk -xelatex sets
 latexmk -xelatex basics
 ```
 
-Requirements:
+## Requirements
 - Full TeX Live installation (`xelatex`, `latexmk`, `bibtex`, `memoir`, `babel`, `fontspec`, `subfiles`, `amsmath`, `amssymb`, `array`, `cleveref`, `ntheorem`, `thmtools`, `tikz`, `bussproofs`, `prooftrees`, `natbib`, `needspace`, `mathpazo`, TeX Gyre Pagella/Heros/Cursor).
 - Amiri font family (`Amiri-Regular.ttf`, `Amiri-Bold.ttf`, `Amiri-Italic.ttf`, `Amiri-BoldItalic.ttf`; SIL Open Font License 1.1; loaded by `open-logic-layout-preamble.tex` and `open-logic-config.sty`).
 - Python 3.11+ with `python3 -m pip install -r requirements-native-links.txt` for native PDF link coverage (`tools/olp_xdv_links.py`; see `README.md`).
 <!-- olp-26.12-build:end -->
+
+## د خپرونې دوتنې / Release files
+
+په خپرونه کښې بشپړ پښتو کتاب او د سرچينو بسته شته۔ د تېروتنو د موندنې نسخه، د سټونو څپرکی او د بنسټونو برخه د کتنې لپاره جلا جوړېږي۔
+
+The release contains the complete Pashto PDF and the source archive. The debug reader, the sets chapter and the basics section are additional build checks. Their local outputs are `open-logic-debug-ps.pdf`, `sets-ps.pdf` and `basics-ps.pdf`. See [the README](README.md) for the source revision and translation credits.

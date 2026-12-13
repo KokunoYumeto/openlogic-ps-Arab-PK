@@ -11,11 +11,7 @@
 \olsection{د لاسرسي د نورو اړيکو لپاره قاعدې}
 
 د هغو منطقونو لپاره چې د لاسرسي ځانګړې اړيکې يې ټاکي،
-په \olref{tab:more-rules} کښې اضافي قاعدې ګورو۔ د پنځم
-اصل لپاره لاندې قواعد په متعديو اقليدسي چوکاټونو کښې کارېږي:
-له يوې نړۍ نه د هغې هرې لاسرسي وړ نړۍ ته د تلو په وخت
-د دواړو د لاسرسي وړ نړۍو سټ برابر وي۔ تعدي د يوه لوري
-شموليت او اقليدسي‌والے د بل لوري شموليت ورکوي۔
+په \olref{tab:more-rules} کښې اضافي قاعدې ګورو۔
 
 \iftag{prvBox}{\iftag{prvDiamond}{% [] and <> primitive
 \begin{table}
@@ -168,8 +164,6 @@
 
 د دې قاعدو په ورزياتولو داسې نظامونه تر لاسه کېږي چې د
 \olref{tab:logics-rules} د منطقونو لپاره سم او بشپړ دي۔
-په جدول کښې راغلې قاعدې د K د سېکوېنټ حساب له قاعدو سره
-يو ځاے کارول کېږي۔
 
 \begin{table}
   \begin{center}
@@ -177,21 +171,21 @@
       \hline
       منطق & د~$R$ خاصيت \dots & قاعدې\\
       \hline
-      $\Log{T} = \Log{KT}$ & انعکاسي & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{T} = \Log{KT}$ & انعکاسي & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & مسلسل & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{D} = \Log{KD}$ & مسلسل & $\Box$,
       \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & متعدي & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{K4}$ & متعدي & $\Box$,
       \iftag{prvBox}{4$\Box$}{}% 
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & انعکاسي، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{B} = \Log{KTB}$ & انعکاسي، & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -200,7 +194,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & انعکاسي، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{S4} = \Log{KT4}$ & انعکاسي، & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -209,7 +203,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & انعکاسي، & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{S5} = \Log{KT5}$ & انعکاسي، & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -274,8 +268,6 @@
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
-    \RightLabel{\RightR{\Exchange}}
-    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
@@ -303,13 +295,8 @@
 د~\Log{S5} همدا سېکوېنټ حساب د~\Cut{} له قاعدې پرته بشپړ نۀ دے؛
 مثلاً \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
 \Box\Diamond !A$}، چې په~$\Log{S5}$ کښې معتبر دے، بې له~\Cut{}
-څخه ثبوت نۀ لري که دنننے فارمول يو قضيېيز متغير وي۔ د پرېکون
-پرته د وروستي شرط له قاعدې نه شاته چې لاړ شو، په اړونده
-سېکوېنټ کښې ساده متغير د مودالي قاعدې د څنګ‌فارمول شرط ماتوي۔
-د جوړښتي قاعدو له لارې د دواړو اړخونو هره ممکنه کمونه چې
-يو اړخ تش کړي، يو نامعتبر سېکوېنټ ورکوي؛ تکراري نسخې هم
-د مودالي قاعدې شرط نۀ شي پوره کولے۔ دلته د~\Cut{} په کارولو
-يو !!a{derivation} دے چې د هر~$!A$ لپاره سم دے:
+څخه ثبوت نۀ لري۔ دلته د~\Cut{} په کارولو
+يو !!a{derivation} دے:
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{% both [] and <> primitive
 \Axiom$\Box !A \fCenter \Box!A$
@@ -337,8 +324,6 @@
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -353,13 +338,11 @@
 \UnaryInf$\lnot\Diamond!A , \Diamond!A \fCenter$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\lnot\Diamond!A , \Diamond!A\fCenter$
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

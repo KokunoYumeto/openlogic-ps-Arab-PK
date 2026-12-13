@@ -14,8 +14,6 @@
   د بشپړتيا د قضيې ثبوت يوازې دا نۀ ښيي چې که
   $\Entails !A$ وي، نو $\Proves !A$ وي؛ که
   $\Entails/ !A$ وي، نو د~$!A$ د ضدمدل د جوړولو لاره هم راکوي۔
-  د ضدمدل د لټون پيلنۍ نښه د~$!A$ لپاره نارښتيا ده، او
-  همدغه ازموينه د هر فارمول $A$ لپاره کاروو، چې دلته ئې~$!A$ ليکو۔
   د~$\Log{K}$ په حالت کښې دا لاره د \emph{پرېکړې کړنلاره}
   جوړوي۔ فرض کړئ $\Entails/ !A$ وي۔ د
   \olref[cpl]{prop:complete-tableau} ثبوت د بشپړ
@@ -27,14 +25,14 @@
   نوي مخکښونه يوازې د
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     او }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
-  \iftag{notprvBox,notprvDiamond}{قاعده}{قاعدې} جوړوي۔ د پلي کېدو وړ هره
-  قاعده يوازې يو ځل پلې کول بس دي؛ هره پلې کېدنه يو نوے مخکښ جوړوي۔
+  \iftag{notprvBox,notprvDiamond}{قاعده}{قاعدې} جوړوي؛ دا هم
+  يوازې يو ځل پلې کېږي او يو نوے مخکښ جوړوي۔
   \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     او }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
   \iftag{notprvBox,notprvDiamond}{قاعده}{قاعدې} کېدے شي څو
-  ځله پلې شي، خو د هرې مقدمې او کارېدلي مخکښ د جوړې لپاره
-  يو ځل بس دے۔ د بشپړې تابلو د جوړولو په ثبوت کښې مو وليدل
-  چې د مودالي ژورتيا حد د نويو مخکښونو شمېر محدودوي۔ نو
+  ځله پلې شي، خو د هر مخکښ لپاره يوازې يو ځل، او يوازې
+  متناهي ډېر نوي مخکښونه جوړېږي۔ نو له متناهي ډېرو
+  پړاوونو وروسته
   کړنلاره يا ټولې څانګې تړي يا يوه پرانيستې بشپړه څانګه پرېږدي۔
 
   کله چې داسې تابلو جوړه شي چې يوه پرانيستې بشپړه څانګه ولري،
@@ -42,8 +40,9 @@
   راکوي چې د اصلي مخکښ‌لرونکو !!{formula}s سټ پوره کوي۔ نو
   يوازې دا نۀ ده چې که $\Gamma \Entails !A$ وي، تړلے
   !!{tableau} او $\Gamma \Proves !A$ هم وي؛ که د تړلې
-  !!{tableau} لټون د متناهي~$\Gamma$ لپاره په سمه منظمه طريقه
-  وکړو او يوه پرانيستې بشپړه څانګه ترلاسه کړو، نو $\Gamma \Entails/ !A$ به هم وپېژنو او ضدمدل
+  !!{tableau} لټون په سمه منظمه طريقه وکړو او «بشپړې»
+  !!{tableau} ته
+  ورسېږو، نو $\Gamma \Entails/ !A$ به هم وپېژنو او ضدمدل
   به په رښتيا جوړولے شو۔
 \end{explain}
 
@@ -77,10 +76,10 @@
   دا !!{tableau} لا نۀ ده بشپړه۔ په ورپسې پړاو کښې يوازې
   هغه کرښه ګورو چې د کتنې نښه نۀ لري: په~$2$مه کرښه کښې
   مخکښ‌لرونکے !!{formula}
-  $\sFmla{\True}{\Box(p \lor q)}[1]$۔ د بشپړې تابلو د
+  $\sFmla{\True}{\Box(p \lor q)}[1]$۔ د تړلې تابلو د
   جوړولو له مخې د $\TRule{\True}{\Box}$ قاعده بايد د څانګې
   د هر کارېدلي مخکښ لپاره، يعنې د $1.1$ او $1.2$ دواړو لپاره
-  پلې شي، څو پرانيستې څانګه بشپړه شي۔
+  پلې شي:
   \begin{oltableau}
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
@@ -180,8 +179,8 @@
   \ollabel{fig:counter-Box}
 \end{figure}
 \end{ex}          
-}{}
-\iftag{prvDiamond}{
+}
+{
 \begin{ex}
   پوهېږو چې $\Proves/ (\Diamond p \land \Diamond q) \lif \Diamond(p
   \land q)$۔ د تابلو جوړول داسې پيلېږي:
@@ -211,12 +210,12 @@
   دا !!{tableau} لا نۀ ده بشپړه۔ په ورپسې پړاو کښې يوازې
   هغه کرښه ګورو چې د کتنې نښه نۀ لري: په~$3$مه کرښه کښې
   مخکښ‌لرونکے !!{formula}
-  $\sFmla{\False}{\Diamond(p \land q)}[1]$۔ د بشپړې تابلو
-  د جوړولو له مخې د $\TRule{\False}{\Diamond}$ قاعده بايد
+  $\sFmla{\True}{\Diamond(p \land q)}[1]$۔ د تړلې تابلو
+  د جوړولو له مخې د $\TRule{\True}{\Diamond}$ قاعده بايد
   د څانګې د هر کارېدلي مخکښ لپاره، يعنې د $1.1$ او $1.2$
-  دواړو لپاره پلې شي، څو پرانيستې څانګه بشپړه شي۔
+  دواړو لپاره پلې شي:
   \begin{oltableau}
-    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -294,7 +293,7 @@
   او ارزښت ټاکنه يې $V(p) = \{1.1\}$ ده، ځکه په ۶مه کرښه
   کښې $\sFmla{\True}{p}[1.1]$ شته، او $V(q) = \{1.2\}$
   ده، ځکه په ۷مه کرښه کښې
-  $\sFmla{\True}{q}[1.2]$ شته۔ مدل په \olref{fig:counter-Diamond} کښې انځور
+  $\sFmla{\True}{q}[1.1]$ شته۔ مدل په \olref{fig:counter-Diamond} کښې انځور
   شوے؛ کتلے شئ چې دا د
   $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$
   ضدمدل دے۔
@@ -315,6 +314,6 @@
   \ollabel{fig:counter-Diamond}
 \end{figure}
 \end{ex}          
-}{}
+}
 
 \end{document}

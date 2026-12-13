@@ -14,20 +14,6 @@
       {\olfileid[ps]{pl}{axd}{prv}}
 
 \olsection{د \usetoken{S}{derivability} ځانګړتياوې}
-\begin{editorial}
-دا برخه يو جلا کلاسيکي بديهي وړاندې کول کاروي۔ Ax0 د ټولو بياني صدق‌تابع
-قضيو له بېلګو جوړ دے۔ Ax1 له~$\lforall[x][!A] \lif \Subst{!A}{t}{x}$
-جوړ دے، چې~$t$ د~$x$ دپاره !!{free for} وي؛ Ax2 دا دے:
-$\lforall[x][(!A \lif !B)] \lif (\lforall[x][!A] \lif \lforall[x][!B])$؛
-او Ax3 دا دے: $!A \lif \lforall[x][!A]$، کله چې~$x$ په~$!A$ کښې ازاد نۀ وي۔
-د دې اصولو ټولې متناهي کلي تړنې هم اصول دي۔ که وجودي کميت ټاکونکے بنسټيز
-وي، د~$\lexists[x][!A] \liff \lnot\lforall[x][\lnot !A]$ ټولې متناهي کلي
-تړنې هم ورسره شاملې کړئ۔ يوازينۍ استنتاجي قاعده مودوس پوننس ده۔ دلته
-$\mathsf{Thm}_\Gamma$ هغه سټ دے چې له اصولو او~$\Gamma$ څخه په همدې
-قاعده ترلاسه کېږي، نو هر !!{derivation} يوازې متناهي ډېرې مقدمې کاروي۔
-د Ax0--Ax3 نومونه او لاندې ثبوتونه همدې وړاندې کولو ته اشاره کوي،
-د~\olref[qua]{sec} د کميت ټاکونکو قاعدو ته نۀ۔
-\end{editorial}
 
 \begin{prop}[يکنواختي] که $\Gamma \subseteq \Delta$ او $\Gamma \Proves !A$ وي، نو $\Delta \Proves !A$ هم دے۔ \end{prop}
 
@@ -82,16 +68,16 @@ $\Gamma \Proves !B$۔}{}
 
 ځکه چې $\Gamma_0 \subseteq \Gamma$ او $\Gamma_1 \subseteq \Gamma$ دي، $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$؛ ځکه نو $\Gamma \Proves \lfalse$۔
 
-\item فرض کوو چې $\Gamma_0 \cup\{!A\} \Proves \lfalse$۔
+\item فرض کوو چې $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$۔
 
 \begin{derivation} 
-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & فرض \\ 
-2. & $\Gamma_0 \Proves !A \lif \lfalse$ & د استنتاج قضيه\\
-3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
-4. & $\Gamma_0 \Proves \lnot !A$ & مودوس پوننس 2, 3 \\ 
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & فرض \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & د استنتاج قضيه\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves !A$ & مودوس پوننس 2, 3 \\ 
 \end{derivation}
 
-\item فرض کوو چې $\Gamma_0 \cup \{ !A \} \Proves \lfalse$ او $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ دي۔
+\item فرض کوو چې $\Gamma \cup \{ !A \} \Proves \lfalse$ او $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ دي۔
 
 \begin{derivation} 
 1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & فرض \\
@@ -127,7 +113,7 @@ $\Gamma \Proves !B$۔}{}
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A \land !B$ & فرض \\ 
 2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
-3. & $\Gamma_0 \Proves !A$ & مودوس پوننس 1, 2 \\
+3. & $\Gamma_0 \Proves !A \lor !B$ & مودوس پوننس 1, 2 \\
 \end{derivation}
 
 ځکه نو $\Gamma \Proves !A$۔ دې ته ورته !!{derivation} ښيي چې $\Gamma \Proves !B$۔
@@ -137,7 +123,7 @@ $\Gamma \Proves !B$۔}{}
 \tagitem{defAnd}{}{\iftag{probAnd}{تمرين۔}{تمرين۔}}
 
 % prop:provability-mp 
-\tagitem{defIf}{}{ \iftag{probIf}{تمرين۔}{ داسې ګډ متناهي~$\Gamma_0\subseteq\Gamma$ غوره کړئ چې $\Gamma_0 \Proves !A$ او $\Gamma_0 \Proves !A \lif !B $ دواړه وي۔
+\tagitem{defIf}{}{ \iftag{probIf}{تمرين۔}{ فرض کوو چې $\Gamma_0 \Proves !A$ او $\Gamma_0 \Proves !A \lif !B $ دواړه دي۔
 
 \begin{derivation} 
 1. & $\Gamma_0 \Proves !A$ & فرض \\ 
@@ -145,7 +131,7 @@ $\Gamma \Proves !B$۔}{}
 3. & $\Gamma_0 \Proves !B$ & مودوس پوننس 1, 2\\
 \end{derivation}
 
-ځکه چې $\Gamma_0 \subseteq \Gamma$، له دې څخه $\Gamma \Proves !B$ راځي۔}}
+ځکه چې $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$، له دې څخه $\Gamma \Proves !B$ راځي۔}}
 
 % prop:provability-lif 
 \tagitem{defIf}{}{\iftag{probIf}{تمرين۔}{لومړے فرض کړئ چې $\Gamma \Proves \lnot !A$۔
@@ -184,7 +170,7 @@ $\Gamma \Proves !B$۔}{}
 
 \begin{proof} فرض کړئ $!A_1,\ldots,!A_n$ د $!A$ ثبوت له $\Gamma$ څخه وي، نو $!A=!A_n$۔ داسې متغير $x$ واخلئ چې په $!A_1,\ldots,!A_n$ کښې نۀ وي، او نوې لړۍ په پام کښې ونيسئ: $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ داسې لړۍ د $\Subst{!A}{x}{c}$ ثبوت له $\Gamma$ څخه دے۔ په رښتيا، د هر $i=1,\ldots,n$ لپاره:
 \begin{itemize}
-\item که $!A_i$ اصل وي، نو $\Subst{!A_i}{x}{c}$ هم اصل دے؛
+\item که $!A$ اصل وي، نو $\Subst{!A_i}{x}{c}$ هم اصل دے؛
 \item که $!A_i \in \Gamma$ وي، نو ځکه چې $c$ په $\Gamma$ کښې نۀ دے، $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$ لرو؛
 \item که $!A_i$ له $!A_j$ او $!A_j \lif !A_i$ څخه ترلاسه کېږي، نو $\Subst{!A_i}{x}{c}$ د مودوس پوننس په مرسته له $\Subst{!A_j}{x}{c}$ او $\Subst{(!A_j \lif !A_i)}{x}{c}
 = \Subst{!A_j}{x}{c} \lif \Subst{!A_i}{x}{c}$ څخه راځي۔
@@ -203,7 +189,7 @@ $\Gamma \Proves !B$۔}{}
 که $x$ د $c$ لپاره په $!A$ کښې ازاد وي او $y$ په $!A$ کښې ازاد نۀ وي، نو $x$ د $y$ لپاره په $\Subst{!A}{y}{c}$ کښې !!{free for} دے۔
 \end{lem}
 
-\begin{proof} که $x$ د $y$ لپاره په $\Subst{!A}{y}{c}$ کښې !!{free for} نۀ وي، نو د $y$ کومه ازاده پېښه په $\Subst{!A}{y}{c}$ کښې د کميت ټاکونکي $\lforall[x]$ د ساحې دننه راځي۔ خو د فرض له مخې $y$ په $!A$ کښې ازاد نۀ دے، نو ټولې داسې پېښې له تعويض $\Subst{}{y}{c}$ څخه راځي۔ نو د $c$ کومه پېښه د $\lforall[x]$ د ساحې دننه راځي او $x$ د $c$ لپاره په $!A$ کښې !!{free for} نۀ دے۔
+\begin{proof} که $x$ د $y$ لپاره په $\Subst{!A}{y}{x}$ کښې !!{free for} نۀ وي، نو د $y$ کومه ازاده پېښه په $\Subst{!A}{y}{c}$ کښې د کميت ټاکونکي $\lforall[x]$ د ساحې دننه راځي۔ خو د فرض له مخې $y$ په $!A$ کښې ازاد نۀ دے، نو ټولې داسې پېښې له تعويض $\Subst{}{y}{c}$ څخه راځي۔ نو د $c$ کومه پېښه د $\lforall[x]$ د ساحې دننه راځي او $x$ د $c$ لپاره په $!A$ کښې !!{free for} نۀ دے۔
 \end{proof}
 
 \begin{lem}[د تړلي متغير بدلول]
@@ -246,7 +232,6 @@ $\lforall[x][\Subst{!A}{x}{c}] \Proves \lforall[y][\Subst{!A}{y}{c}]$،
 \tagitem{prvAll}{که $\Gamma \Proves \lforall[x][!A(x)]$ وي، نو $\Gamma
   \Proves !A(t)$۔}{}
 \end{tagenumerate}
-دواړه حکمونه هغه وخت کاروو چې ترم د اړوند ازاد متغير پر ځاے په ازاد ډول تعويض کېدے شي۔ تړلے ترم دا شرط تل پوره کوي۔
 \end{thm}
 
 \begin{proof}

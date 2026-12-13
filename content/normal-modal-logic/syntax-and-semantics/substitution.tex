@@ -10,9 +10,9 @@
 
 \olsection{هممهاله ځايناستي}
 
-د $!A$ !!a{formula} يوه \emph{بېلګه} هغه پايله ده چې په~$!A$ کښې
-د يوه يا څو !!{propositional variable}s ټول راتګونه په هممهاله ډول
-د هغو د اړوندو !!{formula}s په راتګونو بدل شي۔ د !!{formula}s د بېلګو يادونه به د اعتبار او !!{derivability} د
+د $!A$ !!a{formula} يوه \emph{بېلګه} هغه پايله ده چې په~$!A$ کښې د
+!!a{propositional variable} هر راتګ د يو بل !!{formula} په راتګ بدل
+شي۔ د !!{formula}s د بېلګو يادونه به د اعتبار او !!{derivability} د
 بحث پر مهال بيا بيا کوو۔ نو د دې مفهوم دقيق تعريف ګټور دے۔
 
 \begin{defn}\ollabel{def:subst-inst}
@@ -85,14 +85,12 @@
       ځايناستۍ سره يوه نۀ ده۔ د بېلګې په توګه، پورته
       $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$ له
       $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$ سره پرتله کړئ، چې دا دے:}
-    \Subst{\Diamond(p_2 \lif p_3)}{\lnot\Box p_1}{p_2} &
-    \lif \Subst{\Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ يعنې،}\\
+    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ يعنې،}\\
     \Diamond(\lnot\Box p_1 \lif p_3) &
     \lif \Box(\Diamond(\lnot\Box p_1
     \lif p_3) \land \lnot\Box p_1)\\
     \intertext{او له $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ سره ئې هم پرتله کړئ:}
-    \Subst{p_1}{\Diamond(p_2 \lif p_3)}{p_1} &
-    \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ يعنې،}\\
+    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ يعنې،}\\
     \Diamond(p_2 \lif p_3) &
     \lif \Box(\Diamond(p_2
     \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).

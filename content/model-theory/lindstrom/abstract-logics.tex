@@ -51,14 +51,11 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   $\Lang{L'}$ دپاره، که~$\Lang{L} \subseteq \Lang{L'}$ وي، نو
   $L(\Lang{L}) \subseteq L(\Lang{L'})$۔
 \item (\emph{د غځونې خاصيت}) د هر~$!E \in L(\Lang{L})$ دپاره د
-  $\Lang{L}$ يو \emph{متناهي} فرعي !!{language}~$\Lang{L'}$ شته چې~$!E \in L(\Lang{L'})$ او
-  اړيکه~$\Struct{M} \models_L !E$ يوازې د~$\Lang{L'}$ پر
+  $\Lang{L}$ يو \emph{متناهي} فرعي !!{language}~$\Lang{L'}$ شته چې
+  اړيکه~$\Struct{M} \models_L !E$ يوازې د~$\Struct{M}$ د~$\Lang{L'}$ پر
   راکمونې پورې اړه لري؛ يعنې که~$\Struct{M}$ او~$\Struct{N}$ پر
   $\Lang{L'}$ يوه راکمونه ولري، نو~$\Struct{M} \models_L !E$ هله او
   يوازې هله چې~$\Struct{N} \models_L !E$ وي۔
-  په عمومي ډول، که~$!E \in L(\Lang{L'})$ او~$\Lang{L'} \subseteq \Lang{L}$ وي،
-  نو يو~$\Lang{L}$-!!{structure} هله او يوازې هله~$!E$ پوره کوي چې
-  د هغه~$\Lang{L'}$-راکمونه ئې پوره کړي۔
 \item (\emph{د آيزومورفيزم خاصيت}) که~$\Struct{M} \models_L !E$ او
   $\Struct{M} \simeq \Struct{N}$ وي، نو~$\Struct{N} \models_L !E$
   هم وي۔
@@ -68,9 +65,8 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   ثابت~$c$ په بېل ثابت~$c'$ بدل شي، نو د هر
   !!{structure}~$\Struct{M}$ او هرې !!{sentence}~$!E$ دپاره،
   $\Struct{M} \models_L !E$ هله او يوازې هله چې
-  $\Struct{M}' \models_L !E'$ وي؛ دلته~$\Struct{M}'$ د~$\Struct{M}$
-  اړوند~$\Lang{L}'$-!!{structure} او~$!E' \in L(\Lang{L}')$ د~$!E$
-  نوم‌اړول شوې جمله ده۔
+  $\Struct{M}' \models_L !E'$ وي؛ دلته~$\Struct{M}'$ د~$\Lang{L}$
+  اړوند~$\Lang{L}'$-!!{structure} دے او~$!E' \in L(\Lang{L}')$ دے۔
 \item (\emph{بولي خاصيت}) انتزاعي منطق~$\tuple{L,
   \models_L}$ د بولي رابطونو له مخې بند دے، په دې معنا چې د هر
   $!E \in L(\Lang{L})$ دپاره داسې~$!F \in L(\Lang{L})$ شته چې
@@ -80,7 +76,7 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   \Mod(L){!F}$ وي۔ د اټومي !!{formula}s او نورو رابطونو دپاره هم
   همداسې ده۔
 \item (\emph{د کميت ټاکونکي خاصيت}) په~$\Lang{L}$ کښې د هر ثابت~$c$
-  او هر~$!E \in L(\Lang{L})$ دپاره داسې~$!F \in L(\Lang{L'})$ شته
+  او هر~$!E \in L(\Lang{L})$ دپاره داسې~$!F \in L(\Lang{L})$ شته
   چې
   \[
   \Mod[L'](L){!F} = \Setabs{\Struct{M}}{\Expan{M}{a} \in
@@ -90,7 +86,7 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   $\Expan{M}{a}$ د~$\Struct{M}$ هغه~$\Lang{L}$-غځونه ده چې~$a$
   ثابت~$c$ ته ورکوي۔
 \item (\emph{د نسبي کولو خاصيت}) يوه !!a{sentence}
-  $!E \in L(\Lang{L})$، يو نوے~$(n+1)$-ځاييز محمول~$R$، او
+  $!E \in L(\Lang{L})$، $R$، او
   داسې نښې~\OLPLatinPhrase{$c_1$, \dots,~$c_n$} راکړل شي چې په~$\Lang{L}$ کښې نۀ وي؛
   بيا يوه !!a{sentence}~$!F \in L(\Lang{L} \cup
   \{R,c_1,\ldots,c_n\})$ شته چې د~$!E$ \emph{پر
@@ -101,12 +97,12 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
     يوازې هله چې } \Struct{N} \models_L !E,
   \]
   چې~$\Struct{N}$ د~$\Struct{M}$ هغه فرعي جوړښت دے چې !!{domain} ئې
-  $\Domain{N} = \Setabs{a\in \Domain{M}}{\tuple{a,b_1,\ldots,b_n}\in X}$
-  دے (\olref[bas][sub]{rem:substructure} وګورئ)، په دې شرط چې دغه ساحه تشه نۀ وي
-  او د~$\Lang{L}$ د ټولو ثابتونو تفسيرونه ولري؛ او
+  $\Domain{N} = \Setabs{a\in \Domain{M}}{\Assign{R}{M}(a, b_1, \dots, b_n)}$
+  دے (\olref[bas][sub]{rem:substructure} وګورئ)، او
   $\Expan{M}{X, b_1, \ldots, b_n}$ د~$\Struct{M}$ هغه غځونه ده چې
   \OLPLatinPhrase{$R$,~$c_1$, \dots,~$c_n$} په ترتيب سره په~$X$،~$b_1,$
-  \dots،~$b_n$ تفسيروي (چې~$X \subseteq \Domain{M}^{n+1}$)۔
+  \dots،~$b_n$ تفسيروي (چې~$X
+  \subseteq M^{n+1}$)۔
 \end{enumerate}
 \end{defn}
 
@@ -129,10 +125,9 @@ $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$ وي۔
   دے۔ په حقيقت کښې، پورته خاصيتونه تر ډېره د لومړۍ درجې منطق دپاره
   سملاسي دي۔ يوازې دومره يادوو چې د غځونې خاصيت له مصداقيت څخه
   راځي، او پر~$\Atom{R}{x, c_1, \dots, c_n}$ د !!a{sentence}~$!E$
-  نسبي کول داسې تر لاسه کېږي: لومړے وجودي کميت ټاکونکي د نفي او عمومي
-  کميت ټاکونکو په وسيله وليکو، بيا په بازګشتي ډول هره !!{subformula}~$\lforall[x][!F]$ په
+  نسبي کول د هرې !!{subformula}~$\lforall[x][!F]$ په
   $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$ بدلولو
-  سره بدله کړو۔ سربېره پر دې، که~$\tuple{L, \models_L}$ نورمال
+  سره تر لاسه کېږي۔ سربېره پر دې، که~$\tuple{L, \models_L}$ نورمال
   وي، نو~$\tuple{F, \models} \leq \tuple{L, \models_{L}}$، لکه چې
   دا خبره د لومړۍ درجې پر !!{formula}s په استقرا ښودل کېدے شي۔ نو له
   عموميت څخه بې له کوم زيان څخه فرض کولے شو چې د لومړۍ درجې هره

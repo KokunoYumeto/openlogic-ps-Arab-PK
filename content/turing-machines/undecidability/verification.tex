@@ -48,7 +48,7 @@ $!E(M, w)$ په هر هغه !!{structure} کښې رښتيا دے چې~$!T(M, w)$
 w)$ پکې رښتيا دے: ډومېن به ئې~$\Nat$ وي، او د ټولو~$\Obj Q_q$ او
 $\Obj S_\sigma$ تعبير به پر ننوت~$w$ د~$M$ د چلولو پر مهال د تشکيلونو
 له خوا ورکول کېږي۔ نو مثلاً~$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$
-هله او يوازې هله چې~$M$ پر ننوت~$w$ د~$n$ ګامونو دپاره وچلول شي،
+هله او يوازې هله چې~$T$ پر ننوت~$w$ د~$n$ ګامونو دپاره وچلول شي،
 په حالت~$q$ کښې وي او مربع~$m$ لولي۔ اوس څرنګه چې د فرض له مخې
 $!T(M, w) \Entails !E(M, w)$، او د جوړښت له مخې~$\Sat{M}{!T(M, w)}$،
 نو~$\Sat{M}{!E(M, w)}$۔ خو~$\Sat{M}{!E(M, w)}$ هله او يوازې هله چې
@@ -65,8 +65,8 @@ $!C(M, w, n)$ دا !!{sentence} وي:
 \]
 چې~$q$ په وخت~$n$ کښې د~$M$ حالت دے، $M$ په وخت~$n$ کښې مربع~$m$
 لولي، مربع~$i$ په وخت~$n$ کښې نښه~$\sigma_i$ لري چې~$0 \le i \le
-k$، او~$k$ د دې دوو حدونو لويه شمېره ده: د بشپړې ننوت کلمې~$w$ اوږدوالے،
-او له پيل څخه تر وخت~$n$ پورې د سر تر ټولو ښۍ ليدلې مربع۔ د سر د پيل مربع هم شمېرل کېږي۔
+k$، او~$k$ د دې دوو حدونو لويه شمېره ده: په وخت~$0$ کښې د پټې تر ټولو ښۍ ناتشه
+مربع، او له پيل څخه تر~$n$ ګامونو پورې د سر تر ټولو ښۍ ليدلې مربع۔
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -89,10 +89,10 @@ $!C(M, w, n)$ د دې تشکيل بيان دے او دا فقرې~$\Obj Q_{q}(\n
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
-ځکه~$\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+ځکه~$\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m},
 \num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
 \num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$، ځکه
-$\tuple{q,\sigma} \in X$۔
+$\tuple{q',\sigma'} \in X$۔
 \end{proof}
 
 \begin{explain}
@@ -103,23 +103,18 @@ $\tuple{q,\sigma} \in X$۔
 
 \begin{lem}
 \ollabel{lem:config}
-د هر~$n$ دپاره، که~$M$ د~$n$-م تشکيل تر رسېدو مخکې نۀ وي درېدلے، نو
+د هر~$n$ دپاره، که~$M$ له~$n$ ګامونو وروسته نۀ وي درېدلے، نو
 $!T(M, w) \Entails !C(M, w, n)$۔
 \end{lem}
 
 \begin{proof}
-د استقرا بنسټ: که~$n=0$ وي او~$w$ ناتش وي، د~$!C(M,w,0)$ عاطفې
-د~$!T(M,w)$ عاطفې دي۔ که~$w$ تش وي، نو~$k=1$ دے۔ د ننوت د لکۍ
-اکسيوم او~$\num{0}<\num{1}$ د~$\Obj S_\TMblank(\num{1},\num{0})$
-نتيجه ورکوي۔ د تعدي له مخې~$\num{1}<x\lif\num{0}<x$، نو هماغه
-اکسيوم له~$\num{1}$ هاخوا د لکۍ عاطفه هم راکوي۔ په دواړو حالاتو کښې
-$!T(M,w)$ ټولې عاطفې راايجابوي۔
+د استقرا بنسټ: که~$n = 0$ وي، د~$!C(M, w, 0)$ عاطفې د~$!T(M, w)$ عاطفې هم دي، نو همدا يې راايجابوي۔
 
 استقرايي فرض: که~$M$ له~$n$-م ګام څخه مخکې نۀ وي درېدلے، نو
 $!T(M,w) \Entails !C(M, w, n)$۔ بايد وښيو چې (تر هغه چې~$!C(M, w,
 n)$ يو درېدنی تشکيل نۀ بيانوي) $!T(M, w) \Entails !C(M, w, n+1)$۔
 
-فرض کړئ~$n \ge 0$ او پر~$w$ پيل شوي~$M$ له~$n$ ګامونو وروسته په
+فرض کړئ~$n > 0$ او پر~$w$ پيل شوي~$M$ له~$n$ ګامونو وروسته په
 حالت~$q$ کښې مربع~$m$ لولي۔ څرنګه چې~$M$ له~$n$ ګامونو وروسته نۀ
 درېږي، د~$M$ په پروګرام کښې بايد له لاندې درېو بڼو څخه يوه لارښوونه
 وي:
@@ -163,13 +158,16 @@ n)$ يو درېدنی تشکيل نۀ بيانوي) $!T(M, w) \Entails !C(M, w, 
 \intertext{اوس تر لاسه کوو:}
 & \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-& \qquad \bigwedge_{\substack{0 \le i \le k \\ i \ne m}}\Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 په دې ډول: لومړۍ کرښه نېغ په نېغه د مخکيني شرطي د تالي څخه د مودوس
-پونېنس په وسيله راځي۔ د منځنۍ کرښې هره عاطفه په~$!C(M, w, n)$ کښې له اړوندې عاطفې او~$!A(\num{m}, \num{n})$ څخه راځي۔ د~$i < m$ او~$m < i$ دواړو حالتونو کښې د تالي او تعدي اکسيومونه د اړوندو عددنښو تر منځ ترتيب راکوي۔
+پونېنس په وسيله راځي۔ د منځنۍ کرښې هره عاطفه، چې په هغې کرښه کښې
+$\Obj S_{\sigma_m}(\num{m},\num{n}')$ نۀ راځي، په~$!C(M, w, n)$ کښې
+له اړوندې عاطفې او~$!A(\num{m}, \num{n})$ څخه راځي۔
 
-که~$m < k$ وي، $!T(M,w) \Entails \num{m} < \num {k}$
+که~$m < k$ وي، $!T(M,w) \Proves \num{m} < \num {k}$
 (\olref[rep]{prop:mlessk}) او د~$<$ د تعدي له مخې
 $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ لرو۔ که~$m = k$ وي،
 نو~$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ يوازې د منطق له
@@ -190,7 +188,7 @@ S_\TMblank(x, \num{n}'))]$ ده۔ بايد تاييد کړو چې دا دوه !!
 $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مودوس
 پونېنس له مخې~$\Obj S_\TMblank(\num{k}',\num{n}')$ راځي۔
 
-همدارنګه، څرنګه چې~$!T(M,w) \Entails \num{k} < \num{k}'$، د~$<$
+همدارنګه، څرنګه چې~$!T(M,w) \Proves \num{k} < \num{k}'$، د~$<$
 د تعدي اکسيوم موږ ته~$\lforall[x][(\num{k}' < x \lif \Obj
   S_\TMblank(x, \num{n}'))]$ راکوي۔ (د دې تاييد د تمرین په توګه
 پرېږدو۔)
@@ -201,10 +199,10 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
-& \lforall[y][((\Obj Q_{q}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
-& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{د~$!T(M,w)$ يوه عاطفه ده۔ که~$m>0$ وي، نو~$l = m - 1$
   پرېږدئ (يعنې~$m = l+1$)۔ د پورتني !!{sentence} لومړۍ عاطفه دا
@@ -212,26 +210,27 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}', \num{n}))
+\num{n}') \land !A(\num{l}, \num{n}))
 \intertext{که نۀ وي، $l = m = 0$ پرېږدئ او لاندې هغه !!{sentence}
   وګورئ چې دويمه عاطفه ئې راايجابوي:}
-& ((\Obj Q_{q}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
-& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n})))
-\intertext{په دواړو حالتونو کښې اړوند شرطي فارمول د اوسنۍ تشکيل له بيان سره دا راايجابوي:}
+\intertext{له دواړو جملو څخه هره يوه دا راايجابوي:}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-& \qquad \bigwedge_{\substack{0 \le i \le k \\ i \ne m}}\Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
 & \qquad  \lforall[x][(\num{k} < x
   \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 لکه مخکې۔ (په ياد ولرئ چې په لومړي حالت کښې~$\num{l}' \ident
 \num{l+1} \ident \num{m}$، او په دويم حالت کښې~$\num{l} \ident
-\num{0}$۔) په هر حالت کښې د ليکل شوې مربع نوې نښه او د پاتې مربعو پخوانۍ نښې يوځاے د~$!C(M, w, n+1)$ عاطفې جوړوي۔
+    \num{0}$۔) خو دا هماغه $!C(M, w, n+1)$ دے۔
 
-\item د~\olref{stay} په حالت کښې سر په هماغه مربع پاتې کېږي او د پټې ښے حد هماغه وي۔ د هماغې مربع نوې نښه د لارښوونې د شرطي فارمول له تالي څخه اخلو۔ د نورو مربعو نښې، د پخواني حد ښۍ تشې مربعې هم، د نابدلې پټې له شرط څخه اخلو۔ جزئيات په تمرين کښې بشپړ کړئ۔
+  \item د~\olref{stay} حالت د تمرين په توګه پرېښودل شوے دے۔
 \end{enumerate}
-نو د هر هغه~$n$ دپاره چې ماشين پکښې تشکيل ته رسېدلے وي، $!T(M, w) \Entails !C(M, w, n)$۔ که دغه تشکيل درېدنے وي، استقرا همدلته پای ته رسېږي۔
+نو د هر~$n$ دپاره مو وښودله چې $!T(M, w) \Entails !C(M, w, n)$۔
 \end{proof}
 
 \begin{prob}
@@ -240,8 +239,7 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
 \end{prob}
 
 \begin{prob}
-له~$\Obj S_{\sigma_i}(\num{i}, \num{n})$ او~$!A(\num{m}, \num{n})$،
-او په~$!T(M,w)$ کښې د~$<$ د تالي د زياتوالي او تعدي له اکسيومونو څخه د
+له~$\Obj S_{\sigma_i}(\num{i}, \num{n})$ او~$!A(m, n)$ څخه د
 $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ يو !!a{derivation} ورکړئ
 (په دې فرض چې~$i \neq m$؛ يعنې يا~$i < m$ يا~$m < i$)۔
 \end{prob}
@@ -262,7 +260,7 @@ $\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x <
 \end{lem}
 
 \begin{proof}
-د~\olref{lem:config} له مخې، په هر وخت~$n$ کښې چې~$M$ ترې مخکې نۀ وي درېدلے، د هغه د تشکيل بيان~$!C(M, w, n)$ د~$!T(M, w)$ له خوا ايجابېږي۔ فرض کړئ~$M$ له~$k$ ګامونو وروسته درېږي۔ په هغه وخت کښې به
+د~\olref{lem:config} له مخې، په هر وخت~$n$ کښې، په وخت~$n$ کښې د~$M$ د تشکيل بيان~$!C(M, w, n)$ د~$!T(M, w)$ له خوا ايجابېږي۔ فرض کړئ~$M$ له~$k$ ګامونو وروسته درېږي۔ په هغه وخت کښې به
 د کوم~$m \in \Nat$ دپاره مربع~$m$ لولي۔ بيا~$!C(M, w, k)$ د~$M$
 يو درېدنی تشکيل بيانوي؛ يعنې~$\Obj Q_q(\num{m}, \num{k})$ او~$\Obj
 S_\sigma(\num{m}, \num{k})$ دواړه د عاطفو په توګه لري، چې
@@ -299,7 +297,7 @@ $\Nat$ دے، $\Obj 0$ په~$0$، $\prime$ په تالي تابع، او~$<$ د 
   نښه~$\sigma$ لري}
 \end{array}}
 \end{align*}
-له درېدني تشکيل وروسته د هېڅ حالت محمول صدق نۀ کوي، او د پټې نښې د درېدنې په حالت کښې ساتو۔ په بله وينا، موږ !!{structure}~$\Struct{M}$ داسې جوړوو چې هغه څه ګام
+په بله وينا، موږ !!{structure}~$\Struct{M}$ داسې جوړوو چې هغه څه ګام
 په ګام بيان کړي چې پر ننوت~$w$ پيل شوے~$M$ په رښتيا کوي۔ په څرګند
 ډول~$\Sat{M}{!T(M, w)}$۔ که~$\Entails !T(M, w) \lif !E(M, w)$، نو
 $\Sat{M}{!E(M, w)}$ هم؛ يعنې:

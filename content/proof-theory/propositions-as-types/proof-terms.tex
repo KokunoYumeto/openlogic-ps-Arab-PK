@@ -10,16 +10,10 @@
 
 \olsection{ثبوت ترمونه}
 
-په دې باب کښې د ثبوت او ترم سمون د~$\lif$، $\land$، $\lor$ او
-$\lfalse$ بياني برخې ته محدود دے؛ نفي د~$\lnot !A\equiv(!A\lif\lfalse)$
-لنډون ګڼل کېږي۔ په جدولونو کښې په ترمونو نښه شوي بياني نظامونه
-\Log{tN2ip} او~\Log{tN3ip} دي؛ په نثر کښې ئې نومونه په~\Log{tN2i}
-او~\Log{tN3i} لنډوو۔
-
 په \Log{N1i} کښې فرضونه په متغيرونو نښه کوو (مثلاً
 $!A^x$)، څو د فرض ايستلو نښې وي۔ په \Log{N2i} کښې هر
 سېکوېنټ $\Gamma \Sequent !A$ په کيڼ سياق~$\Gamma$
-کښې د متغير--!!{formula} جوړو سازګار سېټ لري۔ نو په \Log{N2i}
+کښې د متغير--!!{formula} جوړو لړ لري۔ نو په \Log{N2i}
 کښې د !!a{proof} هر سېکوېنټ يوازې دا نۀ ښيي چې !!{proof}
 تر اوسه څه !!{prove} کړي (يعنې $!A$)، بلکې دا هم ښيي
 چې په هر ځای کښې کوم فرضونه پرانيستي دي (يعنې
@@ -48,7 +42,7 @@ $x: !B$ په بڼه جوړو سېټ، او هغه !!{formula} چې په
 \Axiom$\Gamma_1 \fCenter N: !A$
 \Axiom$\Gamma_2 \fCenter M: !B$
 \RightLabel{\Intro{\land}}
-\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N: !A \land !B$
@@ -85,7 +79,7 @@ $c^{\lif}$ يو آرګومېنټ اخلي، خو دا هم بايد وښيي چ�
 \[
 \Axiom$\Gamma \fCenter N:!A$
 \RightLabel{\Intro{\lor}[1]}
-\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N:\lfalse$
@@ -121,7 +115,7 @@ $\proj{i}{N}$ ليکو۔
   \item که $N$ ثبوت ترم وي، نو $\proj{i}{N}$ هم ثبوت
     ترم دے؛ دلته $i$، $1$ يا~$2$ دے~(\Elim\land[i])۔
   \item که $N$ ثبوت ترم او $!A$ يو فورمول وي، نو
-    $\inj[!A]{i}{N}$ ثبوت ترم دے؛ دلته $i$، $1$ يا~$2$
+    $\inj[!A]{i}{!M}$ ثبوت ترم دے؛ دلته $i$، $1$ يا~$2$
     دے~(\Intro\lor[i])۔
   \item که $M$، $N_1$ او $N_2$ ثبوت ترمونه، او $x_1$ او
     $x_2$ متغيرونه وي، نو $\dcase{M}{x_1}{N_1}{x_2}{N_2}$

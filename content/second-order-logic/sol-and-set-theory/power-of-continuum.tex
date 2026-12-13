@@ -65,7 +65,7 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
 \end{multline*}
 دا څرګندوي چې $s(Y)$ د~$s(R)$ له مخې د~$s(X)$ د فرعي
 سټونو سټ کوډوي؛ يعنې د~$s(Y)$ غړي د~$s(R)$ له مخې
@@ -76,7 +76,7 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
 په دې طريقه د فرعي سټونو د خپلو کوډونو پر سر د کميت
 اچولو له لارې د فرعي سټونو د سټ په هکله ويناوې څرګندولے
 شو۔ د بېلګې په توګه، د کانتور قضيه اوس داسې ويلے شو
-چې د کوډونو له داسې سټ څخه، چې د~$X$ د
+چې د هرې هغې اړيکې له ساحې څخه چې د~$X$ د
 ټولو فرعي سټونو سټ کوډوي، پخپله~$X$ ته هېڅ
 !!{injective} تابع نشته۔
 \end{explain}
@@ -85,11 +85,11 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
 لاندې جمله
 \begin{multline*}
   \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
-      \lnot \lexists[u][(\lforall[x][\lforall[y][((Y(x)\land Y(y)\land \eq[u(x)][u(y)]) \lif
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
             \eq[x][y])]] \land {}\\
         \lforall[x][(Y(x) \lif X(u(x)))])])]]]
 \end{multline*}
-معتبره ده۔ فرض کړئ داسې يوه داخلونه شته۔ د هغې پر انځور هر غړي ته هغه فرعي سټ ورکړئ چې د هغه غړي يوازينے مخکينے کوډ ئې ټاکي، او د انځور له باندې تش سټ ورکړئ۔ له ټاکلي سټ څخه د هغه د ټولو فرعي سټونو پر سټ يوه پر سر تابع ترلاسه کېږي۔ خو هغه قطري فرعي سټ چې کټ مټ هغه غړي لري چې د خپل ټاکل شوي فرعي سټ غړي نۀ دي، د دې تابعې په انځور کښې نۀ شي راتللے۔
+معتبره ده۔
 \end{prop}
 
 \begin{explain}
@@ -102,8 +102,7 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
 !!a{denumerable} سټ د ټولو فرعي سټونو سټ کوډ کړے شي،
 نو د پيوستار په اندازه سټ داسې بيانولے شو چې هغه له
 هر داسې سټ~$Y$ سره همشمېره وي چې د~$\aleph_0$
-په اندازه سټ~$X$ د ټولو فرعي سټونو سټ کوډوي او بېلابېل
-غړي ئې بېلابېل فرعي سټونه کوډوي۔
+په اندازه سټ~$X$ د ټولو فرعي سټونو سټ کوډوي۔
 (که د تعريف ساحه دومره لويه نۀ وي، يعنې د~$\Real$
 سره همشمېره فرعي سټ ونۀ لري، نو د~$\Pow{X}$ د کوډ
 کولو اړيکه هم نۀ شي لرلے۔)
@@ -128,18 +127,16 @@ $\fn{Aleph}_0(X)$ وايي چې ټاکلے سټ د شمېر وړ نامتناه�
 سټ دے۔ نو د~$s(Y)$ اندازه لږ تر لږه د پيوستار هومره ده؛
 کېدے شي لويه هم وي که د~$s(Y)$ ډېر غړي د~$X$
 يو فرعي سټ کوډ کړي۔ وروستے عطف دا حالت ردوي: هغه غواړي
-چې د~$s(Y)$ د غړو او د~$s(X)$ د فرعي سټونو ترمنځ د~$s(R)$
-له مخې اړيکه !!{injective} وي۔ برعکس، که د کوډونو سټ د پيوستار په اندازه وي، د تعريف په ساحه کښې يو شمېر وړ نامتناهي سټ غوره کړو۔ د کوډونو سټ د هغه له ټولو فرعي سټونو سره يو پر يو او پر سر برابر کړو او اړونده کوډوونکې اړيکه له همدې برابرۍ تعريف کړو۔
+چې د~$s(Y)$ د غړو او د~$s(Z)$ د فرعي سټونو ترمنځ د~$s(R)$
+له مخې اړيکه !!{injective} وي۔
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ هله او يوازې هله چې
 \begin{multline*}
-  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
-    \lexists[u][(\lforall[x][Y(u(x))] \land {}
-      \lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\
-      \lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]}.
-\end{multline*}
+  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+        \end{multline*}
 \end{prop}
 
 \begin{explain}

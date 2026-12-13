@@ -54,47 +54,55 @@ $f(x) = \text{د $<$ له مخې تر ټولو کوچنے غړے د }x$
 د اړوند کارتيزي حاصل دننه جوړېږي، او د $A$ دپاره
 د ټاکنې تابعه ده۔
 
-\emph{له ښي څخه چپ ته۔} $A$ وټاکئ۔ د ټاکنې له مخې
-د ټاکنې تابعه $f$ د $\Pow{A} \setminus \{\emptyset\}$
-دپاره شته۔ د \olref[hartogs]{HartogsLemma} له مخې د $A$
-دپاره يو داسې ترتيبي عدد $h$ واخلو چې $A$ ته ترې يو پر
-يو تابع نۀ وي۔ د نامتناهيت هاخوا بازګښت پر $h$ باندې
-تابع په دې ډول تعريفوي:
+\emph{له ښي څخه چپ ته۔} $A$ وټاکئ۔ د ټاکنې
+له مخې د ټاکنې تابعه، $f$، د
+$\Pow{A} \setminus \{\emptyset\}$
+دپاره شته۔ د نامتناهيت
+هاخوا بازګښت په کارولو يوه تابعه تعريف کړئ:
 \begin{align*}
-	g(\alpha) &=
+	g(0) &= f(A)\\
+	g(\alpha) &= 
 		\begin{cases}
-			A &\text{که } A \subseteq \funimage{g}{\alpha}\\
-			f(A \setminus \funimage{g}{\alpha}) & \text{په بل صورت کښې.}
+			\text{ودرېږئ!{}} &\text{که }A = \funimage{g}{\alpha}\\
+			f(A \setminus \funimage{g}{\alpha}) & \text{بل صورت کښې}\\	
 		\end{cases}
 \end{align*}
-د رتبې له مخې $A\notin A$، نو خپله $A$ د تمېدو نښه ده۔
-بازګښت هر نوی ارزښت د هماغه پړاو د مخکنيو ارزښتونو له
-حاصله ټاکي۔ \olref[sth][spine][recursion]{transrecursionfun}
-په دې ټاکلې ساحه کښې د تابعې شتون او يوازينيوالے راکوي۔
+د «ودرېږئ!{}» اشاره يوازې د يو اوږده تعريف لنډيز
+دے۔ يعنې، کله چې د لومړي ځل دپاره $A =
+\funimage{g}{\alpha}$ شي، نو $g(\delta) = A$
+د هر $\delta \leq \alpha$ دپاره
+واخلئ۔ په لومړي سر کښې موږ يوازې دومره
+باور کولے شو چې دا يو \emph{ترم} تعريفوي
+(د \olref[sth][spine][recursion]{transrecursionschema}
+وروسته يادونې وګورئ)؛ خو دا به وښيو چې
+په رښتيا تابعه لرو۔
 
-تر تمېدو مخکې، د هر $\alpha$ دپاره
+څرنګه چې $f$ د ټاکنې تابعه ده، نو د هر
+$\alpha$ دپاره (چې تعريف شوے وي)
 $g(\alpha) =
 f(A \setminus \funimage{g}{\alpha}) \in A \setminus
-\funimage{g}{\alpha}$؛ نو
+\funimage{g}{\alpha}$ لرو؛ يعنې
 $g(\alpha) \notin \funimage{g}{\alpha}$۔
-که $g(\alpha) = g(\beta)$ وي، نو
-$g(\beta) \notin \funimage{g}{\alpha}$، يعنې
+نو که $g(\alpha) = g(\beta)$ وي، بيا
+$g(\beta) \notin
+\funimage{g}{\alpha}$، يعنې
 $\beta \notin \alpha$؛ او په همدې ډول
-$\alpha \notin \beta$۔ د درې‌ګونيتوب له مخې
-$\alpha = \beta$۔ نو د تمېدو نه مخکې محدوده شوې تابعه
-!!{injective} ده۔
+$\alpha \notin \beta$۔ نو د درې‌ګونيتوب
+له مخې $\alpha = \beta$۔ په دې توګه
+$g$ !!{injective} ده۔
 
-که تر $h$ مخکې هېڅ پړاو کښې تم نۀ شو، نو $g$ به
-له $h$ نه $A$ ته !!{injective} وي، چې له
-\olref[hartogs]{HartogsLemma} سره تناقض لري۔ نو داسې
-لږ ترتيبي عدد $\alpha$ شته چې $A = g[\alpha]$؛
-تر دغه پړاو مخکې ټول ارزښتونه د $A$ غړي دي او په
-همدغه پړاو کښې يې حاصل ټول $A$ دے۔ که $A$ تش وي،
-$\alpha=0$ دے۔
+اوس پام وکړئ چې دا به په رښتيا ودرېږي!{}؛ يعنې
+داسې (تر ټولو کوچنے) ترتيبي عدد $\alpha$ شته
+چې $A = g[\alpha]$ وي۔ ځکه که داسې نه وي،
+نو څرنګه چې $g$ !!{injective} ده،
+$\cardless{\alpha}{\Pow{A} \setminus \{\emptyset\}}$
+به د هر ترتيبي عدد $\alpha$ دپاره وي، چې
+له \olref[hartogs]{HartogsLemma} سره
+تناقض لري۔ نو $\ran{g} = A$ هم ده۔
 
-د $g$ لومړۍ $\alpha$ برخې ته محدودول له $\alpha$
-څخه $A$ ته !!a{bijection} ورکوي۔ د ترتيبي عدد ښه
-ترتيب د همدې محدودې تابعې په وسيله $A$ ته لېږدوو۔
+د دغو حقيقتونو له يو ځاے کولو سره، $g$
+له يوه ترتيبي عدد څخه $A$ ته !!a{bijection}
+ده۔ اوس د $g$ په وسيله $A$ ښه ترتيبولے شو۔
 \end{proof}
 
 نو ښه ترتيب او ټاکنه دواړه يو ځاے ټينګېږي

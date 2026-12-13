@@ -44,6 +44,60 @@
 % Finite recovered title-license field scopes.
 \input{\olpath/locale/\ollangid/open-logic-license-field-direction.sty}
 
+% The first three negation rules fit on one diagnostic page if its
+% lower margin gives up 9pt. Allow the following rule group to flow naturally.
+\newif\ifOLPfirstneg
+\newif\ifOLPfinishneg
+\OLPfirstnegtrue
+\BeforeBeginEnvironment{defish}{%
+ \ifOLPfirstneg
+  \ifboolexpr{test {\ifdefstring{\theolpart}{mvl}} and
+   test {\ifdefstring{\theolchapter}{seq}} and
+   test {\ifdefstring{\theolsection}{prl}}}{%
+    \global\OLPfirstnegfalse\global\OLPfinishnegtrue
+    \typeout{OLP negation frame on folio \thepage}%
+    \enlargethispage{9pt}}{}%
+ \fi}
+
+% SPDX-License-Identifier: MIT
+% In the modal rule tables, move one point of space on either side of
+% the inference bar to the outer edges. Preserve the proof box dimensions.
+\AtBeginEnvironment{tabular}{%
+  \ifboolexpr{test {\ifdefstring{\theolpart}{nml}} and
+    test {\ifdefstring{\theolchapter}{tab}} and
+    (test {\ifdefstring{\theolsection}{rul}} or
+     test {\ifdefstring{\theolsection}{mru}} or
+     test {\ifdefstring{\theolsection}{s5}})}{%
+    \def\extraVskip{1pt}%
+    \xpatchcmd{\DisplayProof}
+      {\lower\displace\hbox{\copy\curBox}}
+      {\raisebox{0pt}[\dimexpr\height+1pt\relax][\dimexpr\depth+1pt\relax]{\lower\displace\hbox{\copy\curBox}}}
+      {}{\PackageError{olp-ps-modal}{Unexpected proof box}{Check bussproofs.}}%
+  }{}}
+
+% SPDX-License-Identifier: MIT
+% Keep the premise, implication arrow and conclusion in one left-to-right run.
+% Each reference retains its own hyperlink and native typeface.
+\ExplSyntaxOn
+\cs_new_protected:Npn \olp_ps_item_implication:n #1
+  {
+    \tl_if_in:nnTF {#1} {\olref}
+      {
+        \tl_if_in:nnTF {#1} {$\Rightarrow$}
+          {
+            \typeout{OLP-PS-ITEM-ARROW}
+            \babelsublr{\OLPOriginalItemEmph{#1}}
+          }
+          {\OLPOriginalItemEmph{#1}}
+      }
+      {\OLPOriginalItemEmph{#1}}
+  }
+\AddToHook{begindocument/end}
+  {
+    \NewCommandCopy\OLPOriginalItemEmph\emph
+    \RenewDocumentCommand\emph{+m}{\olp_ps_item_implication:n{#1}}
+  }
+\ExplSyntaxOff
 \begin{document}
 
 \begin{titlingpage}

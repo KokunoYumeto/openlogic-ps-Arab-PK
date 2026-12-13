@@ -75,7 +75,6 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 که $\lnot !A \lor !B$ د مقدم بهرني پاے ته يوسو، د
 \LeftR{\lor} قاعده کارولے شو۔ د شېما له مخې دا بايد په لاندې ډول
 پر دوو پورتنيو سېکوېنټونو ووېشل شي۔
-د کيڼې خوا د تبادلې قاعده د مقدم د دوو ګاونډيو فارمولونو ترتيب بدلوي۔
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lnot !A, !A \fCenter !B$
@@ -83,7 +82,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -102,7 +101,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -123,7 +122,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -145,7 +144,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -174,8 +173,8 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \end{prooftree}
 اوس د \LeftR{\land} او \LeftR{\lor} تر منځ ټاکنه لرو۔ ګورو چې د
 \LeftR{\land} قاعدې په کارولو څه کېږي: يا په سېکوېنټ $!A,
-\lnot !A \lor \lnot !B \Sequent \quad$ او يا په سېکوېنټ $!B, \lnot !A
-\lor \lnot !B \Sequent \quad$ پيل کولے شو۔ ځکه چې !!{derivation} د
+\lnot !A \lor !B \Sequent \quad$ او يا په سېکوېنټ $!B, \lnot !A
+\lor !B \Sequent \quad$ پيل کولے شو۔ ځکه چې !!{derivation} د
 $!A$ او $!B$ له پلوه متناظر دے، لومړنے غوره کوو۔
 \begin{prooftree}
 \AxiomC{}
@@ -335,6 +334,6 @@ $!A$ او $!B$ له پلوه متناظر دے، لومړنے غوره کوو۔
 \item $(!A \lif !B) \lif !A \Sequent !A$۔
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$۔
 \end{enumerate}
-(د~$\RightR{\Contraction}$ قاعده د دې تمرينونو دپاره ګټوره ده۔)
+(دا ټول د~$\RightR{\Contraction}$ قاعدې ته اړتيا لري۔)
 \end{prob}
 \end{document}

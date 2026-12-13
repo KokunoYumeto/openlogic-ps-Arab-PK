@@ -27,7 +27,7 @@
   په دې توګه تعريفېږي:
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$۔}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$۔}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$۔}}{}
   \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$۔}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$۔}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
@@ -43,9 +43,6 @@
   \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
       \lexists[y][(\Atom{Q}{x,y} \land \ST_y(!B))]$۔}}{}
   \end{enumerate}
-  په دوو وروستيو قواعدو کښې د کميت ټاکنې متغير~$y$ تازه اخلو،
-  يعنې د روانې نړۍ له متغيره او ټولو چاپېرو تړلو متغيرونو څخه
-  بېل متغير ټاکو، او د اړتيا پر مهال تړلي متغيرونه بيا نوموو۔
 \end{defn}
 
 د بېلګې په توګه، $\ST_x(\Box p \lif p)$ دا دے:
@@ -97,8 +94,7 @@ $\lforall[y][(\Atom{Q}{x,y}
 
 \begin{proof}
   $\Sat{F'}{!A'}$ هله او يوازې هله چې د هر هغه
-  !!{structure}~$\Struct{M'}$ دپاره چې د چوکاټ هماغه ډومېن
-  او د لاسرسي هماغه اړيکه لري، او
+  !!{structure}~$\mModel{M'}$ دپاره چې
   $\Assign{P_i}{M'} \subseteq W$ د $i = 1$،
   \dots،~$n$ دپاره ولري، او د هر داسې~$s$ دپاره
   چې $s(x) \in W$ وي،
@@ -113,8 +109,8 @@ $\lforall[y][(\Atom{Q}{x,y}
 \begin{defn}
   د چوکاټونو يو ټولګے~$\mClass{F}$ \emph{د دويمې درجې
   له مخې تعريف‌وړ} دے، که د دويمې درجې په هغې ژبه کښې
-  چې يوازې يو دوه‌ځاييز !!{predicate}~$P$ او د دويمې درجې
-  کميت ټاکونکي يوازې پر يوځاييزو سټ‌متغيرونو لري، يوه
+  چې يوازې يو دوه‌ځاييز !!{predicate}~$P$ او يوازې
+  پر يوځاييزو سټ‌متغيرونو کميت ټاکونکي لري، يوه
   !!a{sentence}~$!A$ وي، داسې چې
   $\mModel{F} = \tuple{W, R} \in \mClass{F}$
   هله او يوازې هله چې په هغه
@@ -156,9 +152,9 @@ $x$ او $X$ په عمومي ډول کميت ټاکل شوي دي، پاتې
 توګه، د~$\Setabs{z}{Rxz}$ سټ دپاره، چې
 $R = \Assign{Q}{M}$ وي۔ نو د هر
 داسې~$s$ دپاره چې $s(x) \in W$
-او $s(X) = \Setabs{z}{R s(x) z}$ وي،
+او $s(X) = \Setabs{z}{Rxz}$ وي،
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
-    \Atom{X}{y})] \lif \Atom{X}{x}}[s]$ لرو۔
+    \Atom{X}{y})] \lif \Atom{X}{x}}$ لرو۔
 خو د~$s(X)$ د ټاکنې له مخې دا معنا لري چې
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$،

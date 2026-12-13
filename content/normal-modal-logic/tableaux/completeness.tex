@@ -25,11 +25,6 @@
     variable}~$p$ په
   $\sigma$ کښې هله او يوازې هله رښتينے وي چې
   $\sFmla{\True}{p}[\sigma]$ په څانګه کښې راغلے وي۔
-  په دې کړنلاره کښې دوه‌اړخيز شرط د دواړو لورو د شرطي فارمولونو
-  په عطف بدلوو۔ د يوه ثابت قضيېيز متغير او د هغه د نفي فصل د
-  رښتيا ثابت ښيي، او د دواړو عطف د دروغو ثابت ښيي۔ دا بدلونه
-  په هره نړۍ کښې رښتياوالے ساتي، او پر فرعي فارمولونو په
-  استقرا سره ئې ټول فارمول ته غځوو۔
 \end{explain}
 
 \begin{defn}
@@ -51,25 +46,25 @@
 
 \begin{explain}
 د بېلګې په توګه، که بشپړه څانګه $\sFmla{\True}{!B
-  \land !C}[\sigma]$ ولري، نو $\sFmla{\True}{!B}[\sigma]$
+  \land !C}$ ولري، نو $\sFmla{\True}{!B}[\sigma]$
 او $\sFmla{\True}{!C}[\sigma]$ هم لري۔ که
 $\sFmla{\True}{!B \lor !C}[\sigma]$ ولري، نو لږ تر لږه
-$\sFmla{\True}{!B}[\sigma]$ يا $\sFmla{\True}{!C}[\sigma]$
+$\sFmla{\False}{!B}[\sigma]$ يا $\sFmla{\True}{!C}[\sigma]$
 لري۔
 که څانګه \iftag{prvBox}
-{$\sFmla{\False}{\Box !A}[\sigma]$} {$\sFmla{\True}{\Diamond !A}[\sigma]$}
+{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
 ولري، نو د لږ تر لږه يوه~$n$ لپاره
-\iftag{prvBox} {$\sFmla{\False}{!A}[\sigma.n]$}
-{$\sFmla{\True}{!A}[\sigma.n]$} هم لري۔ او که څانګه
-\iftag{prvBox} {$\sFmla{\True}{\Box !A}[\sigma]$}
-{$\sFmla{\False}{\Diamond !A}[\sigma]$} ولري، نو د هر هغه~$n$
+\iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$} هم لري۔ او که څانګه
+\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
+{$\sFmla{\False}{\Diamond}[\sigma]$} ولري، نو د هر هغه~$n$
 لپاره چې $\sigma.n$ په څانګه کښې کارېدلے وي،
-\iftag{prvBox} {$\sFmla{\True}{!A}[\sigma.n]$}
-{$\sFmla{\False}{!A}[\sigma.n]$} هم لري۔
+\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$} هم لري۔
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  هر متناهي~$\Gamma$ داسې !!a{tableau} لري چې هره پرانيستې څانګه ئې بشپړه وي۔
+  هر متناهي~$\Gamma$ داسې !!a{tableau} لري چې هره څانګه ئې بشپړه وي۔
 \end{prop}
 
 \begin{proof}
@@ -82,35 +77,19 @@ $\sFmla{\True}{!B}[\sigma]$ يا $\sFmla{\True}{!C}[\sigma]$
   پر پاتې مخکښ‌لرونکو !!{formula}s همدغه قاعدې پلې کړئ۔
   ځکه چې پر څانګه د مخکښ‌لرونکو !!{formula}s او کارېدلو
   مخکښونو شمېر متناهي دے، دا کړنلاره په پايله کښې اصلي
-  څانګه په (کېدے شي ګڼو) څانګو غځوي۔ په هره پرانيستې څانګه
-  کښې همدا کړنلاره تکراروو۔ د هرې مقدمې لپاره د نوي شاهد قاعده
-  يوازې يو ځل پکار ده؛ د کارېدلي مخکښ قاعده د هرې مقدمې او
-  روا مخکښ د جوړې لپاره يوازې يو ځل پکار ده۔ ټول پيدا شوي
-  فارمولونه د پيلنيو فارمولونو فرعي فارمولونه دي۔ د مخکښ د
-  اوږدوالي او د فارمول د مودالي ژورتيا مجموعه د هرې قاعدې
-  په پلي کېدو کښې نۀ زياتېږي۔ نو د مخکښ اوږدوالے محدود دے۔
-  پر هر مخکښ د نويو شاهدانو شمېر هم محدود دے، ځکه د هرې
-  نښه لرونکې مقدمې يو شاهد بس دے۔ په هره څانګه کښې د مخکښونو
-  او فارمولونو محدود شمېر د قاعدو د پلي کولو شمېر محدودوي۔
-  نو کړنلاره درېږي، او هره پاتې پرانيستې څانګه بشپړه وي۔
+  څانګه په (کېدے شي ګڼو) څانګو غځوي۔ په هره يوه کښې دغه کړنلاره
+  تکراروو۔ خو د جوړښت له مخې هره څانګه تړلې ده۔
 \end{proof}
-
-لکه په~\olref[rul]{sec} کښې، ټول پيلني فرضونه مخکښ~$1$ لري۔
-د دغو فرضونو د يوه خپل‌سري سټ~$\Gamma$ دپاره، تړلے تابلو د~$\Gamma$
-له کوم متناهي فرعي سټ څخه يو تړلے متناهي تابلو دے؛ د نوي مخکښ شرط
-پر هماغې واقعي متناهي څانګې ازمېيل کېږي۔
 
 \begin{thm}[بشپړتيا]
   \ollabel{thm:tableau-completeness}
-  که سټ~$\Gamma$ تړلے !!{tableau} ونۀ لري، نو~$\Gamma$ پوره کېدونکے دے۔
+  که ~$\Gamma$ تړلے !!{tableau} ونۀ لري، نو~$\Gamma$ پوره کېدونکے دے۔
 \end{thm}
 
 \begin{proof}
-لومړے~$\Gamma$ متناهي فرض کړئ۔ که پيلنے سټ تش وي، يوې نړۍ والا مدل
-د مخکښونو له تش تفسير سره بس دے۔ د ناتش سټ لپاره
-د پورته قضيې له مخې~$\Gamma$ داسې !!a{tableau} لري چې هره
-پرانيستې څانګه ئې بشپړه ده۔ ځکه تړلے !!{tableau} نۀ لري، نو په دغه
-!!a{tableau} کښې لږ تر لږه يوه پرانيستې او بشپړه څانګه شته۔
+د پورته قضيې له مخې~$\Gamma$ داسې !!a{tableau} لري چې هره څانګه
+ئې بشپړه ده۔ ځکه تړلے !!{tableau} نۀ لري، نو داسې
+!!a{tableau} لري چې لږ تر لږه يوه څانګه ئې پرانيستې او بشپړه ده۔
 $\Delta$ دې پر څانګه د مخکښ‌لرونکو !!{formula}s سټ وي، او
 $P(\Delta)$ دې پکښې د راغلو مخکښونو سټ وي۔
 
@@ -167,7 +146,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\sFmla{\False}{!B}[\sigma] \in \Delta$ يا
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ وي۔ د استقرا د
       فرضيې له مخې يا $\mSat/{M(\Delta)}{!B}[\sigma]$ يا
-      $\mSat/{M(\Delta)}{!C}[\sigma]$ وي؛ نو
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ وي؛ نو
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{تمرين۔}{که
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د
@@ -183,7 +162,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\sFmla{\False}{!B}[\sigma] \in \Delta$ او
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ وي۔ د استقرا د
       فرضيې له مخې $\mSat/{M(\Delta)}{!B}[\sigma]$ او
-      $\mSat/{M(\Delta)}{!C}[\sigma]$ وي؛ نو
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ وي؛ نو
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{تمرين۔}{که
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د
@@ -199,7 +178,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\sFmla{\True}{!B}[\sigma] \in \Delta$ او
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ وي۔ د استقرا د
       فرضيې له مخې $\mSat{M(\Delta)}{!B}[\sigma]$ او
-      $\mSat/{M(\Delta)}{!C}[\sigma]$ وي؛ نو
+      $\mSat/{M(\Delta)}{!B}[\sigma]$ وي؛ نو
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{تمرين۔}{که
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د
@@ -237,17 +216,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
 \end{enumerate}
 ځکه چې $\Gamma \subseteq \Delta$، نو
-$\mSat{M(\Delta)}{\Gamma}[\mathrm{id}]$ وي۔ دلته د مخکښونو
-تفسير هر مخکښ هماغې نړۍ ته لېږي چې په همدې مخکښ نومول شوې ده۔
-
-د خپل‌سري~$\Gamma$ هر متناهي فرعي سټ د متناهي حالت له مخې
-پوره کېدونکے دے۔ د هر رښتيا نښه لرونکي پيلني فارمول پر ځاے هماغه
-فارمول، او د هر دروغ نښه لرونکي پر ځاے د هغه نفي واخلئ۔ ترې جوړه
-شوې عادي تيوري د سموالي او د متناهي مقدماتو پر بنسټ د اشتقاق د
-تعريف له مخې~$\Log{K}$-سازګاره ده۔ د
-\olref[com][lin]{thm:lindenbaum} او\olref[com][tru]{prop:truthlemma}
-له مخې په يوه کانوني نړۍ کښې پوره کېږي؛ ګډ پيلنے مخکښ~$1$ دې
-نړۍ ته په تفسيرولو سره ټول~$\Gamma$ پوره کېږي۔
+$\mSat{M(\Delta)}{\Gamma}$ وي۔
 \end{proof}
 
 \begin{prob}
@@ -258,15 +227,6 @@ $\mSat{M(\Delta)}{\Gamma}[\mathrm{id}]$ وي۔ دلته د مخکښونو
 \ollabel{cor:entailment-completeness}
 که $\Gamma \Entails !A$ وي، نو $\Gamma \Proves !A$ وي۔
 \end{cor}
-له \olref[nml][com][lin]{cor:provability-characterization} او د
-رښتياوالي له لمې نه د هيلبرټي اشتقاق بشپړتيا د فرضيو د هر سټ لپاره
-راځي: که پايله اشتقاقېدونکې نۀ وي، يو بشپړ سازګار غځون شته چې ټول
-فرضونه لري او پايله نۀ لري؛ د کانوني مدل اړونده نړۍ ضدمدل دے۔
-د هيلبرټي اشتقاق تعريف متناهي ډېر فرضونه اخلي، او د اشتقاق سموالی
-ښيي چې همدغه متناهي فرضونه پايله لازموي۔ دغه فرضونه د پيل په يو
-مخکښ رښتيني ونيسئ او پايله پر هماغه مخکښ نارښتينې ونيسئ۔ که تړلې
-تابلو نۀ وای، پورتنۍ قضيه به د دې نښو لپاره مدل ورکاوه۔ نو تړلې
-تابلو شته، او د ټول سټ لپاره مطلوب اشتقاق ترې راځي۔
 
 \begin{cor}
 \ollabel{cor:weak-completeness}

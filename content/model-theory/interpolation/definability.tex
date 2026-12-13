@@ -64,7 +64,7 @@ $\Lang{L} \cup \{P\}$ ته غځوي او~$\Assign{P}{M'} = R$ کوي، او د
 $\Expan{M}{R'}$ دپاره هم همداسې ده۔
 
 \begin{thm}[د بېت د تعريف‌وړتيا قضيه]
-د~$\Lang{L} \cup\{P\}$ د جملو يو سټ~$\Sigma(P)$، $P$
+د~$\Lang{L} \cup\{P\}$ د !!{formula}s يو سټ~$\Sigma(P)$، $P$
 هله او يوازې هله په ضمني توګه تعريفوي چې~$\Sigma(P)$، $P$ په
 څرګنده توګه تعريف کړي۔
 \end{thm}
@@ -95,9 +95,9 @@ $\Delta_0 \subseteq \Sigma(P)$ او~$\Delta_1 \subseteq \Sigma(P')$
 $!A(P) \in \Delta_0$ يا~$!A(P') \in \Delta_1$؛ او~$!D(P')$ د
 ټولو هغو !!{sentence}s~$!A(P')$ عطف وي چې يا
 $!A(P) \in \Delta_0$ يا~$!A(P') \in \Delta_1$۔ بيا
-$!D(P) \land !D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to
-\Atom{P'}{c_1,\dots,c_n}$۔
-دا داسې بيا ترتيبولے شو چې د~$P$ او~$P'$ پريديکاتونو هر يو د~$\Entails$ په يوه
+$!D(P) \land
+!D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$۔
+دا داسې بيا ترتيبولے شو چې هر !!{predicate} د~$\Entails$ په يوه
 اړخ کښې راشي:
 \[
 !D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
@@ -121,8 +121,8 @@ $!C(c_1,\dots, c_n) \Entails !D(P) \lif
 !D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
 \]
 دواړه سره يوځاے کول راکوي چې
-$!D(P) \Entails (\Atom{P}{c_1,\dots, c_n}
-\liff !C(c_1, \dots, c_n))$۔ $\Sigma(P)$ د عطف هره جمله رانغاړي۔ ځکه چې نوي ثابتونه په~$\Sigma(P)$ کښې نۀ راځي، په هر مدل کښې د هرې مرتبې ډلې غړي د دغو ثابتونو تفسيرونه ګرځولے شو۔ له همدې امله د تعميم له مخې
+$!D(P) \Entails \Atom{P}{c_1,\dots, c_n}
+\liff !C(c_1, \dots, c_n)$، او د يکنواختۍ او تعميم له مخې هم
 \[
 \Sigma(P) \Entails
 \lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff

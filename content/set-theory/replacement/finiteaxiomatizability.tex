@@ -8,7 +8,7 @@
 پايله د \citet{Montague1961} ده؛ پام وکړئ چې دا د $\ZF$ \emph{په دننه}
 کښې ثبوت نه، بلکې د $\ZF$ \emph{په اړه} ثبوت دے:
 \begin{thm}\ollabel{zfnotfinitely}
-	د سازګارۍ په فرض، $\ZF$ په متناهيو اصلونو نۀ شي اصل‌بندي کېدلے۔ په عمومي ډول: که $\Th{T}$
+	$\ZF$ په متناهيو اصلونو نۀ شي اصل‌بندي کېدلے۔ په عمومي ډول: که $\Th{T}$
 	متناهي وي او $\Th{T} \Proves \ZF$ وي، نو $\Th{T}$ ناسازګاره دے۔
 	
 	(دلته مو په پټه خپل بحث هغو لومړۍ مرتبې جملو ته محدود کړے چې يوازېنے
@@ -20,25 +20,23 @@
 	داسې متناهي $\Th{T}$ وټاکئ چې $\Th{T} \Proves \ZF$ وي۔ نو
 	$\Th{T}$ انعکاس ثابتوي، يعنې \olref[sth][replacement][ref]{reflectionschema}۔
 	څرنګه چې $\Th{T}$ متناهي دے، د يوې عطفې $\theta$ په بڼه يې بيا ليکلے شو۔
-	د همدې فورمول په انعکاس سره له پړاو~$0$ نه پورته $\Th{T} \Proves \exists \beta(\beta>0\land(\theta \liff \theta^{V_\beta}))$۔
+	د همدې فورمول په انعکاس سره $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$۔
 	او ځکه چې په څرګنده $\Th{T} \Proves \theta$ دے، نو
-	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$ ترلاسه کوو۔
+	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$ ترلاسه کوو۔
 	
 	اوس دې $\psi(X)$ د لاندې فورمول لنډه نښه وي:
 	\[
-		\theta^X \land X\ne\emptyset \land X\text{ متعدي دے} \land (\forall Y \in X)((Y\ne\emptyset\land Y\text{ متعدي دے})\lif \lnot \theta^{Y})
+		\theta^X \land X\text{ متعدي دے} \land (\forall Y \in X)(Y\text{ متعدي دے}\lif \lnot \theta^{Y})
 	\]
 	په لنډ ډول، دا وايي چې $X$ د $\theta$ متعدي مدل دے، او په دې اړه
 	د $\in$ له مخې لږتر لږه دے۔ اوس دا په ياد ولرئ چې
-	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$؛ د $\ZF$
-	دننه له هغو متعديو مدلونو يو د تر ټولو وړې رتبې سره ټاکلے شو۔
-	د ټاکلو لپاره د لومړي موندل شوي مدل تر رتبې پورې مناسب شاخصونه
-	په بېلونه راټول کړئ۔ د هغه هر غړے ټيټه رتبه لري، نو د
-	$\Th{T}$ دننه لرو:
+	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$؛ د $\ZF$
+	دننه او له دې امله د $\Th{T}$ دننه د رتبو په اړه د بنسټيزو
+	حقيقتونو له مخې لرو:
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
 	\end{equation}
-	د $\psi(X)$ د لومړيو دوو عطفونو له مخې، هرکله چې $\Th{T} \Proves \sigma$
+	د $\psi(X)$ د لومړي عطف له مخې، هرکله چې $\Th{T} \Proves \sigma$
 	وي، $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$ هم لرو۔ نو
 	د \eqref{Mpsi} له مخې:
 	\begin{align*}
@@ -46,16 +44,13 @@
 	\intertext{له دې او بيا له \eqref{Mpsi} څخه په ګټې اخيستو:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{نو په ځانګړې توګه:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\ne\emptyset\land N\text{ متعدي دے})^M \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ متعدي دے})^N \land (\theta^N)^M))
 	\intertext{نو د متعدي والي په اړه له بنسټيز استدلاله:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\ne\emptyset\land N\text{ متعدي دے} \land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ متعدي دے} \land \theta^N))
 	\end{align*} 
-	دا د ټاکل شوي مدل له لږوالي سره ټکر لري، نو $\Th{T}$ ناسازګاره
-	دے۔\footnote{د متعدي لوی مدل دننه د يوه غړي د متعدي والي
-	کتنه د باندې هماغه نتيجه لري، ځکه د غړيتوب په دوو پرله‌پسې
-	اړيکو کښې ښکېل ټول څيزونه په لوی مدل کښې دي۔ د کوچني مدل
-	پر غړو محدود شوي کميت ټاکونکي بيا دننه او بهر عين ساحه لري۔
-	نو د جملې پر جوړښت استقرا د هغې د نسبي رښتينولۍ مطلق‌والے ورکوي۔}
+	نو $\Th{T}$ ناسازګاره دے۔\footnote{په دې «بنسټيز استدلال»
+	کښې د متعديو سټونو دپاره د ځينو «مطلق‌والي د حقيقتونو»
+	ثبوت شامل دے۔}
 \end{proof}
 
 ورته پايله \citet[223]{Potter2004} ياده کړې ده:
@@ -67,13 +62,9 @@
 \end{prop}
 \begin{proof}
 	$\theta$ دې د $\Th{T}$ د ټولو اصلونو عطف وي، خو د بېلونې
-	(نامتناهي ډېرو) بېلګو پرته۔ $\psi$ له $\theta$ څخه د
-	\olref{zfnotfinitely} په شان تعريف کړئ، له دې زيات شرط سره
-	چې مدل توانمن وي او د هغه په غړو کښې له هېڅ متعدي توانمن
-	مدل سره د لږوالي شرط مات نۀ شي۔ توانمن سټ د هر غړي ټول فرعي
-	سټونه هم د غړو په توګه لري۔ انعکاس يو پړاو راکوي چې د عطف
-	مدل دے۔ هر پړاو متعدي او توانمن دے؛ نو د رتبې په لږوالي
-	$\Th{T} \Proves \exists M \psi(M)$ ترلاسه کوو۔
+	د (نامتناهي ډېرو) بېلګو \emph{پرته}۔ که $\psi$ له $\theta$ څخه د
+	\olref{zfnotfinitely} په شان تعريف کړو، نو ښودلے شو چې
+	$\Th{T} \Proves \exists M \psi(M)$۔
 	
 	د \olref{zfnotfinitely} په شان، دا شېما ټينګولے شو: هرکله چې
 	$\Th{T} \Proves \sigma$ وي، نو
@@ -82,22 +73,15 @@
 	
 	خو د دې شېما ټينګول د \olref{zfnotfinitely} تر حالت لږ ډېر کار غواړي۔
 	د بېلونې بېلګې په $\Th{T}$ کښې شته، خو د $\theta$ عطفونه نۀ دي۔
-	د راکړل شوي غړي پر سر د بېلونې اصل له لوی جهان څخه
-	پلي کړئ، او د بېلونې په شرط کښې ټول کميت ټاکونکي تر مدل
-	محدود کړئ۔ پايله د توانمن‌والي له مخې د مدل غړې ده۔ د
-	متعدي والي له مخې د راکړل شوي غړي ټول غړي هم هلته دي۔ نو
-	$\Th{T} \Proves \forall X(X\text{ متعدي او توانمن دے} \lif \sigma^X)$
-	د بېلونې د هرې بېلګې $\sigma$ دپاره۔ که کوچنے مدل په لوی
-	توانمن مدل کښې غړے وي، د کوچني مدل د هر غړي ټول فرعي سټونه
-	په لوی مدل کښې موندل کېږي۔ له دې امله د کوچني مدل دنننی
-	توانمن‌والے د لوی مدل له باندې هم صدق کوي۔ دا د لږوالي
-	د وروستي ټکر لپاره د متعدي والي او نسبي رښتينولۍ ترڅنګ
-	اړين درېيم مطلق خاصيت دے۔
+	خو دا خنډ په دې لرې کولے شو چې د بېلونې د هرې بېلګې
+	$\sigma$ دپاره دا ثابته کړو:
+	$\Th{T} \Proves \forall X(X\text{ متعدي دے} \lif \sigma^X)$۔
+	دا لوستونکي ته پرېږدو۔
 \end{proof}
 \begin{prob}
 	وښيئ چې د بېلونې د هرې بېلګې $\sigma$ دپاره دا رښتيا ده:
 	\[
-	\Z \Proves \forall X(X\text{ متعدي او توانمن دے} \lif \sigma^X).
+	\Z \Proves \forall X(X\text{ متعدي دے} \lif \sigma^X).
 	\]
 	(دا شېما مو په \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}
 	کښې کارولې وه۔)
