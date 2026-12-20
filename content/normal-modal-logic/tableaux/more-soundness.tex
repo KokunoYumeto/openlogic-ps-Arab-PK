@@ -17,15 +17,15 @@
 
 \begin{prop}
   \ollabel{prop:soundness-T} 
-  \iftag{prvBox}{\OLPLatinPhrase{\Ax{T}$\Box$}}{}%
+  \iftag{prvBox}{\Ax{T}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ او }%
-  \iftag{prvDiamond}{\OLPLatinPhrase{\Ax{T}$\Diamond$}}{}
+  \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
   \iftag{notprvBox,notprvDiamond}{د انعکاسي مدلونو لپاره سمه قاعده ده}{د انعکاسي مدلونو لپاره سمې قاعدې دي}۔
 \end{prop}
 
 \begin{proof}
 \begin{tagenumerate}{prvBox,prvDiamond}
-\tagitem{prvBox}{د \OLPLatinPhrase{T$\Box$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvBox}{د T$\Box$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ده:
   \iftag{probBox}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\True}{!B}[\sigma]$ راځي۔ فرض کړئ
@@ -33,7 +33,7 @@
       !B}[f(\sigma)]$۔ څرنګه چې $R$ انعکاسي ده، نو
     $Rf(\sigma)f(\sigma)$۔  نو $\mSat{M}{!B}[f(\sigma)]$, يعنې
     $\mModel{M}, f$ د $\sFmla{\True}{!B}[\sigma]$ نښه لرونکے فارمول پوره کوي۔}}{}
-\tagitem{prvDiamond}{د \OLPLatinPhrase{T$\Diamond$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvDiamond}{د T$\Diamond$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ ده:
   \iftag{probDiamond}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\False}{!B}[\sigma]$ راځي۔ فرض کړئ
@@ -52,22 +52,22 @@
 
 \begin{prop}
   \ollabel{prop:soundness-D} 
-  \iftag{prvBox}{\OLPLatinPhrase{\Ax{D}$\Box$}}{}%
+  \iftag{prvBox}{\Ax{D}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ او }%
-  \iftag{prvDiamond}{\OLPLatinPhrase{\Ax{D}$\Diamond$}}{}
+  \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
   \iftag{notprvBox,notprvDiamond}{د مسلسل مدلونو لپاره سمه قاعده ده}{د مسلسل مدلونو لپاره سمې قاعدې دي}۔
 \end{prop}
 
 \begin{proof}
 \begin{tagenumerate}{prvBox,prvDiamond}
-\tagitem{prvBox}{د \OLPLatinPhrase{D$\Box$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvBox}{د D$\Box$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ده:
   \iftag{probBox}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\True}{\Diamond !B}[\sigma]$ راځي۔ فرض کړئ $\mSat{M}{\Gamma}[f]$؛ په ځانګړې توګه،
     $\mSat{M}{\Box !B}[f(\sigma)]$۔ څرنګه چې $R$ مسلسل ده، داسې $w
     \in W$ شته چې $Rf(\sigma)w$۔ بيا $\mSat{M}{!B}[w]$, او له دې امله
     $\mSat{M}{\Diamond !B}[f(\sigma)]$۔  نو $\mModel{M}, f$ د $\sFmla{\True}{\Diamond!B}[\sigma]$ نښه لرونکے فارمول پوره کوي۔}}{}
-\tagitem{prvDiamond}{د \OLPLatinPhrase{D$\Diamond$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvDiamond}{د D$\Diamond$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ ده:
   \iftag{probDiamond}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\False}{\Box !B}[\sigma]$ راځي۔ فرض کړئ $\mSat{M}{\Gamma}[f]$؛ په ځانګړې توګه،
@@ -85,15 +85,15 @@
 
 \begin{prop}
   \ollabel{prop:soundness-B} 
-  \iftag{prvBox}{\OLPLatinPhrase{\Ax{B}$\Box$}}{}%
+  \iftag{prvBox}{\Ax{B}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ او }%
-  \iftag{prvDiamond}{\OLPLatinPhrase{\Ax{B}$\Diamond$}}{}
+  \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
   \iftag{notprvBox,notprvDiamond}{د متناظرو مدلونو لپاره سمه قاعده ده}{د متناظرو مدلونو لپاره سمې قاعدې دي}۔
 \end{prop}
 
 \begin{proof}
 \begin{tagenumerate}{prvBox,prvDiamond}
-\tagitem{prvBox}{د \OLPLatinPhrase{B$\Box$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvBox}{د B$\Box$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$ ده:
   \iftag{probBox}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\True}{!B}[\sigma]$ راځي۔ فرض کړئ
@@ -102,7 +102,7 @@
     $Rf(\sigma)f(\sigma.n)$۔  څرنګه چې $R$ متناظره ده، نو
     $Rf(\sigma.n)f(\sigma)$۔  او ځکه چې $\mSat{M}{\Box !B}[f(\sigma.n)]$ وي،
     $\mSat{M}{!B}[f(\sigma)]$۔ نو $\mModel{M}, f$ د $\sFmla{\True}{!B}[\sigma]$ نښه لرونکے فارمول پوره کوي۔}}{}
-\tagitem{prvDiamond}{د \OLPLatinPhrase{B$\Diamond$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvDiamond}{د B$\Diamond$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$ ده:
   \iftag{probDiamond}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\False}{!B}[\sigma]$ راځي۔ فرض کړئ
@@ -122,15 +122,15 @@
 
 \begin{prop}
   \ollabel{prop:soundness-4} 
-  \iftag{prvBox}{\OLPLatinPhrase{\Ax{4}$\Box$}}{}%
+  \iftag{prvBox}{\Ax{4}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ او }%
-  \iftag{prvDiamond}{\OLPLatinPhrase{\Ax{4}$\Diamond$}}{}
+  \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
   \iftag{notprvBox,notprvDiamond}{د متعديو مدلونو لپاره سمه قاعده ده}{د متعديو مدلونو لپاره سمې قاعدې دي}۔
 \end{prop}
 
 \begin{proof}
 \begin{tagenumerate}{prvBox,prvDiamond}
-\tagitem{prvBox}{د \OLPLatinPhrase{4$\Box$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvBox}{د 4$\Box$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$ ده:
   \iftag{probBox}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\True}{\Box!B}[\sigma.n]$ راځي۔ فرض کړئ $\mSat{M}{\Gamma}[f]$؛ په ځانګړې توګه،
@@ -139,7 +139,7 @@
     $Rf(\sigma)w$۔  ځکه چې $\mSat{M}{\Box !B}[f(\sigma)]$ وي، نو
     $\mSat{M}{!B}[w]$۔ نو $\mSat{M}{\Box !B}[f(\sigma.n)]$، او
     $\mModel{M}, f$ د $\sFmla{\True}{\Box !B}[\sigma.n]$ نښه لرونکے فارمول پوره کوي۔}}{}
-\tagitem{prvDiamond}{د \OLPLatinPhrase{4$\Diamond$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvDiamond}{د 4$\Diamond$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$ ده:
   \iftag{probDiamond}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\False}{\Diamond!B}[\sigma.n]$ راځي۔ فرض کړئ $\mSat{M}{\Gamma}[f]$؛ په ځانګړې توګه،
@@ -159,15 +159,15 @@
 
 \begin{prop}
   \ollabel{prop:soundness-4r} 
-  \iftag{prvBox}{\OLPLatinPhrase{\Ax{4r}$\Box$}}{}%
+  \iftag{prvBox}{\Ax{4r}$\Box$}{}%
   \iftag{notprvBox,notprvDiamond}{}{ او }%
-  \iftag{prvDiamond}{\OLPLatinPhrase{\Ax{4r}$\Diamond$}}{}
+  \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
   \iftag{notprvBox,notprvDiamond}{د اقليدسي مدلونو لپاره سمه قاعده ده}{د اقليدسي مدلونو لپاره سمې قاعدې دي}۔
 \end{prop}
 
 \begin{proof}
 \begin{tagenumerate}{prvBox,prvDiamond}
-\tagitem{prvBox}{د \OLPLatinPhrase{4r$\Box$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvBox}{د 4r$\Box$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$ ده:
   \iftag{probBox}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\True}{\Box!B}[\sigma]$ راځي۔ فرض کړئ
@@ -177,7 +177,7 @@
     $Rf(\sigma)w$۔  څرنګه چې $R$ اقليدسي ده، نو $Rf(\sigma.n)w$۔  ځکه چې
     $\mSat{M}{\Box !B}[f(\sigma).n]$ وي، نو $\mSat{M}{!B}[w]$۔ نو
     $\mSat{M}{\Box !B}[f(\sigma)]$، او $\mModel{M}, f$ د $\sFmla{\True}{\Box !B}[\sigma]$ نښه لرونکے فارمول پوره کوي۔}}{}
-\tagitem{prvDiamond}{د \OLPLatinPhrase{4r$\Diamond$} قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
+\tagitem{prvDiamond}{د 4r$\Diamond$ قاعدې په پلي کولو څانګه غځېږي؛ مقدمه
   $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$ ده:
   \iftag{probDiamond}{تمرین۔}{پر څانګه نوی !!{signed
       formula}~$\sFmla{\True}{\Box!B}[\sigma]$ راځي۔ فرض کړئ

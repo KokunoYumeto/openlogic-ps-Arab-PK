@@ -1,19 +1,12 @@
-# Engine for پښتو; give the engine explicitly in content subdirectories.
-$pdf_mode = 5;
+# د بشپړ متن، درسي کتابونو او برخو دپاره د latexmk تنظيمات
+$pdf_mode = 4;
 
-# BEGIN OLP COVERAGE PREFLIGHT
-# A clone needs Python 3.11+ and the unchanged upstream beside locale/<langid>.
-if (-e 'tools/update_coverage.py' && -e '../../sty/open-logic.sty') {
-  my $olp_coverage_python = $ENV{'PYTHON'} || 'python3';
-  system($olp_coverage_python, 'tools/update_coverage.py', '--upstream', '../..') == 0
-    or die "Open Logic coverage preflight failed; no build was started.\n";
-}
-# END OLP COVERAGE PREFLIGHT
-
-# Keep source filenames; identify this language on every output.
+# د ژبې کوډ د PDF په نوم کښې ورزياتېږي: open-logic-complete-ps.pdf
 $jobname = '%A-ps';
 
-# BEGIN OLP NATIVE LINK INK COVERAGE
-my $olp_links_python = $ENV{'PYTHON'} || 'python3';
-$xdvipdfmx = '"' . $olp_links_python . '" "tools/olp_xdv_links.py" -E -o %D %O %S';
-# END OLP NATIVE LINK INK COVERAGE
+# د درسي کتابونو د اصطلاحاتو لست
+add_cus_dep('glo','gls',0,'olgloss');
+sub olgloss {
+  my ($base)=@_;
+  return system('makeindex','-s',"$base.ist",'-t',"$base.glg",'-o',"$base.gls","$base.glo");
+}

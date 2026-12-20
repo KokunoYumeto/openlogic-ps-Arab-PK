@@ -14,14 +14,11 @@
 % babel language name of your translation
 \newcommand*{\ollangid}{ps}
 \newcommand*{\ollanguage}{pashto}
-
+% cleveref has no names for Pashto. They are in open-logic-locale.sty.
 \newcommand*{\olreferencelanguage}{english}
-\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
-\input{\olpath/locale/\ollangid/open-logic-jobname.sty}
+
+\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
 \input{\olpath/sty/open-logic.sty}
-\input{\olpath/locale/\ollangid/open-logic-standalone-footer-url.sty}
-\input{\olpath/locale/\ollangid/open-logic-standalone-footer-direction.sty}
-\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 \input{\olpath/sty/open-logic-debug.sty}
 
 \pagestyle{openlogic}

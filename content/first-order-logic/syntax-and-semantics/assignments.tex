@@ -25,14 +25,14 @@ $!A$ د يوې په نسبت هله صدق کوي چې د بلې په نسبت �
 \end{explain}
 
 \begin{prop}\ollabel{prop:valindep}
-که په ترم~$t$ کښې !!{variable}s د \OLPLatinPhrase{$x_1$, \dots,~$x_n$} په منځ کښې وي،
-او $s_1(x_i) = s_2(x_i)$ د \OLPLatinPhrase{$i = 1$, \dots,~$n$} دپاره وي، نو
+که په ترم~$t$ کښې !!{variable}s د $x_1$, \dots,~$x_n$ په منځ کښې وي،
+او $s_1(x_i) = s_2(x_i)$ د $i = 1$, \dots,~$n$ دپاره وي، نو
 $\Value{t}{M}[s_1] = \Value{t}{M}[s_2]$۔
 \end{prop}
 
 \begin{proof}
 د~$t$ پر پېچلتيا د استقرا له لارې۔ په بنسټيز حالت کښې~$t$ يا
-!!a{constant} وي يا له \OLPLatinPhrase{$x_1$, \dots,~$x_n$} متغيرونو څخه يو وي۔ که
+!!a{constant} وي يا له $x_1$, \dots,~$x_n$ متغيرونو څخه يو وي۔ که
 $t = c$ وي، نو
 $\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$۔ که
 $t = x_i$ وي، د قضيې د فرض له مخې $s_1(x_i) = s_2(x_i)$؛ نو
@@ -40,7 +40,7 @@ $\Value{t}{M}[s_1] = s_1(x_i) = s_2(x_i) = \Value{t}{M}[s_2]$۔
 
 د استقرايي ګام دپاره فرض کړئ چې
 $t = \Atom{f}{t_1, \dots, t_k}$، او ادعا د
-\OLPLatinPhrase{$t_1$, \dots, $t_k$} دپاره صدق کوي۔ نو
+$t_1$, \dots, $t_k$ دپاره صدق کوي۔ نو
 \begin{align*}
   \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
   & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
@@ -55,8 +55,8 @@ $t = \Atom{f}{t_1, \dots, t_k}$، او ادعا د
 \end{proof}
 
 \begin{prop}\ollabel{prop:satindep}
-که په~$!A$ کښې ازاد !!{variable}s د \OLPLatinPhrase{$x_1$, \dots,~$x_n$} په منځ کښې
-وي، او $s_1(x_i) = s_2(x_i)$ د \OLPLatinPhrase{$i = 1$, \dots,~$n$} دپاره وي، نو
+که په~$!A$ کښې ازاد !!{variable}s د $x_1$, \dots,~$x_n$ په منځ کښې
+وي، او $s_1(x_i) = s_2(x_i)$ د $i = 1$, \dots,~$n$ دپاره وي، نو
 $\Sat{M}{!A}[s_1]$ هله او يوازې هله چې $\Sat{M}{!A}[s_2]$۔
 \end{prop}
 
@@ -65,7 +65,7 @@ $\Sat{M}{!A}[s_1]$ هله او يوازې هله چې $\Sat{M}{!A}[s_2]$۔
 وي، $!A$ له لاندې څخه يو کېدے شي:
 \iftag{prvTrue}{$\ltrue$،}{}
 \iftag{prvFalse}{$\lfalse$،}{}
-د يوه $k$-ځايه اړوند~$R$ او ترمونو \OLPLatinPhrase{$t_1$, \dots,~$t_k$} دپاره
+د يوه $k$-ځايه اړوند~$R$ او ترمونو $t_1$, \dots,~$t_k$ دپاره
 $\Atom{R}{t_1, \dots, t_k}$، يا د ترمونو~$t_1$ او~$t_2$ دپاره
 $\eq[t_1][t_2]$۔ په وروستيو دوو حالتونو کښې يوازې د
 !!{biconditional} مخامخ لور ثابتوو، ځکه د شاتني لور ثبوت ئې هم‌شکله
@@ -87,7 +87,7 @@ $\eq[t_1][t_2]$۔ په وروستيو دوو حالتونو کښې يوازې د
     \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
     \in \Assign{R}{M}.
     \]
-    د \OLPLatinPhrase{$i = 1$, \dots,~$k$} دپاره، د \olref{prop:valindep} له مخې
+    د $i = 1$, \dots,~$k$ دپاره، د \olref{prop:valindep} له مخې
     $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$۔ نو دا هم لرو چې
     $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
     \in \Assign{R}{M}$؛ ځکه $\Sat{M}{\indfrm}[s_2]$۔}
@@ -199,8 +199,8 @@ $\Sat{M}{!B}[s_1]$ هله او يوازې هله چې $\Sat{M}{!B}[s_2]$۔ اس�
       $\Sat{M}{\indfrm}[s_2]$۔}}}
 \end{enumerate}
 د استقرا له مخې پايله اخلو چې هر کله د~$!A$ ازاد !!{variable}s د
-\OLPLatinPhrase{$x_1$, \dots, $x_n$} په منځ کښې وي او
-$s_1(x_i)=s_2(x_i)$ د \OLPLatinPhrase{$i = 1$, \dots,~$n$} دپاره وي، نو
+$x_1$, \dots, $x_n$ په منځ کښې وي او
+$s_1(x_i)=s_2(x_i)$ د $i = 1$, \dots,~$n$ دپاره وي، نو
 $\Sat{M}{!A}[s_1]$ هله او يوازې هله چې $\Sat{M}{!A}[s_2]$۔
 \end{proof}
 
@@ -345,9 +345,9 @@ $\Struct M \VDash !A$ داسې تعريف کړئ:
   $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$، په دې شرط چې~$c$
   په~$!B$ کښې نۀ وي راغلے۔}}{}
 \end{enumerate}
-فرض کړئ \OLPLatinPhrase{$x_1$, \dots, $x_n$} په~$!A$ کښې ټول ازاد !!{variable}s،
-\OLPLatinPhrase{$c_1$, \dots, $c_n$} هغه ثابت سمبولونه دي چې په~$!A$ کښې نۀ دي،
-\OLPLatinPhrase{$a_1$, \dots, $a_n \in \Domain M$}، او $s(x_i) = a_i$۔
+فرض کړئ $x_1$, \dots, $x_n$ په~$!A$ کښې ټول ازاد !!{variable}s،
+$c_1$, \dots, $c_n$ هغه ثابت سمبولونه دي چې په~$!A$ کښې نۀ دي،
+$a_1$, \dots, $a_n \in \Domain M$، او $s(x_i) = a_i$۔
 
 وښيئ چې $\Sat{M}{!A}[s]$ هله او يوازې هله چې
 $\Struct M[a_1/c_1,\dots,a_n/c_n]

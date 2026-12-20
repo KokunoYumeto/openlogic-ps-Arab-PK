@@ -1,4 +1,5 @@
-% Active locale adapter for upstream drivers. Original edition definitions retain CC BY 4.0.
+% د پښتو ژباړې ثابت متنونه
+
 \setlocalecaption{pashto}{theorem}{قضيه}
 \setlocalecaption{pashto}{lemma}{لم}
 \setlocalecaption{pashto}{proposition}{قضيه}
@@ -24,7 +25,6 @@
 \setlocalecaption{pashto}{reading}{نور لوستل}
 \setlocalecaption{pashto}{appendix}{ضميمه}
 \setlocalecaption{pashto}{appendices}{ضميمې}
-
 \setlocalecaption{pashto}{OLP}{اوپن لاجک پروژه}
 \setlocalecaption{pashto}{OLT}{د اوپن لاجک متن}
 \setlocalecaption{pashto}{license}{د کرييټيو کامنز نسبت ۴٫۰ نړيوال جواز}
@@ -33,19 +33,256 @@
 \setlocalecaption{pashto}{contributors}{ونډه‌وال}
 \setlocalecaption{pashto}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
 
-% Keep the repository URL directly expandable in footer hyperlinks.
-\usetikzlibrary{babel}
-\AddToHook{begindocument/end}{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
-\expandafter\addto\csname extraspashto\endcsname{\def\OLTlinkname{https://github.com/OpenLogicProject/OpenLogic}}
+% babel sets the fixed texts of a language that it loads from its locale files
+% inside a language switch. The address of the source has to stay without it.
+\babelensure[exclude=\OLTlinkname]{pashto}
 
-\input{\olpath/locale/\ollangid/open-logic-proof-graphics.sty}
-
-% OLP syntax adapter: native left-to-right text span, witnessed by the edition web tools.
-\providecommand{\LR}[1]{\foreignlanguage{english}{#1}}
-
-% Foreign prose direction metadata; exact original argument retained.
-% This wrapper changes direction only, retaining the current native font.
-\DeclareRobustCommand\OLPLatinPhrase[1]{\babelsublr{#1}}
-\AddToHook{begindocument/end}{%
- \pdfstringdefDisableCommands{\def\OLPLatinPhrase#1{#1}}%
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section}}}
+\zcDeclareLanguage[gender={m,f},variants={direct,oblique,vocative,ablative,locative}]{pashto}
+\zcsetup{cap=false,lang=pashto}
+\zcLanguageSetup{pashto}{
+  namesep={\nobreakspace},
+  pairsep={ او },
+  listsep={، },
+  lastsep={ او },
+  tpairsep={ او },
+  tlistsep={، },
+  tlastsep={ او },
+  rangesep={ تر },
+  type=appendix,
+    gender=f,
+    variant=direct,
+    name-sg={ضميمه},
+    name-pl={ضميمې},
+    Name-sg={ضميمه},
+    Name-pl={ضميمې},
+  type=axiom,
+    gender=m,
+    variant=direct,
+    name-sg={بديهي اصل},
+    name-pl={بديهي اصل},
+    Name-sg={بديهي اصل},
+    Name-pl={بديهي اصل},
+  type=case,
+    gender=m,
+    variant=direct,
+    name-sg={حالت},
+    name-pl={حالت},
+    Name-sg={حالت},
+    Name-pl={حالت},
+  type=chapter,
+    gender=m,
+    variant=direct,
+    name-sg={باب},
+    name-pl={بابونه},
+    Name-sg={باب},
+    Name-pl={بابونه},
+  type=conv,
+    gender=m,
+    variant=direct,
+    name-sg={د ليکنې دود},
+    name-pl={د ليکنې دودونه},
+    Name-sg={د ليکنې دود},
+    Name-pl={د ليکنې دودونه},
+  type=corollary,
+    gender=f,
+    variant=direct,
+    name-sg={نتيجه},
+    name-pl={نتيجې},
+    Name-sg={نتيجه},
+    Name-pl={نتيجې},
+  type=definition,
+    gender=m,
+    variant=direct,
+    name-sg={تعريف},
+    name-pl={تعريفونه},
+    Name-sg={تعريف},
+    Name-pl={تعريفونه},
+  type=equation,
+    gender=f,
+    variant=direct,
+    name-sg={معادله},
+    name-pl={معادلې},
+    Name-sg={معادله},
+    Name-pl={معادلې},
+    refbounds-first-sg={,(,),},
+    refbounds={(,,,)},
+  type=example,
+    gender=f,
+    variant=direct,
+    name-sg={بېلګه},
+    name-pl={بېلګې},
+    Name-sg={بېلګه},
+    Name-pl={بېلګې},
+  type=figure,
+    gender=m,
+    variant=direct,
+    name-sg={شکل},
+    name-pl={شکلونه},
+    Name-sg={شکل},
+    Name-pl={شکلونه},
+  type=lemma,
+    gender=f,
+    variant=direct,
+    name-sg={لم},
+    name-pl={لمې},
+    Name-sg={لم},
+    Name-pl={لمې},
+  type=note,
+    gender=f,
+    variant=direct,
+    name-sg={يادونه},
+    name-pl={يادونه},
+    Name-sg={يادونه},
+    Name-pl={يادونه},
+  type=page,
+    gender=m,
+    variant=direct,
+    name-sg={مخ},
+    name-pl={مخونه},
+    Name-sg={مخ},
+    Name-pl={مخونه},
+  type=part,
+    gender=f,
+    variant=direct,
+    name-sg={برخه},
+    name-pl={برخې},
+    Name-sg={برخه},
+    Name-pl={برخې},
+  type=problem,
+    gender=m,
+    variant=direct,
+    name-sg={تمرين},
+    name-pl={تمرينونه},
+    Name-sg={تمرين},
+    Name-pl={تمرينونه},
+  type=proposition,
+    gender=f,
+    variant=direct,
+    name-sg={قضيه},
+    name-pl={قضيې},
+    Name-sg={قضيه},
+    Name-pl={قضيې},
+  type=remark,
+    gender=f,
+    variant=direct,
+    name-sg={يادونه},
+    name-pl={يادونې},
+    Name-sg={يادونه},
+    Name-pl={يادونې},
+  type=section,
+    gender=f,
+    variant=direct,
+    name-sg={برخه},
+    name-pl={برخې},
+    Name-sg={برخه},
+    Name-pl={برخې},
+  type=table,
+    gender=m,
+    variant=direct,
+    name-sg={جدول},
+    name-pl={جدولونه},
+    Name-sg={جدول},
+    Name-pl={جدولونه},
+  type=theorem,
+    gender=f,
+    variant=direct,
+    name-sg={قضيه},
+    name-pl={قضيې},
+    Name-sg={قضيه},
+    Name-pl={قضيې},
 }
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it.
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{بديهي اصل}{بديهي اصل}%
+  \Crefname{case}{حالت}{حالت}%
+  \Crefname{chapter}{باب}{بابونه}%
+  \Crefname{conv}{د ليکنې دود}{د ليکنې دودونه}%
+  \Crefname{cor}{نتيجه}{نتيجې}%
+  \Crefname{defn}{تعريف}{تعريفونه}%
+  \Crefname{ex}{بېلګه}{بېلګې}%
+  \Crefname{figure}{شکل}{شکلونه}%
+  \Crefname{lem}{لم}{لمې}%
+  \Crefname{note}{يادونه}{يادونه}%
+  \Crefname{page}{مخ}{مخونه}%
+  \Crefname{part}{برخه}{برخې}%
+  \Crefname{prob}{تمرين}{تمرينونه}%
+  \Crefname{probd}{تمرين}{تمرين}%
+  \Crefname{prop}{قضيه}{قضيې}%
+  \Crefname{rem}{يادونه}{يادونې}%
+  \Crefname{section}{برخه}{برخې}%
+  \Crefname{table}{جدول}{جدولونه}%
+  \Crefname{thm}{قضيه}{قضيې}%
+  \crefname{axiom}{بديهي اصل}{بديهي اصل}%
+  \crefname{case}{حالت}{حالت}%
+  \crefname{chapter}{باب}{بابونه}%
+  \crefname{conv}{د ليکنې دود}{د ليکنې دودونه}%
+  \crefname{cor}{نتيجه}{نتيجې}%
+  \crefname{defn}{تعريف}{تعريفونه}%
+  \crefname{ex}{بېلګه}{بېلګې}%
+  \crefname{figure}{شکل}{شکلونه}%
+  \crefname{lem}{لم}{لمې}%
+  \crefname{note}{يادونه}{يادونه}%
+  \crefname{page}{مخ}{مخونه}%
+  \crefname{part}{برخه}{برخې}%
+  \crefname{prob}{تمرين}{تمرينونه}%
+  \crefname{probd}{تمرين}{تمرين}%
+  \crefname{prop}{قضيه}{قضيې}%
+  \crefname{rem}{يادونه}{يادونې}%
+  \crefname{section}{برخه}{برخې}%
+  \crefname{table}{جدول}{جدولونه}%
+  \crefname{thm}{قضيه}{قضيې}%
+  \def\crefpairconjunction{ او }%
+  \def\crefmiddleconjunction{، }%
+  \def\creflastconjunction{ او }%
+  \def\crefpairgroupconjunction{ او }%
+  \def\crefmiddlegroupconjunction{، }%
+  \def\creflastgroupconjunction{ او }%
+  \def\crefrangeconjunction{ تر }%
+  \crefformat{enumi}{\,##2\babelsublr{(##1)}##3}%
+  \Crefformat{enumi}{\,##2\babelsublr{(##1)}##3}%
+  \crefformat{enumii}{\,##2\babelsublr{(##1)}##3}%
+  \Crefformat{enumii}{\,##2\babelsublr{(##1)}##3}%
+  \crefname{appendix}{ضميمه}{ضميمې}\Crefname{appendix}{ضميمه}{ضميمې}%
+  \crefname{subappendix}{ضميمه}{ضميمې}\Crefname{subappendix}{ضميمه}{ضميمې}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
+
+% د سرليک پاڼې د جواز کرښه
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1} --- #2. جواز: #3.}
+% د پاڼې په پښه کښې د جواز کرښه انګرېزي ده او له کيڼ نه ښي لوري ته ليکل کېږي
+\renewcommand*{\olshortlicensetext}[1]
+  {\babelsublr{\textit{\href{\OLTlinkname}{\jobname}}
+  \ifgitinfo\ by #1 /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}}

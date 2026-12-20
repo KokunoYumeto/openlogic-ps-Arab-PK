@@ -16,19 +16,20 @@
 % babel language name of your translation
 \newcommand*{\ollangid}{ps}
 \newcommand*{\ollanguage}{pashto}
+% cleveref has no names for Pashto. They are in open-logic-locale.sty.
+\newcommand*{\olreferencelanguage}{english}
 
 \usepackage{mathpazo}
-
-
+\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
 \linespread{1.05} % Palatino looks better with this
+
+% Load open-logic-complete-config.sty also when latexmk adds the language to
+% the name of the PDF
+\newcommand*{\oljobname}{open-logic-complete}
 
 \usepackage{gitinfo2}
 
-\newcommand*{\olreferencelanguage}{english}
-\input{\olpath/locale/\ollangid/open-logic-layout-preamble.tex}
-\providecommand*{\oljobname}{open-logic-complete}
 \input{\olpath/sty/open-logic.sty}
-\input{\olpath/locale/\ollangid/open-logic-page-layout.sty}
 
 \input{\olpath/sty/open-logic-defer.sty}
 
@@ -40,80 +41,6 @@
 
 \pagestyle{plain}
 
-\input{open-logic-coverage.sty}
-
-\AtBeginDocument{\iftag{defIff}{\typeout{OLP-COMPLETE-TAG-defIff=TRUE}}{\typeout{OLP-COMPLETE-TAG-defIff=FALSE}}}
-
-% Finite recovered title-license field scopes.
-\input{\olpath/locale/\ollangid/open-logic-license-field-direction.sty}
-
-% Keep both borders with their proofs in the seven three-valued rule groups.
-\newcount\OLPprlgroup
-\AfterEndEnvironment{defish}{%
- \ifboolexpr{test {\ifdefstring{\theolpart}{mvl}} and
-   test {\ifdefstring{\theolchapter}{seq}} and
-   test {\ifdefstring{\theolsection}{prl}}}{%
-    \global\advance\OLPprlgroup by 1\relax
-    \ifnum\OLPprlgroup=2\relax
-      \typeout{OLP conjunction frame on folio \thepage}%
-      \enlargethispage{14pt}%
-    \fi
-    \ifnum\OLPprlgroup=6\relax
-      \typeout{OLP next conditional frame after folio \thepage}%
-      \newpage
-    \fi
- }{}}
-% The two historical disjunction names in the alternate completeness
-% proof address propositions now in the propositional provability files.
-% Bind only missing names. Preserve each original reference and its system.
-\newcommand*\OLPBindOrName[1]{%
-  \ifcsundef{r@fol:#1:prv:prop:provability-lor-left}{%
-   \ifcsdef{r@fol:#1:ppr:prop:provability-lor}{%
-    \csletcs{r@fol:#1:prv:prop:provability-lor-left}{r@fol:#1:ppr:prop:provability-lor}%
-    \csletcs{r@fol:#1:prv:prop:provability-lor-left@cref}{r@fol:#1:ppr:prop:provability-lor@cref}%
-    \typeout{OLP disjunction alias active for #1}%
-   }{}%
-  }{}}
-\AddToHook{begindocument/end}{\OLPBindOrName{seq}\OLPBindOrName{ntd}}
-% SPDX-License-Identifier: MIT
-% In the modal rule tables, move one point of space on either side of
-% the inference bar to the outer edges. Preserve the proof box dimensions.
-\AtBeginEnvironment{tabular}{%
-  \ifboolexpr{test {\ifdefstring{\theolpart}{nml}} and
-    test {\ifdefstring{\theolchapter}{tab}} and
-    (test {\ifdefstring{\theolsection}{rul}} or
-     test {\ifdefstring{\theolsection}{mru}} or
-     test {\ifdefstring{\theolsection}{s5}})}{%
-    \def\extraVskip{1pt}%
-    \xpatchcmd{\DisplayProof}
-      {\lower\displace\hbox{\copy\curBox}}
-      {\raisebox{0pt}[\dimexpr\height+1pt\relax][\dimexpr\depth+1pt\relax]{\lower\displace\hbox{\copy\curBox}}}
-      {}{\PackageError{olp-ps-modal}{Unexpected proof box}{Check bussproofs.}}%
-  }{}}
-
-% SPDX-License-Identifier: MIT
-% Keep the premise, implication arrow and conclusion in one left-to-right run.
-% Each reference retains its own hyperlink and native typeface.
-\ExplSyntaxOn
-\cs_new_protected:Npn \olp_ps_item_implication:n #1
-  {
-    \tl_if_in:nnTF {#1} {\olref}
-      {
-        \tl_if_in:nnTF {#1} {$\Rightarrow$}
-          {
-            \typeout{OLP-PS-ITEM-ARROW}
-            \babelsublr{\OLPOriginalItemEmph{#1}}
-          }
-          {\OLPOriginalItemEmph{#1}}
-      }
-      {\OLPOriginalItemEmph{#1}}
-  }
-\AddToHook{begindocument/end}
-  {
-    \NewCommandCopy\OLPOriginalItemEmph\emph
-    \RenewDocumentCommand\emph{+m}{\olp_ps_item_implication:n{#1}}
-  }
-\ExplSyntaxOff
 \begin{document}
 
 \begin{titlingpage}
@@ -123,15 +50,17 @@
 \MakeUppercase{\OLTname}
 \vskip 3ex
 \normalfont\huge
-پښتو
+بشپړ متن
 \ifdefined\ollangid
-  \quad (\texttt{\ollangid})
+  \quad (پښتو~/ \ollangid)
 \fi
 \vskip 4ex
 \textbf{\href{http://openlogicproject.org/}{\OLPname}}
 \vskip 4ex
 \Large
-\today
+د مصنوعي ځيرکتيا ژباړه (د KokunoYumeto ټولګه)\\
+بياکتنه\gitRel: \babelsublr{\gitAbbrevHash{} (\gitBranch)}\\
+\gitAuthorDate
 
 \end{raggedleft}
 
@@ -141,15 +70,13 @@
 
 \end{titlingpage}
 
-\pagestyle{headings}
+\pagestyle{giheadings}
 
-\OLCoverageAbout{OLP-0001}
+\include{content/open-logic-about}
 
 \tableofcontents*
 
 \olimport[content]{content}
-
-\OLCoverageRemaining
 
 \photocredits
 
