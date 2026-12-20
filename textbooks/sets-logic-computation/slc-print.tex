@@ -1,0 +1,63 @@
+% slc-print.tex
+%
+% driver file slc-print.tex to produce the Sets, Logic, Computation
+% textbook for printing on KDPs's quarto stock.
+
+% \pdfminorversion=3 (pdfTeX only)
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
+\pdfminorversion=3
+% For the localization: OpenLogic is four levels up, and the language of
+% the translation is set before the class is loaded
+\newcommand*{\olpath}{../../../..}
+\newcommand*{\ollangid}{ps}
+\newcommand*{\ollanguage}{pashto}
+\newcommand*{\olreferencelanguage}{english}
+% Unicode fonts for the script of the translation (as in the complete
+% text): math in Palatino, text fonts from open-logic-rtl.tex
+\newcommand*{\OLPloadCoverSansFont}{}
+\newcommand*{\OLPloadSansFont}{}
+\newcommand*{\OLPloadMainFont}{}
+\newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
+\documentclass[print]{../../../../sty/open-logic-book}
+\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
+% the line of the series page with the dagger stays left to right
+\usepackage{etoolbox}
+\AtBeginDocument{\patchcmd{\OLPfrontmatter}{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}{\babelsublr{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}}{}{\PackageWarning{OpenLogic}{series page: the line with the dagger was not found}}}
+
+\usepackage[nonumberlist,toc,style=index]{glossaries}
+\makeglossaries
+
+\def\oljobname{slc}
+
+% \olpath has to point to the location of the OLP main
+% directory/folder.  We're compiling from subdirectory
+% courses/phil379/, so the main directory is two
+% levels up.
+
+% \newcommand{\olpath}{../../} (set above)
+
+% load all the Open Logic definitions. This will also load the
+% local definitions in open-logic-sample-config.sty
+
+\input{\olpath/sty/open-logic.sty}
+
+\input{slc-metadata}
+
+% we want all the problems deferred to the very end
+
+\input{\olpath/sty/open-logic-defer.sty}
+
+% load glossary entries
+
+\loadglsentries{include/glossary}
+
+% end preamble           
+
+\begin{document}
+
+% load the text
+
+\input{slc}
+
+\end{document}

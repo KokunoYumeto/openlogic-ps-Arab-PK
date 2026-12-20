@@ -172,3 +172,7 @@
 
 % ليکدود: په کرښو کښې لږ نرمښت
 \setlength{\emergencystretch}{3em}
+% The Arabic-script letters of the running head stand a little taller than
+% its space (12.9pt against 12pt): that space grows upwards by 6pt, so the
+% head and the text keep their places
+\AtBeginDocument{\addtolength{\topmargin}{-6pt}\addtolength{\headheight}{6pt}}

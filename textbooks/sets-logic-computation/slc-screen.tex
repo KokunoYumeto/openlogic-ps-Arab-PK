@@ -1,0 +1,85 @@
+% slc-screen.tex
+
+% driver file slc-screen.tex to produce the Sets, Logic, Computation
+% textbook on with same type block as in printed version, but with
+% on-screen features (color, links, etc).
+
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
+\pdfminorversion=3
+% For the localization: OpenLogic is four levels up, and the language of
+% the translation is set before the class is loaded
+\newcommand*{\olpath}{../../../..}
+\newcommand*{\ollangid}{ps}
+\newcommand*{\ollanguage}{pashto}
+\newcommand*{\olreferencelanguage}{english}
+% Unicode fonts for the script of the translation (as in the complete
+% text): math in Palatino, text fonts from open-logic-rtl.tex
+\newcommand*{\OLPloadCoverSansFont}{}
+\newcommand*{\OLPloadSansFont}{}
+\newcommand*{\OLPloadMainFont}{}
+\newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
+\documentclass[screen]{../../../../sty/open-logic-book}
+\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
+% the line of the series page with the dagger stays left to right
+\usepackage{etoolbox}
+\AtBeginDocument{\patchcmd{\OLPfrontmatter}{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}{\babelsublr{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}}{}{\PackageWarning{OpenLogic}{series page: the line with the dagger was not found}}}
+
+\usepackage[all]{nowidow}
+
+\definecolor{OLPcolor}{RGB}{248,154,14}
+\definecolor{OLPdkcolor}{RGB}{104,65,6}
+\definecolor{OLPltcolor}{RGB}{248,203,137}
+
+\def\oljobname{slc}
+
+% \olpath has to point to the location of the OLP main
+% directory/folder. We're compiling from subdirectory
+% courses/sets-logic-computation/, so the main directory is two
+% levels up.
+
+% \newcommand{\olpath}{../..} (set above)
+
+% load all the Open Logic definitions. This will also load the
+% local definitions in open-logic-sample-config.sty
+
+\input{\olpath/sty/open-logic.sty}
+
+% `glossaries` must come after `hyperref` (loaded by `open-logic.sty`),
+% or the links to the glossary entries have no targets
+
+\usepackage[nonumberlist,toc,style=index]{glossaries}
+\makeglossaries
+
+\input{slc-metadata}
+
+% we want all the problems deferred to the very end
+
+\input{\olpath/sty/open-logic-defer.sty}
+
+% load glossary entries
+
+\loadglsentries{include/glossary}
+
+% end preamble
+
+\begin{document}
+\raggedbottom
+
+\OLPscreencover{\hfill\hspace{.29\textwidth}\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/cantor-circle.pdf}\hfill{}
+
+\hfill{}
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/goedel-circle.pdf}
+\hfil\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/turing-circle.pdf}\hfil{}
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/skolem-circle.pdf}
+\hfill{}
+
+\hfill{}
+\includegraphics[width=.29\textwidth]{\olpath/assets/portraits/noether-circle.pdf}\hspace{.29\textwidth}\hfill{}
+}
+
+% Now load the actual text
+
+\input{slc}
+
+\end{document}
