@@ -1,0 +1,347 @@
+% !TeX root = ./settheory-screen.tex
+% settheory.tex
+%
+% driver file settheory.tex to produce text
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{لنډيز}\addcontentsline{toc}{section}{لنډيز}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{پيلامه}
+
+\olchapter{his}{set}{تاريخ او اسطوري بيانونه}
+
+د سټ تيورۍ د فلسفي اهميت د پوهېدو دپاره، ګټوره به وي
+چې يو څه احساس ولرو چې سټ تيوري ولې بيخي راپيدا شوه۔ د دې د پوهېدو
+دپاره، ګټوره به وي چې د رياضياتو د تاريخ او
+اسطوري بيانونو په اړه لږ فکر وکړو۔ نو مخکښې له دې چې د سټ
+تيورۍ په اړه بحث پيل کړو، له يوه ډېر لنډ «تاريخ» څخه به پيل وکړو۔ خو
+دا مو د شک په نښو کښې ايښے دے، ځکه چې ډېر لنډ، بيخي انتخابي،
+او تر يوه حده د بحث وړ دے۔
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{د لارې نقشه}
+
+د تېرې برخې د پند يوه برخه دا ده چې د
+رياضياتو تاريخ تر ډېره د بريالو له خوا ليکل شوے دے۔ هغوئ خپل تبرونه
+درلودل چې تېره ئې کړي؛ فلسفي او رياضيکي تبرونه۔ د رياضياتو د
+تاريخ جدي مطالعه په جدي ډول ګرانه (او ګټوره) ده، او د
+منروا بوم يوازې د ماښام په تياره کښې الوزي۔
+
+د دې ټولو سره سره، دا د انکار وړ نۀ ده چې «غيرمعمولي» پايلو
+د نويو په زړه پورې رياضيکي وسيلو پرمختګ، او د
+رياضيکي دقت د معيارونو بيا سنجول رانغاړل۔ د بېلګې په توګه، هغو
+دا غوښتل چې پيوستار («حقيقي خط») ته په يوه ځانګړي
+ډول فکر وشي، او تابعو ته د ټکي پر ټکي نقشو په توګه فکر وشي۔ او په
+پاې کښې، د دې ټولو وسيلو بشپړ پرمختګ د سټ تيورۍ دقيق
+پرمختګ غوښت۔ د دې کتاب پاتې برخه به د هغه پرمختګ ځينې
+اړخونه تشريح کړي۔
+
+\Olref[sfr][][]{part} به د \emph{ساده} سټ
+تيورۍ يوه بڼه وړاندې کړي، چې په اسانۍ د هغو ټولو رياضياتو د پرمختګ دپاره کافي ده
+چې همدا اوس بيان شوه۔ دا به يو څه وخت ونيسي۔ خو د
+\olref[sfr][][]{part} تر پاې به په داسې حالت کښې يو چې پوه شو څنګه
+حقيقي عددونه د ځينو سټونو په توګه وګڼو، او څنګه پر
+هغو تابعې---د ځاے ډکوونکو منحني خطونو په ګډون---د \emph{نورو} سټونو په توګه وګڼو۔
+
+خو د دې سټ تيورۍ \emph{ساده‌والے} به په
+\olref[sth][][]{part} کښې څرګند شي، کله چې د سټ تيورۍ له پاراډوکسونو سره مخ شو، او
+له دې احساس شوې اړتيا سره چې شيان په ډېر لا دقت بيان کړو۔ په دې ځاے کښې،
+بايد د سټونو بديهي څېړنه جوړه کړو، چې کولے شو
+زموږ ټولې ساده پايلې پرې بېرته لاس ته راوړو، په داسې حال کښې چې (په هيله)
+له پاراډوکسونو ځان وساتو۔ (د رياضيکي دقت بوم هم يوازې
+د ماښام په تياره کښې الوزي۔)
+
+\OLEndChapterHook
+
+\olpart{sfr}{د سټونو ساده نظريه}
+
+\section*{\Olref[sfr][][]{part} ته پېژندنه}
+
+په \olref[sfr][][]{part} کښې به سټونه په ساده، غير رسمي
+ډول وڅېړو۔ \Olref[sfr][set][]{chap} به بنسټيزه مفکوره معرفي کړي، چې سټونه
+هغه ټولګې دي چې د غړو له مخې ګڼل کېږي، او ځينې ډېر
+بنسټيز عمليات به معرفي کړي۔ بيا به \zcref[range]{sfr:rel::chap,sfr:fun::chap}
+تشريح کړي چې سټ تيوري څنګه موږ ته اجازه راکوي چې د اړيکو او
+(له همدې امله) تابعو په اړه خبرې وکړو۔
+
+\zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} به بيا د ساده سټ تيورۍ ځينې
+لومړنۍ لاسته راوړنې وڅېړي۔ په
+\olref[sfr][siz][]{chap} کښې څېړو چې سټونه د خپلې
+اندازې له مخې څنګه سره پرتله کړو۔ په \olref[sfr][arith][]{chap} کښې څېړو چې څنګه
+صحيح، ناطق او حقيقي عددونه سټ تيورۍ جمع
+بنسټيز حساب ته راکمولے شو۔ په \olref[sfr][infinite][]{chap} کښې څېړو چې څنګه
+بنسټيز حساب د سټ تيورۍ په دننه کښې پلي کولے شو۔
+
+د تکرار دپاره، دا ټول به په \emph{ساده ډول} ترسره شي۔ خو هر هغه څه
+چې په \olref[sfr][][]{part} کښې ئې کوو، په بشپړ دقت سره ترسره کېدے شي، په
+هغه صوري سټ تيورۍ کښې چې په \olref[sth][][]{part} کښې ئې معرفي کوو۔
+
+\olchapter{sfr}{set}{پيل}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{اړيکې}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{تابعې}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{د سټونو اندازه}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{حسابي کول}
+
+په \olref[his][set][]{chap} کښې مو ځينې تاريخي
+شاليد وڅېړه، چې \emph{ولې} بيخي سټ تيوري لرو۔
+\zcref[range]{sfr:set::chap,sfr:siz::chap} بيا د ساده سټ تيورۍ
+ځينې اصول په تفصيل وڅېړل۔ نو اوس پوهېږو،
+په ساده ډول، چې څنګه اړيکې او تابعې جوړې کړو او د
+سټونو اندازې سره پرتله کړو، او \emph{داسې نور شيان}۔
+
+اوس چې دا مو زده کړي دي، کولے شو د سټ تيورۍ ځينو لومړنيو
+لاسته راوړنو ته ورنژدې شو، يعنې د رياضياتو د لويو برخو (په يوه معنا)
+سټ تيورۍ او حساب ته راکمولو ته۔ د دې
+باب موخه همدا ده۔
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{نامتناهي سټونه}
+
+په تېر باب کښې مو وښودل چې څنګه يو شمېر
+شيان---صحيح، ناطق او حقيقي عددونه---جوړ کړو، په دې فرض چې يو څه ساده سټ
+تيوري او طبيعي عددونه لرو۔ د دې باب پوښتنه دا ده: ايا
+کولے شو د طبيعي عددونو سټ \emph{پخپله} د سټ
+تيورۍ په کارولو جوړ کړو؟
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{تکراري تصور}
+
+\section*{\Olref[sth][][]{part} ته پېژندنه}
+
+\Olref[sfr][][]{part} سټونه په ساده، غير رسمي ډول وڅېړل۔ اوس
+وخت دے چې دا ټينګ کړو، او د سټونو يوه صوري تيوري وړاندې کړو۔
+د \olref[sth][][]{part} موخه همدا ده۔
+
+زموږ صوري تيوري د لومړۍ درجې يوه تيوري ده چې يوازې يو دوه ځايه
+پريديکات، $\in$، لري۔ څو بديهي اصول به وضع کړو چې د
+غړيتوب د اړيکې چلند ټاکي۔ خو دا
+بديهي اصول به يوازې هله معرفي کړو چې ورته اړتيا ولرو، او وبه څېړو چې څنګه ئې توجيه کولے شو کله چې
+ورسره مخ کېږو۔ په پايله کښې، خپل بديهي اصول به
+په راتلونکو بابونو کښې \emph{په ټوله اوږدو کښې} معرفي کړو۔
+
+خو ښايي د لوستونکي دپاره ګټوره وي چې د ټولو
+بديهي اصولو لست په يوه ځاے کښې ولري۔ نو دلته هغه \emph{ټول} بديهي اصول دي چې په
+\olref[sth][][]{part} کښې به ئې وڅېړو۔ لکه په \olref[sfr][][]{part} کښې،
+د کوچنيو او لويو تورو ټاکنه يوازې د
+لوستلو د اسانتيا له مخې ده:
+
+\begin{defish}
+\emph{د غړو له مخې برابري۔}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{اتحاد۔}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+يعنې $\bigcup A$ د هر سټ~$A$ دپاره شتون لري۔
+\end{defish}
+
+\begin{defish}
+\emph{جوړې۔}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+يعنې $\{a, b\}$ د هر $a$ او~$b$ دپاره شتون لري۔
+\end{defish}
+
+\begin{defish}
+\emph{د فرعي سټونو سټونه۔}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+يعنې $\Pow{A}$ د هر سټ~$A$ دپاره شتون لري۔
+\end{defish}
+
+\begin{defish}
+\emph{نامتناهيت۔}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+يعنې داسې سټ شته چې $\emptyset$ ئې !!a{element} وي او
+د $x \mapsto x \cup \{x\}$ لاندې تړلے دے۔
+\end{defish}
+
+\begin{defish}
+\emph{د بنسټ اصل۔}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+يعنې $A = \emptyset$ يا $(\exists b \in A)A\cap b = \emptyset$۔
+\end{defish}
+
+\begin{defish}
+\emph{ښه ترتيب۔}
+د هر سټ $A$ دپاره، داسې اړيکه شته چې $A$ ښه ترتيبوي۔
+(د دې په لومړۍ درجې منطق کښې ليکل دومره دردناک دي چې ارزښت ئې نۀ لري۔)
+\end{defish}
+
+\begin{defish}
+\emph{د بېلونې شېما۔}
+د هر داسې فارمول $\phi(x)$ دپاره چې~«$S$» نۀ لري:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+يعنې $\Setabs{x \in A}{\phi(x)}$ د هر سټ~$A$ دپاره شتون لري۔
+\end{defish}
+
+\begin{defish}
+\emph{د تعويض شېما۔} د هر داسې فارمول $\phi(x, y)$ دپاره چې~«$B$» نۀ لري:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+يعنې $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ د هر $A$ دپاره شتون لري، که $\phi$ «تابعي» وي۔
+\end{defish}
+
+په دواړو شېماګانو کښې، فارمولونه کېدے شي پاراميټرونه ولري۔ په حقيقت کښې،
+په ټول \olref[sth][][]{part} کښې، د دې قرارداد پېروي کوو چې هر
+فارمول کولے شي پاراميټرونه ولري۔ (وګورئ
+\olref[sfr][infinite][induction]{sec}، څو را ياد شي چې دا څه معنا لري
+چې ووايو يو فارمول کېدے شي پاراميټرونه ولري۔)
+
+\begin{description}
+\item[$\Zminus$] عبارت دے له: د غړو له مخې برابري، اتحاد، جوړې، د فرعي سټونو سټونه، نامتناهيت، بېلونه۔
+\item[$\Z$] عبارت دے له $\Zminus$ جمع د بنسټ اصل۔
+\item[$\ZFminus$] عبارت دے له $\Z$ جمع تعويض۔
+\item[$\ZF$] عبارت دے له $\ZFminus$ جمع د بنسټ اصل۔
+\item[$\ZFC$] عبارت دے له $\ZF$ جمع ښه ترتيب۔
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{د $\Z$ په لور ګامونه}
+
+په تېر باب کښې مو د سټ تکراري تصور
+وڅېړه۔ په دې باب کښې به هڅه وکړو چې د
+زرملو د سټ تيورۍ، يعنې~$\Z$، ډېری بديهي اصول راوباسو۔ دا لاره \emph{بشپړه}
+د \citet{Boolos1971}، \citet{Scott1974} او
+\citet{Shoenfield:AST} څخه الهام اخيستې ده۔
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{د اصلي عددونو حساب}
+
+په \olref[sth][cardinals][]{chap} کښې مو د اصلي عددونو يوه تيوري جوړه کړه۔
+زموږ بل ګام دا دے چې د اصلي عددونو د حساب د يوې تيورۍ خاکه وړاندې کړو۔ دا
+باب ځينې ابتدايي حقيقتونه په لنډه توګه رالنډوي، او بيا
+ځينو هغو ستونزو ته اشاره کوي چې په زړه پورې
+او له فلسفي پلوه بډايه ښکاري۔
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{ضميمه}\addcontentsline{toc}{part}{ضميمه}
+\def\figurename{شکل}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{ژوندليکونه}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

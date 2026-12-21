@@ -1,0 +1,145 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[ps]{inc}{cpi}{hal}
+\olsection{د درېدنې د مسئلې له لارې ناتکميلي}
+
+\begin{thm}\ollabel{thm:undecidable}
+که $\Th{T}$ يوه $\omega$-سازګاره تيوري وي چې ټولې
+بنسټيزې بازګشتي اړيکې تمثيلوي، نو $\Th{T}$~د پرېکړې وړ نۀ ده۔
+\end{thm}
+
+\begin{proof}
+  ځکه چې $\Th{T}$ ټولې بنسټيزې بازګشتي تابعې تمثيلوي، په
+  ځانګړې توګه د کليني $T$ پريديکات هم تمثيلوي۔ يعنې، داسې يو
+  !!{formula}~$!T(e, x, s)$ شته چې:
+  \begin{enumerate}
+    \item\ollabel{case:def} که $\cfind{e}(n) \fdefined$ وي، داسې يو~$k \in \Nat$ شته
+    چې $\Th{T} \Proves !T(\num{e}, \num{n}, \num{k})$، او
+    \item\ollabel{case:undef} که $\cfind{e}(n) \fundefined$ وي، نو د ټولو $k \in \Nat$ دپاره،
+    $\Th{T} \Proves \lnot !T(\num{e}, \num{n}, \num{k})$.
+  \end{enumerate}
+  وبه ښيو چې که $\Th{T}$ $\omega$-سازګاره وي او
+  ټولې بنسټيزې بازګشتي اړيکې تمثيل کړي، نو به وکولے شو د
+  سټ $K = \Setabs{e}{\cfind{e}(e) \fdefined}$، يعنې د «پر خپل ځان د
+  درېدنې مسئلې»، پرېکړه وکړو۔
+
+  ځکه چې $\Th{T}$ تيوري ده، د پايلې لاندې بنده ده۔ په
+  ځانګړې توګه که $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$ وي، نو
+  $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$ هم دے۔ له
+  \olref{case:def} سره يوځاے، دا معنا لري چې که $\cfind{e}(e) \fdefined$ وي،
+  نو $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$۔ له
+  بلې خوا، ځکه چې $\Th{T}$ $\omega$-سازګاره ده، دواړه نۀ شو لرلے:
+  دا چې $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$، د ټولو $k
+  \in \Nat$ دپاره، او هم دا چې $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e},
+  z)]$۔ نو، د \olref{case:undef} له مخې، که $\cfind{e}(e) \fundefined$ وي، نو $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$۔ په ګډه، دا لرو چې
+  $\cfind{e}(e) \fdefined$ هله او يوازې هله چې $\Th{T} \Proves \lexists[z][!T(\num{e},
+  \num{n}, z)]$ وي۔
+
+  که $\Th{T}$ د پرېکړې وړ وے، نو دې به موږ ته اجازه راکړې وے چې دې پوښتنې ته ځواب ورکړو
+  چې ايا $\cfind{e}(e)$ تعريف شوې ده، يعنې ايا $e \in K$، په دې پرېکړه کولو سره چې
+  ايا $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$۔
+  خو $K$ د پرېکړې وړ نۀ دے (\olref[cmp][thy][ncp]{thm:K})۔
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  که\/ $\Th{T}$ !!a{complete} سازګاره !!{c.e.} تيوري وي، نو
+  $\Th{T}$ د پرېکړې وړ ده۔
+\end{thm}
+
+\begin{proof}
+  په غيرصوري ډول، کولے شو د !!a{c.e.}
+  تيورۍ ټولې قضيې په محاسبوي ډول په لړ کښې راوړو۔ د دې پرېکړې دپاره چې ايا $\Th{T} \Proves !A$، د يوه ورکړل شوي $!A$ دپاره، يوازې
+  د ټولو قضيو په دې شمېرنه کښې تر هغه پلټنه وکړئ چې يا
+  $!A$ يا~$\lnot !A$ ومومو۔ ځکه چې $\Th{T}$ !!{complete} ده، دا بايد
+  بالاخره وشي۔ کله چې $!A$ په شمېرنه کښې راښکاره شي،
+  پوهېږو چې $\Th{T} \Proves !A$۔ سازګاري ډاډ ورکوي چې يوازې يو له $!A$ يا
+  $\lnot !A$ څخه قضيه ده۔ دا، کله چې $\lnot !A$ په شمېرنه کښې راښکاره شي،
+  پوهېږو چې $\Th{T} \Proves/ !A$۔
+
+  په لا صوري ډول، ځکه چې $\Th{T}$ بشپړه، سازګاره، او
+  د يوې محاسبه کېدونکې تابع~$f$ په وسيله په لړ کښې راوړل شوې ده،
+  د $\Th{T}$ د قضيو د ګوډل شمېرو د سټ متمم دا دے
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\] ($\Gn{!A} \in
+  \Nat \setminus \Gn{\Th{T}}$ هله او يوازې هله چې $!A$ هېڅ جمله نۀ وي يا د هغې
+  نفي د~$\Th{T}$ قضيه وي۔ د
+  \olref[cmp][thy][eqc]{thm:exists-char} له مخې، $\Complement{\Gn{\Th{T}}}$
+  !!{c.e.} دے، او له همدې امله د \olref[cmp][thy][cmp]{thm:ce-comp} له مخې، $\Th{T}$
+  د پرېکړې وړ ده۔
+\end{proof}
+
+\begin{cor}
+  که\/ $\Th{T}$ $\omega$-سازګاره، !!{c.e.} وي او ټولې
+  بنسټيزې بازګشتي اړيکې تمثيل کړي، نابشپړه ده۔
+\end{cor}
+
+\begin{proof}
+  فرض کړئ $\Th{T}$ بشپړه ده۔ ځکه چې $\omega$-سازګارې تيورۍ
+  سازګارې دي، $\Th{T}$ سازګاره ده، او د
+  \olref{thm:complete-decidable} له مخې د پرېکړې وړ ده۔ دا له
+  \olref{thm:undecidable} سره تناقض لري۔
+\end{proof}
+
+د ګوډل د ناتکميلۍ د لومړۍ قضيې دا ثبوت
+د يوې ناپرېکړه جملې بېلګه نۀ وړاندې کوي، لکه څنګه چې د قطري
+لمې له لارې ثبوت ئې وړاندې کوي (\olref[inc][inp][1in]{sec} وګورئ)۔
+
+\begin{thm}\ollabel{thm:g1} فرض کړئ $\Th{T}$ يوه $\omega$-سازګاره
+  !!{c.e.} تيوري ده چې ټولې بنسټيزې بازګشتي اړيکې تمثيلوي۔
+  بيا داسې !!a{sentence}~$G$ شته چې $\Th{T} \Proves/ G$ او
+  $\Th{T} \Proves/ \lnot G$۔ $G$~په صريح ډول
+  د\/~$\Th{T}$ له محاسبه کېدونکې شمېرنې څخه ټاکل کېدے شي۔
+\end{thm}
+
+\begin{proof}
+  فرض کړئ $f$ د~$\Th{T}$ يوه محاسبه کېدونکې شمېرنه ده۔ هغه
+  تابع~$g(e)$ په پام کښې ونيسئ چې $0$ راګرځوي که د
+  $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ د ثبوت پلټنه د~$f$ په کارولو بريالۍ وي،
+  او که نۀ وي، تعريف شوې نۀ ده۔ فرض کړئ $k$ د~$g$ شاخص دے، يعنې $g
+  = \cfind{k}$۔ بيا $g(e) \fdefined$ هله او يوازې هله چې $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ وي، د $g$ د تعريف له مخې۔
+  په پايله کښې داسې يو $m$ شته چې $T(k, e, m)$ هله او يوازې هله چې $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ وي۔ د $e = k$ په اخيستلو،
+  دا لرو چې داسې يو $m$ شته چې $T(k, k, m)$ هله او يوازې هله چې $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$ وي۔
+
+  فرض کړئ چې $g(k) \fdefined$، يعنې $\cfind{k}(k) \fdefined$، يعنې
+  د کوم $m$ دپاره $T(k, k, m)$ صدق کوي۔ د مخکيني معادلتوب له مخې،
+  دا لرو چې $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$۔ له بلې خوا، ځکه چې $\Th{T}$~$T$ تمثيلوي، دا لرو چې
+  $\Th{T} \Proves !T(\num{k}, \num{k}, \num{m})$، او له همدې امله $\Th{T}
+  \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$ هم دے۔ دا د
+  $\Th{T}$ له سازګارۍ سره تناقض لري۔ پايله اخيستلے شو چې $g(k) \fundefined$،
+  يعنې $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$۔
+
+  ځکه چې $g(k) \fundefined$، $T(k, k, m)$ د هېڅ~$m$ دپاره صدق نۀ کوي۔ ځکه چې
+  $\Th{T}$~$T$ تمثيلوي، دا لرو چې $\Th{T} \Proves \lnot
+  !T(\num{k}, \num{k}, \num{m})$، د ټولو~$m$ دپاره۔ ځکه چې $\Th{T}$
+  $\omega$-سازګاره ده، $\Th{T} \Proves/ \lexists[z][!T(\num{k},
+  \num{k}, z)]$.
+
+  موږ وښودل چې جمله $G$ کېدے شي
+  $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$ وي۔ که د
+  $g$ صريح بيان ولرو، کولے شو هغه شاخص~$k$ وټاکو چې د~$g$ دے۔ د
+  $T$ له صريح بيان او د
+  $T$ د تمثيلېدنې له اغېزمن ثبوت سره يوځاے، په~$\Th{T}$ کښې د !!a{formula}~$!T$ په توګه، دا لرو
+  چې $G$ د
+  $\Th{T}$ له محاسبه کېدونکې شمېرنې څخه په اغېزمنه توګه موندل کېدے شي۔
+\end{proof}
+
+په ياد ولرئ چې $\lexists[z][!T(\num{e}, \num{k}, z)]$ «دا وايي چې»
+$\cfind{e}(k)\fdefined$۔ په پايله کښې، $\lexists[z][!T(\num{k},
+\num{k}, z)]$ «دا وايي چې» $g(k) = \cfind{k}(k)\fdefined$، يا دا چې
+$g$ پر خپل ځان درېږي۔ نو په بله وينا، $g$
+په~$\Th{T}$ کښې د داسې فارمول ثبوت لټوي چې وايي «$g$ پر خپل ځان نۀ درېږي»، او
+که داسې ثبوت شتون ولري، درېږي، خو که شتون ونۀ لري، نۀ درېږي۔
+
+\end{document}

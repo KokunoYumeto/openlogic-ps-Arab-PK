@@ -1,0 +1,88 @@
+% Configuration file for Logic II textbook
+
+% Let's be unpretentious and use A, B, C, etc. for formulas ...
+
+\ollatinformulas
+
+% ... and use bold italic instead of Fraktur for structures
+
+\DeclareMathAlphabet{\mathbi}{OT1}{pplx}{b}{it}
+
+% use the complex formula in induction cases rather
+
+\DeclareDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}
+     {$#3$ اټومي دے: }{$#3 \ident #4$: }
+  \IfBooleanTF{#2}
+     {تمرين۔}
+     {#5}}
+
+% no Fraktur
+
+\DeclareDocumentCommand \Struct { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \mModel { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \pAssign { m }{\applytofirst{\mathbi}{#1}}
+
+% Rule names
+
+\DeclareDocumentMacro \FalseInt {\ensuremath{\mathrm{X}}}
+\DeclareDocumentMacro \FalseCl {\ensuremath{\mathrm{IP}}}
+
+\DeclareDocumentCommand \Intro { m o } {\ensuremath{{#1}\mathrm{I}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentCommand \Elim { m o } {\ensuremath{{#1}\mathrm{E}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentMacro \TAss {AS}
+
+% I think I like ``countable'' and ``uncountable'' better?
+
+\settexttoken{enumerable}{د شمېر وړ}{د شمېر وړ}[د شمېر وړ][د شمېر وړ]\definetoken{oblique}{enumerable}{د شمېر وړ}\definetoken{oblique plural}{enumerable}{د شمېر وړ}
+
+\settexttoken{nonenumerable}{د شمېر نۀ وړ}{د شمېر نۀ وړ}[د شمېر نۀ وړ][د شمېر نۀ وړ]\definetoken{oblique}{nonenumerable}{د شمېر نۀ وړ}\definetoken{oblique plural}{nonenumerable}{د شمېر نۀ وړ}
+
+\settexttoken{denumerable}{د شمېر وړ نامتناهي}{د شمېر وړ نامتناهي}[د شمېر وړ نامتناهي][د شمېر وړ نامتناهي]\definetoken{oblique}{denumerable}{د شمېر وړ نامتناهي}\definetoken{oblique plural}{denumerable}{د شمېر وړ نامتناهي}
+
+% proof theory - so say "proof", "provable", etc.
+
+% - `derivation`: derivation in a calculus, proof
+
+\settexttoken{derivation}{ثبوت}{ثبوتونه}[ثبوت][ثبوتونه]\definetoken{oblique}{derivation}{ثبوت}\definetoken{oblique plural}{derivation}{ثبوتونو}
+
+% - `derive`: derive in a calculus, prove
+
+\settexttoken{derive}{ثابت}{ثابت}[ثابت][ثابت]\definetoken{oblique}{derive}{ثابت}\definetoken{oblique plural}{derive}{ثابت}
+
+% - `derivable`: derivable in a calculus, provable
+
+\settexttoken{derivable}{د ثابتولو وړ}{د ثابتولو وړ}[د ثابتولو وړ][د ثابتولو وړ]\definetoken{oblique}{derivable}{د ثابتولو وړ}\definetoken{oblique plural}{derivable}{د ثابتولو وړ}
+
+% - `derivability`: derivability in a calculus, provability
+
+\settexttoken{derivability}{اثبات‌وړتيا}{اثبات‌وړتيا}[اثبات‌وړتيا][اثبات‌وړتيا]\definetoken{oblique}{derivability}{اثبات‌وړتيا}\definetoken{oblique plural}{derivability}{اثبات‌وړتيا}
+
+% - `nonderivability`: derivability in a calculus, unprovability
+
+\settexttoken{nonderivability}{د اثبات نۀ وړتيا}{د اثبات نۀ وړتيا}[د اثبات نۀ وړتيا][د اثبات نۀ وړتيا]\definetoken{oblique}{nonderivability}{د اثبات نۀ وړتيا}\definetoken{oblique plural}{nonderivability}{د اثبات نۀ وړتيا}
+
+
+% Biconditional, verum are defined symbols
+
+\tagtrue{defIff,defTrue}
+\tagfalse{prvIff,prvTrue}
+
+% I'll leave cases for conditional, universal quantifier as exercises
+
+\tagtrue{probAnd,probIf,probAll}
+
+% Proof theory, so "proof" instead of "derivation"
+
+\settexttoken{proof}{ثبوت}{ثبوتونه}[ثبوت][ثبوتونه]\definetoken{oblique}{proof}{ثبوت}\definetoken{oblique plural}{proof}{ثبوتونو}
+\settexttoken{prove}{ثابت}{ثابت}[ثابت][ثابت]\definetoken{oblique}{prove}{ثابت}\definetoken{oblique plural}{prove}{ثابت}
+\settexttoken{proving}{ثابتولو}{ثابتولو}[ثابتولو][ثابتولو]\definetoken{oblique}{proving}{ثابتولو}\definetoken{oblique plural}{proving}{ثابتولو}
+\settexttoken{provable}{د ثابتولو وړ}{د ثابتولو وړ}[د ثابتولو وړ][د ثابتولو وړ]\definetoken{oblique}{provable}{د ثابتولو وړ}\definetoken{oblique plural}{provable}{د ثابتولو وړ}
+\settexttoken{provability}{اثبات‌وړتيا}{اثبات‌وړتيا}[اثبات‌وړتيا][اثبات‌وړتيا]
+\settexttoken{nonprovability}{د اثبات نۀ وړتيا}{د اثبات نۀ وړتيا}[د اثبات نۀ وړتيا][د اثبات نۀ وړتيا]
+

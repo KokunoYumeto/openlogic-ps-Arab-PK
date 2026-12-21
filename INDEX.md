@@ -28,6 +28,71 @@ Open Logic Text په [ډېرو ژبو](https://builds.openlogicproject.org/local
 - [د چاپ نسخه (PDF)](textbooks/sets-logic-computation/slc-print-ps.pdf)
 - [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/sets-logic-computation): `textbooks/sets-logic-computation`
 
+### [*ناتکميلي او محاسبه کېدنه (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
+
+[![](textbooks/incompleteness-computability/ic.png)](textbooks/incompleteness-computability/)_ناتکميلي او محاسبه کېدنه_ د _[Incompleteness and Computability](https://ic.openlogicproject.org/)_
+پښتو ژباړه ده، چې د ريچرډ زاک درسي کتاب دے د ګوډل د ناتکميلۍ پر قضيو او د محاسبه کېدنې
+پر تيورۍ۔ دا کتاب د کالګري د پوهنتون د Logic III کورس دپاره جوړ شوے دے او پر Open Logic
+Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حسابي کول، د ناتکميلۍ لومړۍ او دويمه قضيه،
+د حساب مدلونه، د دويمې درجې منطق او لامبډا حساب څېړي۔
+
+- [د سکرين نسخه (PDF)](textbooks/incompleteness-computability/ic-screen-ps.pdf)
+- [د چاپ نسخه (PDF)](textbooks/incompleteness-computability/ic-print-ps.pdf)
+- [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/incompleteness-computability): `textbooks/incompleteness-computability`
+
+### [*بکسونه او الماسونه (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
+
+[![](textbooks/boxes-and-diamonds/bd.png)](textbooks/boxes-and-diamonds/)_بکسونه او الماسونه_ د _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ پښتو ژباړه ده،
+چې د ريچرډ زاک درسي کتاب دے د مودالي او نورو مفهومي منطقونو په اړه، او پر Open Logic Project
+ولاړ دے۔ عادي مودالي منطقونه، اړيکيزه معنٰی پوهنه، بديهي او د تابلوګانو د ثبوت سيسټمونه،
+شهودي منطق او د واقعيت خلاف شرطونه څېړي۔
+
+- [د سکرين نسخه (PDF)](textbooks/boxes-and-diamonds/bd-screen-ps.pdf)
+- [د چاپ نسخه (PDF)](textbooks/boxes-and-diamonds/bd-print-ps.pdf)
+- [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/boxes-and-diamonds): `textbooks/boxes-and-diamonds`
+
+### [*سټ تيوري: يوه خلاصه پېژندنه (Set Theory: An Open Introduction)*](textbooks/set-theory/)
+
+[![](textbooks/set-theory/settheory.png)](textbooks/set-theory/)_سټ تيوري: يوه خلاصه پېژندنه_ د _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_
+پښتو ژباړه ده، چې د ټيم بټن له خوا د سټ تيورۍ فلسفې ته يوه لنډه پېژندنه ده۔ د هغو زده کوونکو
+دپاره ليکل شوې ده چې په منطق کښې لږ شاليد او د ښوونځي يو څه رياضيات لري۔ د دې متن ډېره برخه د
+[ټيم بټن](https://www.nottub.com/) له _Open Set Theory_ څخه راغلې ده۔
+
+- [د سکرين نسخه (PDF)](textbooks/set-theory/settheory-screen-ps.pdf)
+- [د چاپ نسخه (PDF)](textbooks/set-theory/settheory-print-ps.pdf)
+- [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/set-theory): `textbooks/set-theory`
+
+### [*منځنے منطق (Intermediate Logic)*](textbooks/intermediate-logic/)
+
+[![](textbooks/intermediate-logic/il.png)](textbooks/intermediate-logic/)_منځنے منطق_ د _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_
+پښتو ژباړه ده، چې د مايکل هالېټ او ريچرډ زاک درسي کتاب دے پر بنسټيزې سټ تيورۍ، د لومړۍ درجې
+پر منطق او د ګوډل د ناتکميلۍ پر قضيو۔ دا کتاب د مکګيل د پوهنتون د Intermediate Logic کورس
+دپاره جوړ شوے دے او پر Open Logic Project ولاړ دے۔
+
+- [د سکرين نسخه (PDF)](textbooks/intermediate-logic/il-screen-ps.pdf)
+- [د چاپ نسخه (PDF)](textbooks/intermediate-logic/il-print-ps.pdf)
+- [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/intermediate-logic): `textbooks/intermediate-logic`
+
+### [*که داسې وي نو څه؟ (What If?)*](textbooks/what-if/)
+
+[![](textbooks/what-if/wi.png)](textbooks/what-if/)_که داسې وي نو څه؟_ د _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ پښتو ژباړه ده،
+چې د آډري ياپ او ريچرډ زاک درسي کتاب دے د غير کلاسيک منطقونو په اړه، او پر Open Logic Project
+ولاړ دے۔ دا کتاب لا د کار په حال کښې دے او لا بشپړ شوے نۀ دے!
+
+- [د سکرين نسخه (PDF)](textbooks/what-if/wi-screen-ps.pdf)
+- [د چاپ نسخه (PDF)](textbooks/what-if/wi-print-ps.pdf)
+- [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/what-if): `textbooks/what-if`
+
+### [*سېکوېنټونه، ثبوتونه، ټايپونه (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
+
+[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)_سېکوېنټونه، ثبوتونه، ټايپونه_ د _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types/)_
+پښتو ژباړه ده، چې د ثبوتونو د تيورۍ درسي کتاب دے او پر Open Logic Project ولاړ دے۔ دا
+کتاب لا ډېر د کار په حال کښې دے!
+
+- [د سکرين نسخه (PDF)](textbooks/sequents-proofs-types/spt-screen-ps.pdf)
+- [د چاپ نسخه (PDF)](textbooks/sequents-proofs-types/spt-print-ps.pdf)
+- [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/sequents-proofs-types): `textbooks/sequents-proofs-types`
+
 ژباړه د مصنوعي ځيرکتيا کار دے (د KokunoYumeto ټولګه).
 
 ---

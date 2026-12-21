@@ -1,0 +1,169 @@
+% !TeX root = ./wi-screen.tex
+% wi.tex
+%
+% driver file bd.tex to produce text
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{لنډيز}\addcontentsline{toc}{section}{لنډيز}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\renewcommand*{\partnamefont}{\fontsize{22pt}{0pt}\selectfont\bfseries\sffamily}
+        
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\input{include/introduction}
+
+\mainmatter
+
+\tagfalse{FOL}
+
+\part{را ياد کړئ، منطق بيا څنګه کار کوي؟}\label{part:classical}
+
+\olimport*[propositional-logic/syntax-and-semantics]{syntax-and-semantics}
+
+\chapter{بديهي \usetoken{P}{derivation}}
+
+\olimport*[first-order-logic/proof-systems]{introduction}
+\olimport*[first-order-logic/proof-systems]{axiomatic-deduction}
+\olimport*[first-order-logic/axiomatic-deduction]{rules-and-proofs}
+\olimport*[first-order-logic/axiomatic-deduction]{axioms-rules-propositional}
+\olimport*[first-order-logic/axiomatic-deduction]{proving-things}
+\olimport*[first-order-logic/axiomatic-deduction]{proof-theoretic-notions}
+\olimport*[first-order-logic/axiomatic-deduction]{deduction-theorem}
+
+\OLEndChapterHook
+
+\chapter{د سېکوېنټ حساب}
+
+\olimport*[first-order-logic/proof-systems]{sequent-calculus}
+\olimport*[first-order-logic/sequent-calculus]{rules-and-proofs}
+\olimport*[first-order-logic/sequent-calculus]{propositional-rules}
+\olimport*[first-order-logic/sequent-calculus]{structural-rules}
+\olimport*[first-order-logic/sequent-calculus]{derivations}
+\olimport*[first-order-logic/sequent-calculus]{proving-things}
+\olimport*[first-order-logic/sequent-calculus]{proof-theoretic-notions}
+
+\OLEndChapterHook
+
+\part{ايا هر شے بايد يا رښتيا وي يا دروغ؟}
+\label{part:many-valued}
+
+\olimport*[many-valued-logic/syntax-and-semantics]{syntax-and-semantics}
+\olimport*[many-valued-logic/three-valued-logics]{three-valued-logics}
+\olimport*[many-valued-logic/sequent-calculus]{sequent-calculus}
+\olimport*[many-valued-logic/infinite-valued-logics]{infinite-valued-logics}
+
+\part{خو ايا رښتياوالے نسبي نۀ دے (يوې نړۍ ته)؟}
+\label{part:modal1}
+
+\olimport*[normal-modal-logic/syntax-and-semantics]{syntax-and-semantics}
+%\olimport*[normal-modal-logic/axioms-systems]{axioms-systems}
+\olchapter{nml}{prf}{بديهي \usetoken{P}{derivation}}
+
+\olimport*[normal-modal-logic/axioms-systems]{introduction}
+\olimport*[normal-modal-logic/axioms-systems]{proofs-in-K}
+\olimport*[normal-modal-logic/axioms-systems]{derived-rules}
+\olimport*[normal-modal-logic/axioms-systems]{more-proofs-in-K}
+
+
+\OLEndChapterHook
+
+\olimport*[normal-modal-logic/tableaux]{tableaux}
+
+\part{ايا دا په رښتيا لازمي دے؟}
+\label{part:modal2}
+
+%\olimport*[normal-modal-logic/frame-definability]{frame-definability}
+
+\olchapter{nml}{frd}{د چوکاټ تعريف‌وړتيا}
+
+\olimport*[normal-modal-logic/frame-definability]{introduction}
+\olimport*[normal-modal-logic/frame-definability]{properties-accessibility}
+\olimport*[normal-modal-logic/frame-definability]{frames}
+\olimport*[normal-modal-logic/frame-definability]{definability}
+\olimport*[normal-modal-logic/frame-definability]{first-order-definability}
+\olimport*[normal-modal-logic/frame-definability]{equivalence-S5}
+\olimport*[normal-modal-logic/frame-definability]{second-order-definability}
+
+\OLEndChapterHook
+
+\olchapter{nml}{prf2}{نور بديهي \usetoken{P}{derivation}}
+
+\olimport*[normal-modal-logic/axioms-systems]{normal-logics}
+\olimport*[normal-modal-logic/axioms-systems]{logics-proofs}
+\olimport*[normal-modal-logic/axioms-systems]{duals}
+\olimport*[normal-modal-logic/axioms-systems]{proofs-modal-systems}\excludeenv{proof}
+\olimport*[normal-modal-logic/axioms-systems]{soundness}
+\includeenv{proof}
+\olimport*[normal-modal-logic/axioms-systems]{systems-distinct}
+\olimport*[normal-modal-logic/axioms-systems]{provability-from-set}
+\olimport*[normal-modal-logic/axioms-systems]{provability-properties}
+\olimport*[normal-modal-logic/axioms-systems]{consistency}
+
+\OLEndChapterHook
+
+\olimport*[normal-modal-logic/completeness]{completeness}
+
+\olimport*[normal-modal-logic/sequent-calculus]{sequent-calculus}
+
+\part{خو ته ما ته نۀ شې ويلے چې څه فکر وکړم!{}}
+\label{part:epistemic}
+
+\olimport*[applied-modal-logic/epistemic-logic]{epistemic-logic}
+
+\part{ايا دا به د تل دپاره دوام وکړي؟}
+\label{part:temporal}
+
+\olimport*[applied-modal-logic/temporal-logic]{temporal-logic}
+
+\part{که شيان بل ډول واے نو څه؟}
+\label{part:counterfactuals}
+
+\olimport*[counterfactuals/introduction]{introduction}
+\olimport*[counterfactuals/minimal-change-semantics]{minimal-change-semantics}
+
+\part{څنګه رښتيا کېدے شي که ثابته ئې نۀ کړې شې؟}
+\label{part:intuitionistic}
+
+\olimport*[intuitionistic-logic/introduction]{introduction}
+
+\olimport*[intuitionistic-logic/semantics]{semantics}
+
+\part{صبر وکړه، غوږ راته ونيسه: که هم رښتيا وي او هم دروغ نو څه؟}
+\label{part:paraconsistent}
+
+%\olimport[relevant-logics/paraconsistent-logics]{paraconsistent-logics}
+
+\input{paraconsistent-logic}
+
+\part*{ضميمې}\label{appendices}\addcontentsline{toc}{part}{ضميمې}
+
+\appendix
+
+\olimport*[sets-functions-relations/sets]{sets}
+\olimport*[sets-functions-relations/relations]{relations}
+\olimport*[methods/proofs]{proofs}
+\olimport*[methods/induction]{induction}
+\olimport*[reference/greek-alphabet]{greek-alphabet}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\backmatter
+
+\clearpage
+%\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+
+\bibliography{\olpath/bib/open-logic.bib}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}
