@@ -68,6 +68,9 @@
 % number is scaled down; a display, proof tree or table wider than the line is scaled down to the line. What fits
 % is set as before.
 \usepackage{adjustbox}
+% a web address (\url) may break between any two of its characters, so that an address alone on its line stays
+% inside the margin (xurl; 21 Dec 2026)
+\usepackage{xurl}
 \setlength{\emergencystretch}{3em}
 \makeatletter
 \ExplSyntaxOn
@@ -221,7 +224,13 @@
 \renewenvironment{multline*}{\collect@body\OLP@multline}{}
 \long\def\OLP@multline#1{\OLP@checkplain{#1}%
   \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle\begin{gathered}#1\end{gathered}$}\fi
-  \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse\fi\fi
+  \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse
+    % it fits the line, but multline* sets its first line \multlinegap from the left margin and its last line
+    % \multlinegap from the right one: a smaller gap for this display, so that its widest line fits
+    \ifdim\wd\OLP@fitbox>\dimexpr\linewidth-\multlinegap\relax
+      \multlinegap=\dimexpr\linewidth-\wd\OLP@fitbox\relax
+      \wlog{OLPfit: multline gap set to \the\multlinegap}%
+    \fi\fi\fi
   \ifOLP@plain\wlog{OLPfit: display scaled from \the\wd\OLP@fitbox\space to \the\linewidth}%
     \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@fitbox}\end{equation*}%
   \else\begingroup
@@ -229,6 +238,21 @@
     \expandafter\let\csname endmultline*\endcsname\OLP@endmultlinestar
     \begin{multline*}#1\end{multline*}%
   \endgroup\fi}
+\makeatother
+
+% the name in a cross-reference link ("Definition 3.4") is not hyphenated, so that the link cannot run from one
+% page to the next: such a link also covers the foot of the one page and the head of the next (Codex found two in the
+% Turkish books, 21 Dec 2026). On LuaTeX the right-to-left builds close every link at the end of its line instead
+% (open-logic-rtl.tex).
+\makeatletter
+\ifdefined\directlua\else
+  \newlanguage\OLP@nohyphlang
+  \zcsetup{namefont=\language\OLP@nohyphlang}
+  % a web address broken over the lines of a bibliography entry or a photo credit would run onto the next page in
+  % the same way: those entries are not broken across pages (the photo credits: a setting at the head of their list)
+  \AddToHook{env/thebibliography/begin}{\interlinepenalty=10000\relax}
+  \AtBeginDocument{\addtocontents{pcr}{\protect\interlinepenalty=10000\protect\relax}}
+\fi
 \makeatother
 
 \begin{document}
