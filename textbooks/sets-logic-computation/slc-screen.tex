@@ -274,8 +274,11 @@
 \RequirePackage{needspace}
 \def\OLP@bio{bio}
 \AddToHook{cmd/section/before}{\edef\OLP@tmp{\theolchapter}%
-  \ifx\OLP@tmp\OLP@bio\OLP@wfclear\Needspace{8\baselineskip}\else\Needspace{7\baselineskip}\fi}
-\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+  \ifx\OLP@tmp\OLP@bio\OLP@wfclear\Needspace{8\baselineskip}\else\if@nobreak\else\Needspace{7\baselineskip}\fi\fi}
+\AddToHook{cmd/subsection/before}{\if@nobreak\else\Needspace{6\baselineskip}\fi}
+% a heading directly after another one (a subsection after its section) asks for no room of its own, which would
+% break the page between the two; and the label a section writes after its heading allows no page break there
+\AddToHook{cmd/olsection/after}{\nobreak}
 % PDF bookmarks (Codex, 21 Dec 2026): a formula in a heading is written out instead of dropped ("β-reduction" and
 % "βη-reduction" both read "-reduction", and "Q" vanished from the titles on representability in Q), and the term
 % token in the title "Q has no complete, consistent, axiomatizable extensions" gives the translated term, not its key
