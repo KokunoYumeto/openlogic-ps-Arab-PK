@@ -286,3 +286,34 @@
   {\babelsublr{\textit{\href{\OLTlinkname}{\jobname}}
   \ifgitinfo\ by #1 /
   \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}}
+% په پښتو کښې ثابت متنونه چې په سرليک او د چاپ په پاڼه کښې راځي
+\renewcommand*{\olremixedby}{د \OLPauthor{} له خوا بيا ترتيب شوے}
+\renewcommand*{\olacknowledgements}
+  {اوپن لاجک پروژه غواړي د کالګري پوهنتون د
+  \href{https://taylorinstitute.ucalgary.ca/}{تدريس او زده کړې ټېلر
+  انسټيټيوټ} او د البرټا د خلاصو ښوونيزو سرچينو (ABOER) د نوښت د
+  سخاوتمندانه ملاتړ مننه وکړي۔ دا نوښت د البرټا د حکومت د پانګونې په
+  برکت شونے شوے دے۔}
+\renewcommand*{\olillustrations}
+  {د پوښ انځورونه \href{http://mattleadbeater.com}{مېتيو ليډبيټر} جوړ
+  کړي دي، او د
+  \href{https://creativecommons.org/licenses/by-nc/4.0/}{کرييټيو کامنز
+  نسبت ـ غيرسوداګريز ۴٫۰ نړيوال جواز} لاندې کارول شوي دي۔}
+\renewcommand*{\olcolophon}
+  {دا کتاب د Amiri او TeX Gyre Pagella په فونټونو د \LaTeX{} په مرسته
+  ترتيب شوے دے۔}
+\renewcommand*{\olbookrevision}
+  {د \emph{\OLPbooktitle} دا نسخه د \gitAbbrevHash{} (\gitAuthorDate)
+  بياکتنه ده، او منځپانګه يې \emph{\OLTname} ده، په \OLPrevision{}
+  بياکتنه کښې۔ وړيا يې ښکته کړئ:\\[.5ex]
+  \url{\OLPsourcelink}}
+\renewcommand*{\oluselicensetext}
+  {بنسټ: \textit{\href{\OLTlinkname}{\OLTname}}،
+  \href{http://openlogicproject.org/}{\OLPname}؛ جواز:
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename}۔}
+% د پاڼې په پښه کښې لنډه کرښه هم انګرېزي ده او له کيڼ نه ښي لوري ته ليکل کېږي
+\renewcommand*{\olshortuselicensetext}[2]
+  {\babelsublr{\textit{#1}
+  by #2 based on
+  \href{http://openlogicproject.org/}{OLP} /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}}
