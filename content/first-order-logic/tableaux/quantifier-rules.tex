@@ -77,15 +77,16 @@ $\sFmla{\False}{\Atom{\Obj P}{a,a}}$ په سمه توګه نۀ شئ استنتا
 \end{explain}
 
 \begin{explain}
-په~\TRule{\True}{\lforall} او~\TRule{\False}{\lexists} کښې د
-تړلې اصطلاح~$t$ پر انتخاب نور بنديز نشته۔ بل لوري ته، د
+په~\TRule{\True}{\lforall} او~\TRule{\False}{\lexists} کښې پر
+اصطلاح~$t$ هېڅ بنديز نشته۔ بل لوري ته، د
 \TRule{\True}{\lexists} او~\TRule{\False}{\lforall} په قاعدو کښې
 د ځانګړي متغير شرط غواړي چې !!{constant}~$a$ د اړوند استنتاج تر
 پاسه په څانګو کښې هېڅ ځاے نۀ راځي۔ دا شرط د نظام د سموالي د
 يقيني کولو دپاره اړين دے۔ له دې شرط پرته لاندې به د
 $\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$
 دپاره يو تړلے !!{tableau} و:
-\begin{oltableau}
+\begin{center}
+\begin{tableau}{}
   [\sFmla{\False}{\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lexists[x][\formula{A}(x)]},
       just={\TRule{\False}{\lif}[1]}
@@ -99,7 +100,8 @@ $\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$
       ]
     ]
   ]
-\end{oltableau}
+\end{tableau}
+\end{center}
 خو $\lexists[x][\formula{A}(x)] \lif
 \lforall[x][\formula{A}(x)]$ معتبر نۀ دے۔
 \end{explain}
