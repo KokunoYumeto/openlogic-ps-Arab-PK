@@ -80,9 +80,27 @@
 % a heading directly after another one (a subsection after its section) asks for no room of its own, which would
 % break the page between the two; and the label a section writes after its heading allows no page break there
 \AddToHook{cmd/olsection/after}{\nobreak}
+% a theorem or an example directly after a heading: keytheorems writes its entry for the list of theorems in vertical
+% mode before the first line, and the page could break right after that write, leaving the heading alone at the foot
+% of the page; when the page is short of material either way, TeX takes the later break (Hindi textbook p. 5, Example
+% 1.12, 21 Dec 2026)
+\ExplSyntaxOn
+\cs_if_exist:NT \__keythms_thm_addcontentsdata:nnnn
+  {
+    \cs_new_eq:NN \__olp_keythms_addcontentsdata:nnnn \__keythms_thm_addcontentsdata:nnnn
+    \cs_gset_protected:Npn \__keythms_thm_addcontentsdata:nnnn #1#2#3#4
+      { \__olp_keythms_addcontentsdata:nnnn {#1} {#2} {#3} {#4} \mode_if_vertical:T { \nobreak } }
+  }
+\ExplSyntaxOff
+% a rule box directly after a heading is not broken across pages: a breakable box that finds no room below the heading
+% breaks the page itself, right after the heading; unbroken, it goes to the next page together with its heading (Tamil
+% textbook p. 287, "Rules for \lfalse", 21 Dec 2026)
+% (only where the box is a tcolorbox, as in the textbooks; the complete text frames it with framed)
+\AddToHook{env/defish/begin}{\if@nobreak\ifdefined\tcbset\tcbset{defstyle/.append style={breakable=false}}\fi\fi}
 % PDF bookmarks (Codex, 21 Dec 2026): a formula in a heading is written out instead of dropped ("β-reduction" and
 % "βη-reduction" both read "-reduction", and "Q" vanished from the titles on representability in Q), and the term
 % token in the title "Q has no complete, consistent, axiomatizable extensions" gives the translated term, not its key
+% (also the λ of "λ-definable" and the K of "Rules for K", written with \lambd and \Ax)
 \pdfstringdefDisableCommands{%
   \def\alpha{α}\def\beta{β}\def\gamma{γ}\def\delta{δ}\def\epsilon{ε}\def\varepsilon{ε}\def\eta{η}\def\theta{θ}%
   \def\lambda{λ}\def\mu{μ}\def\pi{π}\def\sigma{σ}\def\tau{τ}\def\phi{φ}\def\varphi{φ}\def\psi{ψ}\def\omega{ω}%
@@ -90,6 +108,7 @@
   \def\land{∧}\def\lor{∨}\def\lnot{¬}\def\lif{→}\def\liff{↔}\def\lfalse{⊥}\def\ltrue{⊤}\def\lforall{∀}\def\lexists{∃}%
   \def\forall{∀}\def\exists{∃}\def\neg{¬}\def\wedge{∧}\def\vee{∨}%
   \def\Nat{ℕ}\def\Int{ℤ}\def\Rat{ℚ}\def\Real{ℝ}\def\True{T}\def\False{F}\def\ZFminus{ZF⁻}%
+  \def\lambd{λ}\def\Ax#1{#1}%
   \def\Th#1{#1}\def\Log#1{#1}\def\mathbf#1{#1}\def\mathrm#1{#1}\def\mathsf#1{#1}\def\mathbb#1{#1}%
   \def\@printtoken#1{\ifx^#1\expandafter\OLP@pdftok@S\else\expandafter\OLP@pdftok@s\fi{#1}}}
 \def\OLP@pdftok@S#1#2{\usetoken{S}{#2}}
