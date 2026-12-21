@@ -437,7 +437,8 @@
 % a numbered align whose widest row is wider than the line (long words or references in its \text parts) is set in a smaller
 % size, so that it fits; numbers and labels kept.
 % amsmath ends align*, flalign and alignat with \endalign, so \endalign stays as it is except at the end of an align this has set;
-% the rows are measured as aligned, on a copy without the tags and labels, which aligned does not take.
+% the rows are measured as aligned, where a tag or label is skipped: amsmath's \invalid@tag (which aligned calls for \tag)
+% only removes the tag, read as an argument, so that a tag with braces inside it is read whole.
 \newif\ifOLP@locnumwrap
 \let\OLP@locnalign\align
 \let\OLP@locendnalign\endalign
@@ -445,24 +446,15 @@
 \def\endalign{\ifOLP@locnumwrap\else\expandafter\OLP@locendnalign\fi}
 \long\def\OLP@locnumalignorig#1{\begingroup\let\align\OLP@locnalign\let\endalign\OLP@locendnalign\OLP@locnumwrapfalse
   \begin{align}#1\end{align}\endgroup}
-\ExplSyntaxOn
-\tl_new:N \l__olplocfit_num_tl
-\cs_new_protected:Npn \OLP@locnumstrip #1
-  {
-    \tl_set:Nn \l__olplocfit_num_tl {#1}
-    \regex_replace_all:nnN { \c{tag} \*? \cB. .*? \cE. } { } \l__olplocfit_num_tl
-    \regex_replace_all:nnN { \c{(label|ollabel)} \cB. .*? \cE. } { } \l__olplocfit_num_tl
-    \regex_replace_all:nnN { \c{(notag|nonumber)} } { } \l__olplocfit_num_tl
-    \tl_gset_eq:NN \OLP@locnumbody \l__olplocfit_num_tl
-  }
-\ExplSyntaxOff
 \long\def\OLP@locnumalign#1{\OLP@locplaintrue
   \OLP@locin{\intertext}{#1}\ifin@\OLP@locplainfalse\fi
   \OLP@locin{\shortintertext}{#1}\ifin@\OLP@locplainfalse\fi
   \OLP@locin{\displaybreak}{#1}\ifin@\OLP@locplainfalse\fi
   \ifOLP@locplain
-    \OLP@locnumstrip{#1}%
-    \global\setbox\OLP@locfitbox\hbox{$\displaystyle\begin{aligned}\OLP@locnumbody\end{aligned}$}%
+    \begingroup
+      \def\invalid@tag##1{\gobble@tag}\let\label\@gobble\let\ollabel\@gobble\let\notag\relax\let\nonumber\relax
+      \global\setbox\OLP@locfitbox\hbox{$\displaystyle\begin{aligned}#1\end{aligned}$}%
+    \endgroup
     \ifdim\wd\OLP@locfitbox>\linewidth\else\OLP@locplainfalse\fi
   \fi
   \ifOLP@locplain
