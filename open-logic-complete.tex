@@ -53,7 +53,44 @@
   % the same way: those entries are not broken across pages (the photo credits: a setting at the head of their list)
   \AddToHook{env/thebibliography/begin}{\interlinepenalty=10000\relax}
   \AtBeginDocument{\addtocontents{pcr}{\protect\interlinepenalty=10000\protect\relax}}
+  % the commit of the translation (gitinfo2) is not hyphenated on the copyright page ("aa-cd531c9", 21 Dec 2026)
+  \AtBeginDocument{\ifdefined\gitAbbrevHash\edef\gitAbbrevHash{\noexpand\mbox{\gitAbbrevHash}}\fi}
 \fi
+% a portrait of the biographies (wrapfig) whose text ends before the portrait does: the further reading, and the next
+% portrait, start below it instead of across it (Codex found eight such pages, 21 Dec 2026)
+\newcommand*{\OLP@wfclear}{\par
+  \ifnum\c@WF@wrappedlines>\@ne
+    \vspace{\dimexpr\numexpr\c@WF@wrappedlines-\@ne\relax\baselineskip\relax}%
+  \fi
+  \WFclear}
+\AddToHook{env/reading/begin}{\OLP@wfclear}
+\expandafter\pretocmd\csname\string\olphoto\endcsname{\OLP@wfclear}{}%
+  {\PackageWarning{OpenLogic}{photos: the space below a portrait is left as it is}}
+% headings left alone at the foot of a page (the textbooks of all translations, 21 Dec 2026): a label written after a
+% heading, or a box that cannot be broken after it, lets the page break right after the heading. A heading needs the
+% room of a few lines of what follows it, or it goes to the next page with them: a section seven lines (the problems
+% at the end of a chapter included), a subsection six. A biography needs eight: when its portrait does not fit below the
+% heading, wrapfig breaks the page right after the heading (Codex found two such headings); a portrait still beside the
+% text above ends first.
+\RequirePackage{needspace}
+\def\OLP@bio{bio}
+\AddToHook{cmd/section/before}{\edef\OLP@tmp{\theolchapter}%
+  \ifx\OLP@tmp\OLP@bio\OLP@wfclear\Needspace{8\baselineskip}\else\Needspace{7\baselineskip}\fi}
+\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+% PDF bookmarks (Codex, 21 Dec 2026): a formula in a heading is written out instead of dropped ("β-reduction" and
+% "βη-reduction" both read "-reduction", and "Q" vanished from the titles on representability in Q), and the term
+% token in the title "Q has no complete, consistent, axiomatizable extensions" gives the translated term, not its key
+\pdfstringdefDisableCommands{%
+  \def\alpha{α}\def\beta{β}\def\gamma{γ}\def\delta{δ}\def\epsilon{ε}\def\varepsilon{ε}\def\eta{η}\def\theta{θ}%
+  \def\lambda{λ}\def\mu{μ}\def\pi{π}\def\sigma{σ}\def\tau{τ}\def\phi{φ}\def\varphi{φ}\def\psi{ψ}\def\omega{ω}%
+  \def\Gamma{Γ}\def\Delta{Δ}\def\Lambda{Λ}\def\Pi{Π}\def\Sigma{Σ}\def\Phi{Φ}\def\Psi{Ψ}\def\Omega{Ω}\def\aleph{ℵ}%
+  \def\land{∧}\def\lor{∨}\def\lnot{¬}\def\lif{→}\def\liff{↔}\def\lfalse{⊥}\def\ltrue{⊤}\def\lforall{∀}\def\lexists{∃}%
+  \def\forall{∀}\def\exists{∃}\def\neg{¬}\def\wedge{∧}\def\vee{∨}%
+  \def\Nat{ℕ}\def\Int{ℤ}\def\Rat{ℚ}\def\Real{ℝ}\def\True{T}\def\False{F}\def\ZFminus{ZF⁻}%
+  \def\Th#1{#1}\def\Log#1{#1}\def\mathbf#1{#1}\def\mathrm#1{#1}\def\mathsf#1{#1}\def\mathbb#1{#1}%
+  \def\@printtoken#1{\ifx^#1\expandafter\OLP@pdftok@S\else\expandafter\OLP@pdftok@s\fi{#1}}}
+\def\OLP@pdftok@S#1#2{\usetoken{S}{#2}}
+\def\OLP@pdftok@s#1{\usetoken{s}{#1}}
 \makeatother
 % Fitting, as in the textbooks: a display, proof tree or table wider than the line is scaled down to the line;
 % what fits is set as before. The page numbers of the contents get a box as wide as four digits.
