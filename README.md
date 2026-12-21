@@ -33,13 +33,11 @@ latexmk -r ../../../latexmkrc completeness
 
 وروستۍ دوه کرښې يو څپرکے جوړوي. هره برخه په همدې ډول جوړېدے شي.
 
-*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/ps` of an OpenLogic checkout and run `latexmk` (LuaLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue. This text still contains corrections of ours that the English text does not have yet (pull requests 470 to 484 and others). They are being taken out; [list](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/blob/archive/edition-2026-12/PROPOSED_CORRECTIONS_CARRIED.tsv).
+*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/ps` of an OpenLogic checkout and run `latexmk` (LuaLaTeX) as above, on the complete text or on any section, chapter or part. It compiles with the version of OpenLogic that uses `cleveref` and with the one that uses `zref-clever`. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
 
 ## سمونونه
 
 د `content/` د فايلونو د سمون دپاره د بدلون غوښتنه (*pull request*) واستوئ. د اصطلاحاتو دپاره [TERMS.tsv](TERMS.tsv) وګورئ او يوه *issue* پرانيزئ: «د X اصطلاح بايد Y وژباړل شي».
-
-دا ژباړه لا هم ځينې هغه سمونونه لري چې موږ د انګرېزي متن دپاره وړانديز کړي دي او لا په هغه کښې نۀ دي راغلي. دا سمونونه له متن نه ايستل کېږي؛ [لست](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/blob/archive/edition-2026-12/PROPOSED_CORRECTIONS_CARRIED.tsv) ئې د ارشيف په څانګه کښې دے.
 
 ## مننه او جواز
 

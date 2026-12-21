@@ -48,7 +48,7 @@
 \AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
 \zcDeclareLanguage[gender={m,f},variants={direct,oblique,vocative,ablative,locative}]{pashto}
 \zcsetup{cap=false,lang=pashto}
-% Two consecutive references are written as a range, as three or more are (Pedro Lima's settings, 20 Dec 2026).
+% A range in the text (\zcref[range]) stays a range when it has only two members (Pedro Lima's settings, 20 Dec 2026).
 \zcsetup{rangetopair=false}
 \zcLanguageSetup{pashto}{
   namesep={\nobreakspace},

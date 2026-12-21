@@ -181,6 +181,9 @@
 % localization typesets mathematics in Palatino (mathpazo), which has no \coloneq
 \providecommand*{\coloneq}{\mathrel{\mathop:}=}
 
+% د ماشين په انځورونو کښې د پيل حالت په غشي ليکل شوې کلمه
+\AtBeginDocument{\tikzset{initial text/.try=پيل}}
+
 % Fitting, as in the SLC driver of this localization (21 Dec 2026): no line of a translated textbook may stick out
 % beyond the margin. The textbooks keep Richard's drivers, so the fitting is here, where LOCALIZATION.md puts redefinitions;
 % its internal names differ from the copy in the SLC and complete-text drivers, which are read later and set the same;
