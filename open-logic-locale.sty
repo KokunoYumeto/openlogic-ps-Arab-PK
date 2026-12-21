@@ -44,10 +44,12 @@
 % counter, and exercises restart in every chapter. Without this line, lists of
 % references to several chapters come out in the wrong order.
 \zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
-% In an appendix, a section keeps the name of a section.
-\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section}}}
+% In an appendix, a section keeps the name of a section, and a paragraph that of a paragraph.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
 \zcDeclareLanguage[gender={m,f},variants={direct,oblique,vocative,ablative,locative}]{pashto}
 \zcsetup{cap=false,lang=pashto}
+% Two consecutive references are written as a range, as three or more are (Pedro Lima's settings, 20 Dec 2026).
+\zcsetup{rangetopair=false}
 \zcLanguageSetup{pashto}{
   namesep={\nobreakspace},
   pairsep={ او },
