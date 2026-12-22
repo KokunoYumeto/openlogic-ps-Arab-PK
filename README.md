@@ -16,7 +16,7 @@
 
 ## جوړول
 
-دا زېرمتون د OpenLogic د ژباړو جوړښت تعقيبوي ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): دا زېرمتون د OpenLogic په `locale/ps` کښې کلون کړئ. LuaLaTeX او latexmk پکار دي. `latexmkrc` د LuaLaTeX انتخاب کوي او د PDF په نومونو کښې `-ps` ورزياتوي. د پښتو ليک دپاره د Amiri فونټ کارېږي چې په TeX Live او MiKTeX کښې شته (`amiri` بسته)؛ فونټونه او له ښي نه کيڼ لوري ته د ليکلو تنظيمات په `open-logic-rtl.tex` کښې دي.
+دا زېرمتون د OpenLogic د ژباړو جوړښت تعقيبوي ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)): دا زېرمتون د OpenLogic په `locale/ps` کښې کلون کړئ. LuaLaTeX او latexmk پکار دي. `latexmkrc` د LuaLaTeX انتخاب کوي او د PDF په نومونو کښې `-ps` ورزياتوي. د پښتو ليک دپاره د Amiri فونټ کارېږي چې په TeX Live او MiKTeX کښې شته (`amiri` بسته)؛ فونټونه او له ښي نه کيڼ لوري ته د ليکلو تنظيمات په `open-logic-fonts.sty` کښې دي.
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic

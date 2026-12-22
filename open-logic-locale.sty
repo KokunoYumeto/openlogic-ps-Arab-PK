@@ -291,11 +291,11 @@
 % په پښتو کښې ثابت متنونه چې په سرليک او د چاپ په پاڼه کښې راځي
 \renewcommand*{\olremixedby}{د \OLPauthor{} له خوا بيا ترتيب شوے}
 \renewcommand*{\olacknowledgements}
-  {اوپن لاجک پروژه غواړي د کالګري پوهنتون د
-  \href{https://taylorinstitute.ucalgary.ca/}{تدريس او زده کړې ټېلر
-  انسټيټيوټ} او د البرټا د خلاصو ښوونيزو سرچينو (ABOER) د نوښت د
-  سخاوتمندانه ملاتړ مننه وکړي۔ دا نوښت د البرټا د حکومت د پانګونې په
-  برکت شونے شوے دے۔}
+  {اوپن لاجک پروژه غواړي د کالګري پوهنتون د تدريس او زده کړې ټېلر
+  انسټيټيوټ او د البرټا د خلاصو ښوونيزو سرچينو (ABOER) د نوښت د
+  سخاوتمندانه ملاتړ، او د کاناډا د طبيعي علومو او انجينيرۍ د څېړنې د
+  شورا (NSERC) د ملاتړ مننه وکړي۔ د ABOER نوښت د البرټا د حکومت د
+  پانګونې په برکت شونے شوے دے۔}
 \renewcommand*{\olillustrations}
   {د پوښ انځورونه \href{http://mattleadbeater.com}{مېتيو ليډبيټر} جوړ
   کړي دي، او د
@@ -319,19 +319,34 @@
   \href{http://openlogicproject.org/}{OLP} /
   \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}}
 
-% The words of the bibliography, see `open-logic-locale.sty` in the main
-% directory. The list of works is in English, from left to right; these
-% words are for the citations in the text.
-
-\setlocalecaption{pashto}{biband}{\bibtextword{او}{and}}
-\setlocalecaption{pashto}{bibetal}{\bibtextword{او نور}{et~al.}}
-\setlocalecaption{pashto}{bibnodate}{بې نېټې}
-
-\newif\ifbiblist
-\DeclareRobustCommand*{\bibtextword}[2]{\ifbiblist#2\else#1\fi}
-\AddToHook{env/thebibliography/begin}{\biblisttrue
-  \def\bibwordlang{\ifx\protect\relax english\else\ollanguage\fi}}
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{pashto}{british}
+% The list of works is in English, from left to right; these words are
+% for the citations in the text.
+\DefineBibliographyStrings{pashto}{%
+  bibliography = {سرچينې},
+  and = {او},
+  andothers = {او نور},
+  nodate = {بې نېټې},
+  page = {مخونه},
+  pages = {مخونه},
+  chapter = {\chaptername},}
 
 % The right-to-left mark before the bracket keeps both brackets of a
 % citation such as Dawson (1997) at the year.
-\AtBeginDocument{\setcitestyle{open={\char"200F (}}}
+\DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{pashto}{\char"200F }{}}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother

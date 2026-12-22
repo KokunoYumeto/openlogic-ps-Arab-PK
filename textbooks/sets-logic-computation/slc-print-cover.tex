@@ -12,13 +12,12 @@
 \newcommand*{\ollanguage}{pashto}
 \newcommand*{\olreferencelanguage}{english}
 % Unicode fonts for the script of the translation (as in the complete
-% text): math in Palatino, text fonts from open-logic-rtl.tex
+% text): math in Palatino, text fonts from open-logic-fonts.sty
 \newcommand*{\OLPloadCoverSansFont}{}
 \newcommand*{\OLPloadSansFont}{}
 \newcommand*{\OLPloadMainFont}{}
 \newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
 \documentclass[cover]{../../../../sty/open-logic-book}
-\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
 % the line of the series page with the dagger stays left to right
 \usepackage{etoolbox}
 \AtBeginDocument{\patchcmd{\OLPfrontmatter}{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}{\babelsublr{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}}{}{\PackageWarning{OpenLogic}{series page: the line with the dagger was not found}}}

@@ -14,13 +14,12 @@
 \newcommand*{\ollanguage}{pashto}
 \newcommand*{\olreferencelanguage}{english}
 % Unicode fonts for the script of the translation (as in the complete
-% text): math in Palatino, text fonts from open-logic-rtl.tex
+% text): math in Palatino, text fonts from open-logic-fonts.sty
 \newcommand*{\OLPloadCoverSansFont}{}
 \newcommand*{\OLPloadSansFont}{}
 \newcommand*{\OLPloadMainFont}{}
 \newcommand*{\OLPloadMathFont}{\usepackage{mathpazo}}
 \documentclass[screen]{../../../../sty/open-logic-book}
-\input{\olpath/locale/\ollangid/open-logic-rtl.tex}
 % the line of the series page with the dagger stays left to right
 \usepackage{etoolbox}
 \AtBeginDocument{\patchcmd{\OLPfrontmatter}{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}{\babelsublr{Aldo Antonelli,$^\dagger$ \emph{University of California, Davis}}}{}{\PackageWarning{OpenLogic}{series page: the line with the dagger was not found}}}
@@ -243,7 +242,7 @@
 % the name in a cross-reference link ("Definition 3.4") is not hyphenated, so that the link cannot run from one
 % page to the next: such a link also covers the foot of the one page and the head of the next (Codex found two in the
 % Turkish books, 21 Dec 2026). On LuaTeX the right-to-left builds close every link at the end of its line instead
-% (open-logic-rtl.tex).
+% (open-logic-fonts.sty).
 \makeatletter
 \ifdefined\directlua\else
   \newlanguage\OLP@nohyphlang
