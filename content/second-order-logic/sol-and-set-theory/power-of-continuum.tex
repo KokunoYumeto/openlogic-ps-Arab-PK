@@ -65,7 +65,7 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 دا څرګندوي چې $s(Y)$ د~$s(R)$ له مخې د~$s(X)$ د فرعي
 سټونو سټ کوډوي؛ يعنې د~$s(Y)$ غړي د~$s(R)$ له مخې
@@ -102,7 +102,7 @@ $Z \subseteq \Domain{M}$ کوډوي، نو سټ $Y \subseteq \Domain{M}$
 !!a{denumerable} سټ د ټولو فرعي سټونو سټ کوډ کړے شي،
 نو د پيوستار په اندازه سټ داسې بيانولے شو چې هغه له
 هر داسې سټ~$Y$ سره همشمېره وي چې د~$\aleph_0$
-په اندازه سټ~$X$ د ټولو فرعي سټونو سټ کوډوي۔
+په اندازه سټ~$X$ د ټولو فرعي سټونو سټ کوډوي، او هېڅ دوه !!{element}s ئې يو شان سټ نۀ کوډوي۔
 (که د تعريف ساحه دومره لويه نۀ وي، يعنې د~$\Real$
 سره همشمېره فرعي سټ ونۀ لري، نو د~$\Pow{X}$ د کوډ
 کولو اړيکه هم نۀ شي لرلے۔)
@@ -127,15 +127,15 @@ $\fn{Aleph}_0(X)$ وايي چې ټاکلے سټ د شمېر وړ
 سټ دے۔ نو د~$s(Y)$ اندازه لږ تر لږه د پيوستار هومره ده؛
 کېدے شي لويه هم وي که د~$s(Y)$ ډېر غړي د~$X$
 يو فرعي سټ کوډ کړي۔ د عطف وروستے غړے دا حالت ردوي: هغه غواړي
-چې د~$s(Y)$ د غړو او د~$s(Z)$ د فرعي سټونو ترمنځ د~$s(R)$
+چې د~$s(Y)$ د غړو او د~$s(X)$ د فرعي سټونو ترمنځ د~$s(R)$
 له مخې اړيکه !!{injective} وي۔
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ هله او يوازې هله چې
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
-          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
         \end{multline*}
 \end{prop}
 

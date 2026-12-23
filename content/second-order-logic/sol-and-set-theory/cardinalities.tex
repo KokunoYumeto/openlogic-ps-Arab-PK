@@ -20,9 +20,9 @@
 \begin{prop}
 فارمول $\fn{Inf}(X) \ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
       \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
-      \lif \eq/[y][u(x)])]])]
+      \lif \eq/[y][u(x)])])])]
 \end{multline*}
 د متغير د ګومارنې~$s$ له مخې هله او يوازې هله صدق کوي
 چې $s(X)$ نامتناهي وي۔
@@ -31,9 +31,10 @@
 \begin{prop}
 فارمول $\fn{Count}(X) \ident $
 \begin{multline*}
-\lexists[z][\lexists[u][(X(z) \land 
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land
     \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
 \end{multline*}
 د متغير د ګومارنې~$s$ له مخې هله او يوازې هله صدق کوي
 چې $s(X)$ !!{enumerable} وي۔
@@ -49,12 +50,12 @@
 اندازه ده چې يو سټ ئې لرلے شي خو د شمېر وړ نۀ وي (يعنې
 اندازه ئې~$\aleph_0$ نۀ وي)۔ «$X$ د~$\aleph_0$ اندازه لري»
 داسې تعريفولے شو: $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$۔
-$X$ د~$\aleph_1$ اندازه هله او يوازې هله لري چې ټول فرعي سټونه ئې متناهي يا
-د~$\aleph_0$ اندازه ولري، خو پخپله د~$\aleph_0$ اندازه ونۀ لري۔
+$X$ د~$\aleph_1$ اندازه هله او يوازې هله لري چې نامتناهي وي، د~$\aleph_0$ اندازه ونۀ لري، او هر هغه فرعي سټ ئې
+چې ورسره همشمېره نۀ وي، متناهي وي يا د~$\aleph_0$ اندازه ولري۔
 نو دا په لاندې فارمول څرګندولے شو:
-$\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
-  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
-\fn{Aleph}_0(X)$۔ د~$\aleph_2$
+$\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$۔ د~$\aleph_2$
 اندازه هم په ورته ډول تعريفېږي، او داسې نور۔
 
 يوه اندازه ځانګړې پاملرنه غواړي: تش په نامه د پيوستار شمېرنيزه اندازه۔

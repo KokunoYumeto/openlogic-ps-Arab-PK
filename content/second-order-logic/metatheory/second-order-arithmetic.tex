@@ -106,7 +106,7 @@ $x \in \Domain{M}$ دپاره $x \in s(X) = N$؛ نو $\Domain{M}
 \[
 !B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
 \]
-ښکاره ده چې د~$Y \subseteq \Nat$ سټ $!B(\num n, Y)$ هله او يوازې هله صادق کوي چې $\Setabs{m}{n \le m} \subseteq Y$ وي۔ نو
+که د~$Y \subseteq \Nat$ سټ $!B(\num n, Y)$ صادق کړي، نو $\Setabs{m}{n \le m} \subseteq Y$ وي۔ دا وروستنۍ برخه پخپله هم $!B(\num n, Y)$ صادق کوي، نو
 $!A_\le(x, y) \ident \lforall[Y][(!B(x, Y) \lif Y(y))]$ اخيستلے شو۔
 
 د دې ليدلو دپاره چې جمع تعريفېدے شي، پام وکړئ چې $k+l=m$ هله او
@@ -114,9 +114,9 @@ $!A_\le(x, y) \ident \lforall[Y][(!B(x, Y) \lif Y(y))]$ اخيستلے شو۔
 $u(n')=u(n)'$، او $m = u(l)$۔ دا هم‌ارزي د لاندې فارمول په وسيله
 په~$\Th{PA^{2\dagger}}$ کښې د جمع د تعريف دپاره کارولے شو:
 \[
-!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
- (x)'] \land u(y)=z)]
-\] 
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
+\]
 څرګنده بايد وي چې $\Sat{N}{!A_+(\num k, \num l, \num m)}$ هله او
 يوازې هله چې $k+l=m$۔
 \end{proof}

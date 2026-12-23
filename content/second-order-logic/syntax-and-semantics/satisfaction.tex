@@ -67,23 +67,23 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
   که $s$ د !!a{structure}~$\Struct M$ دپاره !!a{variable} ګومارنه
   وي او $m \in \Domain{M}$، نو ګومارنه~$\Subst{s}{m}{x}$ هغه
   !!{variable} ګومارنه ده چې داسې تعريفېږي:
-  \[\Subst{s}{m}{y} = \begin{cases}
+  \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{که $y \ident x$}\\
     s(y) & \text{کنه،}
   \end{cases}\]
   که $X$ يو $n$-ځاييز اړيکيز !!{variable} او $M \subseteq
   \Domain{M}^n$ وي، نو $\Subst{s}{M}{X}$ هغه !!{variable} ګومارنه ده
   چې داسې تعريفېږي:
-  \[\Subst{s}{M}{y} = \begin{cases}
-    M & \text{که $y \ident X$}\\
-    s(y) & \text{کنه.} 
+  \[\Subst{s}{M}{X}(Y) = \begin{cases}
+    M & \text{که $Y \ident X$}\\
+    s(Y) & \text{کنه.} 
   \end{cases}\]
   که $u$ يو $n$-ځاييز تابع !!{variable} او $f\colon \Domain{M}^n
   \to \Domain{M}$ وي، نو $\Subst{s}{f}{u}$ هغه !!{variable} ګومارنه
   ده چې داسې تعريفېږي:
-  \[\Subst{s}{f}{y} = \begin{cases}
-    f & \text{که $y \ident u$}\\
-    s(y) & \text{کنه.}
+  \[\Subst{s}{f}{u}(v) = \begin{cases}
+    f & \text{که $v \ident u$}\\
+    s(v) & \text{کنه.}
   \end{cases}\]
   په هر حالت کښې $y$ د لومړۍ يا دويمې درجې هر !!{variable} کېدے شي۔
 \end{defn}
@@ -123,9 +123,8 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
     \Atom{Y}{z})]$ وګورئ۔ په دې کښې د دويمې درجې سورونه
   نشته، خو د دويمې درجې !!{variable}s $X$ او~$Y$ پکښې دي (دلته
   يو ځاييز ګڼل کېږي)۔ اړونده د لومړۍ درجې !!{sentence}
-  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ وايي چې د~$P$
-  تر تفسير لاندې راتلونکے څيز د~$R$ تر تفسير لاندې نۀ راځي، او
-  برعکس۔ په !!a{structure} کښې د !!a{predicate}~$P$ تفسير د~$\Assign{P}{M}$ له لارې ورکول کېږي۔ خو د دويمې درجې د $X$ او~$Y$
+  $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ وايي چې هر څيز د~$P$
+  تر تفسير لاندې هله او يوازې هله راځي چې د~$R$ تر تفسير لاندې نۀ راځي۔ په !!a{structure} کښې د !!a{predicate}~$P$ تفسير د~$\Assign{P}{M}$ له لارې ورکول کېږي۔ خو د دويمې درجې د $X$ او~$Y$
   په شان !!{variable}s تفسير پخپله !!{structure} نۀ، بلکې د
   !!a{variable} ګومارنه ورکوي۔ ځکه چې د دويمې درجې دا !!{formula}
   !!a{sentence} نۀ ده (ازاد !!{variable}s $X$ او~$Y$ لري)، يوازې
@@ -133,8 +132,7 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
   نسبت صدق کولے شي۔
 
   $\Sat{M}{\lforall[z][(\Atom{X}{z} \liff \lnot \Atom{Y}{z})]}[s]$
-  هله وي چې د~$s(X)$ !!{element}s د~$s(Y)$ !!{element}s نۀ وي،
-  او برعکس؛ يعنې هله او يوازې هله چې
+  هله او يوازې هله وي چې هر څيز په دقيق ډول د~$s(X)$ او~$s(Y)$ په يوه کښې وي؛ يعنې هله او يوازې هله چې
   $s(Y) = \Domain{M} \setminus s(X)$۔ مثلاً $\Domain{M} = \{1, 2, 3\}$
   ونيسئ۔ ځکه چې دلته هېڅ !!{predicate}s، !!{function}s يا
   !!{constant}s نشته، يوازې د~$\Struct{M}$ ساحه اړونده ده۔ اوس
@@ -203,8 +201,8 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
   نښلوونکي تعريفولے شي:
   \begin{enumerate}
     \item ثابته کړئ چې په دويمې درجې منطق کښې $!A \land !B$ له
-    $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
-    \lforall[x][X(x)])]$ سره هم‌ارز دے۔
+    $\lforall[X][((!A \lif (!B \lif \lforall[x][X(x)])) \lif
+    \lforall[x][X(x)])]$ سره هم‌ارز دے؛ دلته يوځاييز اړيکيز متغير~$X$ په~$!A$ يا~$!B$ کښې ازاد نۀ وي۔
     \item داسې د دويمې درجې فارمولا ومومئ چې يوازې $\lforall$ او
     $\lif$ کاروي او له $!A \lor !B$ سره هم‌ارزه وي۔
   \end{enumerate}
