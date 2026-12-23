@@ -81,7 +81,7 @@ $\lambd[x][y]$ نۀ وي، بلکې يوازې $\lambd[x][x]$ وي۔
       \text{د \olref{defn:substitution-4} له مخې}\\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
       \text{د \olref[fv]{def:fv}\olref[fv]{def:fv2} له مخې}\\
-      & = \FV{P} \setminus \{y\} && \text{د استقرا د فرضيې له مخې} \\
+      & = \FV{P} \setminus \{y\} && \text{د استقرايي فرض له مخې} \\
       & = \FV{\lambd[y][P]} && \text{د \olref[fv]{def:fv}\olref[fv]{def:fv2} له مخې}
     \end{aligned}
     \end{multline*}
@@ -120,7 +120,7 @@ $\lambd[x][y]$ نۀ وي، بلکې يوازې $\lambd[x][x]$ وي۔
       & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
       & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
       & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
-       && \text{د استقرا د فرضيې له مخې} \\
+       && \text{د استقرايي فرض له مخې} \\
       & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
        && x \notin \FV{N} \\
       & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
@@ -134,7 +134,7 @@ $\lambd[x][y]$ نۀ وي، بلکې يوازې $\lambd[x][x]$ وي۔
 \end{prob}
 
 \begin{thm}\ollabel{thm:clr}
-  که ښی لورے ټاکلے وي او $x \notin \FV{N}$ وي، نو
+  که ښے لورے ټاکلے وي او $x \notin \FV{N}$ وي، نو
   $x \notin \FV{\Subst{M}{N}{x}}$۔
 \end{thm}
 
@@ -161,7 +161,7 @@ $\lambd[x][y]$ نۀ وي، بلکې يوازې $\lambd[x][x]$ وي۔
       \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
       &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
       &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
-      &= (PQ) \text{ د استقرا د فرضيې له مخې }
+      &= (PQ) \text{ د استقرايي فرض له مخې }
     \end{align*}
   \item $M$ د $\lambd[z][N]$ په بڼه دے۔ څرنګه چې
     $\Subst{\lambd[z][N]}{y}{x}$ ټاکلے دے، نو پوهېږو چې
@@ -170,7 +170,7 @@ $\lambd[x][y]$ نۀ وي، بلکې يوازې $\lambd[x][x]$ وي۔
       \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
       & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
       & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
-      &= \lambd[z][N] \text{ د استقرا د فرضيې له مخې}
+      &= \lambd[z][N] \text{ د استقرايي فرض له مخې}
     \end{align*}
   \end{enumerate}
 \end{proof}

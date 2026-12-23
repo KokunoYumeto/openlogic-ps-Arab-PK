@@ -8,21 +8,21 @@
 
 \olfileid[ps]{int}{sc}{tru}
 
-\olsection{د صدق لمه}
+\olsection{د صدق لم}
 
-لاندې لمه په کانوني مدل کښې صدق له دې سره تړي
+لاندې لم په کانوني مدل کښې صدق له دې سره تړي
 چې کوم !!{formula}s د اولني سټ~$\Delta$
 !!{element}s دي۔
 
 \begin{lem}\ollabel{lem:truth}
-  که $\Delta$ اولنی وي، نو $\mSat{M(\Delta)}{!A}[\sigma]$ هله
+  که $\Delta$ اولنے وي، نو $\mSat{M(\Delta)}{!A}[\sigma]$ هله
   او يوازې هله چې $\Delta(\sigma) \Proves !A$ وي۔
 \end{lem}
 
 \begin{proof}
   پر~$!A$ استقرا کوو۔
   \begin{enumerate}
-    \item \indcase{!A}{\lfalse}{څرنګه چې $\Delta(\sigma)$ اولنی
+    \item \indcase{!A}{\lfalse}{څرنګه چې $\Delta(\sigma)$ اولنے
       دے، سازګار دے؛ نو $\Delta(\sigma) \Proves/ \indfrm$ وي۔
       د تعريف له مخې $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}
       \item \indcase{!A}{p}{د $\mSat{{}}{}$ د تعريف له مخې
@@ -33,7 +33,7 @@
       \item \indcase{!A}{!B \land
         !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ هله او يوازې
         هله چې $\mSat{M(\Delta)}{!B}[\sigma]$ او
-        $\mSat{M(\Delta)}{!C}[\sigma]$ وي۔ د استقرا د فرض له
+        $\mSat{M(\Delta)}{!C}[\sigma]$ وي۔ د استقرايي فرض له
         مخې، $\mSat{M(\Delta)}{!B}[\sigma]$ هله او يوازې هله
         چې $\Delta(\sigma) \Proves !B$ وي، او د~$!C$ لپاره هم
         همداسې ده۔ خو $\Delta(\sigma) \Proves !B$ او
@@ -42,12 +42,12 @@
       \item \indcase{!A}{!B \lor
         !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ هله او يوازې
         هله چې $\mSat{M(\Delta)}{!B}[\sigma]$ يا
-        $\mSat{M(\Delta)}{!C}[\sigma]$ وي۔ د استقرا د فرض له
+        $\mSat{M(\Delta)}{!C}[\sigma]$ وي۔ د استقرايي فرض له
         مخې دا هله او يوازې هله وي چې $\Delta(\sigma) \Proves
         !B$ يا $\Delta(\sigma) \Proves !C$ وي۔ بايد وښيو چې
         دا په خپل وار هله او يوازې هله وي چې
         $\Delta(\sigma) \Proves \indfrm$ وي۔ له کيڼ څخه ښي ته
-        لوری څرګند دے؛ له ښي څخه کيڼ ته لوری د
+        لورے څرګند دے؛ له ښي څخه کيڼ ته لورے د
         $\Delta(\sigma)$ له اولنيوالي راځي۔}
       \item \indcase{!A}{!B \lif !C}{لومړے، له کيڼ څخه ښي ته د
         لوري نقيض عکس: فرض کړئ $\Delta(\sigma)
@@ -56,7 +56,7 @@
         $\tuple{!B, !C}$ د کوم~$n$ دپاره $\tuple{!B_n, !C_n}$
         دے، نو $\Delta(\sigma.n) = (\Delta(\sigma) \cup
         \{!B\})^*$ وي، او $\Delta(\sigma.n) \Proves !B$ خو
-        $\Delta(\sigma.n) \Proves/ !C$ وي۔ د استقرا د فرض له
+        $\Delta(\sigma.n) \Proves/ !C$ وي۔ د استقرايي فرض له
         مخې $\mSat{M(\Delta)}{!B}[\sigma.n]$ او
         $\mSat/{M(\Delta)}{!C}[\sigma.n]$ دي۔ ځکه
         $R\sigma(\sigma.n)$ دے، له دې څخه
@@ -69,7 +69,7 @@
         په بله وينا، د هر
         داسې $\sigma'$ دپاره چې $R\sigma\sigma'$ وي، يا
         $\Delta(\sigma') \Proves/ !B$ يا
-        $\Delta(\sigma') \Proves !C$ وي۔ د استقرا د فرض له
+        $\Delta(\sigma') \Proves !C$ وي۔ د استقرايي فرض له
         مخې، دا په دې معنا ده چې هر کله $R\sigma\sigma'$ وي،
         يا $\mSat/{M(\Delta)}{!B}[\sigma']$ يا
         $\mSat{M(\Delta)}{!C}[\sigma']$ وي؛ يعنې

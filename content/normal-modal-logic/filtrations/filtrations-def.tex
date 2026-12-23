@@ -21,7 +21,7 @@ $\mSat{M}{!A}[w]$ هله او يوازې هله وي چې
 $\mSat{M^*}{!A}[{[w]}]$ وي۔
 
 \begin{defn}\ollabel{defn:filtration}
-  فرض کړئ $\Gamma$ د فرعي فارمولونو لپاره تړلے دے او
+  فرض کړئ $\Gamma$ د فرعي فارمولونو له مخې بند دے او
   $\mModel{M} = \tuple{W,
     R, V}$۔ د~$\Gamma$ له مخې د~$\mModel{M}$ يو
   \emph{فلټريشن} هر هغه مدل
@@ -45,7 +45,7 @@ $\mSat{M^*}{!A}[{[w]}]$ وي۔
 \end{defn}
 
 د $V^*(p)$ په معنا فکر کول ګټور دي: دا د هغو ټولو نړۍو~$w$ د
-هم‌ارزښتۍ د ټولګيو~$[w]$ سټ دے چې $p$ په~$\mModel{M}$ کښې
+هم‌ارزۍ د ټولګيو~$[w]$ سټ دے چې $p$ په~$\mModel{M}$ کښې
 پکښې رښتينے وي۔ له يوې خوا، که $w \in V(p)$ وي، نو د تعريف له مخې
 $[w] \in V^*(p)$۔ خو که $[w] \in V^*(p)$ وي، لازم نۀ ده چې
 $w \in V(p)$ هم وي۔ له $[w] \in V^*(p)$ څخه يوازې دا ډاډېږي چې
@@ -63,10 +63,10 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
 
 \begin{proof}
   پر~$!A$ استقرا کوو او دا کاروو چې $\Gamma$ د فرعي فارمولونو
-  لپاره تړلے دے۔ ځکه $!A \in \Gamma$ او $\Gamma$ د فرعي
-  !!{formula}s لپاره تړلے دے، د~$!A$ ټول فرعي !!{formula}s هم
+  له مخې بند دے۔ ځکه $!A \in \Gamma$ او $\Gamma$ د فرعي
+  !!{formula}s له مخې بند دے، د~$!A$ ټول فرعي !!{formula}s هم
   $\in \Gamma$ دي۔ نو په هر استقرايي ګام کښې د~$!A$ پر فرعي
-  !!{formula}s د استقرا فرضيه پلي کېږي۔
+  !!{formula}s استقرايي فرض پلي کېږي۔
   \begin{enumerate}
     \tagitem{prvFalse}{\indcase{!A}{\lfalse}{نه
         $\mSat{M}{\indfrm}[w]$ او نه $\mSat{M^*}{\indfrm}[{[w]}]$۔}}{}
@@ -85,16 +85,16 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
 
     \tagitem{prvNot}{\indcase{!A}{\lnot
           !B}{\iftag{probNot}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
-          $\mSat/{M}{!B}[w]$۔ د استقرا فرضيې له مخې
+          $\mSat/{M}{!B}[w]$۔ د استقرايي فرض له مخې
           $\mSat/{M}{!B}[w]$ هله او يوازې هله چې
-          $\mSat/{M^*}{!B}[{[w]}]$۔ په پای کښې
+          $\mSat/{M^*}{!B}[{[w]}]$۔ په پاے کښې
           $\mSat/{M^*}{!B}[{[w]}]$ هله او يوازې هله چې
           $\mSat{M^*}{\indfrm}[{[w]}]$۔}}}{}
 
     \tagitem{prvAnd}{\indcase{!A}{(!B \land
           !C)}{\iftag{probAnd}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
-          $\mSat{M}{!B}[w]$ او $\mSat{M}{!C}[w]$ دواړه وي۔ د استقرا
-          فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
+          $\mSat{M}{!B}[w]$ او $\mSat{M}{!C}[w]$ دواړه وي۔ د استقرايي
+          فرض له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
           هله چې $\mSat{M^*}{!C}[{[w]}]$۔ او
           $\mSat{M^*}{\indfrm}[{[w]}]$ هله او يوازې هله چې
@@ -103,8 +103,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
 
     \tagitem{prvOr}{\indcase{!A}{(!B \lor
           !C)}{\iftag{probOr}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
-          $\mSat{M}{!B}[w]$ يا $\mSat{M}{!C}[w]$ وي۔ د استقرا
-          فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
+          $\mSat{M}{!B}[w]$ يا $\mSat{M}{!C}[w]$ وي۔ د استقرايي
+          فرض له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
           هله چې $\mSat{M^*}{!C}[{[w]}]$۔ او
           $\mSat{M^*}{\indfrm}[{[w]}]$ هله او يوازې هله چې
@@ -113,8 +113,8 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
 
     \tagitem{prvIf}{\indcase{!A}{(!B \lif
           !C)}{\iftag{probIf}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
-          $\mSat/{M}{!B}[w]$ يا $\mSat{M}{!C}[w]$ وي۔ د استقرا
-          فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
+          $\mSat/{M}{!B}[w]$ يا $\mSat{M}{!C}[w]$ وي۔ د استقرايي
+          فرض له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
           هله چې $\mSat{M^*}{!C}[{[w]}]$۔ او
           $\mSat{M^*}{\indfrm}[{[w]}]$ هله او يوازې هله چې
@@ -125,7 +125,7 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           !C)}{\iftag{probIff}{تمرين۔}{$\mSat{M}{\indfrm}[w]$ هله او يوازې هله چې
           $\mSat{M}{!B}[w]$ او $\mSat{M}{!C}[w]$ دواړه وي، يا
           $\mSat/{M}{!B}[w]$ او $\mSat/{M}{!C}[w]$ دواړه وي۔ د
-          استقرا فرضيې له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
+          استقرايي فرض له مخې $\mSat{M}{!B}[w]$ هله او يوازې هله چې
           $\mSat{M^*}{!B}[{[w]}]$، او $\mSat{M}{!C}[w]$ هله او يوازې
           هله چې $\mSat{M^*}{!C}[{[w]}]$۔ او
           $\mSat{M^*}{\indfrm}[{[w]}]$ هله او يوازې هله چې
@@ -139,27 +139,27 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
           چې $\mSat{M^*}{\indfrm}[{[w]}]$، داسې $v$ واخلئ چې
           $R^*[w][v]$ وي۔ د
           \olref{defn:filtration}\olref{defn:filtration-R2} له مخې
-          $\mSat{M}{!B}[v]$ وي، او د استقرا فرضيې له مخې
+          $\mSat{M}{!B}[v]$ وي، او د استقرايي فرض له مخې
           $\mSat{M^*}{!B}[{[v]}]$۔ ځکه $v$ هره يوه نړۍ کېدے شوه،
           $\mSat{M^*}{\indfrm}[{[w]}]$ ثابت شو۔
 
           برعکس، فرض کړئ $\mSat{M^*}{\indfrm}[{[w]}]$ او داسې هره
           $v$ واخلئ چې $Rwv$ وي۔ د
           \olref{defn:filtration}\olref{defn:filtration-R1} له مخې
-          $R^*[w][v]$، نو $\mSat{M^*}{!B}[{[v]}]$ وي؛ د استقرا
-          فرضيې له مخې $\mSat{M}{!B}[v]$، او ځکه $v$ اختياري وه،
+          $R^*[w][v]$، نو $\mSat{M^*}{!B}[{[v]}]$ وي؛ د استقرايي
+          فرض له مخې $\mSat{M}{!B}[v]$، او ځکه $v$ اختياري وه،
           $\mSat{M}{\indfrm}[w]$ ثابت شو۔}}}{}
 
     \tagitem{prvDiamond}{\indcase{!A}{\Diamond
           !B}{\iftag{probDiamond}{تمرين۔}{فرض کړئ $\mSat{M}{\indfrm}[w]$۔ نو د يوې $v \in W$
-          لپاره $Rwv$ او $\mSat{M}{!B}[v]$ وي۔ د استقرا فرضيې له
+          لپاره $Rwv$ او $\mSat{M}{!B}[v]$ وي۔ د استقرايي فرض له
           مخې $\mSat{M^*}{!B}[{[v]}]$، او د
           \olref{defn:filtration}\olref{defn:filtration-R1} له مخې
           $R^*[w][v]$۔ نو $\mSat{M^*}{\indfrm}[{[w]}]$۔
 
           اوس فرض کړئ $\mSat{M^*}{\indfrm}[{[w]}]$۔ نو د يوې $[v]
           \in W^*$ لپاره، چې $R^*[w][v]$ وي،
-          $\mSat{M^*}{!B}[{[v]}]$ وي۔ د استقرا فرضيې له مخې
+          $\mSat{M^*}{!B}[{[v]}]$ وي۔ د استقرايي فرض له مخې
           $\mSat{M}{!B}[v]$۔ د
           \olref{defn:filtration}\olref{defn:filtration-R3} له مخې
           $\mSat{M}{\indfrm}[w]$ وي۔}}}{}
@@ -174,14 +174,14 @@ $u \in V(p)$ لپاره $w \equiv u$ وي۔
 او د مدلونو په يوه ټولګي کښې د اعتبار په اړه هم سم دي۔
 
 \begin{cor}
-  فرض کړئ $\Gamma$ د فرعي فارمولونو لپاره تړلے دے۔ بيا:
+  فرض کړئ $\Gamma$ د فرعي فارمولونو له مخې بند دے۔ بيا:
   \begin{enumerate}
   \item که $\mModel{M^*}$ د~$\Gamma$ له مخې د~$\mModel{M}$
     فلټريشن وي، نو د هر $!A \in \Gamma$ لپاره: $\mSat{M}{!A}$ هله
     او يوازې هله چې $\mSat{M^*}{!A}$۔
-  \item که $\mClass{C}$ د مدلونو يو ټولگے وي، او
+  \item که $\mClass{C}$ د مدلونو يو ټولګے وي، او
     $\Gamma(\mClass{C})$ په~$\mClass{C}$ کښې د مدلونو د
-    $\Gamma$-فلټريشنونو ټولگے وي، نو هر !!{formula}~$!A \in \Gamma$
+    $\Gamma$-فلټريشنونو ټولګے وي، نو هر !!{formula}~$!A \in \Gamma$
     په~$\mClass{C}$ کښې هله او يوازې هله معتبر دے چې
     په~$\Gamma(\mClass{C})$ کښې معتبر وي۔
   \end{enumerate}

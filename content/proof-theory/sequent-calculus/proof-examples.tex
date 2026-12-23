@@ -23,7 +23,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-که همدغه لاره بيا وکاروو او $!D \lif !E$ د فعال فورمول په توګه وټاکو، نو دا ترلاسه کوو:
+که همدغه لاره بيا وکاروو او $!D \lif !E$ د فعال فارمول په توګه وټاکو، نو دا ترلاسه کوو:
 \[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
@@ -46,7 +46,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-په کيڼ پورته سېکوېنټ کښې !!{formula} $!C \land !D$ د اصلي فورمول په توګه او $\RightR{\land}$ قاعده کارول دا راکوي:
+په کيڼ پورته سېکوېنټ کښې !!{formula} $!C \land !D$ د اصلي فارمول په توګه او $\RightR{\land}$ قاعده کارول دا راکوي:
 \[
 \Axiom$!D, !C \fCenter !E, !C$
 \Axiom$!D, !C \fCenter !E, !D$
@@ -100,7 +100,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof
 \]
-د دې ثبوت جوړښت، په تېره بيا لوړوالے ئې، په دې پورې نۀ تړلے چې !!{formula}s $!C$، $!D$ او~$!E$ څۀ دي۔ په پورته !!{proof} کښې دغه نښې په هر ډول !!{formula}s بدلولے شو، او پايله به بيا هم په~\Log{G1c} کښې !!{proof} وي۔ په \Log{G1c} کښې دا ثبوت \emph{سکيماتي} دے۔
+د دې ثبوت جوړښت، په تېره بيا لوړوالے ئې، په دې پورې نۀ تړلے چې !!{formula}s $!C$، $!D$ او~$!E$ څۀ دي۔ په پورته !!{proof} کښې دغه نښې په هر ډول !!{formula}s بدلولے شو، او پايله به بيا هم په~\Log{G1c} کښې !!{proof} وي۔ په \Log{G1c} کښې دا ثبوت \emph{شېمايي} دے۔
 
 په \Log{G3c} کښې بديهي اصول د $!A, \Gamma \Sequent
 \Delta, !A$ په بڼه سېکوېنټونه دي چې $!A$ بايد اتومي وي۔ نو که څۀ هم $!D, !C \Sequent
@@ -136,9 +136,9 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 
 \begin{proof}
   پر~$\depth{!A}$ د استقرا په وسيله۔ که $\depth{!A} = 0$ وي، نو $!A$ اتومي دے او $!A \Sequent !A$ له وړاندې په~\Log{G1c} کښې د غوښتل شوې بڼې !!{proof} دے۔ که $\depth{!A} > 0$ وي، نو $!A$ د لږ ژوروالي له !!{formula}s څخه جوړ شوے دے، لکه $!A \ident \lnot !B$، $!A \ident
-  (!B \land !C)$ يا $!A \ident \lforall[x][A(x)]$۔ د استقرا فرضيه دا ده چې د ټولو هغو $!D$ دپاره چې $\depth{!D} < \depth{!A}$ وي، $\Log{G1c} \Proves !D \Sequent !D$ له اتومي بديهي اصولو څخه حاصلېږي۔
+  (!B \land !C)$ يا $!A \ident \lforall[x][A(x)]$۔ استقرايي فرض دا دے چې د ټولو هغو $!D$ دپاره چې $\depth{!D} < \depth{!A}$ وي، $\Log{G1c} \Proves !D \Sequent !D$ له اتومي بديهي اصولو څخه حاصلېږي۔
 
-  که $!A \ident \lnot !B$ وي، نو $\depth{!B} < \depth{!A}$ دے او د استقرا له فرضيې څخه په \Log{G1c} کښې د $!B \Sequent !B$ !!a{proof}~$\pi_1$ له اتومي بديهي اصولو څخه شته۔ دا د $\lnot !B \Sequent \lnot !B$ !!a{proof} ته په لاندې ډول غځولے شو:
+  که $!A \ident \lnot !B$ وي، نو $\depth{!B} < \depth{!A}$ دے او له استقرايي فرض څخه په \Log{G1c} کښې د $!B \Sequent !B$ !!a{proof}~$\pi_1$ له اتومي بديهي اصولو څخه شته۔ دا د $\lnot !B \Sequent \lnot !B$ !!a{proof} ته په لاندې ډول غځولے شو:
   \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -150,7 +150,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
   \DisplayProof
 \]
 
-  که $!A \ident (!B \land !C)$ وي، نو $\depth{!B} < \depth{!A}$ او $\depth{!C} < \depth{!A}$ دي۔ د استقرا له فرضيې څخه په \Log{G1c} کښې د $!B
+  که $!A \ident (!B \land !C)$ وي، نو $\depth{!B} < \depth{!A}$ او $\depth{!C} < \depth{!A}$ دي۔ له استقرايي فرض څخه په \Log{G1c} کښې د $!B
   \Sequent !B$ او $!C \Sequent !C$ !!{proof}s~$\pi_1$ او~$\pi_2$ له اتومي بديهي اصولو څخه شته۔ دا د $!B \land !C \Sequent !B \land !C$ !!a{proof} ته په لاندې ډول غځولے شو:
   \[
   \AxiomC{}
@@ -179,7 +179,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
   \]
 
   اوس فرض کړئ $!A \ident \lforall[x][B(x)]$۔ داسې !!a{constant}~$c$ واخلئ چې په $\lforall[x][B(x)]$ کښې نۀ راځي۔ بيا $\depth{B(c)} =
-  \depth{!B(x)} < \depth{!A}$ دے او د استقرا له فرضيې څخه په \Log{G1c} کښې د $!B(c)
+  \depth{!B(x)} < \depth{!A}$ دے او له استقرايي فرض څخه په \Log{G1c} کښې د $!B(c)
   \Sequent !B(c)$ !!a{proof}~$\pi_1$ له اتومي بديهي اصولو څخه شته۔ دا د $\lforall[x][B(x)] \Sequent \lforall[x][B(x)]$ !!a{proof} ته په لاندې ډول غځولے شو:
   \[
   \AxiomC{}
@@ -231,11 +231,11 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \end{prop}
 
 \begin{proof}
-دا ثبوت د \olref{prop:G1c-axioms} ثبوت ته ډېر ورته دے، خو د استقرا په فرضيې کښې بايد احتياط وکړو۔ هغه صورت چې $n =
+دا ثبوت د \olref{prop:G1c-axioms} ثبوت ته ډېر ورته دے، خو د استقرا په فرض کښې بايد احتياط وکړو۔ هغه صورت چې $n =
 \depth{!A} = 0$ وي، بيا هم اسانه دے۔ که $n=0$ وي، نو $!A$ اتومي دے او $!A,
 \Gamma \Sequent \Delta, !A$ د~\Log{G3c} بديهي اصل دے۔
 
-اوس فرض کړئ $n>0$۔ بيا بېل بېل صورتونه څېړو۔ د استقرا فرضيه دا ده چې د ټولو هغو $!D$ دپاره چې $\depth{!D} < n$ وي، او د ټولو $\Pi$ او $\Lambda$ دپاره، $\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$ دے۔ دلته د $!A \ident (!B \land !C)$ صورت ښيو۔ د استقرا فرضيه دوه ځله کاروو: يو ځل د $!D = !B$، $\Pi = !C, \Gamma$ او $\Lambda
+اوس فرض کړئ $n>0$۔ بيا بېل بېل صورتونه څېړو۔ استقرايي فرض دا دے چې د ټولو هغو $!D$ دپاره چې $\depth{!D} < n$ وي، او د ټولو $\Pi$ او $\Lambda$ دپاره، $\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$ دے۔ دلته د $!A \ident (!B \land !C)$ صورت ښيو۔ استقرايي فرض دوه ځله کاروو: يو ځل د $!D = !B$، $\Pi = !C, \Gamma$ او $\Lambda
 = \Delta$ دپاره، څو د $!B, !C, \Gamma \Sequent
 \Delta, !B$ !!a{proof}~$\pi_1$ ترلاسه کړو؛ او بل ځل د $!D = !C$، $\Pi = !B, \Lambda$ او $\Lambda
 = \Delta$ دپاره، څو د $!B, !C, \Gamma \Sequent
@@ -257,7 +257,7 @@ $!C \lif (!D \lif !E)$ ته وګورئ: دا د $!A \lif !B$ په بڼه دے ا
 \DisplayProof
 \]
 
-د $!A \ident \lforall[x][!B(x)]$ دپاره، داسې !!a{constant} واخلئ چې په~$\lforall[x][!B(x)]$، $\Gamma$ يا~$\Delta$ کښې نۀ وي۔ د استقرا فرضيه د $!D = !B(c)$، $\Pi = \lforall[x][!B(x)], \Gamma$ او $\Lambda = \Delta$ دپاره تطبيق کړئ۔ دا د $!B(c),
+د $!A \ident \lforall[x][!B(x)]$ دپاره، داسې !!a{constant} واخلئ چې په~$\lforall[x][!B(x)]$، $\Gamma$ يا~$\Delta$ کښې نۀ وي۔ استقرايي فرض د $!D = !B(c)$، $\Pi = \lforall[x][!B(x)], \Gamma$ او $\Lambda = \Delta$ دپاره تطبيق کړئ۔ دا د $!B(c),
 \lforall[x][!B(x)], \Gamma \Sequent \Delta, !B(c)$ !!a{proof}~$\pi_1$ راکوي چې له هغې څخه دا ترلاسه کوو:
 \[
 \AxiomC{}

@@ -159,7 +159,7 @@ $\Gamma \Proves !B$۔}{}
 \begin{thm}[عمومي کول] \ollabel{thm:Generalization} که $\Gamma \Proves !A$ وي او $x$ د $\Gamma$ په هېڅ !!{formula} کښې ازاد نۀ وي، نو $\Gamma \Proves \lforall[x][!A]$۔
 \end{thm}
 
-\begin{proof} پر $\mathsf{Thm}_\Gamma$ د استقرا له مخې: که $!A$ اصل وي، نو $\lforall[x][!A]$ هم اصل دے۔ که $!A\in \Gamma$ وي، نو $x$ په $!A$ کښې ازاد نۀ دے؛ ځکه نو $!A \lif \lforall[x][!A]$ يو اصل (\textbf{Ax3}) دے، او $\Gamma \Proves \lforall[x][!A]$ د مودوس پوننس له مخې۔ اوس فرض کړئ چې $!A$ د مودوس پوننس په مرسته راځي، ځکه $\Gamma \Proves !B$ او $\Gamma \Proves !B \lif !A$ دي۔ د استقرا د فرض له مخې $\Gamma \Proves \lforall[x][!B]$ او $\Gamma \Proves \lforall[x][( !B \lif !A)]$ دي۔ خو د \textbf{Ax2} له مخې دا هم دے:
+\begin{proof} پر $\mathsf{Thm}_\Gamma$ د استقرا له مخې: که $!A$ اصل وي، نو $\lforall[x][!A]$ هم اصل دے۔ که $!A\in \Gamma$ وي، نو $x$ په $!A$ کښې ازاد نۀ دے؛ ځکه نو $!A \lif \lforall[x][!A]$ يو اصل (\textbf{Ax3}) دے، او $\Gamma \Proves \lforall[x][!A]$ د مودوس پوننس له مخې۔ اوس فرض کړئ چې $!A$ د مودوس پوننس په مرسته راځي، ځکه $\Gamma \Proves !B$ او $\Gamma \Proves !B \lif !A$ دي۔ د استقرايي فرض له مخې $\Gamma \Proves \lforall[x][!B]$ او $\Gamma \Proves \lforall[x][( !B \lif !A)]$ دي۔ خو د \textbf{Ax2} له مخې دا هم دے:
 \[ \Gamma \Proves
 \lforall[x][( !B \lif !A)] \lif (\lforall[x][ !B] \lif \lforall[x][!A]), \]
 او د مودوس پوننس دوه کارونې $\Gamma \Proves \lforall[x][!A]$ راکوي، لکه چې غوښتل شوي وو۔ \end{proof}
@@ -189,7 +189,7 @@ $\Gamma \Proves !B$۔}{}
 که $x$ د $c$ لپاره په $!A$ کښې ازاد وي او $y$ په $!A$ کښې ازاد نۀ وي، نو $x$ د $y$ لپاره په $\Subst{!A}{y}{c}$ کښې !!{free for} دے۔
 \end{lem}
 
-\begin{proof} که $x$ د $y$ لپاره په $\Subst{!A}{y}{x}$ کښې !!{free for} نۀ وي، نو د $y$ کومه ازاده پېښه په $\Subst{!A}{y}{c}$ کښې د کميت ټاکونکي $\lforall[x]$ د ساحې دننه راځي۔ خو د فرض له مخې $y$ په $!A$ کښې ازاد نۀ دے، نو ټولې داسې پېښې له تعويض $\Subst{}{y}{c}$ څخه راځي۔ نو د $c$ کومه پېښه د $\lforall[x]$ د ساحې دننه راځي او $x$ د $c$ لپاره په $!A$ کښې !!{free for} نۀ دے۔
+\begin{proof} که $x$ د $y$ لپاره په $\Subst{!A}{y}{x}$ کښې !!{free for} نۀ وي، نو د $y$ کوم ازاد مورد په $\Subst{!A}{y}{c}$ کښې د سور $\lforall[x]$ د ساحې دننه راځي۔ خو د فرض له مخې $y$ په $!A$ کښې ازاد نۀ دے، نو ټول داسې موردونه له تعويض $\Subst{}{y}{c}$ څخه راځي۔ نو د $c$ کوم مورد د $\lforall[x]$ د ساحې دننه راځي او $x$ د $c$ لپاره په $!A$ کښې !!{free for} نۀ دے۔
 \end{proof}
 
 \begin{lem}[د تړلي متغير بدلول]

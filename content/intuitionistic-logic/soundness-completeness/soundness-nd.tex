@@ -29,13 +29,13 @@
     $\mSat{M}{!A}[w]$ وي۔ نو په څرګنده $\mSat{M}{!A}[w]$ وي۔
 
   \item !!{derivation} په $\Intro{\land}$ پاے ته رسېږي:
-    \iftag{probAnd}{تمرين۔}{له !!{undischarged} فرضونو~$\Gamma$
-      څخه د مقدمې~$!B$ او له !!{undischarged} فرضونو~$\Delta$
+    \iftag{probAnd}{تمرين۔}{له \psOblique{!!{undischarged}s} فرضونو~$\Gamma$
+      څخه د مقدمې~$!B$ او له \psOblique{!!{undischarged}s} فرضونو~$\Delta$
       څخه د مقدمې~$!C$ !!{derivation}s ښيي چې $\Gamma \Proves
-      !B$ او $\Delta \Proves !C$۔ د استقرا د فرض له مخې
+      !B$ او $\Delta \Proves !C$۔ د استقرايي فرض له مخې
       $\Gamma \Entails !B$ او $\Delta \Entails !C$ لرو۔ بايد
       $\Gamma \cup \Delta \Entails !A \land !B$ وښيو، ځکه د ټول
-      !!{derivation} !!{undischarged} فرضونه د $\Gamma$ او
+      !!{derivation} !!{undischarged}s فرضونه د $\Gamma$ او
       $\Delta$ ګډ سټ دے۔ نو $\mSat{M}{\Gamma
         \cup \Delta}[w]$ فرض کړئ۔ بيا $\mSat{M}{\Gamma}[w]$
       هم وي۔ ځکه چې $\Gamma \Entails !B$، نو $\mSat{M}{!B}[w]$
@@ -43,9 +43,9 @@
       $\mSat{M}{!B \land !C}[w]$ وي۔}
 
   \item !!{derivation} په $\Elim{\land}$ پاے ته رسېږي:
-    \iftag{probAnd}{تمرين۔}{له !!{undischarged} فرضونو $\Gamma$
+    \iftag{probAnd}{تمرين۔}{له \psOblique{!!{undischarged}s} فرضونو $\Gamma$
         څخه د مقدمې $!B \land !C$ !!{derivation} ښيي چې
-        $\Gamma \Proves !B \land !C$۔ د استقرا د فرض له مخې
+        $\Gamma \Proves !B \land !C$۔ د استقرايي فرض له مخې
         $\Gamma \Entails !B \land !C$۔ بايد $\Gamma
         \Entails !B$ وښيو۔ نو $\mSat{M}{\Gamma}[w]$ فرض کړئ۔
         ځکه $\Gamma \Entails !B \land !C$، نو
@@ -55,8 +55,8 @@
 
   \item !!{derivation} په $\Intro{\lor}$ پاے ته رسېږي:
     \iftag{probOr}{تمرين۔}{فرض کړئ مقدمه $!B$ ده او په~$!B$
-      ختمېدونکي !!{derivation} !!{undischarged} فرضونه $\Gamma$
-      دي۔ نو $\Gamma \Proves !B$ لرو او د استقرا د فرض له مخې
+      ختمېدونکي !!{derivation} !!{undischarged}s فرضونه $\Gamma$
+      دي۔ نو $\Gamma \Proves !B$ لرو او د استقرايي فرض له مخې
       $\Gamma \Entails !B$۔ بايد $\Gamma \Entails !B \lor !C$
       وښيو۔ $\mSat{M}{\Gamma}[w]$ فرض کړئ۔ ځکه
       $\Gamma \Entails !B$، نو $\mSat{M}{!B}[w]$ وي۔ بيا
@@ -64,12 +64,12 @@
     
   \item !!{derivation} په~$\Elim{\lor}$ پاے ته رسېږي:
     \iftag{probOr}{تمرين۔}{په مقدمو ختمېدونکي !!{derivation}s دا دي:
-      $!B \lor !C$ له !!{undischarged} فرضونو~$\Gamma$ څخه،
-      $!D$ له !!{undischarged} فرضونو
+      $!B \lor !C$ له \psOblique{!!{undischarged}s} فرضونو~$\Gamma$ څخه،
+      $!D$ له \psOblique{!!{undischarged}s} فرضونو
       $\Delta_1 \cup \{!B\}$ څخه، او $!D$ له !!{undischarged}
       فرضونو~$\Delta_2 \cup \{!C\}$ څخه۔ نو $\Gamma \Proves
       !B \lor !C$، $\Delta_1 \cup \{!B\} \Proves !D$ او
-      $\Delta_2 \cup \{!C\} \Proves !D$ لرو۔ د استقرا د فرض له
+      $\Delta_2 \cup \{!C\} \Proves !D$ لرو۔ د استقرايي فرض له
       مخې $\Gamma \Entails !B \lor !C$،
       $\Delta_1 \cup \{!B\} \Entails !D$ او
       $\Delta_2 \cup \{!C\} \Entails !D$ دي۔ بايد
@@ -92,9 +92,9 @@
 
   \item !!{derivation} په $\Intro{\lif}$ پاے ته رسېږي او
     پايله ئې~$!B\lif !C$ ده۔ نو مقدمه~$!C$ ده، او په دې مقدمه
-    ختمېدونکے !!{derivation} !!{undischarged} فرضونه~$\Gamma \cup
+    ختمېدونکے !!{derivation} !!{undischarged}s فرضونه~$\Gamma \cup
     \{!B\}$ لري۔ په دې توګه $\Gamma \cup \{!B\} \Proves !C$،
-    او د استقرا د فرض له مخې $\Gamma \cup \{!B\} \Entails !C$
+    او د استقرايي فرض له مخې $\Gamma \cup \{!B\} \Entails !C$
     لرو۔ بايد $\Gamma \Entails !B \lif !C$ وښيو۔
 
     $\mSat{M}{\Gamma}[w]$ فرض کړئ۔ بايد وښيو چې د هر داسې
@@ -108,9 +108,9 @@
 
   \item !!{derivation} په $\Elim{\lif}$ پاے ته رسېږي او
     پايله ئې~$!C$ ده۔ مقدمې $!B \lif !C$ او $!B$ دي چې په
-    ترتيب له !!{undischarged} فرضونو $\Gamma$ او $\Delta$
+    ترتيب له \psOblique{!!{undischarged}s} فرضونو $\Gamma$ او $\Delta$
     څخه !!{derivation}s لري۔ نو $\Gamma \Proves !B \lif !C$ او
-    $\Delta \Proves !B$ لرو۔ د استقرا د فرض له مخې
+    $\Delta \Proves !B$ لرو۔ د استقرايي فرض له مخې
     $\Gamma \Entails !B \lif !C$ او $\Delta \Entails !B$
     دي۔ بايد $\Gamma \cup \Delta \Entails !C$ وښيو۔
 
@@ -126,8 +126,8 @@
     غوښتل۔
 
   \item !!{derivation} په $\FalseInt$ پاے ته رسېږي او پايله ئې~$!A$ ده۔ مقدمه $\lfalse$ ده او د مقدمې د !!{derivation}
-    !!{undischarged} فرضونه~$\Gamma$ دي۔ نو $\Gamma \Proves
-    \lfalse$ وي۔ د استقرا د فرض له مخې
+    !!{undischarged}s فرضونه~$\Gamma$ دي۔ نو $\Gamma \Proves
+    \lfalse$ وي۔ د استقرايي فرض له مخې
     $\Gamma \Entails \lfalse$ وي۔ بايد $\Gamma \Entails !A$
     وښيو۔
 

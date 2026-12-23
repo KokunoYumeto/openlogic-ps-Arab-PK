@@ -8,17 +8,17 @@
 
 \olfileid[ps]{nml}{com}{tru}
 
-\olsection{د صدق لمه}
+\olsection{د صدق لم}
 
 کانوني مدل~$\mModel{M^\Sigma}$ داسې تعريف شوے دے چې
 $\mSat{M^\Sigma}{!A}[\Delta]$ هله او يوازې هله چې $!A \in \Delta$۔ د !!{propositional
 variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نېغه ورکوي۔ خو بايد
-وښيو چې دا همارزي د ټولو !!{formula}s لپاره سمه ده۔ دا کار په استقرا کوو۔
-په استقرايي ګام کښې د هغو !!{formula}s لپاره د همارزۍ ثبوت راځي چې بياني
+وښيو چې دا هم‌ارزي د ټولو !!{formula}s لپاره سمه ده۔ دا کار په استقرا کوو۔
+په استقرايي ګام کښې د هغو !!{formula}s لپاره د هم‌ارزۍ ثبوت راځي چې بياني
 عملګرونه لري (چې هلته \olref[ccs]{prop:ccs-properties} کارول پکار دي)، او د هغو لپاره
 چې مودالي عملګر لري (چې هلته د \olref[mod]{sec} نتيجې کاروو)۔
 
-\begin{prop}[د صدق لمه]
+\begin{prop}[د صدق لم]
   \ollabel{prop:truthlemma}
   د هر !!{formula}~$!A$ لپاره،
   $\mSat{M^\Sigma}{!A}[\Delta]$ هله او يوازې هله چې
@@ -46,7 +46,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
         \iftag{probNot}{تمرين۔}{$\mSat{M^\Sigma}{\lnot !B}[\Delta]$
           هله او يوازې هله چې $\mSat/{M^\Sigma}{!B}[\Delta]$
           (\olref[syn][trw]{defn:mmodels})، هله او يوازې هله چې $!B \notin \Delta$ (د
-          استقرا فرضيې له مخې)، هله او يوازې هله چې $\lnot !B \in \Delta$ (د
+          استقرايي فرض له مخې)، هله او يوازې هله چې $\lnot !B \in \Delta$ (د
           \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} له مخې)۔}}}{}
 
     \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{%
@@ -54,7 +54,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
             !C}[\Delta]$ هله او يوازې هله چې $\mSat{M^\Sigma}{!B}[\Delta]$ او
           $\mSat{M^\Sigma}{!C}[\Delta]$ (د
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې $!B \in \Delta$ او $!C
-          \in \Delta$ (د استقرا فرضيې له مخې)، هله او يوازې هله چې $!B \land !C \in
+          \in \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \land !C \in
           \Delta$ (د
           \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land} له مخې)۔}}}{}
 
@@ -63,7 +63,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
             !C}[\Delta]$ هله او يوازې هله چې $\mSat{M^\Sigma}{!B}[\Delta]$ يا
           $\mSat{M^\Sigma}{!C}[\Delta]$ (د
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې $!B \in \Delta$ يا $!C
-          \in \Delta$ (د استقرا فرضيې له مخې)، هله او يوازې هله چې $!B \lor !C \in
+          \in \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \lor !C \in
           \Delta$ (د
           \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor} له مخې)۔}}}{}
 
@@ -72,7 +72,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
             !C}[\Delta]$ هله او يوازې هله چې $\mSat/{M^\Sigma}{!B}[\Delta]$ يا
           $\mSat{M^\Sigma}{!C}[\Delta]$ (د
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې $!B \notin \Delta$ يا
-          $!C \in \Delta$ (د استقرا فرضيې له مخې)، هله او يوازې هله چې $!B \lif !C
+          $!C \in \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \lif !C
           \in \Delta$ (د
           \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif} له مخې)۔}}}{}
 
@@ -84,7 +84,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           $\mSat/{M^\Sigma}{!C}[\Delta]$ (د
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې يا $!B \in \Delta$
           او $!C \in \Delta$، يا $!B \notin \Delta$ او $!C \notin
-          \Delta$ (د استقرا فرضيې له مخې)، هله او يوازې هله چې $!B \liff !C \in
+          \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \liff !C \in
           \Delta$ (د
           \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff} له مخې)۔}}}{}
 
@@ -93,7 +93,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           $\mSat{M^\Sigma}{\Box !B}[\Delta]$۔ د
           \olref[syn][trw]{defn:mmodels} له مخې، د هر $\Delta'$ لپاره چې
           $R^\Sigma \Delta\Delta'$ وي،
-          $\mSat{M^\Sigma}{!B}[\Delta']$۔ د استقرا فرضيې له مخې، د
+          $\mSat{M^\Sigma}{!B}[\Delta']$۔ د استقرايي فرض له مخې، د
           هر $\Delta'$ لپاره چې $R^\Sigma \Delta\Delta'$ وي، $!B \in
           \Delta'$۔ د $R^\Sigma$ د تعريف له مخې، د هر $\Delta'$
           لپاره چې $\Box^{-1} \Delta \subseteq \Delta'$ وي، $!B \in
@@ -104,7 +104,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           واخلو چې $R^\Sigma \Delta\Delta'$ وي، يعنې $\Box^{-1}\Delta
           \subseteq \Delta'$۔ څرنګه چې $\Box !B \in \Delta$، نو $!B \in
           \Box^{-1} \Delta$۔ له دې امله، $!B \in \Delta'$۔ د
-          استقرا فرضيې له مخې، $\mSat{M^\Sigma}{!B}[\Delta']$۔ څرنګه چې
+          استقرايي فرض له مخې، $\mSat{M^\Sigma}{!B}[\Delta']$۔ څرنګه چې
           $\Delta'$ د $R^\Sigma \Delta\Delta'$ په شرط هره نړۍ وه، نو د
           ټولو $\Delta' \in W^\Sigma$ لپاره چې $R^\Sigma
           \Delta\Delta'$ وي، $\mSat{M^\Sigma}{!B}[\Delta']$۔ د
@@ -116,7 +116,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$۔ د
           \olref[syn][trw]{defn:mmodels} له مخې، داسې يو $\Delta'$ شته چې
           $R^\Sigma \Delta\Delta'$ وي او $\mSat{M^\Sigma}{!B}[\Delta']$۔
-          د استقرا فرضيې له مخې، داسې يو $\Delta'$ شته چې
+          د استقرايي فرض له مخې، داسې يو $\Delta'$ شته چې
           $R^\Sigma \Delta\Delta'$ وي او $!B \in \Delta'$۔ د
           $R^\Sigma$ د تعريف له مخې،\iftag{prvBox}{ داسې يو $\Delta'$ شته چې
             $\Box^{-1} \Delta \subseteq \Delta'$ وي او $!B \in \Delta'$۔

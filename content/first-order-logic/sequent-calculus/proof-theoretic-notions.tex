@@ -7,7 +7,7 @@
 \begin{document}
 
 \begin{editorial}
-  دا برخه د فطري استنتاج د اشتقاق وړتيا د اړيکې او سازګارۍ
+  دا برخه د طبيعي استنتاج د اشتقاق وړتيا د اړيکې او سازګارۍ
   تعريفونه راغونډوي۔
 \end{editorial}
 
@@ -20,8 +20,8 @@
 \begin{explain}
 لکه څنګه چې مو يو شمېر مهم معنايي مفاهيم (اعتبار، معنايي استلزام
 او د صدق وړتيا) تعريف کړي دي، اوس ورسره سم \emph{ثبوت-تيوريکي
-مفاهيم} تعريفوو۔ دا مفاهيم په !!{structure}s کښې د !!{sentence}s
-د صدق پر بنسټ نۀ، بلکې د ځينو سېکوېنټونو د !!{derivability} يا
+مفاهيم} تعريفوو۔ دا مفاهيم په !!{structure}s کښې د \psOblique{!!{sentence}s}
+د صدق پر بنسټ نۀ، بلکې د ځينو سېکوېنټونو !!{derivability} يا
 !!{nonderivability} پر بنسټ تعريفېږي۔ دا يوه مهمه موندنه وه چې دغه
 مفاهيم سره سمون خوري۔ د دې سمون منځپانګه د \emph{سموالي} او
 \emph{بشپړتيا قضيه} ده۔
@@ -34,17 +34,17 @@
 \end{defn}
 
 \begin{defn}[!!^{derivability}]
-!!^a{sentence}~$!A$ د !!{sentence}s له سټ~$\Gamma$ څخه
+!!^a{sentence}~$!A$ د \psOblique{!!{sentence}s} له سټ~$\Gamma$ څخه
 \emph{!!{derivable}} ده، يعنې $\Gamma \Proves !A$، هله او يوازې
 هله چې يو متناهي فرعي سټ~$\Gamma_0 \subseteq \Gamma$ او په
-$\Gamma_0$ کښې د !!{sentence}s يو لړ~$\Gamma_0'$ موجود وي، داسې
+$\Gamma_0$ کښې د \psOblique{!!{sentence}s} يو لړ~$\Gamma_0'$ موجود وي، داسې
 چې $\Log{LK}$ د $\Gamma_0' \Sequent !A$ سېکوېنټ !!{derive}s کړي۔
 که $!A$ له $\Gamma$ څخه !!{derivable} نۀ وي، $\Gamma \Proves/ !A$
 ليکو۔
 \end{defn}
 
 د انقباض، کمزوري کولو او تبادلې د قاعدو له امله، په~$\Gamma_0'$
-کښې د !!{sentence}s ترتيب او شمېر اهميت نۀ لري: که سېکوېنټ
+کښې د \psOblique{!!{sentence}s} ترتيب او شمېر اهميت نۀ لري: که سېکوېنټ
 $\Gamma_0' \Sequent !A$ !!{derivable} وي، نو د هر داسې
 $\Gamma_0''$ دپاره $\Gamma_0'' \Sequent !A$ هم د اشتقاق وړ دے
 چې د~$\Gamma_0'$ هماغه !!{sentence}s لري۔ مثلاً که
@@ -63,9 +63,9 @@ $\Gamma_0$ !!{sentence}s لري۔ که د يوه لړ لرونکے سېکوېن�
   \RightLabel{\LeftR{\Weakening}}
   \UnaryInf$!C, !C, !B \fCenter !A$
 \end{prooftree}
-له دې وروسته به وايو چې که $\Gamma_0$ د !!{sentence}s يو متناهي
+له دې وروسته به وايو چې که $\Gamma_0$ د \psOblique{!!{sentence}s} يو متناهي
 سټ وي، نو $\Gamma_0 \Sequent !A$ هر هغه سېکوېنټ دے چې مقدم ئې
-په~$\Gamma_0$ کښې د !!{sentence}s يو لړ وي؛ او د اړتيا په وخت کښې
+په~$\Gamma_0$ کښې د \psOblique{!!{sentence}s} يو لړ وي؛ او د اړتيا په وخت کښې
 انقباضونه، تبادلې او کمزوري کول په ناويلې توګه ورګډوو۔
 
 \begin{defn}[سازګاري]
@@ -103,7 +103,7 @@ $\Gamma \subseteq \Delta$، نو $\Gamma_0$ د~$\Delta$ هم يو متناهي
 هم $\Delta \Proves !A$ ښيي۔
 \end{proof}
 
-\begin{prop}[انتقاليت]
+\begin{prop}[متعديت]
 \ollabel{prop:transitivity}
 که $\Gamma \Proves !A$ او $\{!A\} \cup \Delta \Proves !B$ وي، نو
 $\Gamma \cup \Delta \Proves !B$۔

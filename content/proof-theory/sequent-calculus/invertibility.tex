@@ -84,7 +84,7 @@ $!C$، $!A \land !B$ نۀ شي کېدے۔ که $!A \land !B, \Gamma \Sequent \De
 که $n>0$ وي، په يو استنتاج پاے ته رسېږي۔ بايد د~$n$ دپاره
 دا ادعا ثابته کړو، خو فرض کولے شو چې د هر هغه !!{proof}
 دپاره سمه ده چې د ثبوت لوړوالے ئې~$<n$ وي، که څۀ هم
-چاپېرچل ئې بېل وي۔ په بله وينا، د هر $k<n$ او هر
+سياق ئې بېل وي۔ په بله وينا، د هر $k<n$ او هر
 $\Pi$ او $\Lambda$ دپاره، که $!A \land !B, \Pi \Sequent \Lambda$
 !!a{proof} ولري چې !!{height} ئې~$k$ وي، نو !!a{proof} شته
 چې !!{height} ئې~$\le k$ وي او د $!A, !B, \Pi \Sequent \Lambda$ دپاره وي۔
@@ -96,12 +96,12 @@ $!A, !B, \Gamma \Sequent \Delta$ پاے ته رسېږي۔ په دې صورت
 کښې پايله سمه ده، ځکه $\pheight{\pi_1} < \pheight{\pi}$ دے۔
 
 که $!A \land !B$ اصلي نۀ وي، نو بله !!{formula} اصلي ده، او $!A
-\land !B$ د وروستي استنتاج په چاپېرچل کښې دے۔ بيا د استقرا
-فرضيه د وروستۍ قاعدې~$R$ پر سمدستي فرعي !!{proof}s تطبيقېږي؛
+\land !B$ د وروستي استنتاج په سياق کښې دے۔ بيا استقرايي
+فرض د وروستۍ قاعدې~$R$ پر سمدستي فرعي !!{proof}s تطبيقېږي؛
 له دې څخه !!a{proof}~$\pi_1'$، يا دوه !!{proof}s~$\pi_1'$ او~$\pi_2'$
 ترلاسه کېږي چې !!{height} ئې د~$\pi$ د سمدستي فرعي !!{proof}s
 د ثبوت له لوړوالي څخه زيات نۀ وي۔ د $\pi_1'$ او $\pi_2'$
-وروستي سېکوېنټونه په کيڼ چاپېرچل کښې $!A, !B$ د
+وروستي سېکوېنټونه په کيڼ سياق کښې $!A, !B$ د
 $!A \land !B$ پر ځاے لري۔ قاعده~$R$ تطبيق کړئ، څو ثبوت~$\pi'$ ترلاسه کړئ۔
 د بېلګې په توګه، فرض کړئ $\pi$ په~\LeftR{\lif} پاے ته رسېږي:
 \[
@@ -115,9 +115,9 @@ $!A \land !B$ پر ځاے لري۔ قاعده~$R$ تطبيق کړئ، څو ثب�
 \BinaryInf$!A \land !B, \Gamma', !C \lif !D \fCenter \Delta$
 \DisplayProof
 \]
-دلته په کيڼه خوا کښې $!C \lif !D$ اصلي دے، او کيڼ چاپېرچل
+دلته په کيڼه خوا کښې $!C \lif !D$ اصلي دے، او کيڼ سياق
 $!A \land !B, \Gamma'$ دے (يعنې $\Gamma = \Gamma', !C \lif !D$)۔
-د استقرا فرضيه !!{proof}s $\pi_1'$ او $\pi_2'$ په ترتيب سره د
+استقرايي فرض !!{proof}s $\pi_1'$ او $\pi_2'$ په ترتيب سره د
 $!A \land !B, \Gamma' \Sequent \Delta, !C$ او $!A \land !B, \Gamma',
 !D \Sequent \Delta$ دپاره راکوي۔
 دا دوه سېکوېنټونه بيا د \LeftR{\lif} قاعدې د مقدماتو په
@@ -140,7 +140,7 @@ $!A \land !B, \Gamma' \Sequent \Delta, !C$ او $!A \land !B, \Gamma',
 \intertext{د تعريف له مخې، او}
 \pheight{\pi_1'} & \le \pheight{\pi_1}\\
 \pheight{\pi_2'} & \le \pheight{\pi_2}
-\intertext{د استقرا د فرضيې له مخې۔ نو}
+\intertext{د استقرايي فرض له مخې۔ نو}
 \pheight{\pi'} & \le \pheight{\pi}.
 \end{align*}
 \end{proof}
@@ -179,7 +179,7 @@ $!A \land !B, \Gamma' \Sequent \Delta, !C$ او $!A \land !B, \Gamma',
   \olref[qua]{lem:subst-regular} له مخې۔
 
   په دويم صورت کښې، $\lforall[x][!A(x)]$ په وروستي استنتاج
-  کښې اصلي نۀ دے؛ بل فورمول اصلي دے۔ بيا يو صورت د بېلګې
+  کښې اصلي نۀ دے؛ بل فارمول اصلي دے۔ بيا يو صورت د بېلګې
   په توګه څېړو۔ فرض کړئ وروستے استنتاج~\RightR{\land} دے۔
   په $\Delta$ کښې يوه !!{formula} د~$!B \land !C$ په بڼه ده
   او اصلي ده۔ !!{proof}~$\pi$ داسې پاے ته رسېږي:
@@ -197,7 +197,7 @@ $!A \land !B, \Gamma' \Sequent \Delta, !C$ او $!A \land !B, \Gamma',
 چې $\Delta = \Delta', !B \land !C$ دے۔ فرض کړئ $c$ داسې
 !!a{constant} دے چې په $\Delta$ کښې نۀ ښکاري؛ نو څرګنده ده
 چې په $\Delta', !B$ يا په $\Delta', !C$ کښې هم نۀ راځي۔
-نو د استقرا فرضيه پر $\pi_1$ او~$\pi_2$ تطبيقېږي؛
+نو استقرايي فرض پر $\pi_1$ او~$\pi_2$ تطبيقېږي؛
 !!{proof}s~$\pi_1'$ او $\pi_2'$ لرو چې
 $\pheight{\pi_1'} \le \pheight{\pi_1}$ او $\pheight{\pi_2'} \le
 \pheight{\pi_2}$ وي۔ غوښتل شوے !!{proof}~$\pi'$ د $\Gamma \Sequent
@@ -246,15 +246,15 @@ $!A, !A, \Gamma \Sequent
 که $n>0$ وي، نو $\pi$ په يوه قاعده~$R$ پاے ته رسېږي۔ که $!A$
 په دې وروستي استنتاج کښې اصلي نۀ وي، نو !!a{proof}~$\pi'$
 د \olref{lem:G3c-invert} د ثبوت په شان ترلاسه کولے شو: د~$\pi$
-پر سمدستي فرعي !!{proof}s د استقرا فرضيه تطبيقوو، او پر ترلاسه
-شويو !!{proof}(s) هماغه قاعده~$R$ بيا تطبيقوو۔ د استقرا فرضيه
-دا ده چې که !!a{proof} شته چې !!{height} ئې~$k<n$ وي او يا
+پر سمدستي فرعي !!{proof}s استقرايي فرض تطبيقوو، او پر ترلاسه
+شويو !!{proof}(s) هماغه قاعده~$R$ بيا تطبيقوو۔ استقرايي فرض
+دا دے چې که !!a{proof} شته چې !!{height} ئې~$k<n$ وي او يا
 د $\Pi \Sequent \Lambda, !D,
 !D$ يا د $!D, !D, \Pi \Sequent \Lambda$ دپاره وي، نو
 !!a{proof} شته چې !!{height} ئې~$\le k$ وي او په ترتيب سره
 د $\Pi \Sequent \Lambda, !D$ يا $!D, \Pi \Sequent
-\Lambda$ دپاره وي۔ (په ياد ولرئ چې د استقرا فرضيه تطبيقېږي،
-که چاپېرچلونه يا منقبضه !!{formula} له $\Gamma$، $\Delta$
+\Lambda$ دپاره وي۔ (په ياد ولرئ چې استقرايي فرض تطبيقېږي،
+که سياقونه يا منقبضه !!{formula} له $\Gamma$، $\Delta$
 يا~$!A$ څخه بېل هم وي!)
 
 د بېلګې په توګه، فرض کړئ $R$، $\RightR{\land}$ دے،
@@ -270,7 +270,7 @@ $!A, !A, \Gamma \Sequent
 \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A, !A$
 \DisplayProof
 \]
-چې $\Delta = \Delta', !B \land !C$ دے۔ د استقرا فرضيه
+چې $\Delta = \Delta', !B \land !C$ دے۔ استقرايي فرض
 !!{proof}s $\pi_1'$ او $\pi_2'$ په ترتيب سره د $\Gamma \fCenter \Delta', !B, !A$
 او $\Gamma \fCenter \Delta', !C, !A$ دپاره راکوي، چې
 $\pheight{\pi_1'} \le  \pheight{\pi_1}$ او $\pheight{\pi_2'} \le
@@ -289,7 +289,7 @@ $\pheight{\pi_1'} \le  \pheight{\pi_1}$ او $\pheight{\pi_2'} \le
 
 که $!A$ په وروستي استنتاج کښې اصلي وي، نو د معکوسولو
 لمّه (\olref{lem:G3c-invert}) د~$\pi$ پر سمدستي فرعي !!{proof}s
-تطبيقوو، بيا د استقرا فرضيه، او بيا قاعده~$R$ تطبيقوو۔
+تطبيقوو، بيا استقرايي فرض، او بيا قاعده~$R$ تطبيقوو۔
 د بېلګې په توګه، فرض کړئ $\pi$، $\Gamma \Sequent \Delta, !A, !A$
 ثابتوي، $!A
 \ident (!B \land !C)$ دے، او په وروستي استنتاج کښې اصلي دے۔
@@ -314,7 +314,7 @@ $\pheight{\pi_1'} \le  \pheight{\pi_1}$ او $\pheight{\pi_2'} \le
 ترلاسه کوو۔ ځکه د \RightR{\land} معکوسول !!{height} ساتي، نو
 $\pheight{\pi_1'} \le  \pheight{\pi_1} < \pheight{\pi}$ او
 $\pheight{\pi_2'} \le  \pheight{\pi_2} < \pheight{\pi}$ دي۔
-نو د استقرا فرضيه پر $\pi_1'$ او $\pi_2'$ تطبيقېږي:
+نو استقرايي فرض پر $\pi_1'$ او $\pi_2'$ تطبيقېږي:
 !!{proof}s~$\pi_1''$ او $\pi_2''$ په ترتيب سره د $\Gamma \Sequent \Delta, !B$
 او $\Gamma \Sequent \Delta, !C$ دپاره شته، چې $\pheight{\pi_1''}
 \le \pheight{\pi_1'} \le \pheight{\pi_1}$ او $\pheight{\pi_2''} \le
@@ -332,7 +332,7 @@ $\pheight{\pi_2'} \le  \pheight{\pi_2} < \pheight{\pi}$ دي۔
 \]
 چې $\pheight{\pi'} \le \pheight{\pi}$ دے۔
 
-د کميت ټاکونکو د قواعدو په هغو صورتونو کښې ځانګړے پام
+د سورونو د قواعدو په هغو صورتونو کښې ځانګړے پام
 ضروري دے چې !!{formula} اصلي وي۔
 
 فرض کړئ $!A \ident \lforall[x][!B(x)]$ په ښۍ خوا کښې اصلي
@@ -352,7 +352,7 @@ $\pheight{\pi_2'} \le  \pheight{\pi_2} < \pheight{\pi}$ دي۔
 $\pi_1'$ منظم دے۔ نو د \olref[qua]{lem:subst-regular} له مخې،
 !!{proof} $\Subst{\pi_1'}{a}{c}$ د $\Gamma \fCenter \Delta, !B(a),
 !B(a)$ !!a{proof} دے چې !!{height} ئې هم $\le \pheight{\pi_1}$ دے۔
-اوس د استقرا فرضيه تطبيقېږي او !!a{proof}~$\pi_1''$ د $\Gamma
+اوس استقرايي فرض تطبيقېږي او !!a{proof}~$\pi_1''$ د $\Gamma
 \fCenter \Delta, !B(a)$ دپاره راکوي۔ د \RightR{\lforall} قاعده
 تطبيق کړئ، څو~$\pi'$ ترلاسه کړئ:
 \[
@@ -375,7 +375,7 @@ $\pi_1'$ منظم دے۔ نو د \olref[qua]{lem:subst-regular} له مخې،
 \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)]$
 \DisplayProof
 \]
-د استقرا فرضيه پر~$\pi_1$ تطبيقېږي، او
+استقرايي فرض پر~$\pi_1$ تطبيقېږي، او
 !!a{proof}~$\pi_1'$ د $\Gamma \Sequent \Delta, \lexists[x][!B(x)],
 !B(t)$ دپاره شته۔ (په ياد ولرئ چې دلته د معکوسولو لمّې ته
 هېڅ اړتيا نۀ شته!) بيا !!{proof}~$\pi'$ دا دے:
@@ -399,7 +399,7 @@ $\pi_1'$ منظم دے۔ نو د \olref[qua]{lem:subst-regular} له مخې،
 
 \begin{prob}
 د \olref{prop:G3c-cont-adm} د ثبوت خاکه د \LeftR{\Contraction}
-دپاره د کميت ټاکونکو په پاتې صورتونو کښې ورکړئ، يعنې هلته
+دپاره د سورونو په پاتې صورتونو کښې ورکړئ، يعنې هلته
 چې $!A \ident
 \lforall[x][!B(x)]$ او $!A \ident \lexists[x][!B(x)]$ وي۔
 \end{prob}

@@ -6,7 +6,7 @@
 په~$\Th{Q}$ کښې تمثيلېدونکې دي، او د ناتکميلۍ د قضيو په ثبوتونو کښې،
 مو ادعا وکړه چې بېلابېل شيان په $\Th{Q}$ او~$\Th{PA}$ کښې د ثابتولو وړ دي۔ خو د
 دغو ادعاوو ثبوتونو يوازې دليلونه په غيرصوري ډول وړاندې کړل
-بې له دې چې په فطري استنتاج کښې رښتيني !!{derivation}s وښيي۔ په
+بې له دې چې په طبيعي استنتاج کښې رښتيني !!{derivation}s وښيي۔ په
 دې باب کښې دغه ځينې !!{derivation}s وړاندې کوو۔
 
 د بېلګې په توګه، په \olref[inc][req][bre]{lem:q-proves-add} کښې مو ثابته کړه
@@ -23,8 +23,8 @@ $\Th{Q} \Proves \num{n} + \num{0} = \num{n+0}$۔ ځکه چې $\num{0}$
   \RightLabel{\Elim\lforall}
   \UnaryInfC{$(\num{n} + \Obj 0) = \num{n}$}
 \end{prooftree}
-په فطري استنتاج کښې د $(\num{n} + \Obj 0) = \num{n}$ يو !!{derivation} دے
-چې يوه نۀ ايستل شوې فرضيه لري، او هغه نۀ ايستل شوې فرضيه د
+په طبيعي استنتاج کښې د $(\num{n} + \Obj 0) = \num{n}$ يو !!{derivation} دے
+چې يو نۀ ايستل شوے فرض لري، او هغه نۀ ايستل شوے فرض د
 $\Th{Q}$ بديهي اصل دے۔
 
 استقرايي ګام: فرض کړئ چې د هر $n$ دپاره، $\Th{Q} \Proves (\num{n} +
@@ -33,8 +33,8 @@ $\Th{Q}$ بديهي اصل دے۔
 \num{n+m+1}$ هم دے۔ پام وکړئ چې $\num{m+1} \ident \num{m}'$، او دا چې
 $\num{n+m+1} \ident \num{n+m}'$۔ نو د
 $(\num{n} + \num{m}') = \num{n+m}'$ هغه !!a{derivation} لټوو چې د~$\Th{Q}$ له بديهي اصولو څخه وي۔ زموږ
-!!{derivation} کولے شي هغه !!{derivation} $\delta_{n,m}$ وکاروي چې د استقرا د
-فرضيې له مخې شتون لري۔
+!!{derivation} کولے شي هغه !!{derivation} $\delta_{n,m}$ وکاروي چې د استقرايي
+فرض له مخې شتون لري۔
 \begin{prooftree}
   \AxiomC{}
   \RightLabel{$\delta_{n,m}$}
@@ -171,7 +171,7 @@ $\lfalse$ له $\eq[a][c']$ او $\eq[(b'+a)][\Obj 0]$ څخه اشتقاق کړ�
   \BinaryInfC{$\lfalse$}
 \end{prooftree}
 دې ته $\delta_4$ وايو۔ اړين !!{derivation}~$\delta_5$ داسې لاس ته راوړو چې
-$\Elim\lexists$ پلي کوو او فرضيه $\eq[a][c']$ باسو:
+$\Elim\lexists$ پلي کوو او فرض $\eq[a][c']$ باسو:
 \begin{prooftree}
   \AxiomC{$\lexists[y][a=y']$}
   \AxiomC{$\Discharge{a = c'}{6} \quad \eq[(b'+a)][\Obj 0]$}
@@ -224,14 +224,14 @@ $\Elim\lexists$ پلي کوو او فرضيه $\eq[a][c']$ باسو:
 $\ORProv(y)$ مو په دې ډول تعريف کړ \[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x
     \lif \lnot \ORefut(z, y))])].\] $\OPrf(x,y)$ هغه فارمول دے چې
 د~$\Th{T}$ (د
-$\Th{Q}$ يوه سازګاره، په محاسبوي ډول بديهي کېدونکې غځونه) د ثبوت اړيکه په $\Th{Q}$ کښې تمثيلوي، او $\ORefut(z, y)$
+$\Th{Q}$ يوه سازګاره، د اصل‌بندۍ وړ غځونه) د ثبوت اړيکه په $\Th{Q}$ کښې تمثيلوي، او $\ORefut(z, y)$
 هغه فارمول دے چې د ردونې اړيکه تمثيلوي۔ دا په دې معنا دے چې
 که $n$ د~$!A$ د يوه ثبوت ګوډل شمېره وي، نو $\Th{Q} \Proves
 \OPrf(\num{n}, \gn{!A})$، او که نه، $\Th{Q} \Proves
 \lnot\OPrf(\num{n}, \gn{!A})$۔ همدارنګه، که $n$ د
 $\lnot !A$ د يوه ثبوت ګوډل شمېره وي، نو $\Th{Q} \Proves \ORefut(\num{n},
 \gn{!A})$، او که نه، $\Th{Q} \Proves \lnot\ORefut(\num{n},
-\gn{!A})$۔ د قطري لمې په کارولو داسې جمله $!R$ مومو چې
+\gn{!A})$۔ د قطري لم په کارولو داسې جمله $!R$ مومو چې
 $\Th{Q} \Proves !R \liff \lnot \ORProv(\gn{!R})$۔ د روسر قضيه
 وايي چې $\Th{T} \Proves/ !R$ او $\Th{T} \Proves/ \lnot !R$۔ دواړه
 ادعاوې په نامستقيم ډول ثابتې شوې: ښيو چې که $\Th{T} \Proves !R$ وي،

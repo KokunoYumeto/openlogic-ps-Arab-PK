@@ -15,7 +15,7 @@
 !!{function}s او !!{predicate}s سره کومه ځانګړې معنا نۀ وي تړلې۔
 معنا د \emph{!!{structure}} په ټاکلو ورکول کېږي۔
 هغه \emph{د تعريف ساحه} ټاکي؛ يعنې هغه څيزونه چې !!{constant}s ئې
-ټاکي، !!{function}s پرې عمل کوي، او کميت ټاکونکي پرې ګرځي۔ سربېره پر دې،
+ټاکي، !!{function}s پرې عمل کوي، او سورونه پرې ګرځي۔ سربېره پر دې،
 دا هم ټاکي چې کوم !!{constant}s کوم څيزونه ټاکي، !!a{function}
 څيزونه څنګه نورو څيزونو ته لېږي، او !!{predicate}s پر کومو څيزونو
 صدق کوي۔ !!^{structure}s په منطق کښې د \emph{معنايي} مفهومونو بنسټ
@@ -30,11 +30,11 @@
 \item \emph{د تعريف ساحه:} يو ناتش سټ، $\Domain M$
 \item \emph{د !!{constant}s تفسير:} د $\Lang{L}$ د هر
   !!{constant}~$c$ دپاره يو !!a{element} $\Assign{c}{M} \in \Domain M$
-\item \emph{د !!{predicate}s تفسير:} د $\Lang{L}$ د هر $n$-ځايه
-  !!{predicate}~$R$ دپاره (له $\eq$ پرته) يوه $n$-ځايه اړيکه
+\item \emph{د !!{predicate}s تفسير:} د $\Lang{L}$ د هر $n$-ځاييز
+  !!{predicate}~$R$ دپاره (له $\eq$ پرته) يوه $n$-ځاييزه اړيکه
   $\Assign{R}{M} \subseteq \Domain{M}^n$
-\item \emph{د !!{function}s تفسير:} د $\Lang{L}$ د هر $n$-ځايه
-  !!{function}~$f$ دپاره يوه $n$-ځايه تابع $\Assign{f}{M}
+\item \emph{د !!{function}s تفسير:} د $\Lang{L}$ د هرې $n$-ځاييزې
+  !!{function}~$f$ دپاره يوه $n$-ځاييزه تابع $\Assign{f}{M}
   \colon \Domain{M}^n \to \Domain{M}$
 \end{enumerate}
 \end{defn}
@@ -42,11 +42,11 @@
 \begin{ex}
 د حساب د ژبې دپاره !!^a{structure}~$\Struct M$ له يوه سټ؛ د
 $\Domain M$ له يوه غړي $\Assign{\Obj 0}{M}$، چې د
-!!{constant}~$\Obj 0$ تفسير دے؛ له يوې يو ځايه تابع
+!!{constant}~$\Obj 0$ تفسير دے؛ له يوې يو ځاييزې تابع
 $\Assign{\Obj \prime}{M} \colon \Domain{M} \to \Domain M$؛ له دوو
-دوه ځايه تابعو $\Assign{\Obj +}{M}$ او $\Assign{\Obj
+دوه ځاييزو تابعو $\Assign{\Obj +}{M}$ او $\Assign{\Obj
   \times}{M}$، چې دواړه $\Domain M^2 \to \Domain M$ دي؛ او له يوې
-دوه ځايه اړيکې $\Assign{\Obj <}{M} \subseteq \Domain{M}^2$ جوړ دے۔
+دوه ځاييزې اړيکې $\Assign{\Obj <}{M} \subseteq \Domain{M}^2$ جوړ دے۔
 
 د داسې جوړښت يوه څرګنده بېلګه دا ده:
 \begin{enumerate}
@@ -71,7 +71,7 @@ $\Obj 0$، $\Obj \prime$، $\Obj +$، $\Obj \times$ او $\Obj <$ تفسيرون
 
 \begin{ex}
 د سټ تيورۍ د ژبې~$\Lang L_Z$ يو جوړښت~$\Struct M$ يوازې يوه ساحه
-او يوه دوه ځايه اړيکه غواړي۔ نو په فني لحاظ مثلاً د خلکو سټ او اړيکه
+او يوه دوه ځاييزه اړيکه غواړي۔ نو په فني لحاظ مثلاً د خلکو سټ او اړيکه
 «$x$ له $y$ څخه مشر دے» هم د $\Lang L_Z$ دپاره !!a{structure}
 کېدے شي، او هم~$\Nat$ له $n \ge m$ سره د $n, m \in \Nat$ دپاره۔
 
@@ -89,7 +89,7 @@ $\Obj 0$، $\Obj \prime$، $\Obj +$، $\Obj \times$ او $\Obj <$ تفسيرون
 
 \begin{digress}
 دا چې د څه شي د !!a{structure} ګڼلو دپاره کوم شرطونه ږدو، زموږ پر
-منطق اغېز کوي۔ مثلاً د تشو ساحو نۀ منل، د کميت ټاکونکو لرونکو جملو د صدق د
+منطق اغېز کوي۔ مثلاً د تشو ساحو نۀ منل، د سور لرونکو جملو د صدق د
 معمول حساب له مخې، دا تضمينوي چې
 $\lexists[x][(!A(x) \lor \lnot !A(x))]$ معتبر دے---يعنې يو منطقي صدق
 دے۔ او دا شرط چې ټول !!{constant}s بايد د ساحې کوم څيز ته اشاره وکړي،

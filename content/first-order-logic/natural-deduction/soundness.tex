@@ -13,7 +13,7 @@
 \olsection{سموالے}
 
 \begin{explain}
-د فطري استنتاج په شان !!^a{derivation} نظام هله \emph{سم} دے چې
+د طبيعي استنتاج په شان !!^a{derivation} نظام هله \emph{سم} دے چې
 هغه څيزونه !!{derive} نۀ کړي چې په حقيقت کښې ترې نۀ لازمېږي۔
 نو سموالے د !!{derivation} نظامونو د تضمين شوې خونديتوب يو ډول
 خاصيت دے۔ د دې له مخې چې کوم ثبوت-تيوريکي خاصيت تر بحث لاندې وي،
@@ -22,7 +22,7 @@
 \item هره !!{derivable}~!!{sentence} \iftag{FOL}{معتبره}{تاوتولوژي} ده؛
 \item که !!a{sentence} له ځينو نورو څخه !!{derivable} وي، د هغو
   معنايي پايله هم ده؛
-\item که د !!{sentence}s يو سټ ناسازګار وي، د صدق وړ نۀ دے۔
+\item که د \psOblique{!!{sentence}s} يو سټ ناسازګار وي، د صدق وړ نۀ دے۔
 \end{enumerate}
 دا د !!a{derivation} نظام مهم خاصيتونه دي۔ که له دغو څخه کوم يو
 سم نۀ وي، !!{derivation} نظام نيمګړے دے---له حده زيات څيزونه به
@@ -32,7 +32,7 @@
 
 \begin{thm}[سموالے]
 \ollabel{thm:soundness}
-که $!A$ له !!{undischarged} فرضيو~$\Gamma$ څخه !!{derivable} وي،
+که $!A$ له \psOblique{!!{undischarged}s} فرضونو~$\Gamma$ څخه !!{derivable} وي،
 نو $\Gamma \Entails !A$۔
 \end{thm}
 
@@ -41,20 +41,20 @@
 کښې د استنتاجونو پر شمېر استقرا کوو۔
 
 د استقرا د بنسټ دپاره هغه حالت ثابتوو چې د استنتاجونو شمېر~$0$
-وي۔ په دې حالت کښې $\delta$ يوازې له يوې !!{sentence}~$!A$ څخه
-جوړ دے، يعنې يوه فرضيه ده۔ دغه فرضيه !!{undischarged} ده؛ ځکه
-فرضیې يوازې د استنتاجونو په وسيله !!{discharged} کېدے شي، او دلته
+وي۔ په دې حالت کښې $\delta$ يوازې له يوې \psOblique{!!{sentence}}~$!A$ څخه
+جوړ دے، يعنې يو فرض دے۔ دغه فرض !!{undischarged} دے؛ ځکه
+فرضونه يوازې د استنتاجونو په وسيله !!{discharged} کېدے شي، او دلته
 هېڅ استنتاج نشته۔ نو هر
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-چې د ثبوت ټولې !!{undischarged} فرضيې پوره کوي، $!A$ هم پوره کوي۔
+چې د ثبوت ټول !!{undischarged}s فرضونه پوره کوي، $!A$ هم پوره کوي۔
 
 اوس د استقرا پړاو اخلو۔ فرض کړئ $\delta$، $n$ استنتاجونه لري۔
 د تر ټولو لاندې استنتاج مقدمه يا مقدمې د فرعي-!!{derivation}s په
 وسيله !!{derive} شوې دي، او په هر يوه کښې تر~$n$ کم استنتاجونه
-دي۔ د استقرا فرضيه منو: د تر ټولو لاندې استنتاج مقدمې د هغو
-فرعي-!!{derivation}s له !!{undischarged} فرضيو څخه لازمېږي چې په
+دي۔ استقرايي فرض منو: د تر ټولو لاندې استنتاج مقدمې د هغو
+فرعي-!!{derivation}s له \psOblique{!!{undischarged}s} فرضونو څخه لازمېږي چې په
 دغو مقدمو پاے ته رسېږي۔ بايد وښيو چې پايله~$!A$ د ټول ثبوت له
-!!{undischarged} فرضيو څخه لازمېږي۔
+\psOblique{!!{undischarged}s} فرضونو څخه لازمېږي۔
 
 د تر ټولو لاندې استنتاج د ډول له مخې حالتونه بېلوو۔ لومړے هغه
 ممکن استنتاجونه څېړو چې يوازې يوه مقدمه لري۔
@@ -69,8 +69,8 @@
     \DischargeRule{\Intro{\lnot}}{n}
     \UnaryInfC{$\lnot !A$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $\lfalse$ د~$\delta_1$ له
-  !!{undischarged} فرضيو~$\Gamma \cup \{!A\}$ څخه لازمېږي۔ يو
+  د استقرايي فرض له مخې $\lfalse$ د~$\delta_1$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma \cup \{!A\}$ څخه لازمېږي۔ يو
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
   ونيسئ۔ بايد وښيو چې که
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ وي، نو
@@ -79,7 +79,7 @@
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$، يعنې
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔ له دې به
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$ لازم شي۔
-  دا زموږ د استقرا د فرضيې خلاف دے۔ نو
+  دا زموږ د استقرايي فرض خلاف دے۔ نو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$۔
 
 \item وروستنے استنتاج \Elim{\land} دے: دوه بڼې لري؛ له مقدمې
@@ -92,14 +92,14 @@
     \RightLabel{\Elim{\land}}
     \UnaryInfC{$!A$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $!A \land !B$ د~$\delta_1$ له
-  !!{undischarged} فرضيو~$\Gamma$ څخه لازمېږي۔
+  د استقرايي فرض له مخې $!A \land !B$ د~$\delta_1$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma$ څخه لازمېږي۔
   يو !!a{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ونيسئ۔
   بايد وښيو چې که
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ وي، نو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ دے۔ فرض کړئ
-  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$۔ زموږ د استقرا د
-  فرضيې ($\Gamma \Entails !A \land !B$) له مخې پوهېږو چې
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$۔ زموږ د استقرايي
+  فرض ($\Gamma \Entails !A \land !B$) له مخې پوهېږو چې
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$۔ د تعريف له مخې
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ هله او يوازې هله
   چې $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ او
@@ -116,21 +116,21 @@
     \RightLabel{\Intro{\lor}}
     \UnaryInfC{$!A \lor !B$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $!A$ د~$\delta_1$ له
-  !!{undischarged} فرضيو~$\Gamma$ څخه لازمېږي۔ يو
+  د استقرايي فرض له مخې $!A$ د~$\delta_1$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma$ څخه لازمېږي۔ يو
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
   ونيسئ۔ بايد وښيو چې که
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ وي، نو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$ دے۔ فرض کړئ
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$؛ بيا
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$، ځکه
-  $\Gamma \Entails !A$ (د استقرا فرضيه)۔ نو
+  $\Gamma \Entails !A$ (استقرايي فرض)۔ نو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$ هم بايد وي۔
   (هغه حالت چې $!A \lor !B$ له~$!B$ څخه راايستل کېږي، په ورته ډول
   څېړل کېږي۔)
   
 \item وروستنے استنتاج \Intro{\lif} دے: $!A \lif !B$ له داسې فرعي
-  ثبوت څخه راايستل کېږي چې فرضيه ئې~$!A$ او پايله ئې~$!B$ ده،
+  ثبوت څخه راايستل کېږي چې فرض ئې~$!A$ او پايله ئې~$!B$ ده،
   يعنې:
   \begin{prooftree}
     \AxiomC{$\Gamma, \Discharge{!A}{n}$}
@@ -139,18 +139,18 @@
     \DischargeRule{\Intro{\lif}}{n}
     \UnaryInfC{$!A \lif !B$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $!B$ د~$\delta_1$ له
-  !!{undischarged} فرضيو څخه لازمېږي، يعنې
+  د استقرايي فرض له مخې $!B$ د~$\delta_1$ له
+  \psOblique{!!{undischarged}s} فرضونو څخه لازمېږي، يعنې
   $\Gamma \cup \{!A\} \Entails !B$۔ يو
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
-  ونيسئ۔ د~$\delta$~!!{undischarged} فرضيې يوازې~$\Gamma$ دي؛ ځکه
+  ونيسئ۔ د~$\delta$~!!{undischarged}s فرضونه يوازې~$\Gamma$ دي؛ ځکه
   $!A$ په وروستي استنتاج کښې ايستل شوې ده۔ نو بايد وښيو
   چې $\Gamma \Entails !A \lif !B$۔ د خلف په توګه فرض کړئ چې د کوم
   \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
   دپاره $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، خو
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$ وي۔ نو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ او
-  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$۔ خو د فرضيې له مخې
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$۔ خو د فرض له مخې
   $!B$ د~$\Gamma \cup \{!A\}$ معنايي پايله ده، يعنې
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$، او دا تناقض دے۔ نو
   $\Gamma \Entails !A \lif !B$۔
@@ -163,14 +163,14 @@
     \RightLabel{\FalseInt}
     \UnaryInfC{$!A$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $\Gamma \Entails \lfalse$۔ بايد وښيو چې
+  د استقرايي فرض له مخې $\Gamma \Entails \lfalse$۔ بايد وښيو چې
   $\Gamma \Entails !A$۔ فرض کړئ داسې نۀ وي؛ بيا د کوم
   $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ دپاره
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ او
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ دي۔ خو
   تل
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ وي؛ نو له دې به
-  $\Gamma \Entails/ \lfalse$ لازم شي، چې د استقرا د فرضيې خلاف دے۔
+  $\Gamma \Entails/ \lfalse$ لازم شي، چې د استقرايي فرض خلاف دے۔
 
 \item وروستنے استنتاج \FalseCl{} دے: تمرين۔
 
@@ -183,8 +183,8 @@
     \RightLabel{\Intro{\lforall}}
     \UnaryInfC{$\lforall[x][!A(x)]$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې مقدمه~$!A(a)$ د~!!{undischarged}
-  فرضيو~$\Gamma$ معنايي پايله ده۔ داسې جوړښت~$\Struct{M}$ ونيسئ
+  د استقرايي فرض له مخې مقدمه~$!A(a)$ د~!!{undischarged}
+  فرضونو~$\Gamma$ معنايي پايله ده۔ داسې جوړښت~$\Struct{M}$ ونيسئ
   چې $\Sat{M}{\Gamma}$ وي۔ بايد وښيو چې
   $\Sat{M}{\lforall[x][!A(x)]}$۔ ځکه
   $\lforall[x][!A(x)]$ يوه !!a{sentence} ده، د دې معنٰی دا ده چې
@@ -206,7 +206,7 @@
   $\Subst{!A(x)}{a}{x}$ دے)۔ نو $\Sat{M'}{!A(x)}[s]$۔ ځکه $a$
   په~$!A(x)$ کښې نۀ راځي، د
   \olref[syn][ext]{prop:extensionality} له مخې
-  $\Sat{M}{!A(x)}[s]$۔ خو $s$ خپل‌سری متغير-ګومارنه وه؛ نو
+  $\Sat{M}{!A(x)}[s]$۔ خو $s$ خپل‌سرے متغير-ګومارنه وه؛ نو
   $\Sat{M}{\lforall[x][!A(x)]}$۔
   
 \item وروستنے استنتاج \Intro{\lexists} دے: تمرين۔
@@ -232,10 +232,10 @@
     \RightLabel{\Intro{\land}}
     \BinaryInfC{$!A \land !B$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $!A$ د~$\delta_1$ له
-  !!{undischarged} فرضيو~$\Gamma_1$ څخه، او~$!B$ د~$\delta_2$ له
-  !!{undischarged} فرضيو~$\Gamma_2$ څخه لازمېږي۔ د~$\delta$
-  !!{undischarged} فرضيې $\Gamma_1 \cup \Gamma_2$ دي؛ نو بايد
+  د استقرايي فرض له مخې $!A$ د~$\delta_1$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma_1$ څخه، او~$!B$ د~$\delta_2$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma_2$ څخه لازمېږي۔ د~$\delta$
+  !!{undischarged}s فرضونه $\Gamma_1 \cup \Gamma_2$ دي؛ نو بايد
   $\Gamma_1 \cup \Gamma_2 \Entails !A \land !B$ وښيو۔ داسې
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
   ونيسئ چې
@@ -263,9 +263,9 @@
     \RightLabel{\Elim{\lif}}
     \BinaryInfC{$!B$}
   \end{prooftree}
-  د استقرا د فرضيې له مخې $!A \lif !B$ د~$\delta_1$ له
-  !!{undischarged} فرضيو~$\Gamma_1$ څخه، او~$!A$ د~$\delta_2$ له
-  !!{undischarged} فرضيو~$\Gamma_2$ څخه لازمېږي۔ يو
+  د استقرايي فرض له مخې $!A \lif !B$ د~$\delta_1$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma_1$ څخه، او~$!A$ د~$\delta_2$ له
+  \psOblique{!!{undischarged}s} فرضونو~$\Gamma_2$ څخه لازمېږي۔ يو
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
   ونيسئ۔ بايد وښيو چې که
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$ وي، نو
@@ -312,7 +312,7 @@
 \begin{proof}
 نقيض عکس ثابتوو۔ فرض کړئ $\Gamma$ سازګار نۀ دے۔ بيا
 $\Gamma \Proves \lfalse$، يعنې له~$\Gamma$ څخه د
-!!{undischarged} فرضيو پر بنسټ د~$\lfalse$ يو !!a{derivation} شته۔
+\psOblique{!!{undischarged}s} فرضونو پر بنسټ د~$\lfalse$ يو !!a{derivation} شته۔
 د~\olref{thm:soundness} له مخې هر
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
 چې $\Gamma$ پوره کوي، بايد $\lfalse$ هم پوره کړي۔ ځکه د هر

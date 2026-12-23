@@ -25,10 +25,10 @@
 \begin{enumerate}
 \item د څيز !!{variable}~$\Obj{v_i}$ د~$\Domain M$ يوه غړي ته،
   يعنې $s(\Obj{v_i}) \in \Domain{M}$؛
-\item $n$-ځايه اړيکيز متغير~$\Obj{V_i^n}$ پر~$\Domain{M}$ يوه
-  $n$-ځايه اړيکې ته، يعنې $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$؛
-\item $n$-ځايه تابع متغير~$\Obj{u_i^n}$ له $\Domain{M}$ څخه
-  $\Domain{M}$ ته يوې $n$-ځايه تابع ته، يعنې
+\item $n$-ځاييز اړيکيز متغير~$\Obj{V_i^n}$ پر~$\Domain{M}$ يوه
+  $n$-ځاييزې اړيکې ته، يعنې $s(\Obj{V_i^n}) \subseteq \Domain{M}^n$؛
+\item $n$-ځاييز تابع متغير~$\Obj{u_i^n}$ له $\Domain{M}$ څخه
+  $\Domain{M}$ ته يوې $n$-ځاييزې تابع ته، يعنې
   $s(\Obj{u_i^n})\colon \Domain{M}^n \to \Domain{M}$؛
 \end{enumerate}
 \end{defn}
@@ -54,11 +54,11 @@
 \end{quote}
 \end{defn}
 
-\begin{defn}[$x$-بڼه]
+\begin{defn}[د~$x$ بديله ګومارنه]
 که $s$ د !!a{structure}~$\Struct M$ دپاره !!a{variable} ګومارنه
 وي، نو د~$\Struct M$ هره هغه !!{variable} ګومارنه $s'$ چې له~$s$
 څخه زيات نه زيات د~$x$ په ټاکلي ارزښت کښې توپير لري، د~$s$
-\emph{$x$-بڼه} بلل کېږي۔ که $s'$ د~$s$ يوه $x$-بڼه وي،
+\emph{د~$x$ بديله ګومارنه} بلل کېږي۔ که $s'$ د~$s$ د~$x$ بديله ګومارنه وي،
 $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ او $u$
 دپاره هم همداسې ده۔)
 \end{defn}
@@ -71,14 +71,14 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
     m & \text{که $y \ident x$}\\
     s(y) & \text{کنه،}
   \end{cases}\]
-  که $X$ يو $n$-ځايه اړيکيز !!{variable} او $M \subseteq
+  که $X$ يو $n$-ځاييز اړيکيز !!{variable} او $M \subseteq
   \Domain{M}^n$ وي، نو $\Subst{s}{M}{X}$ هغه !!{variable} ګومارنه ده
   چې داسې تعريفېږي:
   \[\Subst{s}{M}{y} = \begin{cases}
     M & \text{که $y \ident X$}\\
     s(y) & \text{کنه.} 
   \end{cases}\]
-  که $u$ يو $n$-ځايه تابع !!{variable} او $f\colon \Domain{M}^n
+  که $u$ يو $n$-ځاييز تابع !!{variable} او $f\colon \Domain{M}^n
   \to \Domain{M}$ وي، نو $\Subst{s}{f}{u}$ هغه !!{variable} ګومارنه
   ده چې داسې تعريفېږي:
   \[\Subst{s}{f}{y} = \begin{cases}
@@ -120,9 +120,9 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
 
 \begin{ex}
   !!{formula} $\lforall[z][(\Atom{X}{z} \liff \lnot
-    \Atom{Y}{z})]$ وګورئ۔ په دې کښې د دويمې درجې کميت ټاکونکي
+    \Atom{Y}{z})]$ وګورئ۔ په دې کښې د دويمې درجې سورونه
   نشته، خو د دويمې درجې !!{variable}s $X$ او~$Y$ پکښې دي (دلته
-  يو ځايه ګڼل کېږي)۔ اړونده د لومړۍ درجې !!{sentence}
+  يو ځاييز ګڼل کېږي)۔ اړونده د لومړۍ درجې !!{sentence}
   $\lforall[z][(\Atom{P}{z} \liff \lnot \Atom{R}{z})]$ وايي چې د~$P$
   تر تفسير لاندې راتلونکے څيز د~$R$ تر تفسير لاندې نۀ راځي، او
   برعکس۔ په !!a{structure} کښې د !!a{predicate}~$P$ تفسير د~$\Assign{P}{M}$ له لارې ورکول کېږي۔ خو د دويمې درجې د $X$ او~$Y$
@@ -186,12 +186,12 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
 
 \begin{ex}
   د دويمې درجې !!{sentence}~$\lforall[X][\lforall[y][X(y)]]$ وايي
-  چې هره $1$-ځايه اړيکه، يعنې هر خاصيت، د هر څيز دپاره برقرار دے۔
+  چې هره $1$-ځاييزه اړيکه، يعنې هر خاصيت، د هر څيز دپاره برقرار دے۔
   دا په څرګند ډول هېڅکله رښتيا نۀ ده، ځکه په هر~$\Struct{M}$ کښې،
   د داسې متغير ګومارنې~$s$ دپاره چې $s(X) = \emptyset$ او
   $s(y) = a \in \Domain{M}$ وي، $\Sat/{M}{X(y)}[s]$ لرو۔ دا معنا
   لري چې $!A \lif \lforall[X][\lforall[y][X(y)]]$ په دويمې درجې
-  منطق کښې له $\lnot !A$ سره معادل دے، يعنې
+  منطق کښې له $\lnot !A$ سره هم‌ارز دے، يعنې
   $\Sat{M}{!A \lif
   \lforall[X][\lforall[y][X(y)]]}$ هله او يوازې هله چې
   $\Sat{M}{\lnot !A}$۔ په بل عبارت، په دويمې درجې منطق کښې
@@ -204,9 +204,9 @@ $\varAssign{s'}{s}{x}$ ليکو۔ (د دويمې درجې متغيرونو $X$ �
   \begin{enumerate}
     \item ثابته کړئ چې په دويمې درجې منطق کښې $!A \land !B$ له
     $\lforall[X][(!A \lif (!B \lif \lforall[x][X(x)])\lif
-    \lforall[x][X(x)])]$ سره معادل دے۔
+    \lforall[x][X(x)])]$ سره هم‌ارز دے۔
     \item داسې د دويمې درجې فارمولا ومومئ چې يوازې $\lforall$ او
-    $\lif$ کاروي او له $!A \lor !B$ سره معادله وي۔
+    $\lif$ کاروي او له $!A \lor !B$ سره هم‌ارزه وي۔
   \end{enumerate}
 \end{prob}
 

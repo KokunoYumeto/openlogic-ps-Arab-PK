@@ -54,12 +54,12 @@ _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate
 انځورونه خپل شرطونه لري چې د انځورونو په سرچينو کښې ښودل شوي دي۔
 
 ---
-title: 'منځنے منطق: يوه خلاصه پېژندنه'
+title: 'منځنے منطق: يوه پرانيستې پېژندنه'
 lang: ps
 author:
 - Michael Hallett
 - Richard Zach
 - Open Logic Project
 description: |
-  د مايکل هالېټ او ريچرډ زاک د خلاص درسي کتاب Intermediate Logic پښتو ژباړه، چې مصنوعي ځيرکتيا کړې ده: بنسټيزه سټ تيوري، د لومړۍ درجې منطق او د ګوډل د ناتکميلۍ قضيې
+  د مايکل هالېټ او ريچرډ زاک د پرانيستي درسي کتاب Intermediate Logic پښتو ژباړه، چې مصنوعي ځيرکتيا کړې ده: بنسټيزه سټ تيوري، د لومړۍ درجې منطق او د ګوډل د ناتکميلۍ قضيې
 ---

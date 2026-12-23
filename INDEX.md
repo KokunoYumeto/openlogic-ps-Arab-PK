@@ -1,4 +1,4 @@
-# اوپن لاجک پروژه په پښتو
+# د پرانيستي منطق پروژه په پښتو
 
 په دې پاڼه کښې هغه PDF فايلونه دي چې د [Open Logic Text](https://openlogicproject.org/) د پښتو ژباړې له [LaTeX سرچينو](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK) جوړ شوي دي.
 
@@ -18,7 +18,7 @@ Open Logic Text په [ډېرو ژبو](https://builds.openlogicproject.org/local
 [![](textbooks/sets-logic-computation/slc.png)](textbooks/sets-logic-computation/)_سټونه، منطق، محاسبه_ د _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_
 پښتو ژباړه ده، چې د ريچرډ زاک د مابعدمنطق پېژندونکے درسي کتاب دے۔ دا
 کتاب د سټونو ساده تيوري، د لومړۍ درجې منطق، د سېکوېنټ حساب او فطري
-استنتاج، د بشپړتيا، د متناهي شاهد او د لوېنهايم–سکولم قضيې، ټيورينګ
+استنتاج، د بشپړتيا، د متناهي شاهد او د لوېنهايم–سکولم قضيې، ټورينګ
 ماشينونه، او د درېدنې د مسئلې او د لومړۍ درجې منطق ناپرېکړتيا څېړي۔
 د لېسانس دورې د هغو زده کوونکو دپاره دے چې په صوري منطق کښې يو څه
 زده کړه لري، مثلاً هغه چې _[forall x](https://forallx.openlogicproject.org)_
@@ -51,9 +51,9 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 - [د چاپ نسخه (PDF)](textbooks/boxes-and-diamonds/bd-print-ps.pdf)
 - [GitHub](https://github.com/KokunoYumeto/openlogic-ps-Arab-PK/tree/main/textbooks/boxes-and-diamonds): `textbooks/boxes-and-diamonds`
 
-### [*سټ تيوري: يوه خلاصه پېژندنه (Set Theory: An Open Introduction)*](textbooks/set-theory/)
+### [*سټ تيوري: يوه پرانيستې پېژندنه (Set Theory: An Open Introduction)*](textbooks/set-theory/)
 
-[![](textbooks/set-theory/settheory.png)](textbooks/set-theory/)_سټ تيوري: يوه خلاصه پېژندنه_ د _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_
+[![](textbooks/set-theory/settheory.png)](textbooks/set-theory/)_سټ تيوري: يوه پرانيستې پېژندنه_ د _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_
 پښتو ژباړه ده، چې د ټيم بټن له خوا د سټ تيورۍ فلسفې ته يوه لنډه پېژندنه ده۔ د هغو زده کوونکو
 دپاره ليکل شوې ده چې په منطق کښې لږ شاليد او د ښوونځي يو څه رياضيات لري۔ د دې متن ډېره برخه د
 [ټيم بټن](https://www.nottub.com/) له _Open Set Theory_ څخه راغلې ده۔
@@ -96,7 +96,7 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 ژباړه د مصنوعي ځيرکتيا کار دے (د KokunoYumeto ټولګه).
 
 ---
-title: 'اوپن لاجک پروژه په پښتو'
+title: 'د پرانيستي منطق پروژه په پښتو'
 lang: ps
 dir: rtl
 author:

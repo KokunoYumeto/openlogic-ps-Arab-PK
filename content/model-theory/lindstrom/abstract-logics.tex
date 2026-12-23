@@ -11,7 +11,7 @@
 
 \begin{defn}
 يو \emph{انتزاعي منطق} جوړه~$\tuple{L, \models_L}$ ده، چې~$L$ داسې
-تابع ده چې هرې !!{language}~$\Lang{L}$ ته د !!{sentence}s يو
+تابع ده چې هرې !!{language}~$\Lang{L}$ ته د \psOblique{!!{sentence}s} يو
 سټ~$L(\Lang{L})$ ورکوي، او~$\models_L$ د~$\Lang{L}$ د
 !!{structure}s او د~$L(\Lang{L})$ د !!{element}s تر منځ اړيکه ده۔
 په ځانګړي ډول،~$\tuple{F, \models}$ عادي د لومړۍ درجې منطق دے؛ يعنې
@@ -27,15 +27,15 @@ $\models$ د لومړۍ درجې منطق د صدق اړيکه ده۔
 بازګشتي ډول تعريف شوې ده۔ نو دا بشپړ عمومي تعريف، د بېلګې په توګه،
 په دې موخه دے چې هغه حالت رانغاړي چې د~$\tuple{L,\models_L}$ !!{sentence}s نامتناهي
 اوږده عطفونه يا فصلونه ولري، له~$\lexists$ او~$\lforall$ پرته نور
-کميت ټاکونکي ولري (لکه «نامتناهي ډېر داسې~$x$ شته چې \dots»)، يا
-ښايي د کميت ټاکونکو نامتناهي اوږده مخ‌لړۍ ولري۔ د دې د ټينګار دپاره
+سورونه ولري (لکه «نامتناهي ډېر داسې~$x$ شته چې \dots»)، يا
+ښايي د سورونو نامتناهي اوږده مخ‌لړۍ ولري۔ د دې د ټينګار دپاره
 چې په~$L(\Lang{L})$ کښې «!!{sentence}s» اړينه نۀ ده د لومړۍ درجې
 منطق معمولي !!{sentence}s وي، په دې څپرکي کښې پرې~$!E$،~$!F$،~\dots{}
 !!{variable}s چلوو، او~$!A$،~$!B$،~\dots{} د لومړۍ درجې معمولي
 !!{formula}s ته ساتو۔
 
 \begin{defn}
-$\Mod(L){!E}$ دې ټولګی~$\Setabs{\Struct{M}}{\Struct{M}
+$\Mod(L){!E}$ دې ټولګے~$\Setabs{\Struct{M}}{\Struct{M}
   \models_L !E}$ وښيي۔ که !!{language} په څرګنده ښودل پکار وي،
 $\Mod[L](L){!E}$ ليکو۔ د~$\Lang{L}$ دوه !!{structure}s~$\Struct{M}$
 او~$\Struct{N}$ په~$\tuple{L, \models_L}$ کښې \emph{ابتدايي هم‌ارز}
@@ -63,7 +63,7 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   مخې ساتل کېږي: که !!{language}~$\Lang{L}'$ له~$\Lang{L}$ څخه داسې
   لاس ته راشي چې هره نښه~$P$ د هماغې ځاييزې کچې په نښه~$P'$ او هر
   ثابت~$c$ په بېل ثابت~$c'$ بدل شي، نو د هر
-  !!{structure}~$\Struct{M}$ او هرې !!{sentence}~$!E$ دپاره،
+  !!{structure}~$\Struct{M}$ او هرې \psOblique{!!{sentence}}~$!E$ دپاره،
   $\Struct{M} \models_L !E$ هله او يوازې هله چې
   $\Struct{M}' \models_L !E'$ وي؛ دلته~$\Struct{M}'$ د~$\Lang{L}$
   اړوند~$\Lang{L}'$-!!{structure} دے او~$!E' \in L(\Lang{L}')$ دے۔
@@ -75,7 +75,7 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
   $!G$ شته چې~$\Mod(L){!G} = \Mod(L){!E} \cap
   \Mod(L){!F}$ وي۔ د اټومي !!{formula}s او نورو نښلوونکو دپاره هم
   همداسې ده۔
-\item (\emph{د کميت ټاکونکي خاصيت}) په~$\Lang{L}$ کښې د هر ثابت~$c$
+\item (\emph{د سور خاصيت}) په~$\Lang{L}$ کښې د هر ثابت~$c$
   او هر~$!E \in L(\Lang{L})$ دپاره داسې~$!F \in L(\Lang{L})$ شته
   چې
   \[
@@ -109,9 +109,9 @@ $L(\Lang{L})$ هماغه !!{sentence}s په دواړو کښې رښتونې وي�
 \begin{defn}
 دوه انتزاعي منطقونه~$\tuple{L_1, \models_{L_1}}$ او
 $\tuple{L_2, \models_{L_2}}$ راکړل شي۔ وايو چې دويم \emph{لږ تر
-لږه د لومړي هومره څرګندوونکی} دے، چې~$\tuple{L_1, \models_{L_1}}
+لږه د لومړي هومره څرګندوونکے} دے، چې~$\tuple{L_1, \models_{L_1}}
 \leq \tuple{L_2, \models_{L_2}}$ ئې ليکو، که د هرې
-!!{language}~$\Lang{L}$ او هرې !!{sentence}
+!!{language}~$\Lang{L}$ او هرې \psOblique{!!{sentence}}
 $!E \in L_1(\Lang{L})$ دپاره داسې !!a{sentence}
 $!F \in L_2(\Lang{L})$ شته چې~$\Mod[L](L_1){!E} =
 \Mod[L](L_2){!F}$ وي۔ منطقونه~$\tuple{L_1, \models_{L_1}}$ او
@@ -124,7 +124,7 @@ $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$ وي۔
   د لومړۍ درجې منطق، يعنې انتزاعي منطق~$\tuple{F, \models}$، نورمال
   دے۔ په حقيقت کښې، پورته خاصيتونه تر ډېره د لومړۍ درجې منطق دپاره
   سملاسي دي۔ يوازې دومره يادوو چې د غځونې خاصيت له مصداقيت څخه
-  راځي، او پر~$\Atom{R}{x, c_1, \dots, c_n}$ د !!a{sentence}~$!E$
+  راځي، او پر~$\Atom{R}{x, c_1, \dots, c_n}$ د \psOblique{!!a{sentence}}~$!E$
   نسبي کول د هرې !!{subformula}~$\lforall[x][!F]$ په
   $\lforall[x][(\Atom{R}{x, c_1, \dots, c_n} \lif \ !F)]$ بدلولو
   سره تر لاسه کېږي۔ سربېره پر دې، که~$\tuple{L, \models_L}$ نورمال

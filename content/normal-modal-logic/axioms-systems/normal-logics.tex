@@ -19,19 +19,19 @@
 چې !!{formula}s اوس \iftag{prvBox}{$\Box$\iftag{prvDiamond}{
     او~}{}}{}\iftag{prvDiamond}{$\Diamond$}{} هم لرلے شي۔
 د دې دپاره غواړو چې مودالي منطق د تاوتولوژيو ټول
-مثالونه ولري او د مودوس پوننس لاندې تړلے وي۔
+مثالونه ولري او د مودوس پوننس له مخې بند وي۔
 
 \begin{defn}
   \emph{مودالي منطق} د مودالي !!{formula}s داسې
   سټ~$\Sigma$ دے چې
   \begin{enumerate}
   \item ټولې تاوتولوژۍ لري، او
-  \item د ځايناستۍ لاندې تړلے وي، يعنې که $!A \in \Sigma$
+  \item د ځايناستۍ له مخې بند وي، يعنې که $!A \in \Sigma$
     وي، او $!D_1$, \dots, $!D_n$ !!{formula}s وي، نو
     \[
     \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
     \]
-    \item د \emph{مودوس پوننس} لاندې تړلے وي، يعنې که $!A$
+    \item د \emph{مودوس پوننس} له مخې بند وي، يعنې که $!A$
       او $!A \lif !B \in \Sigma$ وي، نو $!B \in \Sigma$ وي۔
   \end{enumerate}
 \end{defn}
@@ -53,7 +53,7 @@
     \iftag{prvDiamond}{\\
       \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
   \end{align*}
-  او د \emph{لزوم ورکولو} لاندې تړلے وي، يعنې که $!A \in
+  او د \emph{لزوم ورکولو} له مخې بند وي، يعنې که $!A \in
   \Sigma$ وي، نو $\Box !A \in \Sigma$ وي۔
 \end{defn}
 
@@ -64,7 +64,7 @@
 کښې اعتبار هم ساتي)۔
 
 \begin{prop}\ollabel{prop:rk}
-  هر عادي مودالي منطق د~\RK{} قاعدې لاندې تړلے دے:
+  هر عادي مودالي منطق د~\RK{} قاعدې له مخې بند دے:
   \begin{prooftree}
     \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
     \RightLabel{\RK}
@@ -84,7 +84,7 @@
   فرض کړئ
   \begin{align*}
   & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
-  \intertext{د استقرا د فرض له مخې لرو:}
+  \intertext{د استقرايي فرض له مخې لرو:}
   & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
   \in \Sigma
   \intertext{څرنګه چې $\Sigma$ عادي مودالي منطق دے، د~$\Ax{K}$

@@ -41,8 +41,8 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
   د $!A \Sequent !A$ په بڼه يو بديهي اصل وي، نو $\delta$ د
   $x: !A \Sequent !A$ بديهي اصل دے۔
 
-  که $n>0$ وي، $\pi$ په يوه قاعده~$R$ ختمېږي۔ د استقرا
-  فرضيه په~\Log{N2c} کښې د دې قاعدې له مقدمو سره سمون لرونکو
+  که $n>0$ وي، $\pi$ په يوه قاعده~$R$ ختمېږي۔ استقرايي
+  فرض په~\Log{N2c} کښې د دې قاعدې له مقدمو سره سمون لرونکو
   سېکوېنټونو !!{proof}s راکوي۔ فرضولے شو چې په دغو ثبوتونو کښې
   د فرض ايستلو ټولې نښې بېلې دي، او که يوه نښه $x$ کله ايستل
   کېږي، نو يوازې د هغې ايستونکي استنتاج پورته راځي؛ که اړتيا
@@ -60,7 +60,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \UnaryInf$\Gamma \fCenter !A$
     \DisplayProof
     \]
-    د استقرا فرضيه پر $\pi_1$ د تطبيق له لارې د
+    استقرايي فرض پر $\pi_1$ د تطبيق له لارې د
     $\Gamma' \Sequent \lfalse$ !!a{proof} راکوي۔ د $\FalseInt$
     په کارولو د $\Gamma' \Sequent !A$ !!a{proof} ترې جوړوو۔
     \item که $R$ د \LeftR{\Weakening} قاعده وي، $\pi$ داسې ختمېږي:
@@ -72,7 +72,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \UnaryInf$!A, \Gamma \fCenter \Delta$
     \DisplayProof
     \]
-    د استقرا فرضيه پر $\pi_1$ د تطبيق له لارې د
+    استقرايي فرض پر $\pi_1$ د تطبيق له لارې د
     $\Gamma' \Sequent !C$ !!a{proof} راکوي، چې د $\delta$ په
     توګه ئې اخلو۔ پام وکړئ چې که $\Gamma'$ له $\Gamma$ سره سمون لري، نو
     له $!A, \Gamma$ سره هم سمون لري، ځکه په $\Gamma'$ کښې د
@@ -88,7 +88,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \UnaryInf$!A, \Gamma \fCenter \Delta$
     \DisplayProof
     \]
-    د استقرا فرضيه پر $\pi_1$ د تطبيق له لارې د
+    استقرايي فرض پر $\pi_1$ د تطبيق له لارې د
     $\Pi, \Gamma' \Sequent !C$ !!a{proof} راکوي،
     چې $\Pi \subseteq \{x : !A, y:!A\}$ دے۔ که
     $\Pi = \{x : !A, y:!A\}$ وي، په~$\pi_1$ کښې ټول
@@ -107,7 +107,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \UnaryInf$\Gamma \fCenter !A \lif !B$
     \DisplayProof
     \]
-    د استقرا له فرضيې د $x: !A, \Gamma' \Sequent !B$ يا
+    له استقرايي فرض د $x: !A, \Gamma' \Sequent !B$ يا
     $\Gamma' \Sequent !B$ !!a{proof}~$\delta_1$ شته، چې
     $\Gamma'$ له~$\Gamma$ سره سمون لري۔ $\delta_1$ د
     $\delta$ په پاے کښې د \Intro{\lif} د يوې کارونې په
@@ -124,7 +124,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
     \DisplayProof
     \]
-    د استقرا فرضيه د $\Gamma_1' \Sequent !A$ !!{proof}s
+    استقرايي فرض د $\Gamma_1' \Sequent !A$ !!{proof}s
     $\delta_1$ او د $x: !B, \Gamma_2' \Sequent !C$ يا د
     $\Gamma_2' \Sequent !C$ ثبوت $\delta_2$ راکوي۔ که
     $\delta_2$ د وروستۍ بڼې وي، $\delta_2$ د~$\delta$ کار
@@ -161,7 +161,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
     \DisplayProof
     \]
-    د استقرا فرضيه د $\Gamma_1' \Sequent !A$ ثبوت $\delta_1$
+    استقرايي فرض د $\Gamma_1' \Sequent !A$ ثبوت $\delta_1$
     او د $\Gamma_2' \Sequent !A$ ثبوت $\delta_2$ راکوي۔
     په~$\pi_2$ کښې د ټولو فارمولونو او د فرض ايستلو نښو
     نومونه په بدلولو دا باوري کولے شو چې هېڅ نښه په دواړو
@@ -179,7 +179,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
     \DisplayProof
     \]
-    د استقرا له فرضيې د $x: !A, \Gamma' \Sequent !C$ يا
+    له استقرايي فرض د $x: !A, \Gamma' \Sequent !C$ يا
     $\Gamma' \Sequent !C$ !!a{proof}~$\delta_1$ شته، چې
     $\Gamma'$ له~$\Gamma$ سره سمون لري۔ په وروستي حالت کښې
     $\delta_1$ د $\delta$ په توګه اخستلے شو۔ په لومړي کښې،
@@ -208,7 +208,7 @@ $\Gamma'$ له~$\Gamma$ سره سمون لري۔
     \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
     \DisplayProof
     \]
-    د استقرا فرضيه د $\Gamma_1' \Sequent !A$ ثبوت $\delta_1$
+    استقرايي فرض د $\Gamma_1' \Sequent !A$ ثبوت $\delta_1$
     او د $x:!A, \Gamma_2' \Sequent !C$ يا د
     $\Gamma_2' \Sequent !C$ ثبوت $\delta_2$ راکوي۔ په وروستي
     حالت کښې $\delta$ د~$\delta_2$ په توګه اخلو۔ که داسې نۀ وي،

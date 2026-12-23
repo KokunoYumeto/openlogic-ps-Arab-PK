@@ -14,7 +14,7 @@
 
 \begin{explain}
 \iftag{FOL}{اوس مهال مو له~$\eq$ سره کار نشته؛ يعنې يوازې دا ښودل
-  غواړو چې د~!!{sentence}s يو سازګار سټ~$\Gamma$ چې~$\eq$ نۀ لري،
+  غواړو چې د~\psOblique{!!{sentence}s} يو سازګار سټ~$\Gamma$ چې~$\eq$ نۀ لري،
   د صدق وړ دے۔ لومړے~$\Gamma$ يوه سازګار، !!{complete} او مشبوع
   سټ~$\Gamma^*$ ته غځوو۔ په دې حالت کښې د مدل
   $\Struct{M(\Gamma^*)}$ تعريف ساده دے: د~$\Lang{L'}$ د تړلو
@@ -27,8 +27,8 @@
   په~$\Struct{M(\Gamma^*)}$ کښې رښتونې کړي۔ نورې جملې هم رښتونې
   دي، په دې شرط چې هغه~$\Gamma^*$ چې ترې پيل کوو، سازګار، بشپړ او
   مشبوع وي۔}{اوس چمتو يو چې داسې !!a{valuation} تعريف کړو چې ټول
-  $!A \in \Gamma$ رښتوني کړي۔ د دې دپاره لومړے د لينډنباوم لمه
-  پلي کوو: يو بشپړ سازګار~$\Gamma^* \supseteq \Gamma$ ترلاسه کوو۔
+  $!A \in \Gamma$ رښتوني کړي۔ د دې دپاره لومړے د لينډنباوم لم
+  پلے کوو: يو بشپړ سازګار~$\Gamma^* \supseteq \Gamma$ ترلاسه کوو۔
   په~$\Gamma^*$ کښې !!{propositional variable}s دې
   $\pAssign v(\Gamma^*)$ وټاکي۔}
 \end{explain}
@@ -36,7 +36,7 @@
 \iftag{FOL}{%
 \begin{defn}[ترمي مدل]
 \ollabel{defn:termmodel}
-فرض کړئ~$\Gamma^*$ په ژبه~$\Lang L$ کښې د~!!{sentence}s يو
+فرض کړئ~$\Gamma^*$ په ژبه~$\Lang L$ کښې د~\psOblique{!!{sentence}s} يو
 !!a{complete}، سازګار او مشبوع سټ دے۔ د~$\Gamma^*$
 \emph{ترمي مدل}~$\Struct M(\Gamma^*)$ هغه !!{structure} ده چې په
 لاندې ډول تعريفېږي:
@@ -99,11 +99,11 @@ $\Value{t}{M(\Gamma^*)} = t$۔
 
 \iftag{FOL}{%
 \begin{explain}
-  \iftag{prvEx}{!!^a{structure}~$\Struct{M}$ ښائي يوه په وجودي ډول
-    کميت ټاکونکې !!{sentence}~$\lexists[x][!A(x)]$ رښتونې کړي،
+  \iftag{prvEx}{!!^a{structure}~$\Struct{M}$ ښائي يوه د وجودي
+    سور لرونکې !!{sentence}~$\lexists[x][!A(x)]$ رښتونې کړي،
     بې له دې چې کومه بېلګه~$!A(t)$ ئې رښتونې کړې وي۔}{}
-  \iftag{prvAll}{!!^a{structure}~$\Struct{M}$ ښائي د يوې په عمومي
-    ډول کميت ټاکونکې !!{sentence}~$\lforall[x][!A(x)]$ ټولې
+  \iftag{prvAll}{!!^a{structure}~$\Struct{M}$ ښائي د يوې د عمومي
+    سور لرونکې !!{sentence}~$\lforall[x][!A(x)]$ ټولې
     بېلګې~$!A(t)$ رښتونې کړي، خو پخپله~$\lforall[x][!A(x)]$
     رښتونې نۀ کړي۔}{} لامل دا دے چې په عمومي ډول د~$\Domain{M}$
   هر !!{element} د کوم تړلي ترم قيمت نۀ وي
@@ -163,7 +163,7 @@ $\Value{t}{M(\Gamma^*)} = t$۔
 \end{prob}
 \tagendprob
 
-\begin{lem}[د صدق لمه]
+\begin{lem}[د صدق لم]
 \ollabel{lem:truth} \iftag{FOL}{فرض کړئ~$!A$،~$\eq$ نۀ لري۔ بيا}{}
 $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې هله چې $!A \in \Gamma^*$ وي۔
 \end{lem}
@@ -196,7 +196,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
   \indcase{!A}{\lnot !B}
     {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ هله او يوازې هله چې
     $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$
-    وي (د صدق د تعريف له مخې)۔ د استقرا د فرضيې له مخې،
+    وي (د صدق د تعريف له مخې)۔ د استقرايي فرض له مخې،
     $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$
     هله او يوازې هله چې~$!B \notin \Gamma^*$ وي۔ ځکه~$\Gamma^*$
     سازګار او !!{complete} دے، $!B \notin \Gamma^*$ هله او يوازې
@@ -211,7 +211,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ او
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ ولرو
     (د صدق د تعريف له مخې)، او دا هله او يوازې هله چې دواړه
-    $!B \in \Gamma^*$ او~$!C \in \Gamma^*$ وي (د استقرا د فرضيې
+    $!B \in \Gamma^*$ او~$!C \in \Gamma^*$ وي (د استقرايي فرض
     له مخې)۔ د~\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} له
     مخې، دا هله او يوازې هله کېږي چې~$(!B \land !C) \in \Gamma^*$۔}}}{}
 
@@ -224,7 +224,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$ يا
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ وي
     (د صدق د تعريف له مخې)، او دا هله او يوازې هله چې
-    $!B \in \Gamma^*$ يا~$!C \in \Gamma^*$ وي (د استقرا د فرضيې
+    $!B \in \Gamma^*$ يا~$!C \in \Gamma^*$ وي (د استقرايي فرض
     له مخې)۔ دا هله او يوازې هله کېږي چې
     $(!B \lor !C) \in \Gamma^*$ وي (د
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or} له مخې)۔}}}{}
@@ -236,7 +236,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
     هله او يوازې هله چې~$\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$ يا~$\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ وي (د
     صدق د تعريف له مخې)، او دا هله او يوازې هله چې
-    $!B \notin \Gamma^*$ يا~$!C \in \Gamma^*$ وي (د استقرا د فرضيې
+    $!B \notin \Gamma^*$ يا~$!C \in \Gamma^*$ وي (د استقرايي فرض
     له مخې)۔ دا هله او يوازې هله کېږي چې
     $(!B \lif !C) \in \Gamma^*$ وي (د
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} له مخې)۔}}}{}
@@ -246,7 +246,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ هله او يوازې هله چې
       د ټولو ترمونو~$t$ دپاره~$\Sat{M(\Gamma^*)}{!B(t)}$ وي
-      (\olref{prop:quant-termmodel})۔ د استقرا د فرضيې له مخې، دا
+      (\olref{prop:quant-termmodel})۔ د استقرايي فرض له مخې، دا
       هله او يوازې هله چې د ټولو ترمونو~$t$ دپاره
       $!B(t) \in \Gamma^*$ وي؛ د
       \olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
@@ -259,7 +259,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ هله او يوازې هله چې
       لږ تر لږه د يوه ترم~$t$ دپاره
       $\Sat{M(\Gamma^*)}{!B(t)}$ وي
-      (\olref{prop:quant-termmodel})۔ د استقرا د فرضيې له مخې، دا
+      (\olref{prop:quant-termmodel})۔ د استقرايي فرض له مخې، دا
       هله او يوازې هله چې لږ تر لږه د يوه ترم~$t$ دپاره
       $!B(t) \in \Gamma^*$ وي۔ د
       \olref[hen]{prop:saturated-instances} له مخې بيا دا هله او

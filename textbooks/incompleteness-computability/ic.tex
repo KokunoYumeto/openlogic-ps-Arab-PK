@@ -167,17 +167,17 @@
 \section{تيورۍ}
 
 \begin{defn}
-د !!{sentence}s يو سټ~$\Gamma$ هله او يوازې هله \emph{بند} دے چې هر کله
+د \psOblique{!!{sentence}s} يو سټ~$\Gamma$ هله او يوازې هله \emph{بند} دے چې هر کله
 $\Gamma \Entails !A$ وي، نو $!A \in \Gamma$ هم وي۔ د
-!!{sentence}s د يوه سټ~$\Gamma$ \emph{بندښت} دا دے: $\Setabs{!A}{\Gamma \Entails !A}$۔
+\psOblique{!!{sentence}s} د يوه سټ~$\Gamma$ \emph{بندښت} دا دے: $\Setabs{!A}{\Gamma \Entails !A}$۔
 
 وايو چې~$\Gamma$ د جملو د يوه سټ
-$\Delta$ له خوا \emph{په بديهي اصولو ټاکل شوے} دے، که $\Gamma$ د~$\Delta$ بندښت وي۔
+$\Delta$ له خوا \emph{اصل‌بندي شوے} دے، که $\Gamma$ د~$\Delta$ بندښت وي۔
 \end{defn}
 
 \begin{ex}
 په ژبه~$\Lang L_<$ کښې د سختو خطي ترتيبونو تيوري د
-لاندې سټ له خوا په بديهي اصولو ټاکل کېږي
+لاندې سټ له خوا اصل‌بندي کېږي
 \begin{align*}
 & \lforall[x][\lnot x < x], \\
 & \lforall[x][\lforall[y][((x < y \lor y <
@@ -193,7 +193,7 @@ $\Domain M = X$ او $\Assign{<}{M} = R$ لري، د دې تيورۍ مدل دے
 
 \begin{ex}
 د ګروپونو تيوري په هغه ژبه کښې چې $\Obj 1$ (!!{constant}) او $\cdot$
-(دوه ځايه !!{function}) لري، د لاندې له خوا په بديهي اصولو ټاکل کېږي
+(دوه ځاييزه !!{function}) لري، د لاندې له خوا اصل‌بندي کېږي
 \begin{align*}
 & \lforall[x][(x \cdot \Obj 1) = x]\\
 & \lforall[x][\lforall[y][\lforall[z][\eq[(x \cdot (y \cdot z))][((x
@@ -204,7 +204,7 @@ $\Domain M = X$ او $\Assign{<}{M} = R$ لري، د دې تيورۍ مدل دے
 
 \begin{ex}
 د پيانو د حساب تيوري د حساب په ژبه
-$\Lang L_A$ کښې د لاندې جملو له خوا په بديهي اصولو ټاکل کېږي۔
+$\Lang L_A$ کښې د لاندې جملو له خوا اصل‌بندي کېږي۔
 \begin{align*}
 & \lnot\lexists[x][x' = \Obj 0]\\
 & \lforall[x][\lforall[y][(x' = y' \lif x = y)]]\\
@@ -226,7 +226,7 @@ $\Lang L_A$ کښې د لاندې جملو له خوا په بديهي اصولو
 
 \OLEndChapterHook
 
-\chapter{فطري استنتاج}\label{nd:chap}
+\chapter{طبيعي استنتاج}\label{nd:chap}
 
 \olimport*[first-order-logic/proof-systems]{natural-deduction}[\nosection]
 
