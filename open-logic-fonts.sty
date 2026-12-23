@@ -53,6 +53,74 @@
     return r
   end
 }}
+% A letter or a digit that touches a formula, "T$\Box$": together they are one
+% name and run from left to right. babel (26.6) takes the beginning of the
+% formula for a part of the word before it and closes the direction of that word
+% inside the formula. The font loader skips formulas, never sees that end, and
+% sets the rest of the paragraph as if it ran from left to right: lam and alef
+% then lie on top of each other. The same happens in "E.3 ($...$".
+\AddToHook{begindocument/before}{\directlua{
+  local bidi, attr = Babel.bidi, Babel.attr_dir
+  local GLYPH, MATH = node.id'glyph', node.id'math'
+  local DIR, KERN = node.id'dir', node.id'kern'
+  local function class(n)
+    if n.id \string~= GLYPH then return nil end
+    local c = Babel.characters[n.char]
+    local d = c and c.d
+    if not d then
+      for _, r in ipairs(Babel.ranges) do
+        if n.char < r[1] then break end
+        if n.char <= r[2] then d = r[3] break end
+      end
+    end
+    return d or 'l'
+  end
+  local function name(n)
+    local d = n and class(n)
+    return d == 'l' or d == 'en' or d == 'an'
+  end
+  local function on(n) return n and n.id == MATH and n.subtype == 0 end
+  local function off(n)
+    while n and not (n.id == MATH and n.subtype == 1) do n = n.next end
+    return n
+  end
+  Babel.bidi = function(head, ...)
+    local n = head
+    while n do
+      if on(n) then
+        local first, last = n, off(n)
+        if not last then break end
+        while name(first.prev) do first = first.prev end
+        while on(last.next) or name(last.next) do
+          last = on(last.next) and off(last.next) or last.next
+        end
+        local a = node.get_attribute(first, attr) or 0
+        local one = first == n and last == off(n)
+        if not one and math.fmod(a, 4) \string~= 0 then
+          local g = first
+          while g and g \string~= last.next do
+            if g.id == MATH then g = off(g)
+            else node.set_attribute(g, attr, 0x80) end
+            g = g.next
+          end
+          local d = node.new(DIR) d.dir = '+TLT'
+          head = node.insert_before(head, first, d)
+          d = node.new(DIR) d.dir = '-TLT'
+          node.insert_after(head, last, d)
+          last = d
+        elseif n.prev and n.prev.id == GLYPH then
+          local d = class(n.prev)
+          if d \string~= 'r' and d \string~= 'al' then
+            head = node.insert_before(head, n, node.new(KERN))
+          end
+        end
+        n = last
+      end
+      n = n.next
+    end
+    return bidi(head, ...)
+  end
+}}
 % Program code runs from left to right
 \AddToHook{env/verbatim/begin}{\bbl@setdirs\z@}
 \AddToHook{begindocument/end}{%
