@@ -366,3 +366,6 @@
     \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
       \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
 \makeatother
+
+% Every glossary description ends with the full stop ۔ of Pashto (as of Urdu); the glossaries package itself would put an English full stop
+\AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{۔}\fi}
