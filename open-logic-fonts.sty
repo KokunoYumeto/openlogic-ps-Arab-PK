@@ -27,6 +27,32 @@
 }
 
 \makeatletter
+% A formula in \text{...} inside a formula: babel (26.6) marks the text as
+% right to left, but not the formulas in it, and then reorders their signs one
+% by one ("17" became "71", and a prime went to the other side of its letter).
+% With the same marks that LuaTeX sets in a paragraph they stay as they are.
+\AddToHook{begindocument/before}{\directlua{
+  local has = Babel.hlist_has_bidi
+  local MATH, DIR = node.id'math', node.id'dir'
+  Babel.hlist_has_bidi = function(head)
+    local r, m = has(head), token.get_macro('bbl@insidemath')
+    if r and m and m \string~= '0' then
+      local n = head
+      while n do
+        local nxt = n.next
+        if n.id == MATH and n.subtype == 0 and nxt and nxt.id \string~= DIR then
+          local d = node.new(DIR) d.dir = '+TLT'
+          node.insert_after(head, n, d)
+        elseif n.id == MATH and n.subtype == 1 and n.prev and n.prev.id \string~= DIR then
+          local d = node.new(DIR) d.dir = '-TLT'
+          node.insert_before(head, n, d)
+        end
+        n = nxt
+      end
+    end
+    return r
+  end
+}}
 % Program code runs from left to right
 \AddToHook{env/verbatim/begin}{\bbl@setdirs\z@}
 \AddToHook{begindocument/end}{%
