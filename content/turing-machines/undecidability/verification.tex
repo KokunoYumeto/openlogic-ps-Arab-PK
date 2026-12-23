@@ -21,7 +21,7 @@ w) \lif !E(M, w)$ معتبر وي، نو~$M$ په رښتيا هم پر ننوت~
 \lif !E(M, w)$) معتبر دے۔ د دې تر ټولو اسانه لار د يوه
 !!a{derivation} ورکول دي۔ خو زموږ ثبوت بايد د ټولو~$M$ او~$w$ دپاره
 کار وکړي، نو په اصل کښې داسې يو واحد !!{sentence} نشته چې موږ ئې
-دپاره !!a{derivation} ورکړو، بلکې نامتناهي ډېر دي۔ نو تر ټولو ښه کار
+دپاره بايد !!a{derivation} ورکړو، بلکې نامتناهي ډېر دي۔ نو تر ټولو ښه کار
 چې کولے ئې شو دا دے چې په استقرا ثابته کړو: $M$ او~$w$ هر ډول وي، او
 پر ننوت~$w$ د~$M$ درېدل هر څومره ګامونه اخلي، د~$!T(M, w) \lif
 !E(M, w)$ يو !!a{derivation} به موجود وي۔
@@ -108,7 +108,7 @@ $!T(M, w) \Entails !C(M, w, n)$۔
 \end{lem}
 
 \begin{proof}
-د استقرا بنسټ: که~$n = 0$ وي، د~$!C(M, w, 0)$ عاطفې د~$!T(M, w)$ عاطفې هم دي، نو همدا يې راايجابوي۔
+د استقرا بنسټ: که~$n = 0$ وي، د~$!C(M, w, 0)$ د عطف غړي د~$!T(M, w)$ د عطف غړي هم دي، نو همدا يې راايجابوي۔
 
 استقرايي فرض: که~$M$ له~$n$-م ګام څخه مخکې نۀ وي درېدلے، نو
 $!T(M,w) \Entails !C(M, w, n)$۔ بايد وښيو چې (تر هغه چې~$!C(M, w,
@@ -138,7 +138,7 @@ n)$ يو درېدنی تشکيل نۀ بيانوي) $!T(M, w) \Entails !C(M, w, 
   y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x',
   y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))
-\intertext{د~$!T(M,w)$ يوه عاطفه ده۔ دا لاندې !!{sentence} راايجابوي
+\intertext{د~$!T(M,w)$ د عطف يو غړے دے۔ دا لاندې !!{sentence} راايجابوي
   (کلي منځته راوړنه، $\num{m}$ د~$x$ دپاره او~$\num{n}$ د~$y$
   دپاره):}
 & (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
@@ -151,7 +151,7 @@ n)$ يو درېدنی تشکيل نۀ بيانوي) $!T(M, w) \Entails !C(M, w, 
 \land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
 & \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
 \intertext{څرنګه چې له~$n$ ګامونو وروسته د پټې مربع~$m$ نښه~$\sigma$
-  لري، اړونده عاطفه~$\Obj S_\sigma(\num{m}, \num{n})$ ده، نو دا
+  لري، د عطف اړوند غړے~$\Obj S_\sigma(\num{m}, \num{n})$ دے، نو دا
   راايجابوي:}
 & \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
    \num{n})
@@ -163,33 +163,33 @@ n)$ يو درېدنی تشکيل نۀ بيانوي) $!T(M, w) \Entails !C(M, w, 
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 په دې ډول: لومړۍ کرښه نېغ په نېغه د مخکيني شرطي د تالي څخه د مودوس
-پونېنس په وسيله راځي۔ د منځنۍ کرښې هره عاطفه، چې په هغې کرښه کښې
+پونېنس په وسيله راځي۔ د منځنۍ کرښې د عطف هر غړے، چې په هغې کرښه کښې
 $\Obj S_{\sigma_m}(\num{m},\num{n}')$ نۀ راځي، په~$!C(M, w, n)$ کښې
-له اړوندې عاطفې او~$!A(\num{m}, \num{n})$ څخه راځي۔
+د عطف له اړوند غړي او~$!A(\num{m}, \num{n})$ څخه راځي۔
 
 که~$m < k$ وي، $!T(M,w) \Proves \num{m} < \num {k}$
-(\olref[rep]{prop:mlessk}) او د~$<$ د تعدي له مخې
+(\olref[rep]{prop:mlessk}) او د~$<$ د انتقاليت له مخې
 $\lforall[x][(\num{k} < x \lif \num{m} < x)]$ لرو۔ که~$m = k$ وي،
 نو~$\lforall[x][(\num{k} < x \lif \num{m} < x)]$ يوازې د منطق له
-مخې راځي۔ بيا وروستۍ کرښه په~$!C(M, w, n)$ کښې له اړوندې عاطفې،
+مخې راځي۔ بيا وروستۍ کرښه په~$!C(M, w, n)$ کښې د عطف له اړوند غړي،
 $\lforall[x][(\num{k} < x \lif \num{m} < x)]$، او~$!A(\num{m},
 \num{n})$ څخه راځي۔ که~$m<k$ وي، دا لا همدا~$!C(M, w, n+1)$ دے۔
 
 اوس فرض کړئ~$m=k$۔ په هغه حالت کښې د پټې سر له~$n+1$ ګامونو وروسته
 مربع~$k+1$ هم ليدلې ده، چې اوس تر ټولو ښي ليدل شوې مربع ده۔ نو
-$!C(M, w, n+1)$ يوه نوې عاطفه~$\Obj S_\TMblank(\num{k}',\num{n}')$
-لري، او وروستۍ عاطفه ئې~$\lforall[x][(\num{k}' < x \lif \Obj
-S_\TMblank(x, \num{n}'))]$ ده۔ بايد تاييد کړو چې دا دوه !!{sentence}s
+$!C(M, w, n+1)$ د عطف يو نوے غړے~$\Obj S_\TMblank(\num{k}',\num{n}')$
+لري، او د عطف وروستی غړے ئې~$\lforall[x][(\num{k}' < x \lif \Obj
+S_\TMblank(x, \num{n}'))]$ دے۔ بايد تاييد کړو چې دا دوه !!{sentence}s
 هم ايجابېږي۔
 
 موږ لا~$\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x,
   \num{n}'))]$ لرو۔ په ځانګړي ډول، له دې څخه~$\num{k} < \num{k}'
-\lif \Obj S_\TMblank(\num{k}', \num{n}')$ تر لاسه کوو۔ له اکسيوم
+\lif \Obj S_\TMblank(\num{k}', \num{n}')$ تر لاسه کوو۔ له بديهي اصل
 $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مودوس
 پونېنس له مخې~$\Obj S_\TMblank(\num{k}',\num{n}')$ راځي۔
 
 همدارنګه، څرنګه چې~$!T(M,w) \Proves \num{k} < \num{k}'$، د~$<$
-د تعدي اکسيوم موږ ته~$\lforall[x][(\num{k}' < x \lif \Obj
+د انتقاليت بديهي اصل موږ ته~$\lforall[x][(\num{k}' < x \lif \Obj
   S_\TMblank(x, \num{n}'))]$ راکوي۔ (د دې تاييد د تمرین په توګه
 پرېږدو۔)
 
@@ -204,15 +204,15 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
-\intertext{د~$!T(M,w)$ يوه عاطفه ده۔ که~$m>0$ وي، نو~$l = m - 1$
-  پرېږدئ (يعنې~$m = l+1$)۔ د پورتني !!{sentence} لومړۍ عاطفه دا
+\intertext{د~$!T(M,w)$ د عطف يو غړے دے۔ که~$m>0$ وي، نو~$l = m - 1$
+  پرېږدئ (يعنې~$m = l+1$)۔ د پورتني !!{sentence} د عطف لومړی غړے دا
   راايجابوي:}
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
 \num{n}') \land !A(\num{l}, \num{n}))
 \intertext{که نۀ وي، $l = m = 0$ پرېږدئ او لاندې هغه !!{sentence}
-  وګورئ چې دويمه عاطفه ئې راايجابوي:}
+  وګورئ چې د عطف دويم غړے ئې راايجابوي:}
 & ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
 & \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n})))
@@ -260,10 +260,10 @@ $\lforall[x][\lforall[y][\lforall[z][ ((x < y \land y < z) \lif x <
 \end{lem}
 
 \begin{proof}
-د~\olref{lem:config} له مخې، په هر وخت~$n$ کښې، په وخت~$n$ کښې د~$M$ د تشکيل بيان~$!C(M, w, n)$ د~$!T(M, w)$ له خوا ايجابېږي۔ فرض کړئ~$M$ له~$k$ ګامونو وروسته درېږي۔ په هغه وخت کښې به
+د~\olref{lem:config} له مخې پوهېږو چې په هر وخت~$n$ کښې، په وخت~$n$ کښې د~$M$ د تشکيل بيان~$!C(M, w, n)$ د~$!T(M, w)$ له خوا ايجابېږي۔ فرض کړئ~$M$ له~$k$ ګامونو وروسته درېږي۔ په هغه وخت کښې به
 د کوم~$m \in \Nat$ دپاره مربع~$m$ لولي۔ بيا~$!C(M, w, k)$ د~$M$
 يو درېدنی تشکيل بيانوي؛ يعنې~$\Obj Q_q(\num{m}, \num{k})$ او~$\Obj
-S_\sigma(\num{m}, \num{k})$ دواړه د عاطفو په توګه لري، چې
+S_\sigma(\num{m}, \num{k})$ دواړه د عطف د غړو په توګه لري، چې
 $\delta(q,\sigma)$ ناتعريفه ده۔ نو د
 \olref{lem:halt-config-implies-halt} له مخې~$!C(M, w, k) \Entails
 !E(M, w)$۔ خو څرنګه چې~$!T(M, w) \Entails !C(M, w, k)$، نو~$!T(M,
@@ -285,7 +285,7 @@ $!T(M, w) \lif !E(M, w)$ معتبر وي، نو~$M$ په رښتيا هم پر ن
 \begin{proof}
 د~$\Lang L_M$ هغه !!{structure}~$\Struct M$ وګورئ چې ډومېن ئې
 $\Nat$ دے، $\Obj 0$ په~$0$، $\prime$ په تالي تابع، او~$<$ د کوچنيوالي
-په اړيکه تعبيروي، او محمولونه~$\Obj Q_q$ او~$\Obj S_\sigma$ په دې
+په اړيکه تعبيروي، او پريديکاتونه~$\Obj Q_q$ او~$\Obj S_\sigma$ په دې
 ډول تعبيروي:
 \begin{align*}
   \Assign{\Obj Q_q}{M} & =

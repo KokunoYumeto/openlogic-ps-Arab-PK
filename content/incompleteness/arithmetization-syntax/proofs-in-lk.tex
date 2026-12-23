@@ -32,7 +32,7 @@ $\Gamma \Sequent \Delta$ ګوډل شمېره دا ده:
 که $\pi$ په $\Log{LK}$ کښې !!a{derivation} وي، $\Gn{\pi}$ داسې
 تعريفېږي:
 \begin{enumerate}
-\item که $\pi$ يوازې له ابتدايي سېکوېنټ $\Gamma \Sequent \Delta$
+\item که $\pi$ يوازې له لومړني سېکوېنټ $\Gamma \Sequent \Delta$
   څخه جوړ وي، نو $\Gn{\pi}$ دا دے:
   \[
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
@@ -42,7 +42,7 @@ $\Gamma \Sequent \Delta$ ګوډل شمېره دا ده:
   هغه سمدستي فرعي ثبوتونه وي چې د وروستي استنتاج پر مقدماتو پاې ته
   رسېږي، نو $\Gn{\pi}$ په ترتيب له دې دوو څخه يو دے:
   \begin{align*}
-    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ يا}\\
+    & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ يا }\\
     & \tuple{2, \Gn{\pi_1}, \Gn{\pi_2}, \Gn{\Gamma \Sequent \Delta}, k},
   \end{align*}
   چې $k$ د لاندې جدول له مخې د وروستي استنتاج د کارول شوې قاعدې
@@ -76,11 +76,11 @@ $\Gamma \Sequent \Delta$ ګوډل شمېره دا ده:
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter (!A \land !B) \lif !A$
   \end{prooftree}
-  د ابتدايي سېکوېنټ ګوډل شمېره به
+  د لومړني سېکوېنټ ګوډل شمېره به
   $p_0=\tuple{0, \Gn{!A \Sequent !A}}$ وي۔ د هغه !!{derivation}
   ګوډل شمېره چې د~$\LeftR{\land}$ پر پايله ختمېږي،
   $p_1=\tuple{1,p_0,\Gn{!A \land !B \Sequent !A},9}$ ده
-  ($1$ ځکه چې $\LeftR{\land}$ يو مقدمه لري؛ بيا د پايلې
+  ($1$ ځکه چې $\LeftR{\land}$ يوه مقدمه لري؛ بيا د پايلې
   $!A \land !B \Sequent !A$ ګوډل شمېره؛ او $9$ هغه عدد دے چې
   $\LeftR{\land}$ کوډوي)۔ بيا د ټول !!{derivation} ګوډل شمېره
   $\tuple{1,p_1,\Gn{\Sequent (!A \land !B) \lif !A},14}$ ده؛ يعنې
@@ -101,7 +101,7 @@ $\fn{EndSeq}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل شم�
 \[
   \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
 \]
-هله د~$s$ په اړه صدق کوي چې $s$ د !!{sentence}s لرونکي يوه
+هله او يوازې هله د~$s$ په اړه صدق کوي چې $s$ د !!{sentence}s لرونکي يوه
 سېکوېنټ ګوډل شمېره وي۔ ځينې نور عمليات ډېر ستونزمن دي۔ لږ تر لږه د
 هغو د ترسره کولو لار به راونغاړو۔ موخه دا ده چې وښيو اړيکه «$\pi$
 له~$\Gamma$ څخه د~$!A$ يو !!a{derivation} دے» د~$\pi$ او~$!A$ د
@@ -109,17 +109,17 @@ $\fn{EndSeq}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل شم�
 \end{explain}
 
 \begin{prop}\ollabel{prop:followsby}
-  خاصيت $\fn{Correct}(p)$، چې هله صدق کوي چې د ګوډل شمېرې~$p$
+  خاصيت $\fn{Correct}(p)$، چې هله او يوازې هله صدق کوي چې د ګوډل شمېرې~$p$
   لرونکي !!{derivation}~$\pi$ وروستے استنتاج سم وي، بنسټيز بازګشتي
   دے۔
 \end{prop}
 
 \begin{proof}
-  $\Gamma \Sequent \Delta$ هله ابتدايي سېکوېنټ دے چې يا داسې
+  $\Gamma \Sequent \Delta$ هله لومړنے سېکوېنټ دے چې يا داسې
   !!a{sentence}~$!A$ وي چې $\Gamma \Sequent \Delta$ همدا
   $!A \Sequent !A$ وي، يا داسې ترم~$t$ وي چې
   $\Gamma \Sequent \Delta$ همدا $\emptyset \Sequent \eq[t][t]$ وي۔
-  د ګوډل شمېرو په ژبه، $\fn{InitSeq}(s)$ هله صدق کوي چې
+  د ګوډل شمېرو په ژبه، $\fn{InitSeq}(s)$ هله او يوازې هله صدق کوي چې
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
@@ -130,7 +130,7 @@ $\fn{EndSeq}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل شم�
 
   د استنتاج د هرې قاعدې~$R$ دپاره دا هم بايد وښيو چې اړيکه
   $\fn{FollowsBy}_R(p)$ بنسټيزه بازګشتي ده؛
-  $\fn{FollowsBy}_R(p)$ هله صدق کوي چې $p$
+  $\fn{FollowsBy}_R(p)$ هله او يوازې هله صدق کوي چې $p$
   د !!{derivation}~$\pi$ ګوډل شمېره وي، او د~$\pi$ پاې-سېکوېنټ د
   $R$ په سم پلي کولو د~$\pi$ د سمدستي فرعي-!!{derivation}s له
   پاې-سېکوېنټونو څخه راشي۔
@@ -149,7 +149,7 @@ $\fn{EndSeq}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل شم�
     \RightLabel{\RightR\land}
     \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
   \end{prooftree}
-  نو په !!{derivation}~$\pi$ کښې وروستے استنتاج هله د
+  نو په !!{derivation}~$\pi$ کښې وروستے استنتاج هله او يوازې هله د
   $\RightR{\land}$ سم پلي کول دي چې د !!{sentence}s داسې لړۍ
   $\Gamma$ او $\Delta$، او داسې دوه !!{sentence}s $!A$ او~$!B$ شته
   چې د~$\pi_1$ پاې-سېکوېنټ $\Gamma \Sequent \Delta,!A$، د~$\pi_2$
@@ -157,7 +157,7 @@ $\fn{EndSeq}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل شم�
   $\Gamma \Sequent \Delta,!A\land !B$ وي۔ دا يوازې د ګوډل شمېرو
   ژبې ته ژباړل پکار دي۔ که $s=\Gn{\Gamma \Sequent \Delta}$ وي، نو
   $(s)_0=\Gn{\Gamma}$ او $(s)_1=\Gn{\Delta}$ دي۔ نو
-  $\fn{FollowsBy}_{\RightR{\land}}(p)$ هله صدق کوي چې
+  $\fn{FollowsBy}_{\RightR{\land}}(p)$ هله او يوازې هله صدق کوي چې
 \begin{align*}
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
 & \qquad \fn{EndSequent}(p) =
@@ -177,12 +177,12 @@ $\fn{EndSeq}(p)=(p)_{(p)_0+1}$ د هغه د پاې-سېکوېنټ ګوډل شم�
 سمدستي فرعي ثبوتونه لري او وروستۍ استنتاجي قاعده
 $\RightR\land$ (په شمېره~$10$) ده»۔
 
-په~$\pi$ کښې وروستے استنتاج هله د $\RightR\lexists$ سم پلي کول
+په~$\pi$ کښې وروستے استنتاج هله او يوازې هله د $\RightR\lexists$ سم پلي کول
 دي چې داسې لړۍ $\Gamma$ او $\Delta$، داسې !!a{formula}~$!A$، متغير
 $x$ او ترم~$t$ شته چې د~$\pi$ پاې-سېکوېنټ
 $\Gamma \Sequent \Delta,\lexists[x][!A]$ او د~$\pi_1$
 پاې-سېکوېنټ $\Gamma \Sequent \Delta,\Subst{!A}{t}{x}$ وي۔ نو د
-ګوډل شمېرو په ژبه $\fn{FollowsBy}_{\RightR\lexists}(p)$ هله صدق کوي
+ګوډل شمېرو په ژبه $\fn{FollowsBy}_{\RightR\lexists}(p)$ هله او يوازې هله صدق کوي
 چې
 \begin{align*}
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
@@ -208,7 +208,7 @@ $\Gamma \Sequent \Delta,\lexists[x][!A]$ او د~$\pi_1$
 \end{multline*}
 لومړۍ کرښه باوري کوي چې د~$d$ پاې-سېکوېنټ په رښتيا د
 !!{sentence}s يو سېکوېنټ دے۔ وروستۍ کرښه هغه حالت رانغاړي چې $p$
-يوازې يو ابتدايي سېکوېنټ وي۔
+يوازې يو لومړنے سېکوېنټ وي۔
 \end{proof}
 
 \begin{prob}
@@ -234,8 +234,8 @@ $\Gamma \Sequent \Delta,\lexists[x][!A]$ او د~$\pi_1$
 
 \begin{proof}
   !!^a{derivation}~$\pi$ هله سم دے چې هر استنتاج ئې د يوې قاعدې سم
-  پلي کول وي؛ يعنې د هغه هر فرعي-!!{derivation}s په سم استنتاج پاې ته
-  ورسېږي۔ نو $\fn{Deriv}(d)$ هله صدق کوي چې
+  پلي کول وي؛ يعنې د هغه هر فرعي-!!{derivation} په سم استنتاج پاې ته
+  ورسېږي۔ نو $\fn{Deriv}(d)$ هله او يوازې هله صدق کوي چې
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
   \]
@@ -252,17 +252,16 @@ $\Gamma_0 \Sequent !A$ د !!a{derivation}~$\pi$ کوډ دے، چې د کوم
 \begin{proof}
 فرض کړئ «$y\in\Gamma$» د بنسټيز بازګشتي
 پريديکات~$R_\Gamma(y)$ په واسطه ورکول کېږي۔ بايد وښيو چې
-$\Prf[\Gamma](x,y)$ بنسټيزه بازګشتي ده؛ دا اړيکه هله صدق کوي چې
+$\Prf[\Gamma](x,y)$ بنسټيزه بازګشتي ده؛ دا اړيکه هله او يوازې هله صدق کوي چې
 $y$ د يوې جملې~$!A$ ګوډل شمېره وي او $x$ د داسې
 $\Log{LK}$-!!{derivation} کوډ وي چې پاې-سېکوېنټ ئې
 $\Gamma_0\Sequent !A$ وي۔
 
-د تېرې قضيې له مخې خاصيت $\fn{Deriv}(x)$، چې هله صدق کوي چې $x$ په
+د تېرې قضيې له مخې خاصيت $\fn{Deriv}(x)$، چې هله او يوازې هله صدق کوي چې $x$ په
 $\Log{LK}$ کښې د يوه سم !!{derivation}~$\pi$ کوډ وي، بنسټيز بازګشتي
 دے۔ که $x$ داسې کوډ وي، $\fn{EndSequent}(x)$ د~$\pi$ د
 پاې-سېکوېنټ کوډ دے، نو $(\fn{EndSequent}(x))_0$ د پاې-سېکوېنټ د
-کيڼ لوري کوډ او $(\fn{EndSequent}(x))_1$ د ښي لوري کوډ دے۔ نو «د
-~$\pi$ د پاې-سېکوېنټ ښے لور~$!A$ دے» داسې بيانولے شو:
+کيڼ لوري کوډ او $(\fn{EndSequent}(x))_1$ د ښي لوري کوډ دے۔ نو «د~$\pi$ د پاې-سېکوېنټ ښے لور~$!A$ دے» داسې بيانولے شو:
 $\len{(\fn{EndSequent}(x))_1}=1\land
 ((\fn{EndSequent}(x))_1)_0=x$۔
 د~$\pi$ د پاې-سېکوېنټ کيڼ لور البته پخپله متناهي دے؛ يوازې دا بيانول

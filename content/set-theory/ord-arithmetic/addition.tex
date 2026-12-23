@@ -6,17 +6,17 @@
 \olsection{د ترتيبي عددونو جمع}
 
 فرض کړئ چې $\alpha$ او $\beta$ جمع کول غواړو۔ د $\beta$ يوه
-کاپي د $\alpha$ د يوې کاپۍ سملاسي وروسته کېښودلے شو۔ (کاپيو ته اړ يو،
+کاپي د $\alpha$ د يوې کاپۍ سملاسي وروسته کېښودلے شو۔ (\emph{کاپيو} ته اړ يو،
 ځکه له \olref[ordinals][basic]{ordinalsaresubsets} څخه پوهېږو چې يا
-$\alpha \subseteq \beta$ وي يا $\beta \subseteq \alpha$۔) په بداهتي
+$\alpha \subseteq \beta$ وي يا $\beta \subseteq \alpha$۔) په شهودي
 ډول دا داسې ده لکه لومړے د $\alpha$ په اوږدوالي ګامونه واخلو،
 \emph{او بيا} د $\beta$ په اوږدوالي ګامونه واخلو۔ پايلې ته رسېدلې
 لړۍ به ښه ترتيب شوې وي؛ نو د
 \olref[ordinals][ordtype]{thmOrdinalRepresentation} له مخې له يوه
-(يوازيني) ترتيبي عدد سره هم‌شکله ده۔ هماغه ترتيبي عدد د $\alpha$
+(يوازيني) ترتيبي عدد سره آيزومورفه ده۔ هماغه ترتيبي عدد د $\alpha$
 او $\beta$ \emph{مجموعه} ګڼلے شو۔
 
-دا د ترتيبي جمع تر شا بداهتي تصور دے۔ د کره تعريف دپاره لومړے
+دا د ترتيبي جمع تر شا شهودي تصور دے۔ د کره تعريف دپاره لومړے
 د سټونو د \emph{کاپيو} جوړولو تصور اخلو۔ دلته د $0$ او $1$ خپل‌سري
 ټاګونه کاروو، څو څرګنده شي چې کوم څيز له کومه راغلے دے:
 
@@ -61,7 +61,7 @@ $\tuple{\alpha \disjointsum \beta, \rlexless}$ ښه ترتيب دے،
 \end{lem}
 
 \begin{proof}
-څرګنده ده چې $\rlexless$ پر $\alpha \disjointsum \beta$ متصل دے۔ د دې د ښه‌بنسټه والي د ښودلو دپاره ناتش
+څرګنده ده چې $\rlexless$ پر $\alpha \disjointsum \beta$ تړلے دے۔ د دې د ښه‌بنسټه والي د ښودلو دپاره ناتش
 $X \subseteq \alpha \disjointsum \beta$ وټاکئ۔ $Y$ دې د $X$
 هغه فرعي سټ وي چې د غړو دويم مختص ئې تر ټولو کوچنے وي، يعنې
 $Y = \Setabs{\tuple{\gamma, i} \in X}{(\forall \tuple{\delta, j} \in X)i \leq j}$۔
@@ -77,7 +77,7 @@ $\alpha$ دپاره۔
 \end{prop}
 
 \begin{proof}
-د $f$ هم‌شکلتيا له $\ordsucc{\alpha} = \alpha \cup \{\alpha\}$ څخه تر
+د $f$ آيزومورفيزم له $\ordsucc{\alpha} = \alpha \cup \{\alpha\}$ څخه تر
 $\alpha\disjointsum1 = (\alpha \times \{0\})
 \cup (\{0\} \times \{1\})$ پورې وګورئ؛ دا
 $f(\gamma) = \tuple{\gamma, 0}$ د $\gamma \in \alpha$ دپاره،
@@ -112,7 +112,7 @@ $f(\gamma) = \tuple{\gamma, 0}$ د $\gamma \in \alpha$ دپاره،
 اوس دې $\beta \neq \emptyset$ حدي وي۔ که $\delta < \beta$ وي،
 نو $\delta\ordplus 1 < \beta$ هم دے؛ له دې امله
 $\alpha \ordplus  \delta$ د $\alpha \ordplus  \beta$ يوه
-مناسبه پيلنۍ برخه ده۔ نو $\alpha \ordplus  \beta$ د
+خاصه پيلنۍ برخه ده۔ نو $\alpha \ordplus  \beta$ د
 $X = \Setabs{\alpha \ordplus  \delta}{\delta < \beta}$ کلکه
 پاسنۍ کرانه ده۔ سربېره پر دې، که
 $\alpha \leq \gamma < \alpha \ordplus  \beta$ وي، نو په ښکاره
@@ -121,7 +121,7 @@ $\gamma = \alpha \ordplus \delta$ د کوم $\delta < \beta$
 $\alpha \ordplus  \beta = \supstrict_{\delta< \beta}(\alpha\ordplus \delta)$۔
 \end{proof}
 
-خو دلته يوه په زړه پورې خبره ده۔ د ترتيبي جمع د تعريف دپاره مو
+خو دلته يوه حيرانوونکې خبره ده۔ د ترتيبي جمع د تعريف دپاره مو
 \emph{پر ځاے} يوازې د نامتناهيت هاخوا بازګښت قضيه کارولے شوه،
 او د \olref{ordadditionrecursion} هماغه بازګشتي معادلې مو ايښودلے
 شوې (البته «$\ordsucc{\beta}$» په کارولو، د
@@ -130,7 +130,7 @@ $\alpha \ordplus  \beta = \supstrict_{\delta< \beta}(\alpha\ordplus \delta)$۔
 نو د ترتيبي عددونو عمليې په دوو بېلو لارو تعريفولے شو۔ په
 \emph{ترکيبي} لاره يو ښه ترتيب شوے سټ په ښکاره جوړوو او د هغه
 د ترتيب ډول اخلو۔ يا ئې \emph{بازګشتي} لاره تعريفولے شو، يوازې
-د بازګښت معادلې په ايښودلو۔ دواړه طريقې يوه پايله ورکوي۔
+د بازګښت معادلې په ايښودلو۔ که په سمه توګه وشي، دواړه طريقې يوه پايله ورکوي۔
 ځکه \olref[ordinals][ordtype]{thmOrdinalRepresentation}
 دا تضمينوي چې د بازګښت دغه معادلې \emph{يوازيني} ترتيبي
 عددونه ټاکي۔
@@ -191,7 +191,7 @@ $(\alpha \ordplus  \beta) \ordplus  \delta =
 ورته کېږي۔
 
 \begin{prop}\ollabel{ordsumnotcommute}
-ترتيبي جمع تبادلي \emph{نه} ده؛ $1 \ordplus  \omega = \omega <
+ترتيبي جمع تبادلي {نه} ده؛ $1 \ordplus  \omega = \omega <
 \omega \ordplus  1$۔
 \end{prop}
 
@@ -202,11 +202,11 @@ $(\alpha \ordplus  \beta) \ordplus  \delta =
 \end{proof}
 \noindent
 که څه هم دا په لومړي نظر حيرانولے شي، \emph{بايد مو حيران نه کړي}۔
-له يوې خوا، په $1 \ordplus  \omega$ کښې له ټولو طبيعي عددونو
-\emph{مخکښې} يو اضافي غړے ږدئ۔ لکه د هلبرټ د هوټل په استدلال کښې
-چې مو په \olref[sfr][infinite][hilbert]{sec} کښې وکړل، په بداهتي
+له يوې خوا، کله چې $1 \ordplus  \omega$ ګورئ، د هغه ترتيب ډول په اړه فکر کوئ چې له ټولو طبيعي عددونو
+\emph{مخکښې} د يوه اضافي غړي په اېښودلو ترلاسه کېږي۔ لکه د هلبرټ د هوټل په استدلال کښې
+چې مو په \olref[sfr][infinite][hilbert]{sec} کښې وکړل، په شهودي
 ډول دا اضافي لومړنے غړے بايد د ټول ترتيب په ډول کښې توپير رانه ولي۔
-له بلې خوا، په $\omega \ordplus  1$ کښې له ټولو طبيعي عددونو
-\emph{وروسته} يو اضافي غړے ږدئ۔ دا بيا بيخي بل ډول څيز دے!
+له بلې خوا، کله چې $\omega \ordplus  1$ ګورئ، د هغه ترتيب ډول په اړه فکر کوئ چې له ټولو طبيعي عددونو
+\emph{وروسته} د يوه اضافي غړي په اېښودلو ترلاسه کېږي۔ او دا بيا بيخي بل ډول څيز دے!
 
 \end{document}

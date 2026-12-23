@@ -18,7 +18,7 @@
 برخې مثلاً په !!{formula}s $!A$ او~$!B$ ښيو، او ټول شرطي
 په $!A \lif !B$ ليکو۔
 
-نښلوونکے $\lif$ \emph{د صدق تابع} دے، يعنې د $!A \lif !B$
+نښلوونکے $\lif$ \emph{صدق‌تابع} دے، يعنې د $!A \lif !B$
 د رښتياوالي قيمت---$\True$ يا $\False$---د $!A$ او~$!B$ د
 رښتياوالي په قيمتونو ټاکل کېږي: $!A \lif !B$ رښتيا دے هله او
 يوازې هله چې $!A$~کاذب يا $!B$~رښتيا وي؛ که داسې نۀ وي،
@@ -30,9 +30,9 @@ $\pSat/{v}{!A}$ يا $\pSat{v}{!B}$ وي۔ د دې معنايي پوهنې
 له دې تعريف څخه څو لومړني منطقي حقيقتونه راوځي۔ تر هر څه
 وړاندې، د مادي شرطي لپاره د استنتاج قضيه سمه ده۔
 \begin{align}
-  \text{که } \Gamma, !A \Entails !B \text{ وي، نو } \Gamma \Entails !A \lif !B
+  \text{که $\Gamma, !A \Entails !B$ وي، نو $\Gamma \Entails !A \lif !B$}
 \end{align}
-هغه د صدق تابع دے: $!A \lif !B$ او $\lnot !A \lor !B$ هم‌ارزښته دي:
+هغه صدق‌تابع دے: $!A \lif !B$ او $\lnot !A \lor !B$ هم‌ارزښته دي:
 \begin{align}
   !A \lif !B & \Entails \lnot !A \lor !B\\
   \lnot !A \lor !B & \Entails !A \lif !B
@@ -51,7 +51,7 @@ $\pSat/{v}{!A}$ يا $\pSat{v}{!B}$ وي۔ د دې معنايي پوهنې
   !A \lif !B,  !A \lif !C & \Entails !A \lif (!B \land !C)
   \intertext{مقدم تل پياوړے کولے شو، يعنې شرطي \emph{يکنواخت} دے:}
   !A \lif !B & \Entails (!A \land !C) \lif !B
-  \intertext{مادي شرطي متعدي دے، يعنې د ځنځير قاعده معتبره ده:}
+  \intertext{مادي شرطي انتقالي دے، يعنې د ځنځير قاعده معتبره ده:}
   !A \lif !B, !B \lif !C & \Entails !A \lif !C
   \intertext{مادي شرطي له خپل نقيض عکس سره هم‌ارزښته دے:}
   !A \lif !B & \Entails \lnot !B \lif \lnot !A\\

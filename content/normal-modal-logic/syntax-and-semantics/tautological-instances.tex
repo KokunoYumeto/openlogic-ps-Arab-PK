@@ -35,7 +35,7 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
   variable}s ئې $p_1$, \dots, $p_n$ دي؛ او $!D_1$, \dots،
   $!D_n$ مودالي !!{formula}s وي۔ بيا د هرې ټاکنې $\pAssign{v}$،
   هر مدل $\mModel{M} = \tuple{W, R, V}$، او هر $w \in W$ دپاره،
-  چې د هر شاخص دپاره $\pAssign{v}(p_i) = \True$ هله او يوازې هله چې
+  چې $\pAssign{v}(p_i) = \True$ هله او يوازې هله چې
   $\mSat{M}{!D_i}[w]$ وي، $\pSat{v}{!A}$ هله او يوازې هله چې
   $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
       \subst{!D_n}{p_n}}}[w]$۔
@@ -57,19 +57,19 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
       \Leftrightarrow {} & \mSat{M}{\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
       &\qquad \text{ځکه چې $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
-          \subst{!D_n}{p_n}} \ident !D_i$ دے}.
+          \subst{!D_n}{p_n}} \ident !D_i$ دے.}
       \end{align*}}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
       \begin{align*}
         \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
-        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې};\\
+        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې؛}\\
         \Leftrightarrow {} & \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
         &\qquad \text{د استقرايي فرض له مخې}\\
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې}.
+        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې.}
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -85,13 +85,13 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
         \Leftrightarrow{} &
         \mSat{M}{\SSubst{(!B \land !C)}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې}.
+        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې.}
       \end{align*}}}{}
   \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{%
       \begin{align*}
         \pSat{v}{!B \lor !C} \Leftrightarrow{} &
         \pSat{v}{!B} \text{ يا } \pSat{v}{!C}\\
-        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې};\\
+        &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې؛}\\
         \Leftrightarrow{} & \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
             \subst{!D_n}{p_n}}}[w] \text{ يا }\\
         & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
@@ -100,7 +100,7 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
         \Leftrightarrow{} &
         \mSat{M}{\SSubst{(!B \lor !C)}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې}.
+        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې.}
       \end{align*}}}{}
   \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{%
       \begin{align*}
@@ -116,17 +116,17 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
         \Leftrightarrow{} &
         \mSat{M}{\SSubst{(!B \lif !C)}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې}.
+        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې.}
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
         \pSat{v}{!B \lif !C} \Leftrightarrow {} &
-        \text{يا خو } \pSat{v}{!B} \text{ او } \pSat{v}{!C}\\
+        \text{يا خو $\pSat{v}{!B}$ او $\pSat{v}{!C}$}\\
         & \text{ يا } \pSat/{v}{!B} \text{ او } \pSat/{v}{!C}\\
         &\qquad \text{د $\pSat{v}{}$ د تعريف له مخې}\\
         \Leftrightarrow {} &
-        \text{يا خو } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
-            \subst{!D_n}{p_n}}}[w] \text{ او }\\
+        \text{يا خو $\mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+ \subst{!D_n}{p_n}}}[w]$ او}\\
         & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\ 
         &  \text{ يا } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
@@ -137,7 +137,7 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{(!B \liff !C)}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې}.
+        &\qquad \text{د $\mSat{M}{}[w]$ د تعريف له مخې.}
       \end{align*}}}{}
   \end{enumerate}
   \end{proof}
@@ -147,7 +147,7 @@ $\Box p \lor \lnot \Box p$، چې د درېم حالت د نفي د اصل يو�
 \end{prop}
 
 \begin{proof}
-  د مقابل نقيض له لارې: فرض کړئ $!A$ يو نامودالي فارمول دے او داسې تعويض لري چې
+  د نقيض عکس له لارې: فرض کړئ $!A$ داسې وي چې
   $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
   \subst{!D_n}{p_n}}}[w]$ د کوم مدل $\mModel{M}$ او نړۍ~$w$
   دپاره وي۔ داسې ټاکنه $\pAssign{v}$ تعريف کړئ چې $\pAssign{v}(p_i) =

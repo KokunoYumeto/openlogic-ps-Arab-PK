@@ -27,7 +27,7 @@ $\pAssign{v} \colon \PVar \to \{\True, \False \}$۔
     \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
     \pValue{v}(\Obj p_n) & = \pAssign{v}(\Obj p_n); \\
     \iftag{prvNot}{\pValue{v}(\lnot !A) & = \begin{cases}
-        \True & \text{که } \pValue{v}(!A) = \False;\\
+        \True & \text{ که } \pValue{v}(!A) = \False;\\
         \False & \text{که داسې نۀ وي۔}
       \end{cases} \\ }{}
     \iftag{prvAnd}{\pValue{v}(!A \land !B) & = \begin{cases}
@@ -125,7 +125,7 @@ $\pAssign{v} \colon \PVar \to \{\True, \False \}$۔
     \pValue{v}( !B ) &
     \text{که $\pValue{v}(!A) = \True$ وي؛}\\
     \pValue{v}( !C ) &
-    \text{که $\pValue{v}(!A) = \False $ وي}.
+    \text{که $\pValue{v}(!A) = \False $ وي.}
   \end{cases}
 \end{gather*}
 د دې نښلوونکي د رښتياوالي جدول وليکئ۔

@@ -19,7 +19,7 @@
 \end{explain}
 
 \begin{defn}
-  که $\Gamma$ د !!{formula}s مجموعه وي او $!A$ !!a{formula} وي، نو
+  که $\Gamma$ د !!{formula}s سټ وي او $!A$ !!a{formula} وي، نو
   $\Gamma$، $!A$ \emph{لازموي}، چې په نښو کښې $\Gamma \Entails !A$
   ليکو، هله او يوازې هله چې د هر مدل $\mModel{M} = \tuple{W, R, V}$
   او هرې نړۍ $w \in W$ دپاره، که د هر $!B \in \Gamma$ دپاره
@@ -47,8 +47,8 @@
   بايد ناقضه بېلګه ورکړو: داسې مدل $\mModel{M} = \tuple{W, R, V}$
   چې په کومه نړۍ~$w \in W$ کښې $\mSat{M}{!B}[w]$ وي، خو
   $\mSat/{M}{!A}[w]$ وي۔ وښيو چې $p \lif \Diamond p \Entails/
-  \Box p \lif p$۔ د \olref{fig:counterex} مدل وڅېړئ۔ په همدغه نړۍ
-  کښې $\mSat{M}{\Diamond p}[w_1]$ دے، نو
+  \Box p \lif p$۔ د \olref{fig:counterex} مدل وڅېړئ۔
+  $\mSat{M}{\Diamond p}[w_1]$ لرو، نو
   $\mSat{M}{p \lif \Diamond p}[w_1]$ هم دے۔ خو
   $\mSat{M}{\Box p}[w_1]$ سره سره $\mSat/{M}{p}[w_1]$ دے؛ نو
   $\mSat/{M}{\Box p \lif p}[w_1]$۔
@@ -67,7 +67,7 @@
   \ollabel{fig:counterex}
   \end{figure}
   
-  ډېر وخت ساده ناقضې بېلګې بس وي۔ مدل $\mModel{M'} =
+  ډېر وخت ډېرې ساده ناقضې بېلګې بس وي۔ مدل $\mModel{M'} =
   \{W', R', V'\}$ چې $W' = \{w\}$، $R' = \emptyset$ او $V'(p) =
   \emptyset$ وي، هم ناقضه بېلګه ده: ځکه چې $\mSat/{M'}{p}[w]$، نو
   $\mSat{M'}{p \lif \Diamond p}[w]$۔ له~$w$ څخه هېڅ نړۍ ته لاسرسے

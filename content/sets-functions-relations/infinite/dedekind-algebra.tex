@@ -25,8 +25,8 @@
 	\item\ollabel{repeatedapplication} هر عدد پر $0$ د تالي تابعې له
 	بيا بيا تطبيق څخه ترلاسه کېږي۔
 \end{enumerate}
-لومړي دوه شرطونه د لومړۍ مرتبې د منطق په کارولو په اسانۍ سمبالېږي
-(پورته وګورئ)۔ خو يوازې د لومړۍ مرتبې په منطق سره
+لومړي دوه شرطونه د لومړۍ درجې د منطق په کارولو په اسانۍ سمبالېږي
+(پورته وګورئ)۔ خو يوازې د لومړۍ درجې په منطق سره
 \olref{repeatedapplication} نشو سمبالولے۔ د ډېډېکېنډ ستره بريا دا وه
 چې شرط \olref{repeatedapplication} ئې په سټي بڼه داسې بيا بيان کړ:
 \begin{enumerate}
@@ -41,13 +41,13 @@
 	$X$ د $f$ له مخې \emph{بند} هله او يوازې هله دے چې
 	$(\forall x \in X)f(x) \in X$ وي۔ اوس د هر $o$ دپاره تعريف کړئ:
 	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ او }X
-\text{ د $f$ له مخې بند دے}}$$
+\text{ د $f$ له مخې بند دے }}$$
 \end{defn}
 
-نو $\closureofunder{f}{o}$ د ټولو هغو سټونو اشتراک دے چې د $f$ له
-مخې بند دي او $o$ ئې يو !!a{element} دے۔ په وجداني ډول، نو
+نو $\closureofunder{f}{o}$ د ټولو هغو سټونو تقاطع دے چې د $f$ له
+مخې بند دي او $o$ ئې يو !!a{element} دے۔ په شهودي ډول، نو
 $\closureofunder{f}{o}$ تر ټولو \emph{کوچنے} داسې د $f$ له مخې بند
-سټ دے چې $o$ ئې يو !!a{element} دے۔ راتلونکې پايله دا وجداني خبره
+سټ دے چې $o$ ئې يو !!a{element} دے۔ راتلونکې پايله دا شهودي خبره
 دقيقه کوي؛
 \begin{lem}\ollabel{closureproperties}
 	د هرې تابعې $f$ او هر $o \in A$ دپاره:
@@ -62,10 +62,10 @@ $\closureofunder{f}{o}$ تر ټولو \emph{کوچنے} داسې د $f$ له م�
 \begin{proof}
 پام وکړئ چې لږ تر لږه يو داسې سټ شته چې د $f$ له مخې بند دے او $o$
 ئې يو !!a{element} دے، يعنې $\ran{f}\cup \{o\}$۔ نو $\closureofunder{f}{o}$، چې د دې \emph{ټولو}
-سټونو اشتراک دے، شتون لري۔ اوس بايد \olref{closurehaselem}--\olref{closuresmallest} وارزوو۔
+سټونو تقاطع دے، شتون لري۔ اوس بايد \olref{closurehaselem}--\olref{closuresmallest} وارزوو۔
 
 د \olref{closurehaselem} په اړه: $o \in \closureofunder{f}{o}$،
-ځکه دا د هغو سټونو اشتراک دے چې په ټولو کښې $o$ يو !!a{element} دے۔
+ځکه دا د هغو سټونو تقاطع دے چې په ټولو کښې $o$ يو !!a{element} دے۔
 
 د \olref{closureclosed} په اړه: فرض کړئ $x \in
 \closureofunder{f}{o}$۔ نو که $o \in X$ او $X$ د $f$ له مخې بند
@@ -114,7 +114,7 @@ $f = \funrestrictionto{g}{A}$ وټاکئ۔ ښيو چې $A, f, o$ يو
 نو $f \subseteq g$ هم بايد يوه يو پر يو تابع وي۔
 
 د \olref{ded:closure} په اړه: د \olref{closureproperties} له مخې
-$A$ د $g$ له مخې بند دے؛ نو په لا قوي ډول $A$ د $f$ له مخې بند
+$A$ د $g$ له مخې بند دے؛ نو په لا پياوړي دليل سره $A$ د $f$ له مخې بند
 دے۔ په دې توګه د \olref{closureproperties} له مخې
 $\closureofunder{f}{o} \subseteq A$۔ ځکه $\closureofunder{f}{o}$
 هم د $f$ له مخې بند دے او $f = \funrestrictionto{g}{A}$، نو

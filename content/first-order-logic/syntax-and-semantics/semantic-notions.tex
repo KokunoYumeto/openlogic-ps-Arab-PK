@@ -14,7 +14,7 @@
 بنسټيز معنايي خاصيتونه او د هغو تر منځ اړيکې تعريفولے شو۔ تر ټولو
 ساده ئې د جملې د \emph{اعتبار} مفهوم دے۔ يوه جمله هله معتبره ده چې
 په هر !!{structure} کښې صدق وکړي۔ معتبرې جملې هغه دي چې د هغو د
-نامنطقي سمبولونو د تفسير له څرنګوالي پرته صدق کوي۔ ځکه معتبرې جملې
+نامنطقي سمبولونو د تفسير له څرنګوالي پرته صدق کوي۔ له دې امله معتبرې جملې
 \emph{منطقي حقيقتونه} هم بلل کېږي---هغوی په هر !!{structure} کښې
 رښتيا دي، يعنې صدق کوي؛ نو رښتينولي ئې يوازې په هغو کښې پر راغلو
 منطقي سمبولونو او د هغو پر نحوي !!{structure} پورې تړلې ده، پر
@@ -22,12 +22,12 @@
 \end{explain}
 
 \begin{defn}[اعتبار]
-جمله~$!A$ هله \emph{معتبره} ده، $\Entails !A$، چې د هر
+جمله~$!A$ هله او يوازې هله \emph{معتبره} ده، $\Entails !A$، چې د هر
 !!{structure}~$\Struct M$ دپاره $\Sat{M}{!A}$۔
 \end{defn}
 
 \begin{defn}[استلزام]
-د جملو سټ~$\Gamma$ هله جمله~$!A$ \emph{لازموي}،
+د جملو سټ~$\Gamma$ هله او يوازې هله جمله~$!A$ \emph{لازموي}،
 $\Gamma \Entails !A$، چې د هر هغه !!{structure}~$\Struct M$ دپاره
 چې $\Sat{M}{\Gamma}$ وي، $\Sat{M}{!A}$ هم وي۔
 \end{defn}
@@ -50,10 +50,10 @@ $\Gamma \Entails !A$، چې د هر هغه !!{structure}~$\Struct M$ دپاره
 $\Sat{M}{\Gamma}$۔ څرنګه چې~$!A$ معتبره ده، $\Sat{M}{!A}$؛ نو
 $\Gamma \Entails !A$۔
 
-د شاتني لور د عکس نقيض دپاره، فرض کړئ~$!A$ نامعتبره ده؛ نو داسې
+د شاتني لور د نقيض عکس دپاره، فرض کړئ~$!A$ نامعتبره ده؛ نو داسې
 !!a{structure}~$\Struct M$ شته چې $\Sat/{M}{!A}$۔ کله چې
 $\Gamma = \{ \ltrue \}$ وي، د~$\ltrue$ د اعتبار له کبله
-$\Sat{M}{\Gamma}$۔ ځکه داسې !!a{structure}~$\Struct M$ شته چې
+$\Sat{M}{\Gamma}$۔ له دې امله داسې !!a{structure}~$\Struct M$ شته چې
 $\Sat{M}{\Gamma}$ خو $\Sat/{M}{!A}$؛ نو~$\Gamma$، $!A$ نۀ لازموي۔
 \end{proof}
 
@@ -70,12 +70,12 @@ $\Sat{M}{\Gamma \cup \{ \lnot !A \}}$۔ څرنګه چې
 $\Sat{M}{\Gamma}$ او $\Gamma \Entails !A$، نو $\Sat{M}{!A}$۔
 له بلې خوا، له $\Sat{M}{\Gamma\cup \{ \lnot !A \}}$ څخه
 $\Sat{M}{\lnot !A}$؛ نو هم $\Sat{M}{!A}$ او هم $\Sat/{M}{!A}$ لرو،
-چې تناقض دے۔ ځکه داسې !!{structure}~$\Struct M$ نۀ شي موجودېدے؛ نو
+چې تناقض دے۔ له دې امله داسې !!{structure}~$\Struct M$ نۀ شي موجودېدے؛ نو
 $\Gamma \cup \{ \lnot !A \}$ د صدق نۀ وړ دے۔
 
 د شاتني لور دپاره، فرض کړئ $\Gamma \cup \{ \lnot !A \}$ د صدق نۀ وړ
 دے۔ نو د هر !!{structure}~$\Struct M$ دپاره يا
-$\Sat/{M}{\Gamma}$، يا $\Sat{M}{!A}$۔ ځکه د هر هغه
+$\Sat/{M}{\Gamma}$، يا $\Sat{M}{!A}$۔ له دې امله د هر هغه
 !!{structure}~$\Struct M$ دپاره چې $\Sat{M}{\Gamma}$ وي،
 $\Sat{M}{!A}$؛ نو $\Gamma \Entails !A$۔
 \end{proof}
@@ -101,7 +101,7 @@ $\Gamma' \Entails !A$۔
 فرض کړئ $\Gamma \subseteq \Gamma'$ او $\Gamma \Entails !A$۔
 $\Struct M$ داسې جوړښت ونيسئ چې $\Sat{M}{\Gamma'}$؛ نو
 $\Sat{M}{\Gamma}$، او له $\Gamma \Entails !A$ څخه
-$\Sat{M}{!A}$ اخلو۔ ځکه هر کله چې $\Sat{M}{\Gamma'}$ وي،
+$\Sat{M}{!A}$ اخلو۔ له دې امله هر کله چې $\Sat{M}{\Gamma'}$ وي،
 $\Sat{M}{!A}$؛ نو $\Gamma' \Entails !A$۔
 \end{proof}
 
@@ -117,14 +117,14 @@ $\Gamma \Entails !A \lif !B$۔
 $\Gamma \cup \{ !A \} \Entails !B$، او~$\Struct M$ داسې
 !!a{structure} ونيسئ چې $\Sat{M}{\Gamma}$۔ که $\Sat{M}{!A}$ وي، نو
 $\Sat{M}{\Gamma \cup \{ !A \} }$؛ او څرنګه چې
-$\Gamma \cup \{ !A \}$، $!B$ لازموي، $\Sat{M}{!B}$ اخلو۔ ځکه
+$\Gamma \cup \{ !A \}$، $!B$ لازموي، $\Sat{M}{!B}$ اخلو۔ له دې امله
 $\Sat{M}{!A \lif !B}$، نو $\Gamma \Entails !A \lif !B$۔
 
 د شاتني لور دپاره، فرض کړئ $\Gamma \Entails !A \lif !B$، او
 $\Struct M$ داسې !!a{structure} ونيسئ چې
 $\Sat{M}{\Gamma \cup \{ !A \}}$۔ بيا $\Sat{M}{\Gamma}$؛ نو
 $\Sat{M}{!A \lif !B}$، او له $\Sat{M}{!A}$ څخه $\Sat{M}{!B}$۔
-ځکه هر کله چې $\Sat{M}{\Gamma \cup \{ !A \} }$ وي،
+له دې امله هر کله چې $\Sat{M}{\Gamma \cup \{ !A \} }$ وي،
 $\Sat{M}{!B}$؛ نو $\Gamma \cup \{ !A \} \Entails !B$۔
 \end{proof}
 

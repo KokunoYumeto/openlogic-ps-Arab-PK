@@ -13,11 +13,11 @@
 \begin{defn}
 د زماني منطق بنسټيزه ژبه دا توکي لري:
 \begin{enumerate}
-  \tagitem{prvFalse}{د !!{falsity} قضيوي ثابت~$\lfalse$۔}{}
-  \tagitem{prvTrue}{د !!{truth} قضيوي ثابت~$\ltrue$۔}{}
+  \tagitem{prvFalse}{د !!{falsity} بياني ثابت~$\lfalse$۔}{}
+  \tagitem{prvTrue}{د !!{truth} بياني ثابت~$\ltrue$۔}{}
   \item د !!{propositional variable}s يو !!{denumerable}s سټ: $\Obj
     p_0$، $\Obj p_1$، $\Obj p_2$، \dots
-  \item قضيوي نښلوونکي: \startycommalist
+  \item بياني نښلوونکي: \startycommalist
   \iftag{prvNot}{\ycomma $\lnot$ (نفي)}{}%
   \iftag{prvAnd}{\ycomma $\land$ (عطف)}{}%
   \iftag{prvOr}{\ycomma $\lor$ (فصل)}{}%
@@ -38,7 +38,7 @@
 
 \tagitem{prvTrue}{$\ltrue$ يو اټومي !!{formula} دے۔}{}
 
-\item هر قضيوي متغير~$\Obj p_i$ يو اټومي !!{formula} دے۔
+\item هر بياني متغير~$\Obj p_i$ يو (اټومي) !!{formula} دے۔
 
 \tagitem{prvNot}{که $!A$ يو !!a{formula} وي، نو $\lnot !A$ هم
   يو !!a{formula} دے۔}{}
@@ -62,8 +62,7 @@
 \end{enumerate}
 \end{defn}
 
-د هغو نورو منطقونو په څېر چې د يوې دعوې د ارزولو لپاره نور
-اړوند حالتونه هم ګوري، د زماني منطقونو معناپوهنه په اړيکيزو
+د مفهومي منطقونو د نورو ډولونو په څېر، د زماني منطقونو معناپوهنه په اړيکيزو
 مدلونو ولاړه ده۔
 
 \begin{defn}
@@ -79,7 +78,7 @@
   که $t \in V(p)$ وي، نو وايو چې $p$ په~$t$ کښې \emph{رښتيا دے}۔
 \end{defn}
 
-تر دې ځايه موږ د مخکښې‌والي پر اړيکه~$\prec$ هېڅ شرط نۀ دے ايښے۔
+تر دې ځايه به وګورئ چې موږ د مخکښې‌والي پر اړيکه~$\prec$ هېڅ شرط نۀ دے ايښے۔
 يعنې اوس د زماني مدلونو پر جوړښت هېڅ محدوديت نشته: وخت پکښې خطي،
 څوڅانګيز، دوراني يا د بل هر ډول جوړښت لرلے شي۔
 
@@ -124,7 +123,7 @@
   \end{enumerate}
 \end{defn}
 
-له دې معناپوهنې څخه څرګندېږي چې $\Ptemp$ او~$\Htemp$ دوه‌ګوني
+له دې معناپوهنې څخه ښايي وګورئ چې $\Ptemp$ او~$\Htemp$ دوه‌ګوني
 عاملونه دي؛ همداسې $\Ftemp$ او $\Gtemp$ هم دوه‌ګوني دي۔ نو
 $\Htemp  !A$ د $\lnot \Ptemp \lnot !A$ په توګه تعريفولے شو،
 او همدا خبره د $\Gtemp$ او~$\Ftemp$ په اړه هم کېږي۔

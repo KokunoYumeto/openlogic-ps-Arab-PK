@@ -9,8 +9,8 @@
 \olfileid[ps]{mod}{mar}{stm}
 \olsection{د حساب معياري مدلونه}
 
-د حساب ژبه~$\Lang{L_A}$ په څرګند ډول د شمېرو، په ځانګړي ډول د
-طبيعي شمېرو، په هکله ده۔ نو «معياري مدل»~$\Struct{N}$ ځانګړے دے:
+د حساب ژبه~$\Lang{L_A}$ په څرګند ډول په دې موخه ده چې د شمېرو، په ځانګړي ډول د
+طبيعي شمېرو، په هکله وي۔ نو «معياري مدل»~$\Struct{N}$ ځانګړے دے:
 همدا هغه مدل دے چې موږ ئې په هکله خبرې کول غواړو۔ خو په منطق کښې
 زموږ پام ډېر ځله يوازې جوړښتي ځانګړتياوو ته وي، او هر دوه آيزومورف
 !!{structure}s دغه ځانګړتياوې ګډې لري۔ نو لږ پراخ فکر کولے شو او
@@ -69,7 +69,7 @@ $g\colon \Nat \to \Domain{M}$ داسې ونيسئ: $g(n) =
 !!{injective} هم ده: هر کله چې $n \neq m$ وي، $\Th{Q} \Proves
 \eq/[\num{n}][\num{m}]$۔ نو له $\Sat{M}{\Th{Q}}$ څخه
 $\Sat{M}{\eq/[\num{n}][\num{m}]}$، هر کله چې $n \neq m$۔ په پايله
-کښې $n \neq m$ وي، نو $\Value{\num{n}}{M} \neq
+کښې که $n \neq m$ وي، نو $\Value{\num{n}}{M} \neq
 \Value{\num{m}}{M}$، يعنې $g(n) \neq g(m)$۔
 
 اوس بايد دا هم وڅېړو چې $g$ آيزومورفيزم دے۔
@@ -133,20 +133,20 @@ $\Struct{M}$ ته يوازينے آيزومورفيزم دے۔
 
 \begin{proof}
 فرض کړئ $h\colon \Nat \to \Domain{M}$ له~$\Struct{N}$ څخه
-$\Struct{M}$ ته آيزومورفيزم وي۔ د~$n$ پر بنسټ استقرا ښيو چې $g=h$۔
+$\Struct{M}$ ته آيزومورفيزم وي۔ د~$n$ پر بنسټ په استقرا ښيو چې $g=h$۔
 که $n=0$ وي، نو د~$g$ له تعريفه $g(0)=\Assign{\Obj{0}}{M}$۔ خو
 څرنګه چې $h$ آيزومورفيزم دے، $h(0)=h(\Assign{\Obj{0}}{N}) =
 \Assign{\Obj{0}}{M}$، نو $g(0)=h(0)$۔
 
 اوس د $n+1$ حالت راواخلئ:
 \begin{align*}
-  g(n+1) & = \Value{\num{n+1}}{M} \text{ د $g$ له تعريفه}\\
-  & = \Value{\num{n}'}{M} \text{ ځکه $\num{n+1}\ident \num{n}'$}\\
+  g(n+1) & = \Value{\num{n+1}}{M} \text{ د $g$ له تعريفه }\\
+  & = \Value{\num{n}'}{M} \text{ ځکه $\num{n+1}\ident \num{n}'$ }\\
   & = \Assign{\prime}{M}(\Value{\num{n}}{M})
-    \text{ د $\Value{t'}{M}$ له تعريفه}\\
-  & = \Assign{\prime}{M}(g(n)) \text{ د $g$ له تعريفه}\\
-  & = \Assign{\prime}{M}(h(n)) \text{ د استقرايي فرض له مخې}\\
-  & = h(\Assign{\prime}{N}(n)) \text{ ځکه $h$ آيزومورفيزم دے}\\
+    \text{ د $\Value{t'}{M}$ له تعريفه }\\
+  & = \Assign{\prime}{M}(g(n)) \text{ د $g$ له تعريفه }\\
+  & = \Assign{\prime}{M}(h(n)) \text{ د استقرايي فرض له مخې }\\
+  & = h(\Assign{\prime}{N}(n)) \text{ ځکه $h$ آيزومورفيزم دے }\\
   & = h(n+1)
 \end{align*}
 \end{proof}
@@ -165,8 +165,8 @@ $\lforall[x][\eq/[\Obj 0][x']]$ به دروغ واے۔ دا !!{sentence}
 په~$\Struct{N}$ کښې رښتونې ده، نو $\Struct{M}$ ئې هم بايد رښتونې کړي۔ تابع~$s$ بايد
 !!{injective} وي، ځکه په~$\Struct{N}$ کښې د جانشين
 تابع~$\Assign{\prime}{N}$ همداسې ده، او د هغې
-$\Assign{\prime}{N}$ !!{injective} توب په~$\Struct{N}$ کښې د
-!!a{sentence} له خوا بيانېږي۔ دا بايد
+$\Assign{\prime}{N}$ !!{injective} توب د
+!!a{sentence} له خوا بيانېږي چې په~$\Struct{N}$ کښې رښتونے دے۔ دا بايد
 !!{surjective} هم وي، ځکه که نه نو داسې~$x \in M \setminus \{z\}$
 به وي چې د~$s$ د تعريف په ساحه کښې نۀ وي، يعنې دا !!{sentence}
 $\lforall[x][(\eq[x][\Obj 0] \lor

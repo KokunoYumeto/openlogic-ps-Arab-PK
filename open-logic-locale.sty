@@ -333,6 +333,22 @@
   pages = {مخونه},
   chapter = {\chaptername},}
 
+% The words of the notes in the list of works, which is in English (the
+% main open-logic-locale.sty has them since Richard Zach's master 8d13b509)
+\DefineBibliographyStrings{english}{%
+  interview = {interview},
+  videointerview = {video interview},
+  videolecture = {video lecture},
+  podcast = {podcast audio},
+  audiorecording = {audio recording},
+  audiobooks = {collection of public domain audiobooks},
+  motionpicture = {motion picture},
+  correctedreprint = {corrected reprint},
+  correctedreprintof = {corrected reprint of},
+  translationin = {translation in},
+  englishtranslationin = {English translation in},
+  reprintedtranslatedin = {reprinted and translated in}}
+
 % The right-to-left mark before the bracket keeps both brackets of a
 % citation such as Dawson (1997) at the year.
 \DeclareDelimFormat[textcite]{nameyeardelim}{\addspace\ifdefstring{\languagename}{pashto}{\char"200F }{}}

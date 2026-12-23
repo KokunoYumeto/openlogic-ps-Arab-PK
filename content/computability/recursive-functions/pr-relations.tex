@@ -61,7 +61,7 @@
   \]
   $\Char{P \land Q}(\vec x)$ د~$\Char{P}(\vec x) \cdot \Char{Q}(\vec x)$، يا د~$\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec x))$ په توګه تعريفولے شو۔ په همدې ډول،
   \begin{align*}
-    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ او}\\
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ او }\\
     \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub \Char{P}(\vec x), \Char{Q}(\vec x)).
   \end{align*}
 \end{proof}
@@ -69,7 +69,7 @@
 \begin{prop}
   د بنسټيزو بازګشتي اړيکو سټ د محدودې کميت ټاکنې له مخې بند دے؛ يعنې که~$R(\vec x, z)$ بنسټيزه بازګشتي اړيکه وي، نو لاندې اړيکې هم داسې دي:
   \begin{align*}
-    & \bforall{z < y}{R(\vec x, z)} \text{ او}\\
+    & \bforall{z < y}{R(\vec x, z)} \text{ او }\\
     & \bexists{z < y}{R(\vec x, z)}.
   \end{align*}
   $\bforall{z < y}{R(\vec x, z)}$ د~$\vec x$ او~$y$ په باب هله او يوازې هله صدق کوي چې~$R(\vec x, z)$ له~$y$ څخه د هر کوچني~$z$ دپاره صدق وکړي؛ د~$\bexists{z < y}{R(\vec x, z)}$ دپاره هم ورته تشريح ده۔
@@ -81,8 +81,8 @@
     \Char{P}(\vec x, 0) & = 1\\
     \Char{P}(\vec x, y+1) & = \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
   \end{align*}
-  محدوده وجودي کميت ټاکنه هم په ورته ډول د~$\fn{max}$ په کارولو تعريفېدے شي۔ يا ئې له محدودې کلي کميت ټاکنې څخه د دې برابرۍ په کارولو تعريفولے شو:
-  $\bexists{z < y}{R(\vec x, z)} \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$۔ پام وکړئ چې مثلاً د~$\bexists{x \leq y}{\dots x\dots}$ په بڼه محدود کميت ټاکونکی له~$\bexists{x < y+1}{\dots x \dots}$ سره برابر دے۔
+  محدوده وجودي کميت ټاکنه هم په ورته ډول د~$\fn{max}$ په کارولو تعريفېدے شي۔ يا ئې له محدودې کلي کميت ټاکنې څخه د دې معادلتوب په کارولو تعريفولے شو:
+  $\bexists{z < y}{R(\vec x, z)} \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$۔ پام وکړئ چې مثلاً د~$\bexists{x \leq y}{\dots x\dots}$ په بڼه محدود کميت ټاکونکی له~$\bexists{x < y+1}{\dots x \dots}$ سره معادل دے۔
 \end{proof}
 
 \begin{prob}
@@ -93,7 +93,7 @@
 \begin{align*}
   \fn{cond}(x,y,z) & = \begin{cases}
   y & \text{که $x = 0$ وي} \\
-  z & \text{که نۀ}.
+  z & \text{که نۀ.}
 \end{cases}
 \intertext{دا په بازګشتي ډول داسې تعريفېږي:}
 \fn{cond}(0,y,z) & = y,\\

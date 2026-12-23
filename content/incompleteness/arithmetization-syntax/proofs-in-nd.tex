@@ -33,7 +33,7 @@
     \begin{align*}
       & \tuple{0, \Gn{!A}, n, k}, \\
       & \tuple{1, \Gn{\delta_1}, \Gn{!A}, n, k}, \\
-      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ يا}\\
+      & \tuple{2, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{!A}, n, k}, \text{ يا }\\
       & \tuple{3, \Gn{\delta_1}, \Gn{\delta_2}, \Gn{\delta_3}, \Gn{!A}, n,
         k},
     \end{align*}
@@ -123,17 +123,17 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
     \fn{Assum}(x, d, n) \defiff \bexists{i<d}{(\fn{SubtreeSeq}(d))_i =
       \tuple{0, x, n}}.
     \]
-  \item غواړو وښيو چې $\fn{Discharge}(x,d,n)$ بنسټيزه بازګشتي ده؛
-    دا هله صدق کوي چې د ګوډل شمېرې~$d$ لرونکي !!{derivation} ټول
+  \item غواړو وښيو چې $\fn{Discharge}(x,d,n)$، چې
+    هله صدق کوي چې د ګوډل شمېرې~$d$ لرونکي !!{derivation} ټول
     نښه~$n$ لرونکي فرضونه د ګوډل شمېرې~$x$ لرونکي !!{formula} وي۔
-    خو دا اړيکه هله صدق کوي چې
+    خو دا اړيکه هله او يوازې هله صدق کوي چې
     $\bforall{y<d}{(\fn{Assum}(y,d,n)\lif y=x)}$۔
   \end{enumerate}
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:followsby}
-  خاصيت $\fn{Correct}(d)$، چې هله صدق کوي چې د ګوډل شمېرې~$d$
+  خاصيت $\fn{Correct}(d)$، چې هله او يوازې هله صدق کوي چې د ګوډل شمېرې~$d$
   لرونکي !!{derivation}~$\delta$ وروستے استنتاج سم وي، بنسټيز
   بازګشتي دے۔
 \end{prop}
@@ -141,7 +141,7 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
 \begin{proof}
   دلته د استنتاج د هرې قاعدې~$R$ دپاره بايد وښيو چې اړيکه
   $\fn{FollowsBy}_R(d)$ بنسټيزه بازګشتي ده؛
-  $\fn{FollowsBy}_R(d)$ هله صدق کوي چې $d$ د
+  $\fn{FollowsBy}_R(d)$ هله او يوازې هله صدق کوي چې $d$ د
   !!{derivation}~$\delta$ ګوډل شمېره وي او د~$\delta$
   پاې-!!{formula} د~$R$ په سم پلي کولو د~$\delta$ د سمدستي
   فرعي-!!{derivation}s له پاې-فارمولونو څخه راشي۔
@@ -183,7 +183,7 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
       \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
   \end{multline*}
 
-  د يوې لا پېچلې بېلګې دپاره $\fn{FollowsBy}_{\Intro{\lif}}(d)$ هله
+  د يوې لا پېچلې بېلګې دپاره $\fn{FollowsBy}_{\Intro{\lif}}(d)$ هله او يوازې هله
   صدق کوي چې د~$\delta$ پاې-!!{formula} د~$(!A\lif !B)$ په بڼه وي،
   د~$\delta_1$ پاې-!!{formula} هم~$!B$ وي، او په~$\delta$ کښې هر
   نښه~$n$ لرونکے فرض د~$!A$ په بڼه وي۔ دا په بنسټيز بازګشتي ډول
@@ -197,11 +197,11 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
   (دلته $a$ د~$!A$ ګوډل شمېره وګڼئ)۔
 
   د بلې بېلګې دپاره \Intro{\lexists} وګورئ۔ دلته په~$\delta$ کښې
-  وروستے استنتاج هله سم دے چې داسې !!a{formula}~$!A$، تړلے ترم~$t$
+  وروستے استنتاج هله او يوازې هله سم دے چې داسې !!a{formula}~$!A$، تړلے ترم~$t$
   او !!a{variable}~$x$ شته چې $\Subst{!A}{t}{x}$ د
   !!{derivation}~$\delta_1$ پاې-!!{formula} وي او
   $\lexists[x][!A]$ د وروستي استنتاج پايله وي۔ نو
-  $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ هله صدق کوي چې
+  $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ هله او يوازې هله صدق کوي چې
   \begin{multline*}
     (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
     \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
@@ -248,8 +248,8 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
 
 \begin{proof}
   !!^a{derivation}~$\delta$ هله سم دے چې هر استنتاج ئې د يوې قاعدې
-  سم پلي کول وي؛ يعنې د هغه هر فرعي-!!{derivation}s په سم استنتاج پاې
-  ته ورسېږي۔ نو $\fn{Deriv}(d)$ هله صدق کوي چې
+  سم پلي کول وي؛ يعنې د هغه هر فرعي-!!{derivation} په سم استنتاج پاې
+  ته ورسېږي۔ نو $\fn{Deriv}(d)$ هله او يوازې هله صدق کوي چې
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
   \]
@@ -278,10 +278,10 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
 
   بنسټيزه بازګشتي تابع $\fn{SubtreeSeq}(d)$ د~$\delta$ د ټولو
   فرعي-!!{derivation}s د ګوډل شمېرو لړۍ راکوي۔ د~$\delta$ د فرعي-!!{derivation}s د ګوډل شمېرو هره لړۍ د دې يوه فرعي لړۍ ده۔ د فرعي لړۍ کېدل يوه بنسټيزه بازګشتي اړيکه ده:
-  $\fn{Subseq}(s,s')$ هله صدق کوي چې
+  $\fn{Subseq}(s,s')$ هله او يوازې هله صدق کوي چې
   $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$۔ د
   سمدستي فرعي-!!{derivation} کېدل هم داسې دي:
-  $\fn{Subderiv}(d,d')$ هله صدق کوي چې
+  $\fn{Subderiv}(d,d')$ هله او يوازې هله صدق کوي چې
   $\bexists{j<(d')_0}{d = (d')_j}$۔ نو $\fn{OpenAssum}(z,d)$ داسې تعريفولے شو:
   \begin{multline*}
     \bexists{s<\fn{SubtreeSeq}(d)}{(\fn{Subseq}(s, \fn{SubtreeSeq}(d))
@@ -303,12 +303,12 @@ $\fn{EndFmla}(d)=(d)_{(d)_0+1}$ د هغه د پاې-!!{formula} ګوډل
 \begin{proof}
   فرض کړئ «$y\in\Gamma$» د بنسټيز بازګشتي
   پريديکات~$R_\Gamma(y)$ په واسطه ورکول کېږي۔ بايد وښيو چې
-  $\Prf[\Gamma](x,y)$ بنسټيزه بازګشتي ده؛ دا اړيکه هله صدق کوي چې
+  $\Prf[\Gamma](x,y)$ بنسټيزه بازګشتي ده؛ دا اړيکه هله او يوازې هله صدق کوي چې
   $y$ د يوې جملې~$!A$ ګوډل شمېره وي، او $x$ د طبيعي استنتاج د داسې
   !!{derivation} کوډ وي چې پاې-!!{formula} ئې~$!A$ او ټول
   !!{undischarged} فرضونه ئې په~$\Gamma$ کښې وي۔
 
-  د \olref{prop:deriv} له مخې خاصيت $\fn{Deriv}(x)$، چې هله صدق کوي
+  د \olref{prop:deriv} له مخې خاصيت $\fn{Deriv}(x)$، چې هله او يوازې هله صدق کوي
   چې $x$ په طبيعي استنتاج کښې د يوه سم !!{derivation}~$\delta$ ګوډل
   شمېره وي، بنسټيز بازګشتي دے۔ نو $\Prf[\Gamma](x,y)$ داسې تعريفولے
   شو:

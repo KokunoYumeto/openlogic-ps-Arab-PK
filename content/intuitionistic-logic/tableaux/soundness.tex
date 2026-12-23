@@ -16,7 +16,7 @@
   \sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1], \sFmla{\False}{!A}[1]
   \]
   تړلے !!{tableau} ولري، نو $!B_1, \dots, !B_n \Entails !A$۔
-  له پايلې د نفي څخه د فرض نفي اخلو۔ که د کوم $\mModel{M}$ او نړۍ~$w$
+  نقيض عکس ثابتول اسانه دي: که د کوم $\mModel{M}$ او نړۍ~$w$
   لپاره د ټولو $i=1$, \dots,~$n$ دپاره $\mSat{M}{!B_i}[w]$
   وي خو $\mSat/{M}{!A}[w]$ وي، نو هېڅ !!{tableau} نۀ شي تړلے۔
   داسې مخالف مدل ښيي چې د !!{tableau} لومړني
@@ -28,16 +28,16 @@
   !!{tableau} بايد لږ تر لږه يوه پرانيستې څانګه ولري۔
 
   په مودالي حالت کښې د دې تګلارې د پلې کولو لپاره بايد د
-  «د صدق وړ» تعريف اړيکيزو مدلونو او مخکښونو ته وغځوو۔
-  له دې وروسته بيا ثبوت ساده دے۔
+  «د صدق وړ» تعريف اړيکيزو او مخکښونو ته وغځوو۔
+  خو له دې سره ثبوت ساده دے۔
 \end{explain}
 
 \begin{defn}
   $P$ دې د مخکښونو يو سټ وي، يعنې $P \subseteq (\PosInt)^*
   \setminus \{\emptyseq\}$، او $\mModel{M}$ دې يو مدل وي۔
   تابع~$f\colon P \to W$ په~$\mModel{M}$ کښې د~$P$
-  \emph{تفسير} دے که، هر کله چې $\sigma$ او د هغه يو
-  غځېدلے مخکښ~$\sigma.n$ دواړه په~$P$ کښې وي، نو
+  \emph{تفسير} دے که، هر کله چې $\sigma$ او
+  $\sigma.n$ دواړه په~$P$ کښې وي، نو
   $Rf(\sigma)f(\sigma.n)$ هم وي۔
 
   د مخکښونو~$P$ د يوه تفسير په نسبت دا تعريفولے شو:
@@ -49,8 +49,8 @@
   \end{enumerate}
 \end{defn}
 
-$R$ انعکاسي او متعدي دے، او $\sigma.{*}$ د
-$\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} نښه ده۔
+پام وکړئ چې څرنګه $R$ انعکاسي او متعدي دے، او $\sigma.{*}$ د
+$\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} نښه ده،
 نو $Rf(\sigma)f(\sigma.{*})$ هم لرو۔
 
 \begin{defn}
@@ -77,8 +77,8 @@ $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} نښه ده۔
   تل $\mSat/{M}{\lfalse}[f(\sigma)]$ وي؛ نو هغه $\Gamma$ چې
   $\sFmla{\True}{\lfalse}$ لري، د صدق وړ نۀ دے۔
 
-  د $P(\Gamma)$ کوم تفسير~$f$ په مدل~$\mModel{M}$ کښې
-  فرض کړئ۔ که
+  همدارنګه داسې مدل~$\mModel{M}$ او د $P(\Gamma)$ تفسير~$f$ نۀ شي
+  کېدے چې دواړه که
   $\mSat{M}{!A}[f(\sigma)]$ وي، نو د
   \olref[sem][rel]{prop:true-monotonic} له مخې، څرنګه چې
   $Rf(\sigma)(\sigma.{*})$ دے،
@@ -89,8 +89,7 @@ $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} نښه ده۔
 
 \begin{thm}[سموالے]
   \ollabel{thm:tableau-soundness}
-  که د $\Gamma$ ټول لومړني فرضونه يو ګډ مخکښ ولري او
-  تړلے !!{tableau} ترې جوړ شي، نو $\Gamma$ د صدق وړ نۀ دے۔
+  که $\Gamma$ تړلے !!{tableau} ولري، نو $\Gamma$ د صدق وړ نۀ دے۔
 \end{thm}
 
 \begin{proof}
@@ -111,7 +110,7 @@ $\Gamma$ د صدق وړ وے، د هغه هر !!{tableau} به د صدق وړ و
 !!{signed formula}s ورزياتوي يا څانګه په دوو وېشي۔ که د
 !!{tableau} د صدق وړ يوه څانګه د اړوندې قاعدې په پلې کولو نۀ
 غځېږي، هغه په غځېدلي !!{tableau} کښې هم د صدق وړ پاتې کېږي؛
-نو غځېدلے تابلو د صدق وړ دے۔ ځکه يوازې هغه حالت کتل غواړي
+نو غځېدلے تابلو د صدق وړ دے۔ نو يوازې هغه حالت کتل غواړي
 چې قاعده پر د صدق وړ څانګې پلې کېږي۔
 
 $\Gamma$ دې پر هماغې څانګې د !!{signed formula}s سټ وي، او
@@ -128,7 +127,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ دې هغه !!{signed formula}
   $\mSat{M}{\Gamma}[f]$ دے۔ په ځانګړي ډول
   $\mSat{M}{\lnot !B}[f(\sigma)]$ دے۔ نو د هر هغه $w$ لپاره
   چې $Rf(\sigma)w$ وي، $\mSat/{M}{!B}[w]$ دے؛
-  $f(\sigma.{*})$ هم پکښې شامل دے۔ ځکه $\mModel{M}$ د~$f$
+  $f(\sigma.{*})$ هم پکښې شامل دے۔ نو $\mModel{M}$ د~$f$
   په نسبت په $\sFmla{\False}{!B}[\sigma.{*}]$ کښې صدق کوي۔
 \item پر $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\lnot}$ په پلې کولو څانګه غځېږي۔ تمرين۔
@@ -167,7 +166,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ دې هغه !!{signed formula}
   $\mSat{M}{!B}[f'(\sigma.n)]$ او
   $\mSat/{M}{!C}[f'(\sigma.n)]$ دي۔ د ټولو مخکښونو
   $\sigma' \in P(\Gamma)$ لپاره $f(\sigma') = f'(\sigma')$
-  دے؛ نو $\mSat{M}{\Gamma}[f']$۔ ځکه $\mModel{M}, f'$ په
+  دے؛ نو $\mSat{M}{\Gamma}[f']$۔ نو $\mModel{M}, f'$ په
   $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
   کښې صدق کوي۔
 \end{enumerate}

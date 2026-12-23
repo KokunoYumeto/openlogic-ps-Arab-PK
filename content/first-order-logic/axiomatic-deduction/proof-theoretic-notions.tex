@@ -14,7 +14,7 @@
 
 \begin{explain}
 لکه څنګه چې مو يو شمېر مهم معنايي مفاهيم
-(\iftag{FOL}{اعتبار}{صدق‌تابع قضيه}، معنايي لازميت او د صدق وړتيا)
+(\iftag{FOL}{اعتبار}{تاوتولوژي}، معنايي استلزام او د صدق وړتيا)
 تعريف کړي دي، اوس ورسره سم \emph{ثبوت-تيوريکي مفاهيم} تعريفوو۔
 دا د !!{structure}s په دننه کښې د !!{sentence}s پوره کېدو ته په
 رجوع نۀ، بلکې د ځينو فارمولونو !!{derivability} يا
@@ -40,7 +40,7 @@ $\Proves/ !A$ ليکو۔
 چې $\Gamma\Proves/ \lfalse$؛ که داسې نۀ وي \emph{ناسازګار} دے۔
 \end{defn}
 
-\begin{prop}[انعکاس]
+\begin{prop}[انعکاسيت]
 \ollabel{prop:reflexivity}
 که $!A \in \Gamma$ وي، نو $\Gamma \Proves !A$۔
 \end{prop}
@@ -61,7 +61,7 @@ $\Delta \Proves !A$۔
 يو !!a{derivation} دے۔
 \end{proof}
 
-\begin{prop}[انتقال]
+\begin{prop}[انتقاليت]
 \ollabel{prop:transitivity}
 که $\Gamma \Proves !A$ او $\{!A\} \cup \Delta \Proves !B$ وي،
 نو $\Gamma \cup \Delta \Proves !B$۔
@@ -113,7 +113,7 @@ $\Gamma \Proves !A$ وي۔
 \end{prob}
 \tagendprob
 
-\begin{prop}[تراکم]
+\begin{prop}[متناهي شاهد]
 \ollabel{prop:proves-compact}
   \begin{enumerate}
   \item که $\Gamma \Proves !A$ وي، نو داسې متناهي فرعي سټ
@@ -132,7 +132,7 @@ $\Gamma \Proves !A$ وي۔
       $\Gamma_0$ د هغو $!A_i$ سټ ونيسئ چې په~$\Gamma$ کښې دي۔ بيا
       همدا !!{derivation} له~$\Gamma_0$ څخه هم يو !!a{derivation}
       دے، نو $\Gamma_0 \Proves !A$۔
-    \item دا د ځانګړي حالت~$!A \ident \lfalse$ دپاره د~(۱) مقابل
+    \item دا د ځانګړي حالت~$!A \ident \lfalse$ دپاره د~(۱) نقيض
       عکس دے۔
 \end{enumerate}
 \end{proof}

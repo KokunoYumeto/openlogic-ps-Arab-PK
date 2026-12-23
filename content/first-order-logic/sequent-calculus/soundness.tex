@@ -19,7 +19,7 @@
 د دې له مخې چې کوم ثبوت-تيوريکي خاصيت تر بحث لاندې وي، مثلاً غواړو
 پوه شو چې:
 \begin{enumerate}
-\item هر !!{derivable}~$!A$ \iftag{FOL}{معتبر}{صدق‌تابع قضيه} ده؛
+\item هر !!{derivable}~$!A$ \iftag{FOL}{معتبر}{تاوتولوژي} ده؛
 \item که !!a{sentence} له ځينو نورو څخه !!{derivable} وي، د هغو
   معنايي پايله هم ده؛
 \item که د !!{sentence}s يو سټ ناسازګار وي، د صدق وړ نۀ دے۔
@@ -244,7 +244,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\Theta \Sequent \Xi$ معتبر دے۔
   \iftag{FOL}{%
 \item وروستنے استنتاج \LeftR{\lforall} دے: بيا داسې
-  !!a{formula}~$!A(x)$ او تړلې اصطلاح~$t$ شته چې $\pi$ داسې
+  !!a{formula}~$!A(x)$ او تړلے ترم~$t$ شته چې $\pi$ داسې
   پاے ته رسېږي:
   \begin{prooftree}
     \AxiomC{}
@@ -290,8 +290,8 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $!C \in \Delta$ دپاره $\Sat/{M}{!C}$۔ بايد وښيو چې (الف) سم دے،
   يعنې $\Sat{M}{\lforall[x][!A(x)]}$۔ د
   \olref[syn][ass]{prop:sat-quant} له مخې کافي ده وښيو چې د ټولو
-  متغير-ټاکنو~$s$ دپاره $\Sat{M}{!A(x)}[s]$۔ نو يو اختياري
-  متغير-ټاکنه~$s$ ونيسئ۔ داسې جوړښت~$\Struct{M'}$ په پام کښې
+  متغير ګومارنو~$s$ دپاره $\Sat{M}{!A(x)}[s]$۔ نو يو اختياري
+  متغير ګومارنه~$s$ ونيسئ۔ داسې جوړښت~$\Struct{M'}$ په پام کښې
   ونيسئ چې د~$\Struct{M}$ په شان دے، پرته له دې چې
   $\Assign{a}{M'} = s(x)$۔ د
   \olref[syn][ext]{cor:extensionality-sent} له مخې، د هر
@@ -306,7 +306,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $\Sat{M'}{!A(x)}[s]$ ترلاسه کوو۔ ځکه $a$ په~$!A(x)$ کښې نۀ راځي،
   د \olref[syn][ext]{prop:extensionality} له مخې
   $\Sat{M}{!A(x)}[s]$۔ ځکه $s$ اختياري و، دا مو ثابت کړل چې د ټولو
-  متغير-ټاکنو دپاره $\Sat{M}{!A(x)}[s]$۔
+  متغير ګومارنو دپاره $\Sat{M}{!A(x)}[s]$۔
 \item وروستنے استنتاج \LeftR{\lexists} دے: تمرين۔
 }{}
 \end{enumerate}
@@ -396,7 +396,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
-که $\Proves !A$ وي، نو $!A$ \iftag{FOL}{معتبر}{صدق‌تابع قضيه} ده۔
+که $\Proves !A$ وي، نو $!A$ \iftag{FOL}{معتبر}{تاوتولوژي} ده۔
 \end{cor}
 
 \begin{cor}
@@ -422,7 +422,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ هم دے۔
 \end{cor}
 
 \begin{proof}
-موږ مقابل عکس ثابتوو۔ فرض کړئ $\Gamma$ سازګار نۀ دے۔ بيا يو
+موږ نقيض عکس ثابتوو۔ فرض کړئ $\Gamma$ سازګار نۀ دے۔ بيا يو
 متناهي $\Gamma_0 \subseteq \Gamma$ او د
 $\Gamma_0 \Sequent \quad$ !!a{derivation} شته۔ د
 \olref{thm:sequent-soundness} له مخې

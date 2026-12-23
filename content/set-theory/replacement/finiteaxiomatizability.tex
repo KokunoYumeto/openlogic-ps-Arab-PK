@@ -8,10 +8,10 @@
 پايله د \citet{Montague1961} ده؛ پام وکړئ چې دا د $\ZF$ \emph{په دننه}
 کښې ثبوت نه، بلکې د $\ZF$ \emph{په اړه} ثبوت دے:
 \begin{thm}\ollabel{zfnotfinitely}
-	$\ZF$ په متناهيو اصلونو نۀ شي اصل‌بندي کېدلے۔ په عمومي ډول: که $\Th{T}$
+	$\ZF$ په متناهيو اصلونو نۀ شي اصل‌بندي کېدلے۔ لا په عمومي ډول: که $\Th{T}$
 	متناهي وي او $\Th{T} \Proves \ZF$ وي، نو $\Th{T}$ ناسازګاره دے۔
 	
-	(دلته مو په پټه خپل بحث هغو لومړۍ مرتبې جملو ته محدود کړے چې يوازېنے
+	(دلته مو په پټه خپل بحث هغو د لومړۍ درجې جملو ته محدود کړے چې يوازېنے
 	غيرمنطقي لومړنی نښان يې $\in$ دے؛ او $\Th{T} \Proves \ZF$ په دې
 	معنا ليکو چې $\Th{T} \Proves \phi$ د هر $\phi \in \ZF$
 	دپاره دے۔)
@@ -19,24 +19,24 @@
 \begin{proof}
 	داسې متناهي $\Th{T}$ وټاکئ چې $\Th{T} \Proves \ZF$ وي۔ نو
 	$\Th{T}$ انعکاس ثابتوي، يعنې \olref[sth][replacement][ref]{reflectionschema}۔
-	څرنګه چې $\Th{T}$ متناهي دے، د يوې عطفې $\theta$ په بڼه يې بيا ليکلے شو۔
+	څرنګه چې $\Th{T}$ متناهي دے، د يوه عطف $\theta$ په بڼه يې بيا ليکلے شو۔
 	د همدې فورمول په انعکاس سره $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$۔
 	او ځکه چې په څرګنده $\Th{T} \Proves \theta$ دے، نو
 	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$ ترلاسه کوو۔
 	
 	اوس دې $\psi(X)$ د لاندې فورمول لنډه نښه وي:
 	\[
-		\theta^X \land X\text{ متعدي دے} \land (\forall Y \in X)(Y\text{ متعدي دے}\lif \lnot \theta^{Y})
+		\theta^X \land X\text{ متعدي دے } \land (\forall Y \in X)(Y\text{ متعدي دے }\lif \lnot \theta^{Y})
 	\]
-	په لنډ ډول، دا وايي چې $X$ د $\theta$ متعدي مدل دے، او په دې اړه
-	د $\in$ له مخې لږتر لږه دے۔ اوس دا په ياد ولرئ چې
+	په تقريبي ډول، دا وايي چې $X$ د $\theta$ متعدي مدل دے، او په دې اړه
+	د $\in$ له مخې مينيمال دے۔ اوس دا په ياد ولرئ چې
 	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$؛ د $\ZF$
 	دننه او له دې امله د $\Th{T}$ دننه د رتبو په اړه د بنسټيزو
 	حقيقتونو له مخې لرو:
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
 	\end{equation}
-	د $\psi(X)$ د لومړي عطف له مخې، هرکله چې $\Th{T} \Proves \sigma$
+	د $\psi(X)$ د عطف د لومړي غړي له مخې، هرکله چې $\Th{T} \Proves \sigma$
 	وي، $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$ هم لرو۔ نو
 	د \eqref{Mpsi} له مخې:
 	\begin{align*}
@@ -44,9 +44,9 @@
 	\intertext{له دې او بيا له \eqref{Mpsi} څخه په ګټې اخيستو:}
 		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
 	\intertext{نو په ځانګړې توګه:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ متعدي دے})^N \land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ متعدي دے })^N \land (\theta^N)^M))
 	\intertext{نو د متعدي والي په اړه له بنسټيز استدلاله:}
-		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ متعدي دے} \land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ متعدي دے } \land \theta^N))
 	\end{align*} 
 	نو $\Th{T}$ ناسازګاره دے۔\footnote{په دې «بنسټيز استدلال»
 	کښې د متعديو سټونو دپاره د ځينو «مطلق‌والي د حقيقتونو»
@@ -72,15 +72,15 @@
 	د \olref{zfnotfinitely} په شان پاے ته رسوو۔
 	
 	خو د دې شېما ټينګول د \olref{zfnotfinitely} تر حالت لږ ډېر کار غواړي۔
-	د بېلونې بېلګې په $\Th{T}$ کښې شته، خو د $\theta$ عطفونه نۀ دي۔
+	ځکه د بېلونې بېلګې په $\Th{T}$ کښې شته، خو د $\theta$ د عطف غړي نۀ دي۔
 	خو دا خنډ په دې لرې کولے شو چې د بېلونې د هرې بېلګې
 	$\sigma$ دپاره دا ثابته کړو:
-	$\Th{T} \Proves \forall X(X\text{ متعدي دے} \lif \sigma^X)$۔
+	$\Th{T} \Proves \forall X(X\text{ متعدي دے } \lif \sigma^X)$۔
 	دا لوستونکي ته پرېږدو۔
 \end{proof}
 \begin{prob}
 	وښيئ چې د بېلونې د هرې بېلګې $\sigma$ دپاره دا رښتيا ده:
-	$\Z \Proves \forall X(X\text{ متعدي دے} \lif \sigma^X)$۔
+	$\Z \Proves \forall X(X\text{ متعدي دے } \lif \sigma^X)$۔
 	(دا شېما مو په \olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}
 	کښې کارولې وه۔)
 \end{prob}

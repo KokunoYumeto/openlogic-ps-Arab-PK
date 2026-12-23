@@ -27,6 +27,8 @@
 }
 
 \makeatletter
+% Program code runs from left to right
+\AddToHook{env/verbatim/begin}{\bbl@setdirs\z@}
 \AddToHook{begindocument/end}{%
   % The entries of the bibliography are in English, from left to right
   \def\bibpreamble{\selectlanguage{english}}%
