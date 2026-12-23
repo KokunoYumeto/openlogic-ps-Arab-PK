@@ -369,3 +369,7 @@
 
 % Every glossary description ends with the full stop ۔ of Pashto (as of Urdu); the glossaries package itself would put an English full stop
 \AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{۔}\fi}
+
+% Lists of logical operators (\ycomma of open-logic-selective.sty, which is loaded after this file) take the comma ، of the
+% script instead of the English comma; suggested and tried by fork 3, 23 Dec 2026
+\AtBeginDocument{\def\startycommalist{\def\ycomma{\def\ycomma{، }}}}
