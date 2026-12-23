@@ -33,9 +33,9 @@
 !!{tableau}s له لارې تعريف شوي دي، د پورته (۱)--(۳) ثابتول غواړي
 چې د تړلو !!{tableau}s د معنايي خاصيتونو په اړه يو څه ثابت کړو۔
 لومړے به تعريف کړو چې د يو !!a{signed
-  formula} پوره کېدل په يو
-جوړښت کښې څه معنٰی لري؛ بيا به وښيو چې که يو !!{tableau} تړلے وي،
-هېڅ جوړښت ئې ټول فرضونه نۀ پوره کوي۔ وروسته (۱)--(۳) د دې پايلې
+  formula} پوره کېدل په
+\iftag{FOL}{يو !!a{structure}}{يوه !!a{valuation}} کښې څه معنٰی لري؛ بيا به وښيو چې که يو !!{tableau} تړلے وي،
+هېڅ \iftag{FOL}{!!{structure}}{!!{valuation}} ئې ټول فرضونه نۀ پوره کوي۔ وروسته (۱)--(۳) د دې پايلې
 د لازمو نتيجو په توګه راځي۔
 \end{explain}
 
@@ -67,9 +67,12 @@ $\sFmla{S}{!A} \in \Gamma$ پوره کړي۔ $\Gamma$ هله \emph{د صدق و�
 ثابته کړي: هر تړلے !!{tableau} د~$\Gamma$ يوازې له فرضونو څخه جوړ
 !!{tableau} ته د استنتاج د قاعدو په پلي کولو تر لاسه کېږي۔ نو که
 $\Gamma$ د صدق وړ واے، د هغې هر !!{tableau} به د صدق وړ و۔ خو تړلے
-!!{tableau} په څرګند ډول د صدق وړ نۀ دے: هره څانګه دواړه
-$\sFmla{\True}{!A}$ او $\sFmla{\False}{!A}$ لري، او هېڅ جوړښت
-نۀ شي کولے چې $!A$ هم پوره او هم نۀ پوره کړي۔
+!!{tableau} په څرګند ډول د صدق وړ نۀ دے: هېڅ \iftag{FOL}{!!{structure}}{!!{valuation}} نۀ شي
+کولے چې $\sFmla{\True}{!A}$ او $\sFmla{\False}{!A}$ دواړه پوره کړي۔
+\iftag{prvTrue}{همدارنګه نۀ شي کولے چې $\sFmla{\False}{\ltrue}$ پوره
+کړي۔}{} \iftag{prvFalse}{همدارنګه نۀ شي کولے چې
+$\sFmla{\True}{\lfalse}$ پوره کړي۔}{} نو هره تړلې څانګه د صدق وړ نۀ
+ده۔
 
 فرض کړئ يو د صدق وړ !!{tableau} لرو، يعنې داسې !!a{tableau} چې لږ
 تر لږه يوه د صدق وړ څانګه لري۔ د استنتاج قاعده يا يوې څانګې ته
@@ -79,7 +82,7 @@ $\sFmla{\True}{!A}$ او $\sFmla{\False}{!A}$ لري، او هېڅ جوړښت
 پراخ شوے تابلو د صدق وړ دے۔ نو يوازې هغه حالت څېړل پکار دي چې
 قاعده پر يوې د صدق وړ څانګې پلي کېږي۔
 
-$\Gamma$ پر هغې څانګې د !!{signed formula}s سټ وبولئ، او
+$\Gamma$ پر هغې څانګې د !!{signed formula}s سټ وبولئ، او له~\Cut{} پرته،
 $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
 پرې پلي کېږي۔ که قاعده څانګه نۀ وېشي، بايد وښيو چې پراخه شوې څانګه،
 يعنې $\Gamma$ له قاعدوي پايلو سره، لا هم د صدق وړ ده۔ که قاعده
@@ -124,20 +127,20 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
 \iftag{FOL}{%
 \item څانګه پر $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$ د
   $\TRule{\True}{\lforall}$ په پلي کولو پراخېږي۔ له دې څخه پر څانګه
-  يو نوے !!{signed formula}~$\sFmla{\True}{!A(t)}$ ترلاسه کېږي۔
+  يو نوے !!{signed formula}~$\sFmla{\True}{!B(t)}$ ترلاسه کېږي۔
   فرض کړئ $\Sat{M}{\Gamma}$، او په ځانګړي ډول
-  $\Sat{M}{\lforall[x][!A(x)]}$۔ د
-  \olref[syn][sem]{prop:quant-terms} له مخې $\Sat{M}{!A(t)}$۔ نو
-  $\Struct{M}$، $\sFmla{\True}{!A(t)}$ پوره کوي۔
+  $\Sat{M}{\lforall[x][!B(x)]}$۔ د
+  \olref[syn][sem]{prop:quant-terms} له مخې $\Sat{M}{!B(t)}$۔ نو
+  $\Struct{M}$، $\sFmla{\True}{!B(t)}$ پوره کوي۔
 
 \item څانګه پر $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ د
   $\TRule{\False}{\lforall}$ په پلي کولو پراخېږي۔ له دې څخه پر
-  څانګه يو نوے !!{signed formula}~$\sFmla{\False}{!A(a)}$ ترلاسه
+  څانګه يو نوے !!{signed formula}~$\sFmla{\False}{!B(a)}$ ترلاسه
   کېږي، چې $a$ داسې !!a{constant} دے چې په~$\Gamma$ کښې نۀ راځي۔
   ځکه $\Gamma$ د صدق وړ دے، داسې $\Struct{M}$ شته چې
   $\Sat{M}{\Gamma}$، او په ځانګړي ډول
   $\Sat/{M}{\lforall[x][!B(x)]}$۔ بايد وښيو چې
-  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ د صدق وړ دے۔ د دې دپاره
+  $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ د صدق وړ دے۔ د دې دپاره
   مناسب~$\Struct{M'}$ داسې تعريفوو۔
 
   د \olref[syn][ass]{prop:sat-quant} له مخې
@@ -150,11 +153,11 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
   $a$ په~$\Gamma$ کښې نۀ راځي۔
 
   د \olref[syn][ext]{prop:extensionality} له مخې
-  $\Sat/{M'}{!A(x)}[s]$۔ د \olref[syn][ext]{prop:ext-formulas} له مخې
-  $\Sat/{M'}{!A(a)}[s]$۔ ځکه $!A(a)$ يوه !!a{sentence} ده، د
+  $\Sat/{M'}{!B(x)}[s]$۔ د \olref[syn][ext]{prop:ext-formulas} له مخې
+  $\Sat/{M'}{!B(a)}[s]$۔ ځکه $!B(a)$ يوه !!a{sentence} ده، د
   \olref[syn][ass]{prop:sentence-sat-true} له مخې
-  $\Sat/{M'}{!A(a)}$؛ يعنې $\Struct{M'}$،
-  $\sFmla{\False}{!A(a)}$ پوره کوي۔
+  $\Sat/{M'}{!B(a)}$؛ يعنې $\Struct{M'}$،
+  $\sFmla{\False}{!B(a)}$ پوره کوي۔
 \item څانګه پر $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ د
   $\TRule{\True}{\lexists}$ په پلي کولو پراخېږي: تمرين۔
 \item څانګه پر $\sFmla{\False}{\lexists[x][!B(x)]} \in \Gamma$ د

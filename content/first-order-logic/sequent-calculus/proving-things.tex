@@ -82,7 +82,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -101,7 +101,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -122,7 +122,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -144,7 +144,7 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -173,8 +173,8 @@ $\Log{LK}$-!!{derivation} ورکړئ۔
 \end{prooftree}
 اوس د \LeftR{\land} او \LeftR{\lor} تر منځ ټاکنه لرو۔ ګورو چې د
 \LeftR{\land} قاعدې په کارولو څه کېږي: يا په سېکوېنټ $!A,
-\lnot !A \lor !B \Sequent \quad$ او يا په سېکوېنټ $!B, \lnot !A
-\lor !B \Sequent \quad$ پيل کولے شو۔ ځکه چې !!{derivation} د
+\lnot !A \lor \lnot !B \Sequent \quad$ او يا په سېکوېنټ $!B, \lnot !A
+\lor \lnot !B \Sequent \quad$ پيل کولے شو۔ ځکه چې !!{derivation} د
 $!A$ او $!B$ له پلوه متناظر دے، لومړنے غوره کوو۔
 \begin{prooftree}
 \AxiomC{}
@@ -334,6 +334,7 @@ $!A$ او $!B$ له پلوه متناظر دے، لومړنے غوره کوو۔
 \item $(!A \lif !B) \lif !A \Sequent !A$۔
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$۔
 \end{enumerate}
-(دا ټول د~$\RightR{\Contraction}$ قاعدې ته اړتيا لري۔)
+(له لومړي، دويم او څلورم پرته نور ټول د انقباض قاعدې ته اړتيا
+لري۔)
 \end{prob}
 \end{document}

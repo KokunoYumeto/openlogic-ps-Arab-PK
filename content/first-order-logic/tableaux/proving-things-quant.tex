@@ -38,8 +38,8 @@ $\TRule{\False}{\lif}$ پلې کوو:
 ]
 \end{oltableau}
 راتلونکې د کار کرښه~$2$ ده۔ $\TRule{\True}{\lexists}$ کاروو۔
-دا يو نوے !!{constant} غواړي؛ ځکه لا هېڅ !!{constant}s نۀ دي
-راغلي، هر يو ټاکلے شو، مثلاً~$a$۔
+دا يو نوے !!{constant} غواړي؛ هر هغه چې په~$!A(x)$ کښې نۀ
+راځي، سم دے، مثلاً~$a$۔
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
     \lforall[x][\formula{A}(x)]}, just=\TAss, checked
@@ -214,7 +214,7 @@ $\TRule{\True}{\land}$ پلې کړئ:
 \begin{ex}
 د لاندې سټ دپاره !!a{tableau} جوړوو:
 \[
-\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
+\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)]
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
 د معمول په شان فرضونه ليکو:
@@ -278,7 +278,7 @@ $\TRule{\True}{\lif}$ کاروو۔
     ]
   ]
 \end{oltableau}
-د څانګو د تړلو دپاره بايد پر~$1$ او~$3$ کرښو
+د څانګو د تړلو دپاره بايد پر~$1$ او~$4$ کرښو
 !!{signed formula}s وکاروو۔ د هغو اړوندې قاعدې
 (\TRule{\True}{\lforall} او~\TRule{\False}{\lexists}) د ځانګړي
 متغير شرط نۀ لري، نو کوم ترمونه چې مناسب وي، هغه ټاکلے شو۔ په دې حالت

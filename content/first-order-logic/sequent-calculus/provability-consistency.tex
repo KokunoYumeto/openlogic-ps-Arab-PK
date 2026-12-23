@@ -53,24 +53,26 @@ $\Gamma \cup \{\lnot !A\}$ ناسازګار وي۔
 \end{prop}
 
 \begin{proof}
-لومړے فرض کړئ $\Gamma \Proves !A$، يعنې د
-$\Gamma \Sequent !A$ !!a{derivation}~$\pi_0$ شته۔ د
+لومړے فرض کړئ $\Gamma \Proves !A$، يعنې د کوم
+متناهي $\Gamma_0 \subseteq \Gamma$ دپاره د $\Gamma_0 \Sequent !A$
+!!a{derivation}~$\pi_0$ شته۔ د
 $\LeftR{\lnot}$ قاعدې په ورزياتولو د
-$\lnot !A, \Gamma \Sequent \quad$ !!a{derivation} ترلاسه کوو؛
+$\lnot !A, \Gamma_0 \Sequent \quad$ !!a{derivation} ترلاسه کوو؛
 يعنې $\Gamma \cup \{\lnot !A\}$ ناسازګار دے۔
 
-که $\Gamma \cup \{\lnot !A\}$ ناسازګار وي، نو د
-$\lnot !A, \Gamma \Sequent \quad$ !!a{derivation}~$\pi_1$ شته۔
-لاندې د $\Gamma \Sequent !A$ !!a{derivation} دے:
+که $\Gamma \cup \{\lnot !A\}$ ناسازګار وي، نو د کوم
+متناهي $\Gamma_0 \subseteq \Gamma$ دپاره د
+$\lnot !A, \Gamma_0 \Sequent \quad$ !!a{derivation}~$\pi_1$ شته۔
+لاندې د $\Gamma_0 \Sequent !A$ !!a{derivation} دے:
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 
