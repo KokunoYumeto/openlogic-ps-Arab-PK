@@ -27,32 +27,32 @@ $\pAssign{v} \colon \PVar \to \{\True, \False \}$۔
     \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
     \pValue{v}(\Obj p_n) & = \pAssign{v}(\Obj p_n); \\
     \iftag{prvNot}{\pValue{v}(\lnot !A) & = \begin{cases}
-        \True & \text{ که } \pValue{v}(!A) = \False;\\
+        \True & \text{که $\pValue{v}(!A) = \False$؛}\\
         \False & \text{که داسې نۀ وي۔}
       \end{cases} \\ }{}
     \iftag{prvAnd}{\pValue{v}(!A \land !B) & = \begin{cases}
         \True &
         \text{که $\pValue{v}(!A) = \True$ او $\pValue{v}(!B) = \True$ وي؛}\\
         \False &
-        \text{که $\pValue{v}(!A) = \False$ يا $\pValue{v}(!B) = \False$ وي}.
+        \text{که $\pValue{v}(!A) = \False$ يا $\pValue{v}(!B) = \False$ وي.}
       \end{cases}\\}{}
     \iftag{prvOr}{\pValue{v}(!A \lor !B) & = \begin{cases}
         \True &
         \text{که $\pValue{v}(!A) = \True$ يا $\pValue{v}(!B) = \True$ وي؛}\\
         \False &
-        \text{که $\pValue{v}(!A) = \False$ او $\pValue{v}(!B) = \False$ وي}.
+        \text{که $\pValue{v}(!A) = \False$ او $\pValue{v}(!B) = \False$ وي.}
       \end{cases}\\}{}
     \iftag{prvIf}{\pValue{v}(!A \lif !B) & = \begin{cases}
         \True &
         \text{که $\pValue{v}(!A) = \False$ يا $\pValue{v}(!B) = \True$ وي؛}\\
         \False &
-        \text{که $\pValue{v}(!A) = \True$ او $\pValue{v}(!B) = \False$ وي}.
+        \text{که $\pValue{v}(!A) = \True$ او $\pValue{v}(!B) = \False$ وي.}
       \end{cases}\\}{}
     \iftag{prvIff}{\pValue{v}(!A \liff !B) & = \begin{cases}
         \True &
         \text{که $\pValue{v}(!A) = \pValue{v}(!B)$ وي؛}\\
         \False &
-        \text{که $\pValue{v}(!A) \neq \pValue{v}(!B)$ وي}.
+        \text{که $\pValue{v}(!A) \neq \pValue{v}(!B)$ وي.}
       \end{cases}}{}
 \end{align*}
 \end{defn}
