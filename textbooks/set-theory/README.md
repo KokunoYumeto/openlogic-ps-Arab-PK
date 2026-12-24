@@ -58,6 +58,7 @@ latexmk -r ../../latexmkrc settheory-screen.tex
 ---
 title: 'سټ تيوري: يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Tim Button
 - Open Logic Project

@@ -50,6 +50,7 @@ latexmk -r ../../latexmkrc bd-screen.tex
 ---
 title: 'بکسونه او الماسونه: مودالي منطق ته يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Richard Zach
 - Open Logic Project

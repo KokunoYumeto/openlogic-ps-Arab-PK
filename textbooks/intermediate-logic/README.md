@@ -56,6 +56,7 @@ _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate
 ---
 title: 'منځنے منطق: يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Michael Hallett
 - Richard Zach

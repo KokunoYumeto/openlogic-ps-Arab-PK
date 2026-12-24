@@ -50,6 +50,7 @@ _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_
 ---
 title: 'که داسې وي نو څه؟: غير کلاسيک منطقونو ته يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Audrey Yap
 - Richard Zach

@@ -52,6 +52,7 @@ latexmk -r ../../latexmkrc ic-screen.tex
 ---
 title: 'ناتکميلي او محاسبه کېدنه: د ګوډل قضيو ته يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Richard Zach
 - Open Logic Project

@@ -63,6 +63,7 @@ latexmk -r ../../latexmkrc slc-screen.tex
 ---
 title: 'سټونه، منطق، محاسبه: مابعدمنطق ته يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Richard Zach
 - Open Logic Project

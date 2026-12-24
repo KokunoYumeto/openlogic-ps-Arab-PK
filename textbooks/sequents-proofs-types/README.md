@@ -49,6 +49,7 @@ latexmk -r ../../latexmkrc spt-screen.tex
 ---
 title: 'سېکوېنټونه، ثبوتونه، ټايپونه: د ثبوتونو تيورۍ ته يوه پرانيستې پېژندنه'
 lang: ps
+dir: rtl
 author:
 - Open Logic Project
 description: |
