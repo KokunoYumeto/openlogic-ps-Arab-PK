@@ -24,10 +24,10 @@
 \begin{proof}
   که $\Gamma \cup \{!A\}$ ناسازګار وي، نو
   $\Gamma \cup \{!A\} \Proves \lfalse$۔ د
-  \olref[ptn]{prop:reflexivity} له مخې د هر $!B \in \Gamma$ دپاره
+  \refcase{oblique}\olref[ptn]{prop:reflexivity} له مخې د هر $!B \in \Gamma$ دپاره
   $\Gamma \Proves !B$۔ د فرض له مخې $\Gamma \Proves !A$ هم دے،
   نو د هر $!B \in \Gamma \cup \{!A\}$ دپاره
-  $\Gamma \Proves !B$۔ د \olref[ptn]{prop:transitivity} له مخې
+  $\Gamma \Proves !B$۔ د \refcase{oblique}\olref[ptn]{prop:transitivity} له مخې
   $\Gamma \Proves \lfalse$؛ يعنې $\Gamma$ ناسازګار دے۔
 \end{proof}
 
@@ -39,23 +39,23 @@ $\Gamma \cup \{\lnot !A\}$ ناسازګار وي۔
 
 \begin{proof}
 لومړے فرض کړئ $\Gamma \Proves !A$۔ د
-\olref[ptn]{prop:monotonicity} له مخې
+\refcase{oblique}\olref[ptn]{prop:monotonicity} له مخې
 $\Gamma \cup \{\lnot !A\} \Proves !A$۔ د
-\olref[ptn]{prop:reflexivity} له مخې
+\refcase{oblique}\olref[ptn]{prop:reflexivity} له مخې
 $\Gamma \cup \{\lnot !A\} \Proves \lnot !A$۔ د
-\olref[prp]{ax:lnot2} له مخې
+\refcase{oblique}\olref[prp]{ax:lnot2} له مخې
 $\Proves \lnot !A \lif (!A \lif \lfalse)$ هم لرو۔ نو د
-\olref[ded]{prop:mp} په دوه ځله پلي کولو
+\refcase{oblique}\olref[ded]{prop:mp} په دوه ځله پلي کولو
 $\Gamma \cup \{\lnot !A\} \Proves \lfalse$ لرو۔
 
 اوس فرض کړئ $\Gamma \cup \{\lnot !A\}$ ناسازګار دے؛ يعنې
 $\Gamma \cup \{\lnot !A\} \Proves \lfalse$۔ د استنتاج د قضيې له
 مخې $\Gamma \Proves \lnot !A \lif \lfalse$۔ د
-\olref[prp]{ax:lfalse2} له مخې
+\refcase{oblique}\olref[prp]{ax:lfalse2} له مخې
 $\Gamma \Proves (\lnot !A \lif \lfalse) \lif \lnot\lnot !A$، نو
-د \olref[ded]{prop:mp} له مخې $\Gamma \Proves \lnot\lnot !A$۔
+د \refcase{oblique}\olref[ded]{prop:mp} له مخې $\Gamma \Proves \lnot\lnot !A$۔
 ځکه $\Gamma \Proves \lnot\lnot !A \lif !A$
-(\olref[prp]{ax:dne})، د \olref[ded]{prop:mp} په بيا پلي کولو
+(\olref[prp]{ax:dne})، د \refcase{oblique}\olref[ded]{prop:mp} په بيا پلي کولو
 $\Gamma \Proves !A$ لرو۔
 \end{proof}
 
@@ -70,9 +70,9 @@ $\Gamma \cup \{!A\}$ ناسازګار وي۔
 \end{prop}
 
 \begin{proof}
-  د \olref[prp]{ax:lnot2} له مخې
+  د \refcase{oblique}\olref[prp]{ax:lnot2} له مخې
   $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$۔ د
-  \olref[ded]{prop:mp} په دوه ځله پلي کولو
+  \refcase{oblique}\olref[ded]{prop:mp} په دوه ځله پلي کولو
   $\Gamma \Proves \lfalse$۔
 \end{proof}
 
@@ -88,13 +88,13 @@ $\Gamma \cup \{!A\}$ ناسازګار وي۔
 
 \tagprob{FOL}
 \begin{prob}
-  \olref[fol][axd][prv]{prop:provability-exhaustive} ثابت کړئ۔
+  \olref[fol][axd][prv]{prop:provability-exhaustive} ثابته کړئ۔
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-  \olref[pl][axd][prv]{prop:provability-exhaustive} ثابت کړئ۔
+  \olref[pl][axd][prv]{prop:provability-exhaustive} ثابته کړئ۔
 \end{prob}
 \tagendprob
 

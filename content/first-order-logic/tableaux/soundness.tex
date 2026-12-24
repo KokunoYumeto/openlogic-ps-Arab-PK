@@ -30,8 +30,8 @@
 تر ټولو زيات اهميت لري۔
 
 ځکه دغه ټول ثبوت-تيوريکي خاصيتونه د يو يا بل ډول د تړلو
-!!{tableau}s له لارې تعريف شوي دي، د پورته (۱)--(۳) ثابتول غواړي
-چې د تړلو !!{tableau}s د معنايي خاصيتونو په اړه يو څه ثابت کړو۔
+\psOblique{!!{tableau}s} له لارې تعريف شوي دي، د پورته (۱)--(۳) ثابتول غواړي
+چې د تړلو \psOblique{!!{tableau}s} د معنايي خاصيتونو په اړه يو څه ثابت کړو۔
 لومړے به تعريف کړو چې د يو !!a{signed
   formula} پوره کېدل په
 \iftag{FOL}{يو !!a{structure}}{يوه !!a{valuation}} کښې څه معنٰی لري؛ بيا به وښيو چې که يو !!{tableau} تړلے وي،
@@ -45,7 +45,7 @@
 \emph{پوره کوي} چې $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$، او
 $\sFmla{\False}{!A}$ هله او يوازې هله پوره کوي چې
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$۔
-$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ د !!{signed formula}s يو
+$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ د \psOblique{!!{signed formula}s} يو
 سټ~$\Gamma$ هله او يوازې هله پوره کوي چې هر
 $\sFmla{S}{!A} \in \Gamma$ پوره کړي۔ $\Gamma$ هله \emph{د صدق وړ}
 دے چې کوم \iftag{FOL}{!!a{structure}}{!!a{valuation}} ئې پوره کړي،
@@ -59,7 +59,7 @@ $\sFmla{S}{!A} \in \Gamma$ پوره کړي۔ $\Gamma$ هله \emph{د صدق و�
 
 \begin{proof}
 د يو !!a{tableau} څانګه هله او يوازې هله د صدق وړ بولو چې پر هغې
-د !!{signed formula}s سټ د صدق وړ وي؛ او !!a{tableau} هله د صدق وړ
+د \psOblique{!!{signed formula}s} سټ د صدق وړ وي؛ او !!a{tableau} هله د صدق وړ
 بولو چې لږ تر لږه يوه د صدق وړ څانګه ولري۔
 
 دا خبره ښيو: د استنتاج د کومې قاعدې په وسيله د يو د صدق وړ
@@ -82,7 +82,7 @@ $\sFmla{\True}{\lfalse}$ پوره کړي۔}{} نو هره تړلې څانګه د
 پراخ شوے تابلو د صدق وړ دے۔ نو يوازې هغه حالت څېړل پکار دي چې
 قاعده پر يوې د صدق وړ څانګې پلي کېږي۔
 
-$\Gamma$ پر هغې څانګې د !!{signed formula}s سټ وبولئ، او له~\Cut{} پرته،
+$\Gamma$ پر هغې څانګې د \psOblique{!!{signed formula}s} سټ وبولئ، او له~\Cut{} پرته،
 $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
 پرې پلي کېږي۔ که قاعده څانګه نۀ وېشي، بايد وښيو چې پراخه شوې څانګه،
 يعنې $\Gamma$ له قاعدوي پايلو سره، لا هم د صدق وړ ده۔ که قاعده
@@ -130,7 +130,7 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
   يو نوے !!{signed formula}~$\sFmla{\True}{!B(t)}$ ترلاسه کېږي۔
   فرض کړئ $\Sat{M}{\Gamma}$، او په ځانګړي ډول
   $\Sat{M}{\lforall[x][!B(x)]}$۔ د
-  \olref[syn][sem]{prop:quant-terms} له مخې $\Sat{M}{!B(t)}$۔ نو
+  \refcase{oblique}\olref[syn][sem]{prop:quant-terms} له مخې $\Sat{M}{!B(t)}$۔ نو
   $\Struct{M}$، $\sFmla{\True}{!B(t)}$ پوره کوي۔
 
 \item څانګه پر $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$ د
@@ -143,19 +143,19 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
   $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ د صدق وړ دے۔ د دې دپاره
   مناسب~$\Struct{M'}$ داسې تعريفوو۔
 
-  د \olref[syn][ass]{prop:sat-quant} له مخې
+  د \refcase{oblique}\olref[syn][ass]{prop:sat-quant} له مخې
   $\Sat/{M}{\lforall[x][!B(x)]}$ هله او يوازې هله چې د کوم~$s$
   دپاره $\Sat/{M}{!B(x)}[s]$۔ اوس $\Struct{M'}$ د~$\Struct{M}$ په
   شان وبولئ، خو $\Assign{a}{M'} = s(x)$۔ د
-  \olref[syn][ext]{cor:extensionality-sent} له مخې، د هر
+  \refcase{oblique}\olref[syn][ext]{cor:extensionality-sent} له مخې، د هر
   $\sFmla{\True}{!C} \in \Gamma$ دپاره $\Sat{M'}{!C}$، او د هر
   $\sFmla{\False}{!C} \in \Gamma$ دپاره $\Sat/{M'}{!C}$؛ ځکه
   $a$ په~$\Gamma$ کښې نۀ راځي۔
 
-  د \olref[syn][ext]{prop:extensionality} له مخې
-  $\Sat/{M'}{!B(x)}[s]$۔ د \olref[syn][ext]{prop:ext-formulas} له مخې
+  د \refcase{oblique}\olref[syn][ext]{prop:extensionality} له مخې
+  $\Sat/{M'}{!B(x)}[s]$۔ د \refcase{oblique}\olref[syn][ext]{prop:ext-formulas} له مخې
   $\Sat/{M'}{!B(a)}[s]$۔ ځکه $!B(a)$ يوه !!a{sentence} ده، د
-  \olref[syn][ass]{prop:sentence-sat-true} له مخې
+  \refcase{oblique}\olref[syn][ass]{prop:sentence-sat-true} له مخې
   $\Sat/{M'}{!B(a)}$؛ يعنې $\Struct{M'}$،
   $\sFmla{\False}{!B(a)}$ پوره کوي۔
 \item څانګه پر $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ د
@@ -197,13 +197,13 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
 
 \tagprob{FOL}
 \begin{prob}
-د~\olref[fol][tab][sou]{thm:tableau-soundness} ثبوت بشپړ کړئ۔
+د~\refcase{oblique}\olref[fol][tab][sou]{thm:tableau-soundness} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-د~\olref[pl][tab][sou]{thm:tableau-soundness} ثبوت بشپړ کړئ۔
+د~\refcase{oblique}\olref[pl][tab][sou]{thm:tableau-soundness} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
@@ -222,7 +222,7 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
   $!B_1$, \dots, $!B_n \in \Gamma$ دپاره
   $\{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots,
   \sFmla{\True}{!B_n}\}$ يو تړلے !!{tableau} لري۔ د
-  \olref{thm:tableau-soundness} له مخې، هر
+  \refcase{oblique}\olref{thm:tableau-soundness} له مخې، هر
   \iftag{FOL}{!!{structure}}{!!{valuation}}~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$
   يا کوم $!B_i$ ناسموي يا $!A$ رښتيا کوي۔ نو که
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ وي، بيا
@@ -238,7 +238,7 @@ $\sFmla{S}{!A} \in \Gamma$ هغه !!{signed formula} وبولئ چې قاعده
 نقيض عکس ثابتوو۔ فرض کړئ $\Gamma$ سازګار نۀ دے۔ بيا
 $!B_1$, \dots, $!B_n \in \Gamma$ شته او د
 $\{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}$ دپاره يو
-تړلے !!{tableau} شته۔ د \olref{thm:tableau-soundness} له مخې، داسې
+تړلے !!{tableau} شته۔ د \refcase{oblique}\olref{thm:tableau-soundness} له مخې، داسې
 $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ نشته چې د ټولو
 $i=1$, \dots,~$n$ دپاره $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B_i}$ وي۔
 خو بيا $\Gamma$ د صدق وړ نۀ دے۔

@@ -17,19 +17,19 @@
 \emph{!!{value}} او د !!a{formula} \emph{صدق} دي۔ په غير رسمي ډول،
 د يوه ترم !!{value} د !!a{structure} يو !!{element} دے---که ترم
 يوازې يو ثابت وي، !!{value} ئې هغه څيز دے چې !!{structure} له هغه
-ثابت سره ګومارلے وي؛ او که د !!{function}s په کارولو جوړ شوے وي، د
-هغه !!{value} د ثابتونو له !!{value}s او هغو تابعو څخه حسابېږي چې
+ثابت سره ګومارلے وي؛ او که د \psOblique{!!{function}s} په کارولو جوړ شوے وي، د
+هغه !!{value} د ثابتونو له \psOblique{!!{value}s} او هغو تابعو څخه حسابېږي چې
 جوړښت په ترم کښې تابعو ته ګومارلې وي۔ !!^a{formula} په يوه
 !!a{structure} کښې هله \emph{صدق کوي} چې پريديکاتونو ته ورکړل شوے تفسير
 !!{formula} د !!{structure} په ساحه کښې رښتونے کړي۔ د صدق دا مفهوم په
 استقرا ټاکل کېږي: د !!{structure} مشخصات نېغ په نېغه وايي چې اټومي
 !!{formula}s کله صدق کوي، او دا چې يو پېچلے !!{formula} کله صدق کوي،
-د هغه له اصلي نښلوونکي يا سور او د هغه د سمدستي !!{subformula}s له
+د هغه له اصلي نښلوونکي يا سور او د هغه د سمدستي \psOblique{!!{subformula}s} له
 صدق يا نه صدق سره سم تعريفوو۔
 
 دلته د سورونو حالت لږ نازک دے، ځکه د سور لرونکي !!{formula} سمدستي
 !!{subformula} يو ازاد !!{variable} لري، او !!{structure}s د
-!!{variable}s !!{value}s نۀ ټاکي۔ د دې ستونزې د حل دپاره د
+\psOblique{!!{variable}s} !!{value}s نۀ ټاکي۔ د دې ستونزې د حل دپاره د
 \emph{متغير ګومارنې} هم معرفي کوو، او صدق يوازې د
 !!a{structure} په نسبت نۀ، بلکې د !!a{structure} او !!a{variable}
 ګومارنې په نسبت تعريفوو۔
@@ -37,7 +37,7 @@
 
 \begin{defn}[د متغير ګومارنه]
 د !!a{structure}~$\Struct{M}$ دپاره \emph{د متغير ګومارنه}~$s$ هغه
-تابع ده چې هر !!{variable} د~$\Domain M$ کوم !!a{element} ته لېږي؛
+تابع ده چې هر !!{variable} د~$\Domain M$ کوم \psOblique{!!a{element}} ته لېږي؛
 يعنې $s\colon \Var \to \Domain M$۔
 \end{defn}
 
@@ -45,10 +45,10 @@
 !!^a{structure} هر !!{constant} ته !!a{value}، او د متغير ګومارنه
 هر متغير ته يو قيمت ورکوي۔ خو غواړو چې له دغو څخه جوړ شوي ترمونه هم
 \psOblique{!!{domain}} !!{element}s ونوموي۔ د دې دپاره د ترمونو !!{value} په
-استقرا تعريفوو۔ د !!{constant}s او متغيرونو قيمت هماغه دے چې
+استقرا تعريفوو۔ د \psOblique{!!{constant}s} او متغيرونو قيمت هماغه دے چې
 !!{structure} يا د متغير ګومارنه ئې ټاکي؛ د زيات پېچلو ترمونو قيمت
 د هغو تابعو په بازګشتي کارولو حسابېږي چې !!{structure} له
-!!{function}s سره ګومارلې وي۔
+\psOblique{!!{function}s} سره ګومارلې وي۔
 \end{explain}
 
 \begin{defn}[د ترمونو !!^{value}]
@@ -92,7 +92,7 @@
 
 په بله وينا، $\Subst{s}{m}{x}$ د~$s$ د~$x$ هغه ځانګړې بديله ګومارنه
 ده چې د ساحې !!{element}~$m$ له~$x$ سره ګوماري، او له~$x$ پرته
-!!{variable}s ته هماغه څيزونه ګوماري چې $s$ ئې ګوماري۔
+\psOblique{!!{variable}s} ته هماغه څيزونه ګوماري چې $s$ ئې ګوماري۔
 
 \begin{defn}[صدق]
 \ollabel{defn:satisfaction}
@@ -137,12 +137,12 @@ $\Sat/{M}{!A}[s]$ د «$\Sat{M}{!A}[s]$ نۀ دے» په معنا ليکو۔)
 
 \tagitem{prvAll}{%
   \indcase{!A}{\lforall[x][!B]}{$\Sat{M}{\indfrm}[s]$ هله او يوازې
-    هله چې د هر !!{element}~$m \in \Domain M$ دپاره
+    هله چې د هر \psOblique{!!{element}}~$m \in \Domain M$ دپاره
     $\Sat{M}{!B}[\Subst{s}{m}{x}]$۔}}{}
 
 \tagitem{prvEx}{%
   \indcase{!A}{\lexists[x][!B]}{$\Sat{M}{\indfrm}[s]$ هله او يوازې
-  هله چې لږ تر لږه د يوه !!{element}~$m \in \Domain M$ دپاره
+  هله چې لږ تر لږه د يوه \psOblique{!!{element}}~$m \in \Domain M$ دپاره
   $\Sat{M}{!B}[\Subst{s}{m}{x}]$۔}}{}
 \end{enumerate}
 \end{defn}
@@ -157,13 +157,13 @@ $m \in \Domain{M}$ دپاره $\Sat{M}{!B(m)}$۔»}{} لامل دا دے چې ک
 $m \in \Domain M$ وي، هغه د ژبې سمبول نۀ دے؛ نو $!B(m)$
 !!a{formula} نۀ دے (يعنې $\Subst{!B}{m}{x}$ ناتعريف دے)۔ دا هم نۀ
 شو فرضولے چې داسې !!{constant}s يا ترمونه لرو چې د~$\Struct{M}$ هر
-!!{element} ونوموي، ځکه د !!{structure}s په تعريف کښې هېڅ شرط دا
-نۀ غواړي۔ په معياري ژبه کښې د !!{constant}s سټ !!{denumerable} دے؛
+!!{element} ونوموي، ځکه د \psOblique{!!{structure}s} په تعريف کښې هېڅ شرط دا
+نۀ غواړي۔ په معياري ژبه کښې د \psOblique{!!{constant}s} سټ !!{denumerable} دے؛
 نو که $\Domain{M}$ !!{enumerable} نۀ وي، د هر څيز د نومولو دپاره
 کافي !!{constant}s هم نشته۔
 
 دا ستونزه د !!{variable} ګومارنو په معرفي کولو حلوو؛ په هغو سره
-متغيرونه نېغ په نېغه د ساحې له !!{element}s سره تړلے شو۔ بيا د دې
+متغيرونه نېغ په نېغه د ساحې له \psOblique{!!{element}s} سره تړلے شو۔ بيا د دې
 پر ځاے چې مثلاً ووايو
 \iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} په
 $\Struct M$ کښې هله او يوازې هله صدق کوي چې
@@ -231,7 +231,7 @@ $R(a, a) \lif (R(b, x) \lor R(x, b))$ اصلي نښلوونکے~$\lif$ دے، ا
 
 په ياد ولرئ چې د~$s$ د~$x$ بديله ګومارنه هغه د متغير ګومارنه ده چې
 له~$s$ سره تر ډېره يوازې د~$x$ په ګومارنه کښې توپير لري۔ د
-$\Domain{M}$ د هر !!{element} دپاره د~$s$ يوه د~$x$ بديله ګومارنه
+$\Domain{M}$ د هر \psOblique{!!{element}} دپاره د~$s$ يوه د~$x$ بديله ګومارنه
 شته:
 \begin{align*}
   s_1 & = \Subst{s}{1}{x}, &
@@ -417,7 +417,7 @@ $\Sat{M}{\lforall[x][!B(x)]}[s]$ هله او يوازې هله چې د~$s$ د~$x
 \item $\Assign{f}{M}(1) = 2, \Assign{f}{M}(2) = 3, \Assign{f}{M}(3) = 2$
 \item $\Assign{A}{M} = \{\tuple{1, 2}, \tuple{2, 3}, \tuple{3, 3}\}$
 \end{enumerate}
-(الف) د ټولو !!{variable}s~$v$ دپاره $s(v) = 1$ وټاکئ۔ معلومه کړئ
+(الف) د ټولو \psOblique{!!{variable}s}~$v$ دپاره $s(v) = 1$ وټاکئ۔ معلومه کړئ
 چې آيا
 \[
 \Sat{M}{\lexists[x][(A(f(z), c) \lif \lforall[y][(A(y, x) \lor A(f(y),

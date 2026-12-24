@@ -45,7 +45,7 @@
   تړلو ترمونو سټ دے۔
 \item د !!a{constant}~$c$ تفسير پخپله~$c$ دے:
   $\Assign{c}{M(\Gamma^*)} = c$۔
-\item !!{function}~$f$ ته هغه تابع ګومارل کېږي چې تړلي ترمونه
+\item \psOblique{!!{function}}~$f$ ته هغه تابع ګومارل کېږي چې تړلي ترمونه
   $t_1$, \dots,~$t_n$ د ارګومېنټونو په توګه واخلي او تړلے
   ترم~$f(t_1, \dots, t_n)$ د قيمت په توګه ولري:
 \[
@@ -62,7 +62,7 @@
 }{%
 \begin{defn}
 \ollabel{defn:termmodel}
-فرض کړئ~$\Gamma^*$ د~!!{formula}s يو بشپړ سازګار سټ دے۔ بيا ټاکو چې
+فرض کړئ~$\Gamma^*$ د~\psOblique{!!{formula}s} يو بشپړ سازګار سټ دے۔ بيا ټاکو چې
 \[
 \pAssign v(\Gamma^*)(p) = \begin{cases}
   \True & \text{که $p \in \Gamma^*$ وي؛}\\
@@ -127,30 +127,30 @@ $\Value{t}{M(\Gamma^*)} = t$۔
 \begin{proof}
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{%
-  \iftag{probEx}{تمرين۔}{د~\olref[syn][ass]{prop:sat-quant} له مخې،
+  \iftag{probEx}{تمرين۔}{د~\refcase{oblique}\olref[syn][ass]{prop:sat-quant} له مخې،
     $\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ هله او يوازې هله چې لږ
     تر لږه د يوې متغير-ګومارنې~$s$ دپاره
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ وي۔ ځکه
     $\Domain{M(\Gamma^*)}$ د~$\Lang{L}$ له تړلو ترمونو جوړ دے، دا
     هله او يوازې هله کېږي چې لږ تر لږه يو تړلے ترم~$t$ وي، داسې چې
     $s(x) = t$ او~$\Sat{M(\Gamma^*)}{!A(x)}[s]$۔ د
-    \olref[fol][syn][ext]{prop:ext-formulas} له مخې، چې~$s(x) = t$
+    \refcase{oblique}\olref[fol][syn][ext]{prop:ext-formulas} له مخې، چې~$s(x) = t$
     وي، $\Sat{M(\Gamma^*)}{!A(x)}[s]$ هله او يوازې هله چې
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$ وي۔ د
-    \olref[fol][syn][ass]{prop:sentence-sat-true} له مخې،
+    \refcase{oblique}\olref[fol][syn][ass]{prop:sentence-sat-true} له مخې،
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$ هله او يوازې هله چې
     $\Sat{M(\Gamma^*)}{!A(t)}$ وي، ځکه~$!A(t)$ يوه جمله ده۔}}{}
 \tagitem{prvAll}{%
-  \iftag{probAll}{تمرين۔}{د~\olref[syn][ass]{prop:sat-quant} له مخې،
+  \iftag{probAll}{تمرين۔}{د~\refcase{oblique}\olref[syn][ass]{prop:sat-quant} له مخې،
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ هله او يوازې هله چې د
     هرې متغير-ګومارنې~$s$ دپاره~$\Sat{M(\Gamma^*)}{!A(x)}[s]$ وي۔
     راياد کړئ چې~$\Domain{M(\Gamma^*)}$ د~$\Lang{L}$ له تړلو
     ترمونو جوړ دے؛ نو د هر تړلي ترم~$t$ دپاره~$s(x) = t$ داسې يوه
     متغير-ګومارنه ده، او د هرې متغير-ګومارنې دپاره~$s(x)$ کوم تړلے
-    ترم~$t$ دے۔ د~\olref[fol][syn][ext]{prop:ext-formulas} له مخې،
+    ترم~$t$ دے۔ د~\refcase{oblique}\olref[fol][syn][ext]{prop:ext-formulas} له مخې،
     چې~$s(x) = t$ وي، $\Sat{M(\Gamma^*)}{!A(x)}[s]$ هله او يوازې
     هله چې~$\Sat{M(\Gamma^*)}{!A(t)}[s]$ وي۔ د
-    \olref[fol][syn][ass]{prop:sentence-sat-true} له مخې،
+    \refcase{oblique}\olref[fol][syn][ass]{prop:sentence-sat-true} له مخې،
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$ هله او يوازې هله چې
     $\Sat{M(\Gamma^*)}{!A(t)}$ وي، ځکه~$!A(t)$ يوه جمله ده۔}}{}
 \end{tagenumerate}
@@ -159,7 +159,7 @@ $\Value{t}{M(\Gamma^*)} = t$۔
 
 \tagprob[FOL]{probEx,probAll}
 \begin{prob}
-د~\olref[fol][com][mod]{prop:quant-termmodel} ثبوت بشپړ کړئ۔
+د~\refcase{oblique}\olref[fol][com][mod]{prop:quant-termmodel} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
@@ -212,7 +212,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ ولرو
     (د صدق د تعريف له مخې)، او دا هله او يوازې هله چې دواړه
     $!B \in \Gamma^*$ او~$!C \in \Gamma^*$ وي (د استقرايي فرض
-    له مخې)۔ د~\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} له
+    له مخې)۔ د~\refcase{oblique}\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-and} له
     مخې، دا هله او يوازې هله کېږي چې~$(!B \land !C) \in \Gamma^*$۔}}}{}
 
 \tagitem{prvOr}{%
@@ -227,7 +227,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     $!B \in \Gamma^*$ يا~$!C \in \Gamma^*$ وي (د استقرايي فرض
     له مخې)۔ دا هله او يوازې هله کېږي چې
     $(!B \lor !C) \in \Gamma^*$ وي (د
-    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or} له مخې)۔}}}{}
+    \refcase{oblique}\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-or} له مخې)۔}}}{}
 
 \tagitem{prvIf}{%
 \iftag{probIf}{%
@@ -239,7 +239,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
     $!B \notin \Gamma^*$ يا~$!C \in \Gamma^*$ وي (د استقرايي فرض
     له مخې)۔ دا هله او يوازې هله کېږي چې
     $(!B \lif !C) \in \Gamma^*$ وي (د
-    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} له مخې)۔}}}{}
+    \refcase{oblique}\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} له مخې)۔}}}{}
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
@@ -249,7 +249,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
       (\olref{prop:quant-termmodel})۔ د استقرايي فرض له مخې، دا
       هله او يوازې هله چې د ټولو ترمونو~$t$ دپاره
       $!B(t) \in \Gamma^*$ وي؛ د
-      \olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
+      \refcase{oblique}\olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
       يوازې هله چې~$\lforall[x][!A(x)] \in \Gamma^*$ وي۔
       }}}{}
 
@@ -262,7 +262,7 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
       (\olref{prop:quant-termmodel})۔ د استقرايي فرض له مخې، دا
       هله او يوازې هله چې لږ تر لږه د يوه ترم~$t$ دپاره
       $!B(t) \in \Gamma^*$ وي۔ د
-      \olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
+      \refcase{oblique}\olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
       يوازې هله چې~$\lexists[x][!B(x)] \in \Gamma^*$ وي۔}}}{}
 }{}
 \end{enumerate}

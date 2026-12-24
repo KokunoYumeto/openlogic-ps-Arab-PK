@@ -145,8 +145,7 @@
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
   ونيسئ۔ د~$\delta$~!!{undischarged}s فرضونه يوازې~$\Gamma$ دي؛ ځکه
   $!A$ په وروستي استنتاج کښې ايستل شوې ده۔ نو بايد وښيو
-  چې $\Gamma \Entails !A \lif !B$۔ د خلف په توګه فرض کړئ چې د کوم
-  \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+  چې $\Gamma \Entails !A \lif !B$۔ د خلف په توګه فرض کړئ چې د \iftag{FOL}{کوم !!{structure}~$\Struct{M}$}{کومې \psOblique{!!{valuation}}~$\pAssign{v}$}
   دپاره $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$، خو
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$ وي۔ نو
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ او
@@ -183,7 +182,7 @@
     \RightLabel{\Intro{\lforall}}
     \UnaryInfC{$\lforall[x][!A(x)]$}
   \end{prooftree}
-  د استقرايي فرض له مخې مقدمه~$!A(a)$ د~!!{undischarged}
+  د استقرايي فرض له مخې مقدمه~$!A(a)$ د~\psOblique{!!{undischarged}}
   فرضونو~$\Gamma$ معنايي پايله ده۔ داسې جوړښت~$\Struct{M}$ ونيسئ
   چې $\Sat{M}{\Gamma}$ وي۔ بايد وښيو چې
   $\Sat{M}{\lforall[x][!A(x)]}$۔ ځکه
@@ -195,17 +194,17 @@
   $\Sat{M}{!B}[s]$ د~\olref[syn][ass]{defn:sat} او~\olref[syn][ass]{defn:satisfaction} له مخې
   دے۔ $\Struct{M'}$ داسې جوړښت ونيسئ چې د~$\Struct{M}$ په شان وي،
   خو $\Assign{a}{M'} = s(x)$ وي۔ ځکه $a$ په~$\Gamma$ کښې نۀ راځي،
-  د~\olref[syn][ext]{cor:extensionality-sent} له مخې
+  د~\refcase{oblique}\olref[syn][ext]{cor:extensionality-sent} له مخې
   $\Sat{M'}{\Gamma}$۔ ځکه $\Gamma \Entails !A(a)$،
   $\Sat{M'}{!A(a)}$۔ ځکه $!A(a)$ يوه !!a{sentence} ده، د
-  \olref[syn][ass]{prop:sentence-sat-true} له مخې
+  \refcase{oblique}\olref[syn][ass]{prop:sentence-sat-true} له مخې
   $\Sat{M'}{!A(a)}[s]$۔ د
-  \olref[syn][ext]{prop:ext-formulas} له مخې
+  \refcase{oblique}\olref[syn][ext]{prop:ext-formulas} له مخې
   $\Sat{M'}{!A(x)}[s]$ هله او يوازې هله چې
   $\Sat{M'}{!A(a)}$ (ياد ولرئ $!A(a)$ هماغه
   $\Subst{!A(x)}{a}{x}$ دے)۔ نو $\Sat{M'}{!A(x)}[s]$۔ ځکه $a$
   په~$!A(x)$ کښې نۀ راځي، د
-  \olref[syn][ext]{prop:extensionality} له مخې
+  \refcase{oblique}\olref[syn][ext]{prop:extensionality} له مخې
   $\Sat{M}{!A(x)}[s]$۔ خو $s$ خپل‌سرے متغير-ګومارنه وه؛ نو
   $\Sat{M}{\lforall[x][!A(x)]}$۔
   
@@ -289,13 +288,13 @@
 
 \tagprob{FOL}
 \begin{prob}
-د~\olref[fol][ntd][sou]{thm:soundness} ثبوت بشپړ کړئ۔
+د~\refcase{oblique}\olref[fol][ntd][sou]{thm:soundness} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-د~\olref[pl][ntd][sou]{thm:soundness} ثبوت بشپړ کړئ۔
+د~\refcase{oblique}\olref[pl][ntd][sou]{thm:soundness} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
@@ -313,10 +312,9 @@
 نقيض عکس ثابتوو۔ فرض کړئ $\Gamma$ سازګار نۀ دے۔ بيا
 $\Gamma \Proves \lfalse$، يعنې له~$\Gamma$ څخه د
 \psOblique{!!{undischarged}s} فرضونو پر بنسټ د~$\lfalse$ يو !!a{derivation} شته۔
-د~\olref{thm:soundness} له مخې هر
+د~\refcase{oblique}\olref{thm:soundness} له مخې هر
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
-چې $\Gamma$ پوره کوي، بايد $\lfalse$ هم پوره کړي۔ ځکه د هر
-\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
+چې $\Gamma$ پوره کوي، بايد $\lfalse$ هم پوره کړي۔ ځکه د \iftag{FOL}{هر !!{structure}~$\Struct{M}$}{هرې \psOblique{!!{valuation}}~$\pAssign{v}$}
 دپاره $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$، نو هېڅ
 \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}، $\Gamma$ نۀ شي پوره
 کولے؛ يعنې $\Gamma$ د صدق وړ نۀ دے۔

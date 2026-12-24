@@ -15,12 +15,12 @@
 له بشپړ سازګار سټ~$\Gamma$ څخه ئې جوړوو بايد په~$\Gamma$ کښې ټول
 د سور لرونکي !!{formula}s رښتوني کړي۔ د دې د تضمين دپاره د
 ليون هنکين يو چل کاروو۔ په اصل کښې دا چل د ژبې په نامتناهي ډېرو
-!!{constant}s غځول او د هر داسې !!{formula}~$!A(x)$ دپاره چې يو
+\psOblique{!!{constant}s} غځول او د هر داسې !!{formula}~$!A(x)$ دپاره چې يو
 ازاد !!{variable} لري، د لاندې بڼې يو فارمول ورزياتول دي:
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c)$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$}،
-چې~$c$ يو له نوو !!{constant}s څخه دے۔ کله چې هغه !!{structure}
+چې~$c$ يو له نوو \psOblique{!!{constant}s} څخه دے۔ کله چې هغه !!{structure}
 جوړوو چې~$\Gamma$ پوره کوي، دا به تضمين کړي چې د نوو ثابت سمبولونو
 په منځ کښې هره
 \iftag{prvEx}
@@ -31,13 +31,13 @@
 \begin{prop}
 \ollabel{prop:lang-exp}
 که~$\Gamma$ په~$\Lang L$ کښې سازګار وي او~$\Lang L'$ له~$\Lang L$
-څخه د نوو !!{constant}s !!a{denumerable} سټ~$\Obj d_0$،
+څخه د نوو \psOblique{!!{constant}s} !!a{denumerable} سټ~$\Obj d_0$،
 $\Obj d_1$, \dots{} په ورزياتولو ترلاسه شي، نو~$\Gamma$ په~$\Lang L'$
 کښې سازګار دے۔
 \end{prop}
 
 \begin{defn}[مشبوع سټ]
-د ژبې~$\Lang {L}$ د !!{formula}s يو سټ~$\Gamma$ هله او يوازې هله
+د ژبې~$\Lang {L}$ د \psOblique{!!{formula}s} يو سټ~$\Gamma$ هله او يوازې هله
 \emph{مشبوع} دے چې د هر داسې !!{formula}~$!A(x) \in \Frm[L]$
 دپاره چې يو ازاد !!{variable}~$x$ لري، داسې !!a{constant}
 $c \in \Lang{L}$ موجود وي چې
@@ -51,14 +51,14 @@ $c \in \Lang{L}$ موجود وي چې
 \begin{defn}
 \ollabel{defn:henkin-exp}
 فرض کړئ~$\Lang L'$ هماغسې وي لکه په~\olref{prop:lang-exp} کښې۔
-د~$\Lang L'$ د ټولو هغو !!{formula}s~$!A_i(x_i)$ يوه شمېرنه
+د~$\Lang L'$ د ټولو هغو \psOblique{!!{formula}s}~$!A_i(x_i)$ يوه شمېرنه
 $!A_0(x_0)$, $!A_1(x_1)$, \dots{} وټاکئ چې يو متغير~($x_i$) پکښې
 ازاد راځي۔ !!{sentence}s~$!D_n$ پر~$n$ د استقرا له لارې تعريفوو۔
 
 $c_0$ دې د هغو~$\Obj d_i$ په منځ کښې لومړنے !!{constant} وي چې
 مونږ~$\Lang{L}$ ته ورزيات کړي دي او په~$!A_0(x_0)$ کښې نۀ راځي۔
 په دې فرض چې~$!D_0$, \dots,~$!D_{n-1}$ له مخکښې تعريف شوي دي،
-$c_n$ دې د نوو !!{constant}s~$\Obj d_i$ په منځ کښې لومړنے هغه وي
+$c_n$ دې د نوو \psOblique{!!{constant}s}~$\Obj d_i$ په منځ کښې لومړنے هغه وي
 چې نۀ په~$!D_0$, \dots,~$!D_{n-1}$ کښې راځي او نۀ په~$!A_n(x_n)$
 کښې۔
 
@@ -76,8 +76,8 @@ $c_n$ دې د نوو !!{constant}s~$\Obj d_i$ په منځ کښې لومړنے ه
 
 \begin{proof}
 د ژبې~$\Lang{L}$ د جملو يو سازګار سټ~$\Gamma$ راکړل
-شوے دے؛ ژبه د نوو !!{constant}s !!a{denumerable} سټ په
-ورزياتولو وغځوئ، څو~$\Lang{L'}$ جوړ شي۔ د~\olref{prop:lang-exp}
+شوے دے؛ ژبه د نوو \psOblique{!!{constant}s} !!a{denumerable} سټ په
+ورزياتولو وغځوئ، څو~$\Lang{L'}$ جوړ شي۔ د~\refcase{oblique}\olref{prop:lang-exp}
 له مخې~$\Gamma$ لا هم په بډايه ژبه کښې سازګار دے۔ همدارنګه،
 $!D_i$ دې هماغسې وي لکه په~\olref{defn:henkin-exp} کښې۔ وټاکئ:
 \begin{align*}
@@ -178,14 +178,14 @@ $\Gamma_n \cup \{ !D_n\}$ سازګار دے۔
       د کوم !!{constant}~$c$ دپاره
       $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$۔ د
       \tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}، د توکي~(۱)،
-      او \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} له مخې
+      او \refcase{oblique}\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} له مخې
       $!A(c) \in \Gamma$۔
 
     د بل لوري دپاره مشبوع والے لازم نۀ دے: فرض کړئ
     $!A(t) \in \Gamma$۔ بيا د
       \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}، د توکي~(۱) له مخې
     $\Gamma \Proves \lexists[x][!A(x)]$۔ د
-    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} له مخې
+    \refcase{oblique}\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in} له مخې
     $\lexists[x][!A(x)] \in \Gamma$۔}}{}
   \tagitem{prvAll}{%
     \iftag{probAll}{تمرين۔}{فرض کړئ چې د ټولو تړلو ترمونو~$t$
@@ -210,7 +210,7 @@ $\Gamma_n \cup \{ !D_n\}$ سازګار دے۔
       $\lforall[x][!A(x)] \in \Gamma$۔ بيا د
       \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}،
       د توکي~(۲) له مخې~$\Gamma \Proves !A(t)$۔ د
-      \olref[ccs]{prop:ccs} له مخې~$!A(t) \in \Gamma$۔}}{}
+      \refcase{oblique}\olref[ccs]{prop:ccs} له مخې~$!A(t) \in \Gamma$۔}}{}
   \end{tagenumerate}
 \end{proof}
 

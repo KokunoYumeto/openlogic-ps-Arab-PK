@@ -13,10 +13,10 @@
 کانوني مدل~$\mModel{M^\Sigma}$ داسې تعريف شوے دے چې
 $\mSat{M^\Sigma}{!A}[\Delta]$ هله او يوازې هله چې $!A \in \Delta$۔ د !!{propositional
 variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نېغه ورکوي۔ خو بايد
-وښيو چې دا هم‌ارزي د ټولو !!{formula}s لپاره سمه ده۔ دا کار په استقرا کوو۔
-په استقرايي ګام کښې د هغو !!{formula}s لپاره د هم‌ارزۍ ثبوت راځي چې بياني
+وښيو چې دا هم‌ارزي د ټولو \psOblique{!!{formula}s} لپاره سمه ده۔ دا کار په استقرا کوو۔
+په استقرايي ګام کښې د هغو \psOblique{!!{formula}s} لپاره د هم‌ارزۍ ثبوت راځي چې بياني
 عملګرونه لري (چې هلته \olref[ccs]{prop:ccs-properties} کارول پکار دي)، او د هغو لپاره
-چې مودالي عملګر لري (چې هلته د \olref[mod]{sec} نتيجې کاروو)۔
+چې مودالي عملګر لري (چې هلته د \refcase{oblique}\olref[mod]{sec} نتيجې کاروو)۔
 
 \begin{prop}[د صدق لم]
   \ollabel{prop:truthlemma}
@@ -31,11 +31,11 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
     \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\mSat/{M^\Sigma}{\lfalse}[\Delta]$
         د \olref[syn][trw]{defn:mmodels} له مخې، او $\lfalse \notin \Delta$
         د
-        \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lfalse} له مخې۔}}{}
+        \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lfalse} له مخې۔}}{}
 
     \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\mSat{M^\Sigma}{\ltrue}[\Delta]$
         د \olref[syn][trw]{defn:mmodels} له مخې، او $\ltrue \in \Delta$ د
-        \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-ltrue} له مخې۔}}{}
+        \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-ltrue} له مخې۔}}{}
 
     \item \indcase{!A}{p}{$\mSat{M^\Sigma}{p}[\Delta]$ هله او يوازې هله چې $\Delta \in
       V^\Sigma(p)$، د \olref[syn][trw]{defn:mmodels} له مخې۔ همداراز، $\Delta
@@ -47,7 +47,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           هله او يوازې هله چې $\mSat/{M^\Sigma}{!B}[\Delta]$
           (\olref[syn][trw]{defn:mmodels})، هله او يوازې هله چې $!B \notin \Delta$ (د
           استقرايي فرض له مخې)، هله او يوازې هله چې $\lnot !B \in \Delta$ (د
-          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} له مخې)۔}}}{}
+          \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lnot} له مخې)۔}}}{}
 
     \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{%
         \iftag{probAnd}{تمرين۔}{$\mSat{M^\Sigma}{!B \land
@@ -56,7 +56,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې $!B \in \Delta$ او $!C
           \in \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \land !C \in
           \Delta$ (د
-          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land} له مخې)۔}}}{}
+          \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-land} له مخې)۔}}}{}
 
     \tagitem{prvOr}{\indcase{!A}{!B \lor !C}{%
         \iftag{probOr}{تمرين۔}{$\mSat{M^\Sigma}{!B \lor
@@ -65,7 +65,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې $!B \in \Delta$ يا $!C
           \in \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \lor !C \in
           \Delta$ (د
-          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor} له مخې)۔}}}{}
+          \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lor} له مخې)۔}}}{}
 
     \tagitem{prvIf}{\indcase{!A}{!B \lif !C}{%
         \iftag{probIf}{تمرين۔}{$\mSat{M^\Sigma}{!B \lif
@@ -74,7 +74,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           \olref[syn][trw]{defn:mmodels} له مخې)، هله او يوازې هله چې $!B \notin \Delta$ يا
           $!C \in \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \lif !C
           \in \Delta$ (د
-          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif} له مخې)۔}}}{}
+          \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-lif} له مخې)۔}}}{}
 
     \tagitem{prvIff}{\indcase{!A}{!B \liff !C}{%
         \iftag{probIff}{تمرين۔}{$\mSat{M^\Sigma}{!B \liff
@@ -86,7 +86,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           او $!C \in \Delta$، يا $!B \notin \Delta$ او $!C \notin
           \Delta$ (د استقرايي فرض له مخې)، هله او يوازې هله چې $!B \liff !C \in
           \Delta$ (د
-          \olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff} له مخې)۔}}}{}
+          \refcase{oblique}\olref[ccs]{prop:ccs-properties}\olref[ccs]{prop:ccs-liff} له مخې)۔}}}{}
 
     \tagitem{prvBox}{\indcase{!A}{\Box !B}{%
         \iftag{probBox}{تمرين۔}{لومړے فرض کړو چې
@@ -97,7 +97,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           هر $\Delta'$ لپاره چې $R^\Sigma \Delta\Delta'$ وي، $!B \in
           \Delta'$۔ د $R^\Sigma$ د تعريف له مخې، د هر $\Delta'$
           لپاره چې $\Box^{-1} \Delta \subseteq \Delta'$ وي، $!B \in
-          \Delta'$۔ د \olref[mod]{prop:box} له مخې، $\Box !B \in
+          \Delta'$۔ د \refcase{oblique}\olref[mod]{prop:box} له مخې، $\Box !B \in
           \Delta$۔
 
           اوس فرض کړو چې $\Box !B \in \Delta$۔ داسې $\Delta' \in W^\Sigma$
@@ -126,7 +126,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
           \Delta'$، نو $\Diamond !B \in \Delta$۔
 
           اوس فرض کړو چې $\Diamond !B \in \Delta$۔ د
-          \olref[mod]{prop:diamond} له مخې، داسې يو بشپړ
+          \refcase{oblique}\olref[mod]{prop:diamond} له مخې، داسې يو بشپړ
           $\Sigma$-سازګار $\Delta' \in W^\Sigma$ شته چې
           $\Diamond \Delta' \subseteq \Delta$ وي او $!B \in
           \Delta'$۔\iftag{prvBox}{ د \olref[mod]{lem:box-iff-diamond} له مخې،
@@ -141,7 +141,7 @@ variable}s لپاره د $V^\Sigma$ تعريف دا نتيجه نېغ په نې�
 \end{proof}
 
 \begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
-  د \olref[nml][com][tru]{prop:truthlemma} ثبوت بشپړ کړئ۔
+  د \refcase{oblique}\olref[nml][com][tru]{prop:truthlemma} ثبوت بشپړ کړئ۔
 \end{probtag}
 
 \end{document}

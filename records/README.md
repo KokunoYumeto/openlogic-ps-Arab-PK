@@ -26,3 +26,9 @@ After the full reading, each point of the edition's term list (one sense of his 
   - `meaning` (3).
 - 31 of the rows (the guide pages, CITATION.cff and three photo credits, which the pass had not reached) were written by Claude Opus 5.5 at effort max, which gave those places the forms decided in the pass; their reasons say so.
 - `TERMS.tsv` (in the top folder) has a column `source`: for each row the work its form is taken from, or `ours` where no source was found.
+
+## Case forms
+
+In the text the terms are tokens (`!!{formula}s` and so on), which print the word that the configuration sets, always in the direct form. 850 tokens that stand after د, له, په, پر or before a postposition, and need the oblique, were put into `\psOblique{...}` on 24 December 2026 by Claude Opus 5.6 (Anthropic) at effort max, with the headings. After په and پر a feminine noun in the singular keeps the direct form, as in the rest of the text (په ژبه کښې). The names that a reference prints have an oblique form too: `\refcase{oblique}` before `\olref` sets it for that reference (545 places). The other rows are 36 places of "ثابته" beside a feminine noun, four of "ثابت", the plural يادونې, nouns or د that stood twice, and single forms.
+
+- `case_forms_changes.tsv`: one row for each place (1,503 rows): the file, the line, and the text before and after, with one word on each side.

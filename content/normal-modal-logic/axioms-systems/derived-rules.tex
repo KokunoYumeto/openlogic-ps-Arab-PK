@@ -10,7 +10,7 @@
 
 \olsection{مشتقې قاعدې}
 
-د !!{derivation}s موندل او ليکل څرګنده ده چې ګران، دروند او تکراري کار
+د \psOblique{!!{derivation}s} موندل او ليکل څرګنده ده چې ګران، دروند او تکراري کار
 دے۔ د بېلګې په توګه، ډېر ځله غواړو له $!A \lif !B$ څخه
 $\Box !A \lif \Box !B$ ته لاړ شو، يعنې قاعده~\RK{} وکاروو۔ د دې دپاره
 لومړے \Nec{} کارول، بيا د~\Ax{K} مناسب مثال ثبتول، او ورپسې~\MP{} کارول
@@ -51,7 +51,7 @@ $\lnot\lnot !A$ په $!A$۔ نو د اصلي !!{derivation} د ټولو کرښو
 \end{prop}
 
 \begin{proof}
-  دا د~$n$ پر استقرا ثابتېږي، کټ مټ لکه د \olref[nor]{prop:rk} په ثبوت کښې۔
+  دا د~$n$ پر استقرا ثابتېږي، کټ مټ لکه د \refcase{oblique}\olref[nor]{prop:rk} په ثبوت کښې۔
 \end{proof}
 
 د دې قضيې کارول به په~\RK{} نښه کوو۔ راځئ وښيو چې دا پايلې
@@ -79,7 +79,7 @@ $\lnot\lnot !A$ په $!A$۔ نو د اصلي !!{derivation} د ټولو کرښو
 \end{proof}
 
 \begin{prob}
-  \olref[nml][prf][der]{prop:rewriting} داسې ثابت کړئ: د~$!C$ پر
+  \olref[nml][prf][der]{prop:rewriting} داسې ثابته کړئ: د~$!C$ پر
   پېچلتيا په استقرا وښيئ چې که $\Log{K} \Proves !A \liff !B$ وي، نو
   $\Log{K} \Proves \Subst{!C}{!A}{q} \liff \Subst{!C}{!B}{q}$۔
 \end{prob}
@@ -87,13 +87,13 @@ $\lnot\lnot !A$ په $!A$۔ نو د اصلي !!{derivation} د ټولو کرښو
 دا قضيه په ځانګړي ډول هغه وخت ګټوره ده چې غواړو $\Diamond$ په
 $\Box$ (يا برعکس) واړوو، يا په !!a{formula} کښې دوه‌ګونې نفي لرې
 کړو۔ په راتلونکو برخو کښې، کله چې !!a{formula}~$!C(!B)$ د~$!C(!A)$
-پر ځاے وليکو، د \olref{prop:rewriting} کارول به په «$!A$ د $!B$ پر
+پر ځاے وليکو، د \refcase{oblique}\olref{prop:rewriting} کارول به په «$!A$ د $!B$ پر
 ځاے» نښه کوو۔ په بل عبارت، «$!A$ د $!B$ پر ځاے» د لاندې ګامونو
 لنډيز دے:
   \begin{derivation}
     & $\Proves !C(!A)$ \\
     & $\Proves !A \liff !B$\\
-    & $\Proves !C(!B)$ & د \olref{prop:rewriting} له مخې
+    & $\Proves !C(!B)$ & د \refcase{oblique}\olref{prop:rewriting} له مخې
   \end{derivation}
 د بېلګې په توګه:
 
@@ -126,14 +126,14 @@ $\Box$ (يا برعکس) واړوو، يا په !!a{formula} کښې دوه‌ګ�
     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
     p$\\
     & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
-    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & د \olref{prop:rewriting} له مخې
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & د \refcase{oblique}\olref{prop:rewriting} له مخې
   \end{derivation}
-په دې بېلګه کښې د \olref{prop:rewriting} د $!C(q)$، $!A$ او $!B$
+په دې بېلګه کښې د \refcase{oblique}\olref{prop:rewriting} د $!C(q)$، $!A$ او $!B$
 ځايونه په ترتيب سره $\lnot \Box q \lif \Diamond \lnot p$،
 $\lnot\lnot p$ او~$p$ نيسي۔
 
 که په !!a{formula} کښې فرعي !!{formula} $\lnot\Diamond !A$ وي،
-د \olref{prop:rewriting} په کارولو ئې په $\Box\lnot !A$ بدلولے شو، ځکه
+د \refcase{oblique}\olref{prop:rewriting} په کارولو ئې په $\Box\lnot !A$ بدلولے شو، ځکه
 چې $\Log{K} \Proves \lnot\Diamond !A \liff \Box\lnot !A$۔ دا او دې ته
 ورته بدلونونه به په لنډ ډول «$\Box\lnot$ د
 $\lnot\Diamond$ پر ځاے» نښه کوو۔
@@ -157,7 +157,7 @@ $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ نۀ ثابتوي، بلکې
   \iftag{prvDiamond}{\Dual{} او~}{}\Ax{K} د مثالونو د ځايناستۍ مثالونه
   بيا هم د~\iftag{prvDiamond}{\Dual{}
     او~}{}\Ax{K} مثالونه وي؛ او په مقدمې (يا مقدمو) او نتيجه دواړو کښې
-  د !!{propositional variable}s پر ځاے د !!{formula}s په اېښودلو سره
+  د \psOblique{!!{propositional variable}s} پر ځاے د \psOblique{!!{formula}s} په اېښودلو سره
   د \MP{} او~\Nec{} کارول سم پاتې کېږي۔
 \end{proof}
 

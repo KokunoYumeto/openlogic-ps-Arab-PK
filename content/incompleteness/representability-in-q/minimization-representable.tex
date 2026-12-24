@@ -41,10 +41,10 @@ $\eq[(a' + \Obj 0)][(a + \Obj 0)']$ ثابتوي۔ خو لرو:
   \ollabel{step1}\\
   \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{د بديهي اصل~$Q_4$ له مخې}
   \ollabel{step2} \\
-  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{د \olref{step2} له مخې}
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{د \refcase{oblique}\olref{step2} له مخې}
   \ollabel{step3} \\
   \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
-  \text{د \olref{step1} او \olref{step3} له مخې}\notag
+  \text{د \refcase{oblique}\olref{step1} او \refcase{oblique}\olref{step3} له مخې}\notag
 \end{align}
 د استقرا په پړاو کښې فرضولے شو چې ښودلې مو ده:
 $\Th{Q} \Proves \eq[(a' + \num n)][(a + \num n)']$۔ ځکه چې
@@ -56,7 +56,7 @@ $\eq[(a' + \num{n}')][(a + \num{n}')']$ ثابتوي۔ لرو:
   \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
   \text{د استقرايي فرض له مخې} \ollabel{step6}\\
   \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
-  \text{د \olref{step5} او \olref{step6} له مخې۔} \notag
+  \text{د \refcase{oblique}\olref{step5} او \refcase{oblique}\olref{step6} له مخې۔} \notag
 \end{align}
 \end{proof}
 
@@ -249,7 +249,7 @@ $\lnot !A_g(\num{m}, \num{n}, \Obj 0)$۔ خو~$m = f(n)$، نو
 $g(m, n) = 0$؛ او ځکه چې~$!A_g$، $g$ تمثيلوي،
 $\Th{Q} \Proves !A_g(\num{m}, \num{n}, \Obj 0)$۔ نو تناقض لرو۔
 
-اوس~$b < \num{m}$ فرض کړئ۔ بيا ځکه چې د~\olref{rep-less} له مخې
+اوس~$b < \num{m}$ فرض کړئ۔ بيا ځکه چې د~\refcase{oblique}\olref{rep-less} له مخې
 $\Th{Q} \Proves \lforall[w][(w <
   \num{m} \lif \lnot !A_g(w, \num{n}, \Obj 0))]$، نو
 $\lnot !A_g(b, \num{n}, \Obj 0)$ اخلو۔ دا يو ځل بيا له~(الف) سره

@@ -17,9 +17,8 @@
 بشپړتيا قضيې په ثبوت کښې مو د~\psOblique{!!{sentence}s} له يوه سازګار
 سټ~$\Gamma$ څخه پيل وکړ، هغه مو د~\psOblique{!!{sentence}s} يوه
 سازګار\iftag{FOL}{، مشبوع}{} او !!{complete} سټ~$\Gamma^*$ ته
-پراخ کړ، او بيا مو وښودله چې له~$\Gamma^*$ څخه په جوړ شوي
-\iftag{FOL}{ترمي
-  مدل~$\Struct{M(\Gamma^*)}$}{!!{valuation}~$\pAssign{v(\Gamma^*)}$}
+پراخ کړ، او بيا مو وښودله چې له~$\Gamma^*$ څخه په \iftag{FOL}{جوړ شوي ترمي
+  مدل~$\Struct{M(\Gamma^*)}$}{جوړه شوې !!{valuation}~$\pAssign{v(\Gamma^*)}$}
 کښې د~$\Gamma$ ټولې !!{sentence}s رښتونې دي؛ نو~$\Gamma$ د صدق وړ دے۔
 
 همدا طريقه د دې ښودلو دپاره کارولے شو چې د جملو يو په متناهي ډول
@@ -44,13 +43,13 @@
 
 \tagprob{FOL}
 \begin{prob}
-\olref[fol][com][cpd]{prop:fsat-ccs} ثابت کړئ۔~$\Proves$ مۀ کاروئ۔
+\olref[fol][com][cpd]{prop:fsat-ccs} ثابته کړئ۔~$\Proves$ مۀ کاروئ۔
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-\olref[pl][com][cpd]{prop:fsat-ccs} ثابت کړئ۔~$\Proves$ مۀ کاروئ۔
+\olref[pl][com][cpd]{prop:fsat-ccs} ثابته کړئ۔~$\Proves$ مۀ کاروئ۔
 \end{prob}
 \tagendprob
 
@@ -84,7 +83,7 @@ $\Gamma_n \cup \{!D_n\}$ هم همداسې دے؛ بې له دې چې
 
 \tagprob{FOL}
 \begin{prob}
-\olref[fol][com][cpd]{prop:fsat-instances} ثابت کړئ۔
+\olref[fol][com][cpd]{prop:fsat-instances} ثابته کړئ۔
 \end{prob}
 \tagendprob
 
@@ -133,23 +132,23 @@ $\iftag{FOL}{\Gamma'}{\Gamma}$ يو !!a{complete} او په متناهي ډول 
 صدق وړ سټ~$\Gamma^*$ ته غځېدلے شي\iftag{FOL}{، او~$\Gamma^*$ لا
 هم مشبوع دے}{}۔ \iftag{FOL}{د
 ترمي مدل~$\Struct{M(\Gamma^*)}$}{د
-!!{valuation}~$\pAssign{v(\Gamma^*)}$} د
+\psOblique{!!{valuation}}~$\pAssign{v(\Gamma^*)}$} د
 \olref[mod]{defn:termmodel} د جوړونې پر بنسټ جوړ کړئ۔\iftag{FOL}{
 پام وکړئ چې~\olref[mod]{prop:quant-termmodel} د~$\Gamma^*$ پر
 سازګارۍ (يا، په دې حساب، پر !!{complete} والي يا مشبوع والي) تکيه
 نۀ کوله؛ يوازې پر دې ئې تکيه کوله چې~$\Struct{M(\Gamma^*)}$ پوښلے
 دے۔}{} د صدق لم ثبوت
 (\olref[mod]{lem:truth}) هغه وخت هم سم پر مخ ځي چې
-\olref[ccs]{prop:ccs}\iftag{FOL}{ او
-\olref[hen]{prop:saturated-instances}}{} ته مراجعې
-\olref{prop:fsat-ccs}\iftag{FOL}{ او~\olref{prop:fsat-instances} ته په ترتيب سره}{ ته} په مراجعو
+\refcase{oblique}\olref[ccs]{prop:ccs}\iftag{FOL}{ او
+\refcase{oblique}\olref[hen]{prop:saturated-instances}}{} ته مراجعې
+\refcase{oblique}\olref{prop:fsat-ccs}\iftag{FOL}{ او~\refcase{oblique}\olref{prop:fsat-instances} ته په ترتيب سره}{ ته} په مراجعو
 بدلې کړو۔
 \end{proof}
 
 \tagprob{FOL}
 \begin{prob}
 د صدق لم~(\olref[fol][com][mod]{lem:truth}) بشپړ ثبوت په هغه بڼه
-وليکئ چې د~\olref[fol][com][cpd]{thm:compactness-direct} د ثبوت
+وليکئ چې د~\refcase{oblique}\olref[fol][com][cpd]{thm:compactness-direct} د ثبوت
 دپاره اړينه ده۔
 \end{prob}
 \tagendprob
@@ -157,7 +156,7 @@ $\iftag{FOL}{\Gamma'}{\Gamma}$ يو !!a{complete} او په متناهي ډول 
 \tagprob{notFOL}
 \begin{prob}
 د صدق لم~(\olref[pl][com][mod]{lem:truth}) بشپړ ثبوت په هغه بڼه
-وليکئ چې د~\olref[pl][com][cpd]{thm:compactness-direct} د ثبوت
+وليکئ چې د~\refcase{oblique}\olref[pl][com][cpd]{thm:compactness-direct} د ثبوت
 دپاره اړينه ده۔
 \end{prob}
 \tagendprob

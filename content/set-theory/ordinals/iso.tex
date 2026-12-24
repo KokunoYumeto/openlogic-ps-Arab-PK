@@ -43,7 +43,7 @@ $(g \circ f)\colon A \to C$ يو آيزومورفيزم دے.
 
 \begin{proof}
 $f$ او $g$ آيزومورفيزمونه $A \to B$ وګرځوئ. پايله به د
-استقرا په وسيله ثابت کړو، يعنې د \olref[wo]{propwoinduction} په کارولو سره.
+استقرا په وسيله ثابت کړو، يعنې د \refcase{oblique}\olref[wo]{propwoinduction} په کارولو سره.
 $a\in A$ وټاکئ او (د استقرا دپاره) فرض کړئ چې
 $(\forall b < a)f(b) = g(b)$ دے. $x \in B$ وټاکئ.
 
@@ -55,9 +55,9 @@ $g(f^{-1}(x)) \lessdot g(a)$ دے، ځکه چې $f$ او $g$
 نو $x \lessdot f(a)$ دے.
 
 په تعميمولو سره $(\forall x \in B)(x \lessdot f(a) \liff x \lessdot
-g(a))$ لرو. د \olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}
+g(a))$ لرو. د \refcase{oblique}\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}
 له مخې ترې $f(a) = g(a)$ نتيجه کېږي. نو د
-\olref[wo]{propwoinduction} له مخې $(\forall a \in A)f(a) = g(a)$ دے.
+\refcase{oblique}\olref[wo]{propwoinduction} له مخې $(\forall a \in A)f(a) = g(a)$ دے.
 \end{proof}\noindent
 دا تر يوه حده ښيي چې ښه ترتيبونه ټينګ دي. خو د دې د نور بيان
 دپاره به د نورو نښو معرفي کول ګټور وي.
@@ -82,11 +82,11 @@ $\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$ دے.
 \begin{proof}
 د نقيض د ردولو دپاره فرض کړئ چې $f \colon A \to A_a$ يو
 آيزومورفيزم دے. ځکه چې $f$ دوه اړخيزه يو پر يو تابع او $A_a \subsetneq A$
-دے، نو د \olref[wo]{wo:strictorder} په کارولو سره $b \in A$
+دے، نو د \refcase{oblique}\olref[wo]{wo:strictorder} په کارولو سره $b \in A$
 د $<$ له مخې د $A$ تر ټولو کوچنے !!{element} وګرځوئ چې
 $b \neq f(b)$ وي. دا به وښيو چې
 $(\forall x \in A)(x<b \liff x < f(b))$ دے؛ له دې به د
-\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}
+\refcase{oblique}\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders}
 له مخې $b = f(b)$ نتيجه شي، چې د نقيض ردول بشپړوي.
 
 فرض کړئ چې $x < b$ دے. نو $x = f(x)$ دے، د $b$ د ټاکنې له مخې.

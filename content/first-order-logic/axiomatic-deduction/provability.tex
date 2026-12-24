@@ -13,7 +13,7 @@
       {\olfileid[ps]{fol}{axd}{prv}}
       {\olfileid[ps]{pl}{axd}{prv}}
 
-\olsection{د \usetoken{S}{derivability} ځانګړتياوې}
+\olsection{د اشتقاق د وړتيا ځانګړتياوې}
 
 \begin{prop}[يکنواختي] که $\Gamma \subseteq \Delta$ او $\Gamma \Proves !A$ وي، نو $\Delta \Proves !A$ هم دے۔ \end{prop}
 
@@ -153,7 +153,7 @@ $\Gamma \Proves !B$۔}{}
 \end{enumerate} 
 \end{proof}
 
-\begin{probtag}{probOr,probAnd,probIf} د \olref[fol][axd][prv]{prop:provability-properties} ثبوت بشپړ کړئ۔
+\begin{probtag}{probOr,probAnd,probIf} د \refcase{oblique}\olref[fol][axd][prv]{prop:provability-properties} ثبوت بشپړ کړئ۔
 \end{probtag}
 
 \begin{thm}[عمومي کول] \ollabel{thm:Generalization} که $\Gamma \Proves !A$ وي او $x$ د $\Gamma$ په هېڅ !!{formula} کښې ازاد نۀ وي، نو $\Gamma \Proves \lforall[x][!A]$۔
@@ -199,7 +199,7 @@ $\Gamma \Proves !B$۔}{}
 \end{lem}
 
 \begin{proof}
-له فرضونو څخه $y$ د $c$ لپاره په $!A$ کښې !!{free for} دے او $x$ په $!A$ کښې ازاد نۀ دے؛ نو د مخکينۍ \olref{lem:free-for} له مخې $y$ د $x$ لپاره په $\Subst{!A}{x}{c}$ کښې !!{free for} دے۔ له دې راځي چې
+له فرضونو څخه $y$ د $c$ لپاره په $!A$ کښې !!{free for} دے او $x$ په $!A$ کښې ازاد نۀ دے؛ نو د مخکيني \olref{lem:free-for} له مخې $y$ د $x$ لپاره په $\Subst{!A}{x}{c}$ کښې !!{free for} دے۔ له دې راځي چې
 $\lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{x}{c} \Subst{}{y}{x}$
 يو اصل (\textbf{Ax1}) دے۔ ځکه چې $x$ په $!A$ کښې ازاد نۀ دے، $\Subst{!A}{x}{c} \Subst{}{y}{x} = \Subst{!A}{y}{c}$ لرو؛ نو
 \[

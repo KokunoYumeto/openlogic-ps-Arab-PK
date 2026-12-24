@@ -13,11 +13,11 @@
 \begin{explain}
 د !!{variable} ګومارنه~$s$ \emph{هر} متغير ته يو ارزښت ورکوي---او
 متغيرونه بې‌شمېره دي۔ البته دا اړينه نۀ ده۔ موږ له !!{variable}
-ګومارنو څخه يوازې د اسانتيا دپاره غواړو چې ټولو !!{variable}s ته
+ګومارنو څخه يوازې د اسانتيا دپاره غواړو چې ټولو \psOblique{!!{variable}s} ته
 ارزښتونه وګوماري۔ د يوه ترم~$t$ ارزښت، او دا چې !!a{formula}~$!A$ د
 ګومارنې~$s$ په نسبت په !!a{structure} کښې صدق کوي که نۀ، يوازې په هغو
 ارزښتونو پورې تړلي دي چې~$s$ ئې د~$t$ !!{variable}s او د~$!A$ ازادو
-!!{variable}s ته ګوماري۔ د لاندې دوو قضيو منځپانګه همدا ده۔ د «پورې
+\psOblique{!!{variable}s} ته ګوماري۔ د لاندې دوو قضيو منځپانګه همدا ده۔ د «پورې
 تړلي دي» مانا دقيقه کولو دپاره ښيو چې هرې دوې هغه متغير ګومارنې چې
 د~$t$ پر ټولو متغيرونو سره موافقې وي، هغه ته يو شان ارزښت ورکوي؛ او
 که دوې متغير ګومارنې د~$!A$ پر ټولو ازادو متغيرونو سره موافقې وي، نو
@@ -87,7 +87,7 @@ $\eq[t_1][t_2]$۔ په وروستيو دوو حالتونو کښې يوازې د
     \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
     \in \Assign{R}{M}.
     \]
-    د $i = 1$, \dots,~$k$ دپاره، د \olref{prop:valindep} له مخې
+    د $i = 1$, \dots,~$k$ دپاره، د \refcase{oblique}\olref{prop:valindep} له مخې
     $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$۔ نو دا هم لرو چې
     $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
     \in \Assign{R}{M}$؛ له دې امله $\Sat{M}{\indfrm}[s_2]$۔}
@@ -96,21 +96,21 @@ $\eq[t_1][t_2]$۔ په وروستيو دوو حالتونو کښې يوازې د
     بيا $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$۔ نو
     \begin{align*}
       \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
-      & \text{(د \olref{prop:valindep} له مخې)} \\
+      & \text{(د \refcase{oblique}\olref{prop:valindep} له مخې)} \\
       & = \Value{t_2}{M}[s_1]
       & \text{(ځکه چې $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
       &= \Value{t_2}{M}[s_2]
-      & \text{(د \olref{prop:valindep} له مخې)،}
+      & \text{(د \refcase{oblique}\olref{prop:valindep} له مخې)،}
     \end{align*}
     نو $\Sat{M}{\eq[t_1][t_2]}[s_2]$۔}
 \end{enumerate}
 
-اوس فرض کړئ چې د~$!A$ څخه د لږ پېچليو ټولو !!{formula}s~$!B$ دپاره
+اوس فرض کړئ چې د~$!A$ څخه د لږ پېچليو ټولو \psOblique{!!{formula}s}~$!B$ دپاره
 $\Sat{M}{!B}[s_1]$ هله او يوازې هله چې $\Sat{M}{!B}[s_2]$۔ استقرايي
 ګام د~$!A$ د اصلي چلوونکي له مخې په حالتونو وېشل کېږي۔ په هر
 حالت کښې يوازې د !!{biconditional} مخامخ لور ثابتوو؛ د شاتني لور
 ثبوت ئې هم‌شکله دے۔ د سورونو له حالتونو پرته، په ټولو حالتونو کښې
-استقرايي فرض د~$!A$ پر فرعي !!{formula}s~$!B$ کاروو۔ د~$!B$ ازاد
+استقرايي فرض د~$!A$ پر فرعي \psOblique{!!{formula}s}~$!B$ کاروو۔ د~$!B$ ازاد
 متغيرونه د~$!A$ د ازادو متغيرونو په منځ کښې دي۔ نو که~$s_1$ او~$s_2$
 د~$!A$ پر ازادو متغيرونو سره موافقې وي، د~$!B$ پر هغو هم موافقې دي،
 او استقرايي فرض پر~$!B$ کارول کېدے شي۔
@@ -205,7 +205,7 @@ $\Sat{M}{!A}[s_1]$ هله او يوازې هله چې $\Sat{M}{!A}[s_2]$۔
 \end{proof}
 
 \begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
-د \olref[fol][syn][ass]{prop:satindep} ثبوت بشپړ کړئ۔
+د \refcase{oblique}\olref[fol][syn][ass]{prop:satindep} ثبوت بشپړ کړئ۔
 \end{probtag}
 
 \begin{explain}
@@ -228,7 +228,7 @@ $\Sat{M}{!A}[s']$۔
   $s'$ هره متغير ګومارنه ونيسئ۔ څرنګه چې~$!A$ !!a{sentence} ده، ازاد
   متغيرونه نۀ لري؛ نو هره متغير ګومارنه~$s'$ په څرګند ډول د~$!A$
   ټولو ازادو متغيرونو ته هماغه څيزونه ګوماري چې~$s$ ئې ګوماري۔ نو د
-  \olref{prop:satindep} شرط پوره کېږي، او
+  \refcase{oblique}\olref{prop:satindep} شرط پوره کېږي، او
   $\Sat{M}{!A}[s]$ هله او يوازې هله چې $\Sat{M}{!A}[s']$۔
 \end{proof}
 
@@ -287,7 +287,7 @@ $!A \in \Gamma$ دپاره $\Sat{M}{!A}$۔
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}
-فرض کړئ~$\Lang L$ له !!{function}s پرته ژبه ده۔ د
+فرض کړئ~$\Lang L$ له \psOblique{!!{function}s} پرته ژبه ده۔ د
 !!{structure}~$\Struct M$، !!a{constant}~$c$، او
 $a \in \Domain M$ په لرلو سره، $\Struct M[a/c]$ هغه !!{structure}
 تعريف کړئ چې کټ مټ د~$\Struct M$ په شان دے، خو

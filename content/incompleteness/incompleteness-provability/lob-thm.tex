@@ -54,7 +54,7 @@ $!A$ !!{derive} کولے شي، نو~$!A$ رښتيا دے»۔ دا خبره، ا
 \begin{thm}\ollabel{thm:lob}
 فرض کړئ~$\Th{T}$ داسې !!a{axiomatizable} تيوري ده چې~$\Th{Q}$
 غځوي، او~$\OProv[\Th{T}](y)$ هغه فارمول دے چې د
-\olref[prc]{sec} شرطونه P1--P3 پوره کوي۔ که~$\Th{T}$،
+\refcase{oblique}\olref[prc]{sec} شرطونه P1--P3 پوره کوي۔ که~$\Th{T}$،
 $\OProv[\Th{T}](\gn{!A}) \lif !A$ !!{derive}s کړي، نو په حقيقت
 کښې~$\Th{T}$، $!A$ هم !!{derive}s کوي۔
 \end{thm}
@@ -88,7 +88,7 @@ $\Th{T} \Proves/
 ثابت ټکے په پورته لنډ استدلال کښې له~$X$ جملې سره سمون لري۔
 \end{explain}
 
-\begin{proof}[د \olref{thm:lob} ثبوت]
+\begin{proof}[د \refcase{oblique}\olref{thm:lob} ثبوت]
 فرض کړئ~$!A$ داسې !!a{sentence} ده چې~$\Th{T}$،
 $\OProv[\Th{T}](\gn{!A}) \lif !A$ !!{derive}s کوي۔ $!B(y)$
 دې !!{formula}~$\OProv[\Th{T}](y)
@@ -100,29 +100,29 @@ $!D \liff !B(\gn{!D})$ !!{derive}s کوي۔ بيا لاندې هره يوه
   & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
   & \qquad \text{$!D$ د~$!B(y)$ ثابت ټکے دے}\notag \\
   & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
-  & \qquad\text{له \olref{L-1} څخه}\notag\\
+  & \qquad\text{له \refcase{oblique}\olref{L-1} څخه}\notag\\
   & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
-  & \qquad \text{له \olref{L-2} څخه د P1 شرط له مخې}\notag \\
+  & \qquad \text{له \refcase{oblique}\olref{L-2} څخه د P1 شرط له مخې}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
   \ollabel{L-4}\\
-  &\qquad \text{له \olref{L-3} څخه د P2 شرط له مخې}\notag \\
+  &\qquad \text{له \refcase{oblique}\olref{L-3} څخه د P2 شرط له مخې}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
-  &\qquad \text{له \olref{L-4} څخه د P2 شرط له مخې بيا} \notag\\
+  &\qquad \text{له \refcase{oblique}\olref{L-4} څخه د P2 شرط له مخې بيا} \notag\\
 & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
   & \qquad\text{!!{derivability} د P3 شرط له مخې} \notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
-  &\qquad\text{له \olref{L-5} او \olref{L-6} څخه}\notag\\
+  &\qquad\text{له \refcase{oblique}\olref{L-5} او \refcase{oblique}\olref{L-6} څخه}\notag\\
   & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
   &\qquad\text{د قضيې د فرض له مخې} \notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
-  &\qquad\text{له \olref{L-7} او \olref{L-8} څخه}\notag\\
+  &\qquad\text{له \refcase{oblique}\olref{L-7} او \refcase{oblique}\olref{L-8} څخه}\notag\\
   & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
-  & \qquad \text{له \olref{L-1} څخه}\notag \\
+  & \qquad \text{له \refcase{oblique}\olref{L-1} څخه}\notag \\
   & !D \ollabel{L-11}\\
-  & \qquad\text{له \olref{L-9} او \olref{L-10} څخه}\notag \\
+  & \qquad\text{له \refcase{oblique}\olref{L-9} او \refcase{oblique}\olref{L-10} څخه}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
-  & \qquad\text{له \olref{L-11} څخه د P1 شرط له مخې}\notag \\
-  & !A \qquad\qquad\text{له \olref{L-9} او \olref{L-12} څخه}\notag
+  & \qquad\text{له \refcase{oblique}\olref{L-11} څخه د P1 شرط له مخې}\notag \\
+  & !A \qquad\qquad\text{له \refcase{oblique}\olref{L-9} او \refcase{oblique}\olref{L-12} څخه}\notag
 \end{align}
 \end{proof}
 

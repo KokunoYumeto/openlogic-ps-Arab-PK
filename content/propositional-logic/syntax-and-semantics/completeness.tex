@@ -12,7 +12,7 @@
 
 \begin{defn}
 \ollabel{def:MaxCon}
-د !!{formula}s سټ $\Gamma$ هغه وخت \emph{اعظمي سازګار} دے چې پخپله سازګار وي او، که $\Delta$ داسې سازګار سټ وي چې $\Gamma
+د \psOblique{!!{formula}s} سټ $\Gamma$ هغه وخت \emph{اعظمي سازګار} دے چې پخپله سازګار وي او، که $\Delta$ داسې سازګار سټ وي چې $\Gamma
 \subseteq \Delta$، نو $\Gamma = \Delta$۔
 \end{defn}
 
@@ -29,7 +29,7 @@
 
 \begin{proof}
 \begin{enumerate}
-\item فرض کړئ $!A \in \Gamma$۔ که $\lnot !A \in \Gamma$ هم وي، $\Gamma$ ناسازګار دے۔ که نۀ $!A$ او نۀ $\lnot!A$ په $\Gamma$ کښې وي، د \olref[pl][axd][prv]{prop:provability-exhaustive} له مخې له $\Gamma\cup\{!A\}$ او $\Gamma \cup \{\lnot !A\}$ څخه لږ تر لږه يو سازګار دے۔ دا معنا لري چې $\Gamma$ اعظمي نۀ دے۔ بل لورے په همدغه ډول ثابتېږي۔
+\item فرض کړئ $!A \in \Gamma$۔ که $\lnot !A \in \Gamma$ هم وي، $\Gamma$ ناسازګار دے۔ که نۀ $!A$ او نۀ $\lnot!A$ په $\Gamma$ کښې وي، د \refcase{oblique}\olref[pl][axd][prv]{prop:provability-exhaustive} له مخې له $\Gamma\cup\{!A\}$ او $\Gamma \cup \{\lnot !A\}$ څخه لږ تر لږه يو سازګار دے۔ دا معنا لري چې $\Gamma$ اعظمي نۀ دے۔ بل لورے په همدغه ډول ثابتېږي۔
 \item که $!A \in \Gamma$، نو ښکاره ده چې $\Gamma \Proves !A$۔ اوس فرض کړئ $\Gamma \Proves !A$۔ که $!A \notin \Gamma$، د \olref{lem:truth-1} له مخې $\lnot !A \in \Gamma$۔ بيا $\Gamma \Proves
   !A$ او $\Gamma \Proves \lnot !A$، چې د سازګارۍ خلاف دي۔
 \item تمرين۔
@@ -49,7 +49,7 @@
 \end{thm}
 
 \begin{proof}
-فرض کړئ $!A_0$، $!A_1$،~\dots{} د ژبې د ټولو !!{formula}s بشپړ نوملړ دے۔ د !!{formula}s مخ په زياتېدو سټونه $\Gamma_0$، $\Gamma_1$،~\dots{} په بازګښتي ډول داسې ټاکو:
+فرض کړئ $!A_0$، $!A_1$،~\dots{} د ژبې د ټولو \psOblique{!!{formula}s} بشپړ نوملړ دے۔ د \psOblique{!!{formula}s} مخ په زياتېدو سټونه $\Gamma_0$، $\Gamma_1$،~\dots{} په بازګښتي ډول داسې ټاکو:
 \begin{align*}
 \Gamma_0 & = \Gamma\\
 \Gamma_{n+1} &  =
@@ -76,7 +76,7 @@
 \end{cor}
 
 \begin{proof}
-که $\Gamma\Proves/ !A$، د \olref[pl][axd][prv]{prop:prov-incons} له مخې $\Gamma \cup \{\lnot !A\}$ سازګار دے۔ د بشپړتيا د قضيې له مخې $\Gamma \cup
+که $\Gamma\Proves/ !A$، د \refcase{oblique}\olref[pl][axd][prv]{prop:prov-incons} له مخې $\Gamma \cup \{\lnot !A\}$ سازګار دے۔ د بشپړتيا د قضيې له مخې $\Gamma \cup
 \{\lnot !A\}$ د صدق وړ دے، نو $\Gamma \Entails/ !A$۔
 \end{proof}
 

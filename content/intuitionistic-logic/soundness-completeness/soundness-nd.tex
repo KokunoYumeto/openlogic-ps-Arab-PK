@@ -66,7 +66,7 @@
     \iftag{probOr}{تمرين۔}{په مقدمو ختمېدونکي !!{derivation}s دا دي:
       $!B \lor !C$ له \psOblique{!!{undischarged}s} فرضونو~$\Gamma$ څخه،
       $!D$ له \psOblique{!!{undischarged}s} فرضونو
-      $\Delta_1 \cup \{!B\}$ څخه، او $!D$ له !!{undischarged}
+      $\Delta_1 \cup \{!B\}$ څخه، او $!D$ له \psOblique{!!{undischarged}}
       فرضونو~$\Delta_2 \cup \{!C\}$ څخه۔ نو $\Gamma \Proves
       !B \lor !C$، $\Delta_1 \cup \{!B\} \Proves !D$ او
       $\Delta_2 \cup \{!C\} \Proves !D$ لرو۔ د استقرايي فرض له
@@ -101,7 +101,7 @@
     $w'$ لپاره چې $Rww'$ وي، که $\mSat{M}{!B}[w']$ وي، نو
     $\mSat{M}{!C}[w']$ وي۔ نو $Rww'$ او
     $\mSat{M}{!B}[w']$ فرض کړئ۔ د
-    \olref[sem][rel]{prop:true-monotonic} له مخې
+    \refcase{oblique}\olref[sem][rel]{prop:true-monotonic} له مخې
     $\mSat{M}{\Gamma}[w']$ وي۔ ځکه
     $\Gamma \cup \{!B\} \Entails !C$، نو
     $\mSat{M}{!C}[w']$ وي؛ همدا مو غوښتل۔
@@ -143,7 +143,7 @@
 \end{proof}
 
 \begin{prob}
-  د \olref[int][sc][snd]{thm:soundness} ثبوت بشپړ کړئ۔ د
+  د \refcase{oblique}\olref[int][sc][snd]{thm:soundness} ثبوت بشپړ کړئ۔ د
   $\Intro\lnot$ او $\Elim\lnot$ د حالتونو لپاره د
   \olref[int][sem][rel]{defn:true-at-w} له مخې د
   $\mSat{M}{\lnot !A}[w]$ تعريف وکاروئ؛ يعنې $\lnot !A$ د

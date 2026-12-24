@@ -94,8 +94,8 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
     \UnaryInf$\Gamma \fCenter \Delta, !A$
   \end{prooftree}
   د استقرايي فرض له مخې $\Gamma \Sequent \Delta$ معتبر دے؛ يعنې
-  د هر \iftag{FOL}{!!{structure}~$\Struct{M}$}
-  {!!{valuation}~$\pAssign{v}$} دپاره يا کوم
+  د \iftag{FOL}{هر !!{structure}~$\Struct{M}$}
+  {هرې \psOblique{!!{valuation}}~$\pAssign{v}$} دپاره يا کوم
   $!C \in \Gamma$ شته چې
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ وي، يا کوم
   $!C \in \Delta$ شته چې
@@ -260,7 +260,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   (الف) $\Sat/{M}{!A(t)}$، (ب) د کوم $!C \in \Gamma$ دپاره
   $\Sat/{M}{!C}$، يا (ج) د کوم $!C \in \Delta$ دپاره
   $\Sat{M}{!C}$ دے۔ په (الف) حالت کښې، د
-  \olref[syn][sem]{prop:quant-terms} له مخې، که
+  \refcase{oblique}\olref[syn][sem]{prop:quant-terms} له مخې، که
   $\Sat{M}{\lforall[x][!A(x)]}$ وي، نو $\Sat{M}{!A(t)}$ دے۔ ځکه
   $\Sat/{M}{!A(t)}$، نو
   $\Sat/{M}{\lforall[x][!A(x)]}$۔ په (ب) او (ج) حالتونو کښې
@@ -290,22 +290,22 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
   $!C \in \Gamma$ دپاره $\Sat{M}{!C}$، او د هر
   $!C \in \Delta$ دپاره $\Sat/{M}{!C}$۔ بايد وښيو چې (الف) سم دے،
   يعنې $\Sat{M}{\lforall[x][!A(x)]}$۔ د
-  \olref[syn][ass]{prop:sat-quant} له مخې کافي ده وښيو چې د ټولو
+  \refcase{oblique}\olref[syn][ass]{prop:sat-quant} له مخې کافي ده وښيو چې د ټولو
   متغير ګومارنو~$s$ دپاره $\Sat{M}{!A(x)}[s]$۔ نو يو اختياري
   متغير ګومارنه~$s$ ونيسئ۔ داسې جوړښت~$\Struct{M'}$ په پام کښې
   ونيسئ چې د~$\Struct{M}$ په شان دے، پرته له دې چې
   $\Assign{a}{M'} = s(x)$۔ د
-  \olref[syn][ext]{cor:extensionality-sent} له مخې، د هر
+  \refcase{oblique}\olref[syn][ext]{cor:extensionality-sent} له مخې، د هر
   $!C \in \Gamma$ دپاره $\Sat{M'}{!C}$؛ ځکه $a$ په~$\Gamma$ کښې
   نۀ راځي، او د هر $!C \in \Delta$ دپاره $\Sat/{M'}{!C}$۔ خو
   مقدمه معتبره ده، نو $\Sat{M'}{!A(a)}$۔ د
-  \olref[syn][ass]{prop:sentence-sat-true} له مخې
+  \refcase{oblique}\olref[syn][ass]{prop:sentence-sat-true} له مخې
   $\Sat{M'}{!A(a)}[s]$، ځکه $!A(a)$ يوه جمله ده۔ اوس
   $\varAssign{s}{s}{x}$ او
   $s(x) = \Value{a}{M'}[s]$، ځکه $\Struct{M'}$ مو همداسې تعريف
   کړے دے۔ نو \olref[syn][ext]{prop:ext-formulas} پلي کېږي او
   $\Sat{M'}{!A(x)}[s]$ ترلاسه کوو۔ ځکه $a$ په~$!A(x)$ کښې نۀ راځي،
-  د \olref[syn][ext]{prop:extensionality} له مخې
+  د \refcase{oblique}\olref[syn][ext]{prop:extensionality} له مخې
   $\Sat{M}{!A(x)}[s]$۔ ځکه $s$ اختياري و، دا مو ثابت کړل چې د ټولو
   متغير ګومارنو دپاره $\Sat{M}{!A(x)}[s]$۔
 \item وروستنے استنتاج \LeftR{\lexists} دے: تمرين۔
@@ -385,13 +385,13 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
 
 \tagprob{FOL}
 \begin{prob}
-د \olref[fol][seq][sou]{thm:sequent-soundness} ثبوت بشپړ کړئ۔
+د \refcase{oblique}\olref[fol][seq][sou]{thm:sequent-soundness} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-د \olref[pl][seq][sou]{thm:sequent-soundness} ثبوت بشپړ کړئ۔
+د \refcase{oblique}\olref[pl][seq][sou]{thm:sequent-soundness} ثبوت بشپړ کړئ۔
 \end{prob}
 \tagendprob
 
@@ -409,7 +409,7 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$۔
 که $\Gamma \Proves !A$ وي، نو د کوم متناهي فرعي سټ
 $\Gamma_0 \subseteq \Gamma$ دپاره د
 $\Gamma_0 \Sequent !A$ !!a{derivation} شته۔ د
-\olref{thm:sequent-soundness} له مخې، هر
+\refcase{oblique}\olref{thm:sequent-soundness} له مخې، هر
 \iftag{FOL}{!!{structure}~$\Struct{M}$}
 {!!{valuation}~$\pAssign{v}$} يا کوم $!B \in \Gamma_0$
 ناسموي يا $!A$ رښتيا کوي۔ نو که
@@ -426,10 +426,9 @@ $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ هم دے۔
 موږ نقيض عکس ثابتوو۔ فرض کړئ $\Gamma$ سازګار نۀ دے۔ بيا يو
 متناهي $\Gamma_0 \subseteq \Gamma$ او د
 $\Gamma_0 \Sequent \quad$ !!a{derivation} شته۔ د
-\olref{thm:sequent-soundness} له مخې
-$\Gamma_0 \Sequent \quad$ معتبر دے۔ په بله وينا، د هر
-\iftag{FOL}{!!{structure}~$\Struct{M}$}
-{!!{valuation}~$\pAssign{v}$} دپاره داسې
+\refcase{oblique}\olref{thm:sequent-soundness} له مخې
+$\Gamma_0 \Sequent \quad$ معتبر دے۔ په بله وينا، د \iftag{FOL}{هر !!{structure}~$\Struct{M}$}
+{هرې \psOblique{!!{valuation}}~$\pAssign{v}$} دپاره داسې
 $!C \in \Gamma_0$ شته چې
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$، او ځکه
 $\Gamma_0 \subseteq \Gamma$، دغه $!C$ په~$\Gamma$ کښې هم دے۔

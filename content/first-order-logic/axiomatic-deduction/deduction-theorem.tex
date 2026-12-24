@@ -16,7 +16,7 @@
 \olsection{د استنتاج قضيه}
 
 لکه چې مو وليدل، په بديهي نظام کښې !!{derivation}s ورکول ستونزمن
-دي، او !!{derivation}s موندل هم ګرانېږي۔ د !!{formula}s اوږدې لړۍ
+دي، او !!{derivation}s موندل هم ګرانېږي۔ د \psOblique{!!{formula}s} اوږدې لړۍ
 په رښتيا ليکلو پر ځاے، زياتره دا استدلال اسانه وي چې داسې
 !!{derivation}s شته؛ د دې دپاره څو ساده پايلې کاروو۔ درې داسې پايلې
 مو لا ثابتې کړې دي: \olref[ptn]{prop:reflexivity} وايي کله چې
@@ -39,7 +39,7 @@ $!A \Proves !B$ وي، نو $\Gamma \Proves !B$۔ دا د مودوس پوننس 
     2. & $!A \lif !B$ & فرض\\
     3. & $!B$ & 1, 2, مودوس پوننس
   \end{derivation}
-  د \olref[ptn]{prop:transitivity} له مخې $\Gamma \Proves !B$۔
+  د \refcase{oblique}\olref[ptn]{prop:transitivity} له مخې $\Gamma \Proves !B$۔
 \end{proof}
 
 په دې برخه کښې تر ټولو مهمه پايله چې کاروو ئې د استنتاج قضيه ده:
@@ -51,10 +51,10 @@ $!A \Proves !B$ وي، نو $\Gamma \Proves !B$۔ دا د مودوس پوننس 
 
 \begin{proof}
 د ``که'' لورے سمدستي دے۔ که $\Gamma \Proves !A \lif !B$ وي، د
-\olref[ptn]{prop:monotonicity} له مخې
+\refcase{oblique}\olref[ptn]{prop:monotonicity} له مخې
 $\Gamma \cup \{!A\} \Proves !A \lif !B$ هم دے۔ همدارنګه د
-\olref[ptn]{prop:reflexivity} له مخې
-$\Gamma \cup \{!A\} \Proves !A$۔ نو د \olref{prop:mp} له مخې
+\refcase{oblique}\olref[ptn]{prop:reflexivity} له مخې
+$\Gamma \cup \{!A\} \Proves !A$۔ نو د \refcase{oblique}\olref{prop:mp} له مخې
 $\Gamma \cup \{!A\} \Proves !B$۔
 
 د ``يوازې که'' لوري دپاره له~$\Gamma \cup \{!A\}$ څخه د~$!B$ د
@@ -65,7 +65,7 @@ $\Gamma \cup \{!A\} \Proves !B$۔
 !!^a{derivation} يوازې له~$!B$ څخه جوړ وي؛ او که سم وي، $!B$ يا
 $\in \Gamma \cup \{!A\}$ وي يا بديهي اصل وي۔
 که $!B \in \Gamma$ وي يا بديهي اصل وي، نو $\Gamma \Proves !B$۔
-همدارنګه د \olref[prp]{ax:lif1} له مخې
+همدارنګه د \refcase{oblique}\olref[prp]{ax:lif1} له مخې
 $\Gamma \Proves !B \lif (!A \lif !B)$، او \olref{prop:mp} موږ ته
 $\Gamma \Proves !A \lif !B$ راکوي۔ که $!B \in \{ !A\}$ وي، نو
 $\Gamma \Proves !A \lif !B$؛ ځکه وروستۍ !!{sentence}
@@ -85,12 +85,12 @@ $\Gamma \cup \{!A\} \Proves !C$، او اړوند !!{derivation}s لنډ دي،
   & \Gamma \Proves !A \lif (!C \lif !B); \\
   & \Gamma \Proves !A \lif !C.
 \end{align*}
-خو د \olref[prp]{ax:lif2} له مخې دا هم لرو:
+خو د \refcase{oblique}\olref[prp]{ax:lif2} له مخې دا هم لرو:
 \[
 \Gamma \Proves (!A \lif (!C \lif !B)) \lif
 ((!A\lif !C)  \lif (!A \lif !B)),
 \]
-او د \olref{prop:mp} دوه تطبيقونه، لکه چې پکار ده،
+او د \refcase{oblique}\olref{prop:mp} دوه تطبيقونه، لکه چې پکار ده،
 $\Gamma \Proves !A \lif !B$ راکوي۔
 \end{proof}
 
@@ -119,13 +119,13 @@ $\Gamma \Proves !A \lif !B$ راکوي۔
 
 \tagprob{FOL}
 \begin{prob}
-  \olref[fol][axd][ded]{prop:derivfacts} ثابت کړئ۔
+  \olref[fol][axd][ded]{prop:derivfacts} ثابته کړئ۔
 \end{prob}
 \tagendprob
 
 \tagprob{notFOL}
 \begin{prob}
-  \olref[pl][axd][ded]{prop:derivfacts} ثابت کړئ۔
+  \olref[pl][axd][ded]{prop:derivfacts} ثابته کړئ۔
 \end{prob}
 \tagendprob
 
