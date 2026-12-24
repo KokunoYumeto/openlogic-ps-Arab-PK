@@ -272,6 +272,16 @@
   }%
 }
 
+% A figure or table set sideways (package rotating): the package gives its box the
+% width zero, and a box of that width set from right to left draws its content on
+% the other side, off the page. A box from left to right around it keeps the place
+\newcommand\ol@sidewaysltr[1]{%
+  \xpatchcmd#1{\wd\rot@float@box\z@}%
+    {\setbox\rot@float@box\hbox dir TLT{\box\rot@float@box}\wd\rot@float@box\z@}%
+    {}{\PackageWarning{open-logic-fonts}{sideways figures not adjusted}}}
+\AddToHook{package/rotating/after}{%
+  \ol@sidewaysltr\endsidewaysfigure \ol@sidewaysltr\endsidewaystable}
+
 % Debug builds: the labels in the margin are set from left to right, and
 % labels inside a long table are not shown (marginnote does not end there)
 \newcommand\ol@marginltr{%
