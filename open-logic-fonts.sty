@@ -296,3 +296,6 @@
 \AddToHook{env/longtable/begin}{%
   \ifdefined\oldebugnote\RenewDocumentCommand\oldebugnote{s o m}{}\fi}
 \makeatother
+% babel 26.13 to 26.17: white space at the end of a line is moved out of the direction it stands in, and the signs of a formula that breaks there
+% (equivalence, at most, subset, minus: signs with low codes in the fonts of the formulas) count as white space, so that "A =" became "= A". Switched off.
+\AtBeginDocument{\directlua{if Babel and Babel.reset_lines then Babel.reset_lines = function(head) return head end end}}
