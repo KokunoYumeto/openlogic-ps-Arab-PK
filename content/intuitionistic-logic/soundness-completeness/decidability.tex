@@ -23,28 +23,27 @@ $\Gamma \Proves/ !A$ دپاره د نامتناهي شمېر نړۍو لرونک
 
 \begin{proof}
   فرض کړئ $\mModel{M}=\tuple{W, R, V}$ داسې وي چې
-  $\mSat/{M}{!A}$، او $P$ د هغو \psOblique{!!{propositional variable}s} سټ
-  وي چې په~$!A$ کښې راځي۔ $\mModel{M'}=\tuple{W', R', V'}$
+  $\mSat/{M}{!A}$، او $\Sigma$ د~$!A$ د \psOblique{!!{subformula}s} سټ
+  وي۔ $\mModel{M'}=\tuple{W', R', V'}$
   داسې تعريف کړئ چې $W' = \Setabs{[w]}{w \in W}$ وي، چېرته
-  چې $[w] = \Setabs{p \in P}{w \in V(p)}$؛ $R'$ د فرعي سټ
+  چې $[w] = \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}$؛ $R'$ د فرعي سټ
   اړيکه وي، او $V'(p)=\Setabs{[w]}{p \in [w]}$ وي۔ بايد
   څرګنده وي چې $W'$ متناهي سټ او $\mModel{M'}$
   !!a{relational model} دے۔
 
-  پر~$!A$ د استقرا له لارې د هغو ټولو
-  \psOblique{!!{formula}s}~$!A$ دپاره چې يوازې له~$P$ څخه
-  !!{propositional variable}s کاروي، دا ښودل کېدے شي:
+  پر~$!B$ د استقرا له لارې د ټولو~$!B \in \Sigma$ دپاره
+  دا ښودل کېدے شي:
   \[
-    \mSat{M}{!A}[w] \text{ هله او يوازې هله چې } \mSat{M'}{!A}[{[w]}]
+    \mSat{M}{!B}[w] \text{ هله او يوازې هله چې } \mSat{M'}{!B}[{[w]}]
   \]
   دا لوستونکي ته د تمرين په توګه پرېږدو۔
 \end{proof}
 
 \begin{prob}
 د \refcase{oblique}\olref[int][sc][dec]{thm:decidability} ثبوت په دې ښودلو
-بشپړ کړئ چې د ټولو داسې \psOblique{!!{formula}s}~$!A$ دپاره چې يوازې له~$P$
-څخه بياني متغيرونه کاروي، $\mSat{M,w}{!A}$ هله او يوازې هله
-چې $\mSat{M',[w]}{!A}$ وي۔
+بشپړ کړئ چې د ټولو~$!B \in \Sigma$ دپاره
+$\mSat{M,w}{!B}$ هله او يوازې هله
+چې $\mSat{M',[w]}{!B}$ وي۔
 \end{prob}
 
 له \refcase{oblique}\olref{thm:decidability} څخه دا راځي چې د~$\Entails !A$

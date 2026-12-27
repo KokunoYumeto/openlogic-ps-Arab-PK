@@ -34,7 +34,9 @@ $\{\True,\False\}$ محدودې شي، کټ مټ کلاسيکې صدق تابع�
     که~$x, y \in \{\True, \False\}$ وي۔
   \end{enumerate}
   نو هره داسې ارزښت ټاکنه~$\pAssign v$ چې~$V$ ته ځي
-  او~$\pAssign v(p) \in \{\True,\False\}$ وي،
+  او د هر !!{propositional variable}~$p$ دپاره~$\pAssign v(p) \in \{\True,\False\}$ وي،
+  د هر هغه !!{formula}~$!A$ دپاره چې له \psOblique{!!{propositional variable}s}
+  څخه يوازې په دې نښلوونکو جوړ شوے وي،
   $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ پوره کوي۔
 \end{prop}
 
@@ -89,9 +91,8 @@ $!A \ident (!B \lif !C)$ وي، په همدې ډول دي۔
   $\pValue v[\Log L](!A) = \True$ او
   $\pValue v[\Log L](!B) = \False$ دي۔ ځکه چې
   $\True \in V^+$ او~$\False \notin V^+$ دي، له دې څخه
-  $\pAssign v
-  \Entails[\Log L] \Gamma$ او
-  $\pAssign v \Entails/[\Log L] !B$ راوځي؛ يعنې
+  $\pSat{v}{\Gamma}[\Log L]$ او
+  $\pSat/{v}{!B}[\Log L]$ راوځي؛ يعنې
   $\Gamma \Entails/[\Log L] !B$۔
 \end{proof}
 \end{document}

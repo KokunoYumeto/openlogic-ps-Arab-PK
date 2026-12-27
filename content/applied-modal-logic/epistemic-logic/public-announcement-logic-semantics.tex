@@ -112,12 +112,17 @@ p}[w_1]$ لازمېږي۔ خو د اعلان د پايلې په اړه تر دې
 ځواب نفي دے، که څۀ هم ښايي حيرانوونکے وي۔ ان داسې !!{formula}s
 په رښتيا اعلانېدل ممکن دي چې تر اعلان وروسته نور رښتيا نۀ وي۔
 د بېلګې په توګه، په \olref{fig:announcement-example} کښې په~$w_1$
-د $p \land \lnot \Knows_b p$ د اعلان اغېز وګورئ۔ په حقيقت کښې
-$\mModel M \mid p$ او $\mModel M \mid (p \land \lnot \Knows_b p)$
-يو شان مدل دے۔ خو لکه چې مخکې مو يادونه کړې ده،
-$\mSat{M \mid p}{\Knows_b
-p}[w'_1]$ دے۔ نو $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
-(p \land \lnot \Knows_b p)}[w'_1]$ دے۔ په دې توګه دا داسې
+د $p \land \lnot \Knows_b p$ د اعلان اغېز وګورئ۔ څنګه چې
+$\mSat{M}{\Knows_b p}[w_3]$ دے، نو $\mModel M \mid (p \land \lnot \Knows_b p)$
+هماغه $\mModel M \mid p$ دے، خو بې له~$w'_3$۔ په دواړو مدلونو کښې
+$w'_1$ يوازينۍ نړۍ ده چې له~$w'_1$ څخه د~$b$ دپاره د لاسرسي وړ ده؛
+نو لکه څنګه چې $\mSat{M \mid p}{\Knows_b p}[w'_1]$ دے، همداسې
+$\mSat{M \mid (p \land \lnot \Knows_b p)}{\Knows_b p}[w'_1]$ هم دے۔
+له دې امله لرو
+\[
+\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1],
+\]
+نو دا داسې
 !!a{formula} دے چې له اعلان وروسته نارښتيا کېږي۔
 
 \end{document}

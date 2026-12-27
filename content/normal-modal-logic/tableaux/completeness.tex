@@ -46,25 +46,25 @@
 
 \begin{explain}
 د بېلګې په توګه، که بشپړه څانګه $\sFmla{\True}{!B
-  \land !C}$ ولري، نو $\sFmla{\True}{!B}[\sigma]$
+  \land !C}[\sigma]$ ولري، نو $\sFmla{\True}{!B}[\sigma]$
 او $\sFmla{\True}{!C}[\sigma]$ هم لري۔ که
 $\sFmla{\True}{!B \lor !C}[\sigma]$ ولري، نو لږ تر لږه
-$\sFmla{\False}{!B}[\sigma]$ يا $\sFmla{\True}{!C}[\sigma]$
+$\sFmla{\True}{!B}[\sigma]$ يا $\sFmla{\True}{!C}[\sigma]$
 لري۔
 که څانګه \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$}
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$}
 ولري، نو د لږ تر لږه يوه~$n$ لپاره
-\iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
-{$\sFmla{\True}{\Diamond}[\sigma.n]$} هم لري۔ او که څانګه
-\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$} ولري، نو د هر هغه~$n$
+\iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} هم لري۔ او که څانګه
+\iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$} ولري، نو د هر هغه~$n$
 لپاره چې $\sigma.n$ په څانګه کښې کارېدلے وي،
-\iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma.n]$}
-{$\sFmla{\False}{\Diamond}[\sigma.n]$} هم لري۔
+\iftag{prvBox} {$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} هم لري۔
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
-  هر متناهي~$\Gamma$ داسې !!a{tableau} لري چې هره څانګه ئې بشپړه وي۔
+  هر متناهي~$\Gamma$ داسې !!a{tableau} لري چې هره څانګه ئې تړلې يا بشپړه وي۔
 \end{prop}
 
 \begin{proof}
@@ -78,18 +78,18 @@ $\sFmla{\False}{!B}[\sigma]$ يا $\sFmla{\True}{!C}[\sigma]$
   ځکه چې پر څانګه د مخکښ‌لرونکو \psOblique{!!{formula}s} او کارېدلو
   مخکښونو شمېر متناهي دے، دا کړنلاره په پايله کښې اصلي
   څانګه په (کېدے شي ګڼو) څانګو غځوي۔ په هره يوه کښې دغه کړنلاره
-  تکراروو۔ خو د جوړښت له مخې هره څانګه تړلې ده۔
+  تکراروو۔ د جوړښت له مخې هره هغه څانګه چې پرانيستې پاتې کېږي، بشپړه ده۔
 \end{proof}
 
 \begin{thm}[بشپړتيا]
   \ollabel{thm:tableau-completeness}
-  که ~$\Gamma$ تړلے !!{tableau} ونۀ لري، نو~$\Gamma$ د صدق وړ دے۔
+  که ~$\Gamma$ متناهي وي او تړلے !!{tableau} ونۀ لري، نو~$\Gamma$ د صدق وړ دے۔
 \end{thm}
 
 \begin{proof}
 د پورته قضيې له مخې~$\Gamma$ داسې !!a{tableau} لري چې هره څانګه
-ئې بشپړه ده۔ ځکه تړلے !!{tableau} نۀ لري، نو داسې
-!!a{tableau} لري چې لږ تر لږه يوه څانګه ئې پرانيستې او بشپړه ده۔
+ئې تړلې يا بشپړه ده۔ ځکه تړلے !!{tableau} نۀ لري، نو
+لږ تر لږه يوه څانګه ئې پرانيستې او بشپړه ده۔
 $\Delta$ دې پر څانګه د مخکښ‌لرونکو \psOblique{!!{formula}s} سټ وي، او
 $P(\Delta)$ دې پکښې د راغلو مخکښونو سټ وي۔
 
@@ -110,6 +110,12 @@ $\sFmla{\False}{!A}[\sigma] \in \Delta$ وي، نو
 $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
 
 \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$
+    دے، ځکه که داسې نۀ وے، څانګه به تړلې وه۔ او د تعريف له مخې
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ دے۔}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\sFmla{\False}{\indfrm}[\sigma] \notin \Delta$
+    دے، ځکه که داسې نۀ وے، څانګه به تړلې وه۔ او د تعريف له مخې
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$ دے۔}}{}
   \item \indcase{!A}{p}{که
     $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د~$V$
     د تعريف له مخې $\sigma \in V(p)$ وي؛ له دې امله
@@ -145,7 +151,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\sFmla{\False}{!B}[\sigma] \in \Delta$ يا
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ وي۔ د استقرايي
       فرض له مخې يا $\mSat/{M(\Delta)}{!B}[\sigma]$ يا
-      $\mSat/{M(\Delta)}{!B}[\sigma]$ وي؛ نو
+      $\mSat/{M(\Delta)}{!C}[\sigma]$ وي؛ نو
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{تمرين۔}{که
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د
@@ -161,7 +167,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\sFmla{\False}{!B}[\sigma] \in \Delta$ او
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ وي۔ د استقرايي
       فرض له مخې $\mSat/{M(\Delta)}{!B}[\sigma]$ او
-      $\mSat/{M(\Delta)}{!B}[\sigma]$ وي؛ نو
+      $\mSat/{M(\Delta)}{!C}[\sigma]$ وي؛ نو
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{تمرين۔}{که
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د
@@ -177,7 +183,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$ وي۔
       $\sFmla{\True}{!B}[\sigma] \in \Delta$ او
       $\sFmla{\False}{!C}[\sigma] \in \Delta$ وي۔ د استقرايي
       فرض له مخې $\mSat{M(\Delta)}{!B}[\sigma]$ او
-      $\mSat/{M(\Delta)}{!B}[\sigma]$ وي؛ نو
+      $\mSat/{M(\Delta)}{!C}[\sigma]$ وي؛ نو
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ وي۔}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{تمرين۔}{که
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$ وي، نو د
@@ -224,7 +230,7 @@ $\mSat{M(\Delta)}{\Gamma}$ وي۔
 
 \begin{cor}
 \ollabel{cor:entailment-completeness}
-که $\Gamma \Entails !A$ وي، نو $\Gamma \Proves !A$ وي۔
+که $\Gamma$ متناهي وي او $\Gamma \Entails !A$ وي، نو $\Gamma \Proves !A$ وي۔
 \end{cor}
 
 \begin{cor}

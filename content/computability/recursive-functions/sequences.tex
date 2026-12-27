@@ -105,7 +105,10 @@ n = p_0^{a_0} \cdot p_1^{a_1} \cdot \dots \cdot p_k^{a_k}
 
 دا به راته ګټوره وي چې د يوې لړۍ عددي کوډ د هغې د اوږدوالي او تر ټولو لوے غړي له مخې محدود کړے شو۔ فرض کړئ~$s$ د~$k$ اوږدوالي يوه لړۍ ده او هر غړے ئې له کوم عدد~$x$ څخه کوچنے يا ورسره برابر دے۔ نو~$s$ تر ټولو زيات~$k$ اوليه عوامل لري، هر يو ئې تر ټولو زيات~$p_{k-1}$ دے، او هر يو د~$s$ په اوليه تجزيه کښې تر ټولو زيات د~$x+1$ توان ته پورته شوے دے۔ په بله وينا، که داسې تعريف کړو:
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) = \begin{cases}
+1 & \text{که $k=0$ وي،}\\
+p_{k-1}^{k \cdot (x+1)} & \text{که $k>0$ وي،}
+\end{cases}
 \]
 بيا د پورته بيان شوې لړۍ~$s$ عددي کوډ تر ټولو زيات $\fn{sequenceBound}(x,k)$ دے۔
 
@@ -114,8 +117,9 @@ n = p_0^{a_0} \cdot p_1^{a_1} \cdot \dots \cdot p_k^{a_k}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -135,7 +139,7 @@ n = p_0^{a_0} \cdot p_1^{a_1} \cdot \dots \cdot p_k^{a_k}
 
 \begin{prop}
   \ollabel{prop:subseq}
-  تابع~$\fn{subseq}(s, i, n)$ چې د~$s$ له~$i$م غړي څخه پيلېدونکې د $n$ اوږدوالي فرعي لړۍ راګرځوي، بنسټيزه بازګشتي ده۔
+  تابع~$\fn{subseq}(s, i, n)$ چې د~$s$ له~$i$م غړي څخه پيلېدونکې د $n$ اوږدوالي فرعي لړۍ راګرځوي، او که داسې لړۍ نۀ وي~$0$ راګرځوي، بنسټيزه بازګشتي ده۔
 \end{prop}
 
 \begin{proof}

@@ -75,14 +75,14 @@
 \begin{prop}
   که $\Gamma$ د کوم !!{formula}~$!A$ او مخکښ~$\sigma$ لپاره
   دواړه $\sFmla{\True}{!A}[\sigma]$ او
-  $\sFmla{\False}{!A}[\sigma]$ ولري، نو $\Gamma$ د صدق نۀ
+  $\sFmla{\False}{!A}[\sigma]$ ولري\iftag{prvFalse}{، يا $\sFmla{\True}{\lfalse}[\sigma]$ ولري}{}\iftag{prvTrue}{، يا $\sFmla{\False}{\ltrue}[\sigma]$ ولري}{}، نو $\Gamma$ د صدق نۀ
   وړ دے۔
 \end{prop}
 
 \begin{proof}
   داسې مدل~$\mModel{M}$ او د~$P(\Gamma)$ تفسير~$f$ نۀ شي
   کېدے چې دواړه $\mSat{M}{!A}[f(\sigma)]$ او
-  $\mSat/{M}{!A}[f(\sigma)]$ پوره وي۔
+  $\mSat/{M}{!A}[f(\sigma)]$ پوره وي۔\iftag{prvFalse}{ تل $\mSat/{M}{\lfalse}[f(\sigma)]$ وي، نو $\mModel{M}$ د $\sFmla{\True}{\lfalse}[\sigma]$ شرط هم نۀ شي پوره کولے۔}{}\iftag{prvTrue}{ تل $\mSat{M}{\ltrue}[f(\sigma)]$ وي، نو $\mModel{M}$ د $\sFmla{\False}{\ltrue}[\sigma]$ شرط هم نۀ شي پوره کولے۔}{}
 \end{proof}
 
 \begin{thm}[سموالے]
@@ -119,8 +119,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
 چې غځېدلې څانګه، يعنې $\Gamma$ او د قاعدې پايلې، لا
 هم د صدق وړ ده۔ که قاعده څانګه ووېشي، بايد وښيو چې له
 دوو نويو څانګو لږ تر لږه يوه د صدق وړ ده۔
-\tagfalse{prvDiamond}
-لومړے هغه ممکن استنتاجونه ګورو چې يوازې يوه مقدمه لري۔
+لومړے هغه قاعدې ګورو چې څانګه نۀ وېشي۔
 \begin{enumerate}
 \item پر $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$ د
   $\TRule{\True}{\lnot}$ په پلي کولو څانګه غځېږي۔ نو په
@@ -142,7 +141,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
   يعنې $\mModel{M}$ د~$f$ په نسبت دواړه
   $\sFmla{\True}{!B}[\sigma]$ او
   $\sFmla{\True}{!C}[\sigma]$ پوره کوي۔
-\item پر $\sFmla{\False}{!B \lor !C} \in \Gamma$ د
+\item پر $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\lor}$ په پلي کولو څانګه غځېږي: تمرين۔
 \item پر $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\lif}$ په پلي کولو څانګه غځېږي۔ په څانګه
@@ -172,7 +171,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
 \item پر $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\Box}$ په پلي کولو څانګه غځېږي:
   \iftag{probBox}{تمرين۔}{نوے !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$ راځي؛
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$ راځي؛
     $\sigma.n$ په څانګه کښې نوے مخکښ دے، يعنې
     $\sigma.n \notin P(\Gamma)$۔ ځکه $\Gamma$ د صدق وړ
     دے، داسې
@@ -199,7 +198,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
 \item پر $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ د
   $\TRule{\True}{\Diamond}$ په پلي کولو څانګه غځېږي:
   \iftag{probDiamond}{تمرين۔}{نوے !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$ راځي؛
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$ راځي؛
     $\sigma.n$ په څانګه کښې نوے مخکښ دے، يعنې
     $\sigma.n \notin P(\Gamma)$۔ ځکه $\Gamma$ د صدق وړ
     دے، داسې
@@ -233,7 +232,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
     $\sFmla{\False}{!B}[\sigma.n]$ پوره کوي۔}
   }{}
 \end{enumerate}
-اوس هغه ممکن استنتاجونه ګورو چې دوه مقدمې لري۔
+اوس هغه قاعدې ګورو چې څانګه وېشي۔
 \begin{enumerate}
 \item پر $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\land}$ په پلي کولو څانګه غځېږي او دوه
@@ -276,7 +275,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ هغه !!{signed formula}
   د~$f$ په نسبت $\Delta$ پوره کوي۔ خو د
   \refcase{oblique}\olref{thm:tableau-soundness} له مخې، $\Delta$ د صدق نۀ
   وړ دے، ځکه تړلے !!{tableau} لري؛ دا تناقض دے۔ نو
-  بايد بالاخره $\Gamma \Proves !A$ وي۔
+  بايد بالاخره $\Gamma \Entails !A$ وي۔
 \end{proof}
 
 \begin{cor}

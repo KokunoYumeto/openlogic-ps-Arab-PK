@@ -123,6 +123,8 @@ $!A(x)$ ثبوت بېرته ورکوي؛ او د~$\lexists[x][!A(x)]$ ثبوت �
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -194,6 +196,9 @@ $v \geq u$ د~$u$ يو ``ممکن راتلونکے حالت'' ښيي؛ او~$u$ 
 \item $\mSat{M}{(!A \lif !B)}[w]$ هله او يوازې هله چې هر کله
   $w' \geq w$ او $\mSat{M}{!A}[w']$ وي، نو $\mSat{M}{!B}[w']$ هم وي۔
 \end{enumerate}
+(د~$\lnot !A$، $\ltrue$، او~$!A \liff !B$ پر ځاے په ترتيب سره
+$!A \lif \lfalse$، $\lfalse \lif \lfalse$، او
+$(!A \lif !B) \land (!B \lif !A)$ ولولئ۔)
 دا ښودل يو ښه تمرين دے چې
 $\lnot (p \land q) \lif (\lnot p \lor \lnot q)$ په شهودي ډول معتبر
 نۀ دے؛ د کرېپکي داسې !!{structure} جوړ کړئ چې مقابله بېلګه ورکړي۔

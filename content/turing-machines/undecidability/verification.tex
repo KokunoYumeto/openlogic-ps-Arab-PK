@@ -48,7 +48,7 @@ $!E(M, w)$ په هر هغه !!{structure} کښې رښتيا دے چې~$!T(M, w)$
 w)$ پکې رښتيا دے: ډومېن به ئې~$\Nat$ وي، او د ټولو~$\Obj Q_q$ او
 $\Obj S_\sigma$ تعبير به پر ننوت~$w$ د~$M$ د چلولو پر مهال د تشکيلونو
 له خوا ورکول کېږي۔ نو مثلاً~$\Sat{M}{\Obj Q_q(\num{m}, \num{n})}$
-هله او يوازې هله چې~$T$ پر ننوت~$w$ د~$n$ ګامونو دپاره وچلول شي،
+هله او يوازې هله چې~$M$ پر ننوت~$w$ د~$n$ ګامونو دپاره وچلول شي،
 په حالت~$q$ کښې وي او مربع~$m$ لولي۔ اوس څرنګه چې د فرض له مخې
 $!T(M, w) \Entails !E(M, w)$، او د جوړښت له مخې~$\Sat{M}{!T(M, w)}$،
 نو~$\Sat{M}{!E(M, w)}$۔ خو~$\Sat{M}{!E(M, w)}$ هله او يوازې هله چې
@@ -65,8 +65,9 @@ $!C(M, w, n)$ دا !!{sentence} وي:
 \]
 چې~$q$ په وخت~$n$ کښې د~$M$ حالت دے، $M$ په وخت~$n$ کښې مربع~$m$
 لولي، مربع~$i$ په وخت~$n$ کښې نښه~$\sigma_i$ لري چې~$0 \le i \le
-k$، او~$k$ د دې دوو حدونو لويه شمېره ده: په وخت~$0$ کښې د پټې تر ټولو ښۍ ناتشه
-مربع، او له پيل څخه تر~$n$ ګامونو پورې د سر تر ټولو ښۍ ليدلې مربع۔
+k$، او~$k$ د دې دوو حدونو لويه شمېره ده: د ننوت د بشپړې رشتې~$w$
+اوږدوالے، او تر وخت~$n$ پورې د سر تر ټولو ښۍ ليدلې مربع (د سر د پيل
+ځاے~$1$ هم پکښې شامل دے)۔
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -89,10 +90,10 @@ $!C(M, w, n)$ د دې تشکيل بيان دے او دا فقرې~$\Obj Q_{q}(\n
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q, \sigma} \in
       X}(\Obj Q_q(x, y) \land \Obj S_\sigma(x, y)))]]
 \]
-ځکه~$\Obj Q_{q'}(\num{m}, \num{n}) \land S_{\sigma'}(\num{m},
-\num{n}) \Entails \bigvee_{\tuple{q, \sigma} \in X} (\Obj Q_q(\num{m},
-\num{n}) \land \Obj S_{\sigma}(\num{m}, \num{n}))$، ځکه
-$\tuple{q',\sigma'} \in X$۔
+ځکه~$\Obj Q_q(\num{m}, \num{n}) \land \Obj S_\sigma(\num{m},
+\num{n}) \Entails \bigvee_{\tuple{q', \sigma'} \in X} (\Obj Q_{q'}(\num{m},
+\num{n}) \land \Obj S_{\sigma'}(\num{m}, \num{n}))$، ځکه
+$\tuple{q,\sigma} \in X$۔
 \end{proof}
 
 \begin{explain}
@@ -103,18 +104,25 @@ $\tuple{q',\sigma'} \in X$۔
 
 \begin{lem}
 \ollabel{lem:config}
-د هر~$n$ دپاره، که~$M$ له~$n$ ګامونو وروسته نۀ وي درېدلے، نو
+د هر~$n$ دپاره، که~$M$ له~$n$م ګام څخه مخکښې نۀ وي درېدلے، نو
 $!T(M, w) \Entails !C(M, w, n)$۔
 \end{lem}
 
 \begin{proof}
-د استقرا بنسټ: که~$n = 0$ وي، د~$!C(M, w, 0)$ د عطف غړي د~$!T(M, w)$ د عطف غړي هم دي، نو همدا ئې لازموي۔
+د استقرا بنسټ: که~$n = 0$ وي او~$w$ تشه نۀ وي، د~$!C(M, w, 0)$ د عطف غړي د~$!T(M, w)$ د عطف غړي هم دي، نو همدا ئې لازموي۔
+که~$w$ تشه وي، نو په~$!C(M, w, 0)$ کښې
+$\Obj S_\TMblank(\num{1}, \num{0})$ او
+$\lforall[x][(\num{1} < x \lif \Obj S_\TMblank(x, \num{0}))]$ راځي، خو
+په~$!T(M, w)$ کښې
+$\lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{0}))]$ راځي۔ دا
+وروستۍ جمله هغه مخکينۍ دواړه لازموي، ځکه د~$<$ د بديهي اصولو له مخې
+$\num{0} < \num{1}$ لرو، او هر کله چې~$\num{1} < x$ وي،~$\num{0} < x$ هم وي۔
 
 استقرايي فرض: که~$M$ له~$n$-م ګام څخه مخکې نۀ وي درېدلے، نو
 $!T(M,w) \Entails !C(M, w, n)$۔ بايد وښيو چې (تر هغه چې~$!C(M, w,
 n)$ يو درېدنے تشکيل نۀ بيانوي) $!T(M, w) \Entails !C(M, w, n+1)$۔
 
-فرض کړئ~$n > 0$ او پر~$w$ پيل شوي~$M$ له~$n$ ګامونو وروسته په
+فرض کړئ پر~$w$ پيل شوي~$M$ له~$n$ ګامونو وروسته په
 حالت~$q$ کښې مربع~$m$ لولي۔ څرنګه چې~$M$ له~$n$ ګامونو وروسته نۀ
 درېږي، د~$M$ په پروګرام کښې بايد له لاندې درېو بڼو څخه يوه لارښوونه
 وي:
@@ -199,10 +207,10 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
-& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
-& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{د~$!T(M,w)$ د عطف يو غړے دے۔ که~$m>0$ وي، نو~$l = m - 1$
   پرېږدئ (يعنې~$m = l+1$)۔ د پورتنۍ \psOblique{!!{sentence}} د عطف لومړے غړے دا
@@ -210,11 +218,11 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}, \num{n}))
+\num{n}') \land !A(\num{l}', \num{n}))
 \intertext{که نۀ وي، $l = m = 0$ پرېږدئ او لاندې هغه !!{sentence}
   وګورئ چې د عطف دويم غړے ئې لازموي:}
-& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
-& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n})))
 \intertext{له دواړو جملو څخه هره يوه دا لازموي:}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
@@ -239,7 +247,8 @@ $\lforall[x][x < x']$ څخه~$\num{k} < \num{k}'$ تر لاسه کوو۔ د مو
 \end{prob}
 
 \begin{prob}
-له~$\Obj S_{\sigma_i}(\num{i}, \num{n})$ او~$!A(m, n)$ څخه د
+له~$\Obj S_{\sigma_i}(\num{i}, \num{n})$ او~$!A(\num{m}, \num{n})$ څخه،
+په~$!T(M, w)$ کښې د~$<$ له بديهي اصولو سره يوځاے، د
 $\Obj S_{\sigma_i}(\num{i}, \num{n}')$ يو !!a{derivation} ورکړئ
 (په دې فرض چې~$i \neq m$؛ يعنې يا~$i < m$ يا~$m < i$)۔
 \end{prob}

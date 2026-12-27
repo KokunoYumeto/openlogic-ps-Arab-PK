@@ -81,10 +81,11 @@
 }{}
 
 \iftag{notprvBox,notprvDiamond}{}{
-  دلته د~\Dual{} يو !!a{derivation} دے۔
+  دلته د~\Dual{} يو !!a{derivation} دے، چې~$!B \liff !C$ پکښې د
+  $(!B \lif !C) \land (!C \lif !B)$ لنډيز دے۔
   \begin{prooftree}
     \Axiom$!A \fCenter !A$
-    \RightLabel{\RightR{\lnot}}
+    \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot !A, !A \fCenter $
     \RightLabel{$\Diamond$}
     \UnaryInf$\Diamond\lnot !A, \Box !A \fCenter $
@@ -101,13 +102,13 @@
     \UnaryInf$\fCenter \Diamond\lnot !A, \Box !A$
     \RightLabel{\RightR{\Exchange}}
     \UnaryInf$\fCenter \Box !A, \Diamond\lnot !A$
-    \RightLabel{\RightR{\lnot}}
+    \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Diamond\lnot !A \fCenter \Box !A$
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter \lnot \Diamond \lnot !A \lif \Box !A$
     \RightLabel{\RightR{\land}}
-    \BinaryInf$\fCenter \Box !A \liff \lnot\Diamond\lnot !A$ 
-  \end{prooftree} 
+    \BinaryInf$\fCenter \Box !A \liff \lnot\Diamond\lnot !A$
+  \end{prooftree}
 
 % this does not work if problems are deferred
 % \begin{prob}

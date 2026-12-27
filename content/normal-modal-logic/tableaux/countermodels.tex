@@ -25,7 +25,7 @@
   نوي مخکښونه يوازې د
   \iftag{prvBox}{$\TRule{\False}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     او }\iftag{prvDiamond}{$\TRule{\True}{\Diamond}$}{}
-  \iftag{notprvBox,notprvDiamond}{قاعده}{قاعدې} جوړوي؛ دا هم
+  \iftag{notprvBox,notprvDiamond}{قاعده جوړوي؛ دا هم}{قاعدې جوړوي؛ هره يوه ئې هم}
   يوازې يو ځل پلې کول پکار دي (او يو نوے مخکښ جوړوي)۔
   \iftag{prvBox}{$\TRule{\True}{\Box}$}{}\iftag{notprvBox,notprvDiamond}{}{
     او }\iftag{prvDiamond}{$\TRule{\False}{\Diamond}$}{}
@@ -39,10 +39,9 @@
   د \refcase{oblique}\olref[cpl]{thm:tableau-completeness} ثبوت څرګند مدل
   راکوي چې د اصلي مخکښ‌لرونکو \psOblique{!!{formula}s} سټ پوره کوي۔ نو
   يوازې دا نۀ ده چې که $\Gamma \Entails !A$ وي، تړلے
-  !!{tableau} او $\Gamma \Proves !A$ هم وي؛ که د تړلي
-  !!{tableau} لټون په سمه طريقه وکړو او «بشپړ»
-  !!{tableau} ته
-  ورسېږو، نو $\Gamma \Entails/ !A$ به هم وپېژنو او ضدمدل
+  !!{tableau} او $\Gamma \Proves !A$ هم وي، بلکې که د متناهي~$\Gamma$ لپاره د تړلي
+  !!{tableau} لټون په سمه طريقه وکړو او يوه پرانيستې بشپړه څانګه
+  ترلاسه کړو، نو $\Gamma \Entails/ !A$ به هم وپېژنو او ضدمدل
   به په رښتيا جوړولے شو۔
 \end{explain}
 
@@ -54,16 +53,16 @@
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Box(p \lor q)}{1},
-        just = {\TRule{\False}{\lif}[1]}, 
+        just = {\TRule{\False}{\lif}[1]},
         [\pFmla{\False}{\Box p \lor \Box q}{1},
           just = {\TRule{\False}{\lif}[1]}, checked
           [\pFmla{\False}{\Box p}{1},
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
                 ]
               ]
@@ -76,7 +75,7 @@
   دا !!{tableau} البته لا نۀ ده بشپړه۔ په ورپسې پړاو کښې يوازې
   هغه کرښه ګورو چې د کتنې نښه نۀ لري: په~$2$مه کرښه کښې
   مخکښ‌لرونکے !!{formula}
-  $\sFmla{\True}{\Box(p \lor q)}[1]$۔ د تړلې تابلو د
+  $\sFmla{\True}{\Box(p \lor q)}[1]$۔ د بشپړې تابلو د
   جوړولو له مخې د $\TRule{\True}{\Box}$ قاعده بايد د څانګې
   د هر کارېدلي مخکښ لپاره، يعنې د $1.1$ او $1.2$ دواړو لپاره
   پلې شي:
@@ -84,20 +83,20 @@
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Box(p \lor q)}{1},
-        just = {\TRule{\False}{\lif}[1]}, 
+        just = {\TRule{\False}{\lif}[1]},
         [\pFmla{\False}{\Box p \lor \Box q}{1},
           just = {\TRule{\False}{\lif}[1]}, checked
           [\pFmla{\False}{\Box p}{1},
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
-                  [\pFmla{\True}{p \lor q}{1.1}, 
+                  [\pFmla{\True}{p \lor q}{1.1},
                     just = {\TRule{\True}{\Box}[2]}
-                    [\pFmla{\True}{p \lor q}{1.2}, 
+                    [\pFmla{\True}{p \lor q}{1.2},
                       just = {\TRule{\True}{\Box}[2]}
                     ]
                   ]
@@ -124,13 +123,13 @@
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
-                  [\pFmla{\True}{p \lor q}{1.1}, 
+                  [\pFmla{\True}{p \lor q}{1.1},
                     just = {\TRule{\True}{\Box}[2]}, checked
-                    [\pFmla{\True}{p \lor q}{1.2}, 
+                    [\pFmla{\True}{p \lor q}{1.2},
                       just = {\TRule{\True}{\Box}[2]}, checked
                       [\pFmla{\True}{p}{1.1},
                         just = {\TRule{\True}{\lor}[8]}, checked, close
@@ -165,9 +164,9 @@
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
-      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$};
       \node[world] (w2) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
-        above left=of w1]{$1.1$}; 
+        above left=of w1]{$1.1$};
       \node[world] (w3) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
         above right=of w1] {$1.2$};
       \draw[->] (w1) to (w2);
@@ -178,7 +177,7 @@
     q)$ ضدمدل۔}
   \ollabel{fig:counter-Box}
 \end{figure}
-\end{ex}          
+\end{ex}
 }
 {
 \begin{ex}
@@ -195,9 +194,9 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
                 ]
               ]
@@ -210,12 +209,12 @@
   دا !!{tableau} البته لا نۀ ده بشپړه۔ په ورپسې پړاو کښې يوازې
   هغه کرښه ګورو چې د کتنې نښه نۀ لري: په~$3$مه کرښه کښې
   مخکښ‌لرونکے !!{formula}
-  $\sFmla{\True}{\Diamond(p \land q)}[1]$۔ د تړلې تابلو
-  د جوړولو له مخې د $\TRule{\True}{\Diamond}$ قاعده بايد
+  $\sFmla{\False}{\Diamond(p \land q)}[1]$۔ د بشپړې تابلو
+  د جوړولو له مخې د $\TRule{\False}{\Diamond}$ قاعده بايد
   د څانګې د هر کارېدلي مخکښ لپاره، يعنې د $1.1$ او $1.2$
   دواړو لپاره پلې شي:
   \begin{oltableau}
-    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -225,13 +224,13 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
-                  [\pFmla{\False}{p \land q}{1.1}, 
+                  [\pFmla{\False}{p \land q}{1.1},
                     just = {\TRule{\False}{\Diamond}[3]}
-                    [\pFmla{\False}{p \land q}{1.2}, 
+                    [\pFmla{\False}{p \land q}{1.2},
                       just = {\TRule{\False}{\Diamond}[3]}
                     ]
                   ]
@@ -258,13 +257,13 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
-                  [\pFmla{\False}{p \land q}{1.1}, 
+                  [\pFmla{\False}{p \land q}{1.1},
                     just = {\TRule{\False}{\Diamond}[3]}, checked
-                    [\pFmla{\False}{p \land q}{1.2}, 
+                    [\pFmla{\False}{p \land q}{1.2},
                       just = {\TRule{\False}{\Diamond}[3]}, checked
                       [\pFmla{\False}{p}{1.1},
                         just = {\TRule{\False}{\land}[8]}, checked, close
@@ -293,16 +292,16 @@
   او ټاکنه ئې $V(p) = \{1.1\}$ ده، ځکه په ۶مه کرښه
   کښې $\sFmla{\True}{p}[1.1]$ شته، او $V(q) = \{1.2\}$
   ده، ځکه په ۷مه کرښه کښې
-  $\sFmla{\True}{q}[1.1]$ شته۔ مدل په \olref{fig:counter-Diamond} کښې انځور
+  $\sFmla{\True}{q}[1.2]$ شته۔ مدل په \olref{fig:counter-Diamond} کښې انځور
   شوے؛ کتلے شئ چې دا د
   $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$
   ضدمدل دے۔
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
-      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$};
       \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
-        above left=of w1]{$1.1$}; 
+        above left=of w1]{$1.1$};
       \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
         above right=of w1] {$1.2$};
       \draw[->] (w1) to (w2);
@@ -313,7 +312,7 @@
     \Diamond (p \land q)$ ضدمدل۔}
   \ollabel{fig:counter-Diamond}
 \end{figure}
-\end{ex}          
+\end{ex}
 }
 
 \end{document}

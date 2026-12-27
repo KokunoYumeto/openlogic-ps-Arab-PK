@@ -33,7 +33,7 @@
     \item د حالت بدلون تابع هغه تابع~$\delta''$ ده چې داسې ورکول کېږي:
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{که $q \in Q$ وي}\\
+      \delta(q,\sigma) & \text{که $q \in Q$ وي او $\delta(q,\sigma)$ تعريف شوې وي}\\
       \delta'(q,\sigma) & \text{که $q \in Q'$ وي}\\
       \tuple{q_0', \sigma, \TMstay} & \text{که $q \in Q$ وي او
       $\delta(q,\sigma)$ تعريف شوې نۀ وي}
@@ -146,12 +146,13 @@
 \begin{prop}
     که~$M$ او~$M'$ منضبط وي او په ترتيب سره تابعې $f\colon
     \Nat^k \to \Nat$ او $f'\colon \Nat \to \Nat$ محاسبه کوي، نو
-    $M \frown M'$ منضبط دے او~$\comp{f}{f'}$ محاسبه کوي۔
+    $M \frown M'$ تابع~$\comp{f}{f'}$ محاسبه کوي۔ که~$M$ او~$M'$ د پټې
+    يوه شان الفبا ولري، نو $M \frown M'$ منضبط هم دے۔
 \end{prop}
 
 \begin{proof}
     څرنګه چې~$M$ منضبط دے، کله چې د وت~$f(n_1,\dots,n_k) = m$ سره درېږي، سر مربع~$1$ لولي۔ که اوس د~$M'$ لومړني حالت ته ننوځو، ماشين به د وت~$f'(m)$ سره ودرېږي او
-    بيا به هم مربع~$1$ لولي۔ د~\olref[dis]{defn:disciplined} نور
+    بيا به هم مربع~$1$ لولي۔ که د پټې الفباوې يوه شان وي، د~\olref[dis]{defn:disciplined} نور
     شرطونه هم پوره کېږي۔
 \end{proof}
 

@@ -27,8 +27,8 @@
   دي؛ نو د مخکښ‌لرونکو \psOblique{!!{formula}s} د صدق وړ سټ هر
   !!{tableau} بايد لږ تر لږه يوه پرانيستې څانګه ولري۔
 
-  په مودالي حالت کښې د دې تګلارې د پلې کولو لپاره بايد د
-  «د صدق وړ» تعريف اړيکيزو او مخکښونو ته وغځوو۔
+  په شهودي حالت کښې د دې تګلارې د پلې کولو لپاره بايد د
+  «د صدق وړ» تعريف اړيکيزو مدلونو او مخکښونو ته وغځوو۔
   خو له دې سره ثبوت ساده دے۔
 \end{explain}
 
@@ -37,8 +37,8 @@
   \setminus \{\emptyseq\}$، او $\mModel{M}$ دې يو مدل وي۔
   تابع~$f\colon P \to W$ په~$\mModel{M}$ کښې د~$P$
   \emph{تفسير} دے که، هر کله چې $\sigma$ او
-  $\sigma.n$ دواړه په~$P$ کښې وي، نو
-  $Rf(\sigma)f(\sigma.n)$ هم وي۔
+  $\sigma'$ دواړه په~$P$ کښې وي او $\sigma'$ د~$\sigma$ غځونه وي، نو
+  $Rf(\sigma)f(\sigma')$ هم وي۔
 
   د مخکښونو~$P$ د يوه تفسير په نسبت دا تعريفولے شو:
   \begin{enumerate}
@@ -49,9 +49,9 @@
   \end{enumerate}
 \end{defn}
 
-پام وکړئ چې څرنګه $R$ انعکاسي او متعدي دے، او $\sigma.{*}$ د
-$\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} نښه ده،
-نو $Rf(\sigma)f(\sigma.{*})$ هم لرو۔
+نو هر کله چې $\sigma$ او $\sigma.{*}$ په~$P$ کښې وي،
+$Rf(\sigma)f(\sigma.{*})$ لرو؛ د تشې غځونې حالت د~$R$ له
+انعکاسيت څخه هم راځي۔
 
 \begin{defn}
   $\Gamma$ دې د مخکښ‌لرونکو \psOblique{!!{formula}s} سټ وي، او $P(\Gamma)$
@@ -75,14 +75,15 @@ $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$, \dots{} نښه ده،
 
 \begin{proof}
   تل $\mSat/{M}{\lfalse}[f(\sigma)]$ وي؛ نو هغه $\Gamma$ چې
-  $\sFmla{\True}{\lfalse}$ لري، د صدق وړ نۀ دے۔
+  $\sFmla{\True}{\lfalse}[\sigma]$ لري، د صدق وړ نۀ دے۔
 
   همدارنګه داسې مدل~$\mModel{M}$ او د $P(\Gamma)$ تفسير~$f$ نۀ شي
-  کېدے چې دواړه که
+  کېدے چې $\mSat{M}{!A}[f(\sigma)]$ او
+  $\mSat/{M}{!A}[f(\sigma.{*})]$ دواړه وي۔ که
   $\mSat{M}{!A}[f(\sigma)]$ وي، نو د
   \refcase{oblique}\olref[sem][rel]{prop:true-monotonic} له مخې، څرنګه چې
-  $Rf(\sigma)(\sigma.{*})$ دے،
-  $\mSat{M}{!A}[f(\sigma)]$ هم دے۔ نو
+  $Rf(\sigma)f(\sigma.{*})$ دے،
+  $\mSat{M}{!A}[f(\sigma.{*})]$ هم دے۔ نو
   $\mSat{M}{!A}[f(\sigma)]$ او
   $\mSat/{M}{!A}[f(\sigma.{*})]$ دواړه نۀ شو لرلے۔
 \end{proof}
@@ -141,7 +142,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ دې هغه !!{signed formula}
   دي۔ دا معنا لري چې $\mModel{M}$ د~$f$ په نسبت په
   $\sFmla{\True}{!B}[\sigma]$ او
   $\sFmla{\True}{!C}[\sigma]$ دواړو کښې صدق کوي۔
-\item پر $\sFmla{\False}{!B \lor !C} \in \Gamma$ د
+\item پر $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\lor}$ په پلې کولو څانګه غځېږي: تمرين۔
 \item پر $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\lif}$ په پلې کولو څانګه غځېږي؛ په څانګه
@@ -153,7 +154,8 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ دې هغه !!{signed formula}
   $\Gamma$ د صدق وړ دے؛ نو يو $\mModel{M}$ او د $P(\Gamma)$
   تفسير~$f$ داسې دي چې $\mSat{M}{\Gamma}[f]$، او په ځانګړي
   ډول $\mSat/{M}{!B \lif !C}[f(\sigma)]$ وي۔ بايد وښيو چې
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$
   د صدق وړ دے۔ د دې لپاره د $P(\Gamma)
   \cup \{\sigma.n\}$ تفسير په دې ډول تعريفوو:
   
@@ -161,16 +163,21 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ دې هغه !!{signed formula}
   داسې شته چې $Rf(\sigma)w$، $\mSat{M}{!B}[w]$ او
   $\mSat/{M}{!C}[w]$ وي۔ $f'$ دې د $f$ په شان وي، يوازې
   $f'(\sigma.n) = w$ دے۔ څرنګه چې $f'(\sigma) = f(\sigma)$
-  او $Rf(\sigma)w$ دي، $Rf'(\sigma)f'(\sigma.n)$ لرو؛ نو
+  او $Rf(\sigma)w$ دي، $Rf'(\sigma)f'(\sigma.n)$ لرو۔ که $\sigma$
+  د کوم $\sigma' \in P(\Gamma)$ غځونه وي، نو $Rf(\sigma')f(\sigma)$ دے،
+  او ځکه چې $R$ متعدي دے، $Rf'(\sigma')f'(\sigma.n)$ هم لرو۔
+  په~$P(\Gamma)$ کښې هېڅ مخکښ د~$\sigma.n$ غځونه نۀ دے: څرنګه چې ټول
+  فرضونه هماغه يو مخکښ لري، مخکښ $\sigma.n.k$ يوازې پر داسې څانګه
+  راتلے شي چې $\sigma.n$ پکښې له مخکښې راغلے وي، خو $\sigma.n$ نوے دے۔ نو
   $f'$ د $P(\Gamma) \cup \{\sigma.n\}$ تفسير دے۔ په ښکاره
   $\mSat{M}{!B}[f'(\sigma.n)]$ او
   $\mSat/{M}{!C}[f'(\sigma.n)]$ دي۔ د ټولو مخکښونو
   $\sigma' \in P(\Gamma)$ لپاره $f(\sigma') = f'(\sigma')$
   دے؛ نو $\mSat{M}{\Gamma}[f']$۔ نو $\mModel{M}, f'$ په
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$
   کښې صدق کوي۔
 \end{enumerate}
-اوس هغه ممکن استنتاجونه ګورو چې دوه مقدمې لري۔
+اوس هغه ممکن استنتاجونه ګورو چې يوه څانګه په دوو وېشي۔
 \begin{enumerate}
 \item پر $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$ د
   $\TRule{\False}{\land}$ په پلې کولو څانګه غځېږي؛ دوه
@@ -212,7 +219,7 @@ $\sFmla{S}{!A}[\sigma] \in \Gamma$ دې هغه !!{signed formula}
   تفسير دے، او $\mModel{M}$ د~$f$ په نسبت په~$\Delta$ کښې
   صدق کوي۔ خو د \refcase{oblique}\olref{thm:tableau-soundness} له مخې
   $\Delta$ د صدق وړ نۀ دے، ځکه تړلے !!{tableau} لري؛ تناقض
-  دے۔ نو په پاے کښې بايد $\Gamma \Proves !A$ ولرو۔
+  دے۔ نو په پاے کښې بايد $\Gamma \Entails !A$ ولرو۔
 \end{proof}
 
 \begin{cor}

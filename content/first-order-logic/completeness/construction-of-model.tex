@@ -132,7 +132,8 @@ $\Value{t}{M(\Gamma^*)} = t$۔
     تر لږه د يوې متغير-ګومارنې~$s$ دپاره
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ وي۔ ځکه
     $\Domain{M(\Gamma^*)}$ د~$\Lang{L}$ له تړلو ترمونو جوړ دے، دا
-    هله او يوازې هله کېږي چې لږ تر لږه يو تړلے ترم~$t$ وي، داسې چې
+    هله او يوازې هله کېږي چې يوه متغير-ګومارنه~$s$ او يو تړلے ترم~$t$
+    وي، داسې چې
     $s(x) = t$ او~$\Sat{M(\Gamma^*)}{!A(x)}[s]$۔ د
     \refcase{oblique}\olref[fol][syn][ext]{prop:ext-formulas} له مخې، چې~$s(x) = t$
     وي، $\Sat{M(\Gamma^*)}{!A(x)}[s]$ هله او يوازې هله چې
@@ -145,8 +146,8 @@ $\Value{t}{M(\Gamma^*)} = t$۔
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ هله او يوازې هله چې د
     هرې متغير-ګومارنې~$s$ دپاره~$\Sat{M(\Gamma^*)}{!A(x)}[s]$ وي۔
     راياد کړئ چې~$\Domain{M(\Gamma^*)}$ د~$\Lang{L}$ له تړلو
-    ترمونو جوړ دے؛ نو د هر تړلي ترم~$t$ دپاره~$s(x) = t$ داسې يوه
-    متغير-ګومارنه ده، او د هرې متغير-ګومارنې دپاره~$s(x)$ کوم تړلے
+    ترمونو جوړ دے؛ نو د هر تړلي ترم~$t$ دپاره داسې يوه
+    متغير-ګومارنه~$s$ شته چې~$s(x) = t$ وي، او د هرې متغير-ګومارنې دپاره~$s(x)$ کوم تړلے
     ترم~$t$ دے۔ د~\refcase{oblique}\olref[fol][syn][ext]{prop:ext-formulas} له مخې،
     چې~$s(x) = t$ وي، $\Sat{M(\Gamma^*)}{!A(x)}[s]$ هله او يوازې
     هله چې~$\Sat{M(\Gamma^*)}{!A(t)}[s]$ وي۔ د
@@ -245,22 +246,22 @@ $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ هله او يوازې 
   \iftag{probAll}{%
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ هله او يوازې هله چې
-      د ټولو ترمونو~$t$ دپاره~$\Sat{M(\Gamma^*)}{!B(t)}$ وي
+      د ټولو تړلو ترمونو~$t$ دپاره~$\Sat{M(\Gamma^*)}{!B(t)}$ وي
       (\olref{prop:quant-termmodel})۔ د استقرايي فرض له مخې، دا
-      هله او يوازې هله چې د ټولو ترمونو~$t$ دپاره
+      هله او يوازې هله چې د ټولو تړلو ترمونو~$t$ دپاره
       $!B(t) \in \Gamma^*$ وي؛ د
       \refcase{oblique}\olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
-      يوازې هله چې~$\lforall[x][!A(x)] \in \Gamma^*$ وي۔
+      يوازې هله چې~$\lforall[x][!B(x)] \in \Gamma^*$ وي۔
       }}}{}
 
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$ هله او يوازې هله چې
-      لږ تر لږه د يوه ترم~$t$ دپاره
+      لږ تر لږه د يوه تړلي ترم~$t$ دپاره
       $\Sat{M(\Gamma^*)}{!B(t)}$ وي
       (\olref{prop:quant-termmodel})۔ د استقرايي فرض له مخې، دا
-      هله او يوازې هله چې لږ تر لږه د يوه ترم~$t$ دپاره
+      هله او يوازې هله چې لږ تر لږه د يوه تړلي ترم~$t$ دپاره
       $!B(t) \in \Gamma^*$ وي۔ د
       \refcase{oblique}\olref[hen]{prop:saturated-instances} له مخې بيا دا هله او
       يوازې هله چې~$\lexists[x][!B(x)] \in \Gamma^*$ وي۔}}}{}
