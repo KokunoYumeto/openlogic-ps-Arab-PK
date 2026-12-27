@@ -38,8 +38,10 @@ clean-all:
 
 index.html: FORCE_MAKE
 	cp INDEX.md index-ps.md
-	echo "<h2>برخې، څپرکي او فرعي برخې</h2>" >> index-ps.md
-	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-ps.pdf>/g' >> index-ps.md
+# The list of every part, chapter and section is left out: its links need a PDF of every section (make everything).
+# To print it again, take the # off the next two lines.
+#	echo "<h2>برخې، څپرکي او فرعي برخې</h2>" >> index-ps.md
+#	../../misc/htmltoc content content | sed -e "1d" -e 's/\.pdf>/-ps.pdf>/g' >> index-ps.md
 	echo "<p>د Git بياکتنه <code>" >> index-ps.md
 	grep shash .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/\1/' >>index-ps.md
 	grep authsdate .git/gitHeadInfo.gin |sed 's/[^{]*{\([^}]*\)},/(\1)/' >> index-ps.md

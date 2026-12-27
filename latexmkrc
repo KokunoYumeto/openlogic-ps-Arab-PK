@@ -26,3 +26,8 @@ sub olgloss {
 
 # With biblatex, a text needs a few more passes than the default of 5
 $max_repeat = 8;
+
+# LuaTeX keeps the fonts it has read in a cache that all documents share, with one file for each font name. It
+# writes that file anew when another translation brings its own copy of the same font (Arabic and Persian do);
+# that is no reason to typeset this one again.
+$hash_calc_ignore_pattern{'luc'} = '^';
