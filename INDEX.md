@@ -15,7 +15,7 @@ Open Logic Text په [ډېرو ژبو](https://builds.openlogicproject.org/local
 
 ### [*سټونه، منطق، محاسبه (Sets, Logic, Computation)*](textbooks/sets-logic-computation/)
 
-[![](textbooks/sets-logic-computation/slc.png)](textbooks/sets-logic-computation/)_سټونه، منطق، محاسبه_ د _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_
+[<img src="textbooks/sets-logic-computation/slc.png" alt="" align="left" style="float: left">](textbooks/sets-logic-computation/)_سټونه، منطق، محاسبه_ د _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_
 پښتو ژباړه ده، چې د ريچرډ زاک د مابعدمنطق پېژندونکے درسي کتاب دے۔ دا
 کتاب د سټونو ساده تيوري، د لومړۍ درجې منطق، د سېکوېنټ حساب او فطري
 استنتاج، د بشپړتيا، د متناهي شاهد او د لوېنهايم–سکولم قضيې، ټورينګ
@@ -30,7 +30,7 @@ Open Logic Text په [ډېرو ژبو](https://builds.openlogicproject.org/local
 
 ### [*ناتکميلي او محاسبه کېدنه (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
 
-[![](textbooks/incompleteness-computability/ic.png)](textbooks/incompleteness-computability/)_ناتکميلي او محاسبه کېدنه_ د _[Incompleteness and Computability](https://ic.openlogicproject.org/)_
+[<img src="textbooks/incompleteness-computability/ic.png" alt="" align="left" style="float: left">](textbooks/incompleteness-computability/)_ناتکميلي او محاسبه کېدنه_ د _[Incompleteness and Computability](https://ic.openlogicproject.org/)_
 پښتو ژباړه ده، چې د ريچرډ زاک درسي کتاب دے د ګوډل د ناتکميلۍ پر قضيو او د محاسبه کېدنې
 پر تيورۍ۔ دا کتاب د کالګري د پوهنتون د Logic III کورس دپاره جوړ شوے دے او پر Open Logic
 Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حسابي کول، د ناتکميلۍ لومړۍ او دويمه قضيه،
@@ -42,7 +42,7 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 
 ### [*بکسونه او الماسونه (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
 
-[![](textbooks/boxes-and-diamonds/bd.png)](textbooks/boxes-and-diamonds/)_بکسونه او الماسونه_ د _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ پښتو ژباړه ده،
+[<img src="textbooks/boxes-and-diamonds/bd.png" alt="" align="left" style="float: left">](textbooks/boxes-and-diamonds/)_بکسونه او الماسونه_ د _[Boxes and Diamonds](https://bd.openlogicproject.org/)_ پښتو ژباړه ده،
 چې د ريچرډ زاک درسي کتاب دے د مودالي او نورو مفهومي منطقونو په اړه، او پر Open Logic Project
 ولاړ دے۔ عادي مودالي منطقونه، اړيکيزه معنٰی پوهنه، بديهي او د تابلوګانو د ثبوت سيسټمونه،
 شهودي منطق او د واقعيت خلاف شرطونه څېړي۔
@@ -53,7 +53,7 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 
 ### [*سټ تيوري: يوه پرانيستې پېژندنه (Set Theory: An Open Introduction)*](textbooks/set-theory/)
 
-[![](textbooks/set-theory/settheory.png)](textbooks/set-theory/)_سټ تيوري: يوه پرانيستې پېژندنه_ د _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_
+[<img src="textbooks/set-theory/settheory.png" alt="" align="left" style="float: left">](textbooks/set-theory/)_سټ تيوري: يوه پرانيستې پېژندنه_ د _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_
 پښتو ژباړه ده، چې د ټيم بټن له خوا د سټ تيورۍ فلسفې ته يوه لنډه پېژندنه ده۔ د هغو زده کوونکو
 دپاره ليکل شوې ده چې په منطق کښې لږ شاليد او د ښوونځي يو څه رياضيات لري۔ د دې متن ډېره برخه د
 [ټيم بټن](https://www.nottub.com/) له _Open Set Theory_ څخه راغلې ده۔
@@ -64,7 +64,7 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 
 ### [*منځنے منطق (Intermediate Logic)*](textbooks/intermediate-logic/)
 
-[![](textbooks/intermediate-logic/il.png)](textbooks/intermediate-logic/)_منځنے منطق_ د _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_
+[<img src="textbooks/intermediate-logic/il.png" alt="" align="left" style="float: left">](textbooks/intermediate-logic/)_منځنے منطق_ د _[Intermediate Logic](https://builds.openlogicproject.org/textbooks/intermediate-logic/)_
 پښتو ژباړه ده، چې د مايکل هالېټ او ريچرډ زاک درسي کتاب دے پر بنسټيزې سټ تيورۍ، د لومړۍ درجې
 پر منطق او د ګوډل د ناتکميلۍ پر قضيو۔ دا کتاب د مکګيل د پوهنتون د Intermediate Logic کورس
 دپاره جوړ شوے دے او پر Open Logic Project ولاړ دے۔
@@ -75,7 +75,7 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 
 ### [*که داسې وي نو څه؟ (What If?)*](textbooks/what-if/)
 
-[![](textbooks/what-if/wi.png)](textbooks/what-if/)_که داسې وي نو څه؟_ د _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ پښتو ژباړه ده،
+[<img src="textbooks/what-if/wi.png" alt="" align="left" style="float: left">](textbooks/what-if/)_که داسې وي نو څه؟_ د _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_ پښتو ژباړه ده،
 چې د آډري ياپ او ريچرډ زاک درسي کتاب دے د غير کلاسيک منطقونو په اړه، او پر Open Logic Project
 ولاړ دے۔ دا کتاب لا د کار په حال کښې دے او لا بشپړ شوے نۀ دے!
 
@@ -85,7 +85,7 @@ Project ولاړ دے۔ د بازګشتي تابعو تيوري، د نحو حس
 
 ### [*سېکوېنټونه، ثبوتونه، ټايپونه (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
 
-[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)_سېکوېنټونه، ثبوتونه، ټايپونه_ د _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types/)_
+[<img src="textbooks/sequents-proofs-types/spt.png" alt="" align="left" style="float: left">](textbooks/sequents-proofs-types/)_سېکوېنټونه، ثبوتونه، ټايپونه_ د _[Sequents, Proofs, Types](https://builds.openlogicproject.org/textbooks/sequents-proofs-types/)_
 پښتو ژباړه ده، چې د ثبوتونو د تيورۍ درسي کتاب دے او پر Open Logic Project ولاړ دے۔ دا
 کتاب لا ډېر د کار په حال کښې دے!
 
