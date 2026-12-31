@@ -12,6 +12,9 @@
 
 \olsection{د \usetoken{oblique plural}{derivation} بېلګې}
 
+د بديهي \psOblique{!!{derivation}s} موندل، لکه چې مشهوره ده، ډېر ګران دي۔ هېڅ
+بې‌خطا نسخې نشته، خو موږ به څو بېلګې وګورو۔
+
 
 \begin{ex}
 فرض کړئ غواړو $(\lnot !D \lor !E) \lif (!D \lif !E)$ ثابت کړو۔
@@ -30,11 +33,11 @@
 \refcase{oblique}\olref[prp]{ax:lnot2}، او $!E \lif (!D \lif !E)$ د
 \refcase{oblique}\olref[prp]{ax:lif1} بېلګه ده۔ نو زموږ !!{derivation} دا دے:
 \begin{derivation}
-  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
-  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\*
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\*
   &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
   3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
-  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\*
   5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
 \end{derivation}
 \end{ex}
@@ -68,11 +71,11 @@ $!D \lif (!B \lif !D)$ او $!D \lif !B$، هم !!{derivable} وي؟
 ده۔ او که $!B$، $(!D \lif !D)$ وي، نو $!D \lif !B$ به هم د
 \refcase{oblique}\olref[prp]{ax:lif1} بله بېلګه وي۔ نو زموږ !!{derivation} دا دے:
 \begin{derivation}
-  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
-  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\*
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\*
   & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
   3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
-  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\*
   5. & $!D \lif !D$ & 3, 4, \MP
 \end{derivation}
 \end{ex}
@@ -83,13 +86,13 @@ $!D \lif (!B \lif !D)$ او $!D \lif !B$، هم !!{derivable} وي؟
 $\Gamma = \{!A \lif !B, !B \lif !C\}$ څخه
 $!A \lif !C$، !!{derive} کولے شو۔
 \begin{derivation}
-  1. & $!A \lif !B$ & \Hyp\\
+  1. & $!A \lif !B$ & \Hyp\\*
   2. & $!B \lif !C$ & \Hyp\\
   3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
   4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
-  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\*
   & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
-  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\*
   7. & $!A \lif !C$ & 1, 6, \MP
 \end{derivation}
 هغه کرښې چې ``\Hyp'' (د ``فرض'' دپاره) پرې ليکل شوي دي، ښيي چې
