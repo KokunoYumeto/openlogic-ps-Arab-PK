@@ -39,6 +39,12 @@ latexmk -r ../../../latexmkrc completeness
 
 د `content/` د فايلونو د سمون دپاره د بدلون غوښتنه (*pull request*) واستوئ. د اصطلاحاتو دپاره [TERMS.tsv](TERMS.tsv) وګورئ او يوه *issue* پرانيزئ: «د X اصطلاح بايد Y وژباړل شي».
 
+## د اصطلاحاتو قاموس
+
+د دې ژباړې اصطلاحات په يوه قاموس (*glossary*) کښې راټول شوي دي؛ هر څوک ئې د نورو ژباړو دپاره کارولے شي: [TERMS.tsv](TERMS.tsv).
+
+زمونږ ټول قاموسونه: [يو لفظ ولټوئ](https://kokunoyumeto.github.io/mathematical-glossaries/) · [د پښتو لفظونو ټول فهرستونه](https://github.com/KokunoYumeto/mathematical-glossaries/blob/main/languages/pashto.md) · [بشپړه ټولګه](https://github.com/KokunoYumeto/mathematical-glossaries)
+
 ## مننه او جواز
 
 د انګرېزي متن ليکوالان د [Open Logic Project](https://openlogicproject.org/) ونډه‌وال دي. د هرې برخې سرچينه د `content/` په فايلونو کښې ښودل شوې ده.
